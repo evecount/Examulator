@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Clock, ShieldCheck } from 'lucide-react';
+import ExamSetup from './exam-setup';
 
 interface ExamViewProps {
   partOneQuestions: QuestionWithAnswer[];
@@ -14,7 +15,14 @@ interface ExamViewProps {
   duration: number;
 }
 
-export default function ExamView({ partOneQuestions, partTwoQuestions, duration }: ExamViewProps) {
+export default function ExamView({ partOneQuestions: initialP1, partTwoQuestions: initialP2, duration: initialDuration }: ExamViewProps) {
+  const [partOneQuestions, setPartOneQuestions] = useState(initialP1);
+  const [partTwoQuestions, setPartTwoQuestions] = useState(initialP2);
+  const [textbookContent, setTextbookContent] = useState('');
+  const [duration, setDuration] = useState(initialDuration);
+  const [examStarted, setExamStarted] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+
   const questions = [...partOneQuestions, ...partTwoQuestions];
   const totalQuestions = questions.length;
   
@@ -26,21 +34,27 @@ export default function ExamView({ partOneQuestions, partTwoQuestions, duration 
   const [answeredQuestions, setAnsweredQuestions] = useState<boolean[]>(Array(totalQuestions).fill(false));
 
   useEffect(() => {
-    if (isFinished) return;
+    if (!examStarted || isFinished) return;
     if (timeLeft <= 0) {
-      setIsFinished(true);
+      handleFinishExam();
       return;
     }
     const timer = setInterval(() => {
       setTimeLeft(prevTime => (prevTime > 0 ? prevTime - 1 : 0));
     }, 1000);
     return () => clearInterval(timer);
-  }, [timeLeft, isFinished]);
+  }, [timeLeft, isFinished, examStarted]);
+  
+  useEffect(() => {
+      setTimeLeft(duration * 60);
+      setAnsweredQuestions(Array(totalQuestions).fill(false));
+  }, [duration, totalQuestions]);
+
 
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
 
-  const progress = (answeredCount / totalQuestions) * 100;
+  const progress = totalQuestions > 0 ? (answeredCount / totalQuestions) * 100 : 0;
 
   const handleQuestionAnswered = (isCorrect: boolean, questionIndex: number) => {
     if (answeredQuestions[questionIndex]) return;
@@ -79,9 +93,37 @@ export default function ExamView({ partOneQuestions, partTwoQuestions, duration 
     }
   };
 
+  const handleExamStart = (questions: QuestionWithAnswer[], textbookContent: string, duration: number) => {
+    const p1 = questions.slice(0, 40);
+    const p2 = questions.slice(40);
+    setPartOneQuestions(p1);
+    setPartTwoQuestions(p2);
+    setTextbookContent(textbookContent);
+    setDuration(duration);
+    setExamStarted(true);
+    setIsGenerating(false);
+  };
+
+  if (!examStarted) {
+    if (isGenerating) {
+        return (
+          <div className="flex flex-col items-center justify-center min-h-[60vh]">
+            <div className="text-center">
+              <div className="loader ease-linear rounded-full border-8 border-t-8 border-gray-200 h-24 w-24 mb-4 mx-auto animate-spin border-t-primary"></div>
+              <h2 className="text-2xl font-semibold text-gray-700">Generating Your Exam...</h2>
+              <p className="w-1/2 mx-auto mt-2 text-gray-500">
+                The AI is processing your PDFs and crafting the questions. This might take a minute.
+              </p>
+            </div>
+          </div>
+        )
+    }
+    return <ExamSetup onExamStart={handleExamStart} onGenerating={setIsGenerating}/>;
+  }
+
 
   if (isFinished) {
-    const finalScore = (score / totalQuestions) * 100;
+    const finalScore = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
     const targetScore = 75;
 
     return (
@@ -114,6 +156,17 @@ export default function ExamView({ partOneQuestions, partTwoQuestions, duration 
     );
   }
   
+  if (totalQuestions === 0) {
+    return (
+        <div className="text-center">
+            No questions available. Please set up a new exam.
+            <Button onClick={handleRestartExam} className="mt-8">
+                Go to Setup
+            </Button>
+        </div>
+    )
+  }
+
   const currentQuestion = questions[currentQuestionIndex];
   const partInfo = getPartInfo();
 
@@ -143,6 +196,7 @@ export default function ExamView({ partOneQuestions, partTwoQuestions, duration 
         correctAnswer={currentQuestion.correctAnswer}
         explanation={currentQuestion.explanation}
         onAnswered={(isCorrect) => handleQuestionAnswered(isCorrect, currentQuestionIndex)}
+        textbookContent={textbookContent}
       />
 
       <div className="flex justify-between items-center mt-8">
@@ -170,3 +224,5 @@ export default function ExamView({ partOneQuestions, partTwoQuestions, duration 
     </div>
   );
 }
+
+    
