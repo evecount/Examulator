@@ -49,6 +49,21 @@ export const PART_ONE_QUESTIONS = [
   {
     id: 4,
     questionText:
+      'You, as a representative, have made a recommendation to your client to purchase an investment product, but the client decides not to follow your recommendation. What should you do?',
+    options: [
+      'Advise the client that your recommendation is suitable for him and he should therefore proceed with the purchase of the investment product.',
+      'Tell the client that you will not be responsible for any losses suffered by him if he does not follow your recommendation.',
+      'Document the fact that the client has chosen not to follow your recommendation and that you have highlighted to him the reason why your recommendation is suitable for him.',
+      'Inform your supervisor of the matter and seek his advice on how to proceed with the matter.',
+    ],
+    correctAnswer:
+      'Document the fact that the client has chosen not to follow your recommendation and that you have highlighted to him the reason why your recommendation is suitable for him.',
+    explanation:
+      "When a client rejects a suitable recommendation, the representative's professional duty is to document the client's decision and the fact that the rationale for the recommendation was explained. This protects both the client and the adviser by creating a clear record of the interaction. (Chapter 2, 5)",
+  },
+  {
+    id: 5,
+    questionText:
       'A financial adviser is required under the law to have a basis when making a recommendation of a designated investment product to a customer (the "recommendation"). Which one of the following is the correct basis for making the recommendation?',
     options: ['ethical.', 'fiduciary.', 'discretionary.', 'reasonable.'],
     correctAnswer: 'reasonable.',
@@ -56,7 +71,7 @@ export const PART_ONE_QUESTIONS = [
       "FAA S. 36(1) requires a **reasonable basis** for all recommendations, meaning the adviser has considered the client's needs, objectives, and financial situation. (Chapter 2)",
   },
   {
-    id: 5,
+    id: 6,
     questionText:
       'Which of the following is NOT an investment product under the Financial Advisers Act?',
     options: [
@@ -70,7 +85,7 @@ export const PART_ONE_QUESTIONS = [
       'General insurance policies are primarily protection and are **not** classified as DIPs under the FAA. (Chapter 2)',
   },
   {
-    id: 6,
+    id: 7,
     questionText:
       'When a licensed FA receives any insurance moneys it shall establish and maintain a separate account for its life insurance broking premiums maintained by a',
     options: ['FA.', 'Bank.', 'Insurer.', 'MAS.'],
@@ -79,7 +94,7 @@ export const PART_ONE_QUESTIONS = [
       'FAA Reg. 20(1) requires the separate account for life insurance broking premiums to be maintained by a **Bank** for segregation of client moneys. (Chapter 2)',
   },
   {
-    id: 7,
+    id: 8,
     questionText:
       "What is the minimum number of GCE 'O' Level passes or equivalent that a person must obtain to be appointed as a financial adviser's representative?",
     options: ['1.', '3.', '5.', '7.'],
@@ -88,7 +103,7 @@ export const PART_ONE_QUESTIONS = [
       "The minimum academic requirement for a representative is **3 GCE 'O' Level passes** or equivalent (FAA-N13). (Chapter 3)",
   },
   {
-    id: 8,
+    id: 9,
     questionText:
       'Under the Customer Knowledge Assessment (CKA) criteria (FAA-N16), a client is deemed to have relevant experience if the client has transacted in a listed Specified Investment Product (SIP) at least how many times in the preceding 3 years?',
     options: ['3.', '5.', '6.', '8.'],
@@ -97,7 +112,7 @@ export const PART_ONE_QUESTIONS = [
       'The client must have transacted at least **6 times** in the preceding 3 years to satisfy the CKA/CAR experience criteria (FAA-N16). (Chapter 3)',
   },
   {
-    id: 9,
+    id: 10,
     questionText:
       'Under the Balanced Scorecard (FAA-N20), financial advisers must recover unentitled variable income from a representative by no later than the end of ___ calendar quarters subsequent to the measurement quarter.',
     options: ['one', 'two', 'three', 'four'],
@@ -106,7 +121,7 @@ export const PART_ONE_QUESTIONS = [
       'Recovery must be completed by the end of **two calendar quarters** subsequent to the measurement quarter. (FAA-N20, Chapter 4)',
   },
   {
-    id: 10,
+    id: 11,
     questionText:
       "What is the period after which a representative's exam pass (e.g., RES5) ceases to be valid if they have not commenced providing financial advisory services?",
     options: ['1 year.', '2 years.', '3 years.', '5 years.'],
@@ -115,7 +130,7 @@ export const PART_ONE_QUESTIONS = [
       'The validity period is **3 years** (FAA-N26). The pass ceases to be valid if the individual does not commence or re-commence providing FA services within three years. (Chapter 4)',
   },
   {
-    id: 11,
+    id: 12,
     questionText:
       'For a representative who is paid variable income only, what amount of that variable income must be linked to non-sales KPIs under the Balanced Scorecard (FAA-N20)?',
     options: [
@@ -129,7 +144,7 @@ export const PART_ONE_QUESTIONS = [
       'For a representative paid **variable income only**, **100%** must be linked to non-sales KPIs. If paid fixed salary and variable, 100% of the variable is linked. (FAA-N20, Chapter 4)',
   },
   {
-    id: 12,
+    id: 13,
     questionText:
       'An FA is required to lodge a police report for an act that involves fraud or dishonesty. The FA must submit a copy of the police report to the MAS under which Notice?',
     options: ['FAA-N14.', 'FAA-N15.', 'FAA-N16.', 'FAA-N20.'],
@@ -138,7 +153,7 @@ export const PART_ONE_QUESTIONS = [
       '**FAA-N14** (Notice on Reporting of Misconduct) requires the submission of a police report copy for acts involving fraud/dishonesty. (Chapter 4)',
   },
   {
-    id: 13,
+    id: 14,
     questionText: "How often does an existing financial adviser's licence have to be renewed?",
     options: ['Annually.', 'Biannually.', 'Every 3 years.', 'No renewal is needed.'],
     correctAnswer: 'No renewal is needed.',
@@ -146,7 +161,7 @@ export const PART_ONE_QUESTIONS = [
       'FA licenses are continuous and **No renewal is needed**. They remain in force unless revoked by the MAS, subject to annual fee payment. (Chapter 7)',
   },
   {
-    id: 14,
+    id: 15,
     questionText:
       'An overseas FA advising on non-life policies to eligible customers (accredited/institutional) can operate for a total of not more than ____ days in any 12-month period.',
     options: ['14.', '30.', '45.', '60.'],
@@ -155,7 +170,7 @@ export const PART_ONE_QUESTIONS = [
       'Overseas FA (Extended exemption) can operate for **not more than 30 days** in any 12-month period if they restrict advice to accredited/institutional clients. (Chapter 7, Exemption Order)',
   },
   {
-    id: 15,
+    id: 16,
     questionText: 'The maximum amount of PII deductible limit for a licensed FA is',
     options: [
       "5% of the FA's net asset value.",
@@ -168,7 +183,7 @@ export const PART_ONE_QUESTIONS = [
       "The deductible limit must be **not more than 20% of the FA's net asset value** (FAA-G01). (Chapter 8)",
   },
   {
-    id: 16,
+    id: 17,
     questionText:
       'The PII policy obtained by a licensed FA must provide coverage of not less than',
     options: ['S$250,000.', 'S$300,000.', 'S$500,000.', 'S$1,000,000.'],
@@ -177,7 +192,7 @@ export const PART_ONE_QUESTIONS = [
       'The minimum limit of indemnity required for PII is **S$500,000** (FAA-G01). (Chapter 8)',
   },
   {
-    id: 17,
+    id: 18,
     questionText:
       'A financial adviser will NOT normally be regarded as independent if it represents less than how many product providers for each class of investment product?',
     options: ['Two.', 'Three.', 'Three and a half.', 'Four.'],
@@ -186,7 +201,7 @@ export const PART_ONE_QUESTIONS = [
       'The rule of thumb is representing **less than four product providers** for each class of investment product (FAA-G05). (Chapter 8)',
   },
   {
-    id: 18,
+    id: 19,
     questionText:
       'Which one of the following terms should NOT be used to describe a Dual Currency Investment (DCI)?',
     options: [
@@ -200,7 +215,7 @@ export const PART_ONE_QUESTIONS = [
       "The use of **'Structured deposit'** or 'deposit' is explicitly prohibited to avoid misleading the client about the principal guarantee (FAA-N11). (Chapter 9)",
   },
   {
-    id: 19,
+    id: 20,
     questionText:
       'Which of the following is the generally acceptable maximum ratio of a supervisor to sales representatives under the supervision guidelines (FAA-G08)?',
     options: ['1:8', '1:10', '1:12', '1:15'],
@@ -209,7 +224,7 @@ export const PART_ONE_QUESTIONS = [
       'The general expectation is a ratio of **1 supervisor to every 10 representatives** for sales roles to ensure effective oversight. (FAA-G08, Chapter 10)',
   },
   {
-    id: 20,
+    id: 21,
     questionText:
       'A Trustee must inform the MAS of a breach of SFA Section 289(3) in respect of a CIS within how many business days after becoming aware of the breach?',
     options: ['1 business day.', '3 business days.', '7 business days.', '14 business days.'],
@@ -218,7 +233,7 @@ export const PART_ONE_QUESTIONS = [
       'Notification must be made **within three business days** (Chapter 11, CIS Governance).',
   },
   {
-    id: 21,
+    id: 22,
     questionText:
       'What is the minimum initial subscription amount for a participant in a single hedge fund?',
     options: ['S$50,000.', 'S$80,000.', 'S$100,000.', 'S$150,000.'],
@@ -227,7 +242,7 @@ export const PART_ONE_QUESTIONS = [
       'The minimum initial subscription for a single hedge fund is **S$100,000** (Chapter 11, Hedge Funds Appendix).',
   },
   {
-    id: 22,
+    id: 23,
     questionText:
       'What is the legislated minimum interest rate guaranteed on the CPF Ordinary Account (OA)?',
     options: ['2.0% per annum.', '2.5% per annum.', '3.0% per annum.', '4.0% per annum.'],
@@ -236,7 +251,7 @@ export const PART_ONE_QUESTIONS = [
       'The minimum interest rate guaranteed on the CPF Ordinary Account (OA) is **2.5%** per annum. (Chapter 13, CPF Accounts)',
   },
   {
-    id: 23,
+    id: 24,
     questionText:
       'A member who owns property and meets the 95-year lease requirement is only required to set aside the minimum sum known as the:',
     options: [
@@ -250,7 +265,7 @@ export const PART_ONE_QUESTIONS = [
       'This refers to the **Basic Retirement Sum (BRS)**, which allows property owners to withdraw savings above this level. (Chapter 13, Retirement Sums)',
   },
   {
-    id: 24,
+    id: 25,
     questionText:
       'The maximum amount of savings that a member can set aside in their Retirement Account is known as the:',
     options: [
@@ -264,7 +279,16 @@ export const PART_ONE_QUESTIONS = [
       'This is the **Enhanced Retirement Sum (ERS)**, the maximum amount members can set aside to receive the highest CPF LIFE payouts. (Chapter 13, Retirement Sums)',
   },
   {
-    id: 25,
+    id: 26,
+    questionText:
+      'FAA-N20 is the notice on requirements for the remuneration framework for representatives and supervisors (“balanced scorecard framework”), and independent sales audit unit. Which one of the following grades is NOT a grade to be assigned to a representative under the balanced scorecard framework?',
+    options: ['A', 'B', 'C', 'F'],
+    correctAnswer: 'F',
+    explanation:
+      'The grades assigned under the BSC framework are A, B, C, D, and E. There is no grade **F**. (FAA-N20, Chapter 4)',
+  },
+  {
+    id: 27,
     questionText:
       'The penalty for acting as a representative without being appointed/registered by an FA is:',
     options: [
@@ -278,16 +302,7 @@ export const PART_ONE_QUESTIONS = [
       'The penalty for acting as a representative without appointment is Fine $\\le S\\$25,000$ or Jail $\\le 12$ months, or both (FAA S. 27). (Chapter 1)',
   },
   {
-    id: 26,
-    questionText:
-      'FAA-N20 is the notice on requirements for the remuneration framework for representatives and supervisors (“balanced scorecard framework”), and independent sales audit unit. Which one of the following grades is NOT a grade to be assigned to a representative under the balanced scorecard framework?',
-    options: ['A', 'B', 'C', 'F'],
-    correctAnswer: 'F',
-    explanation:
-      'The grades assigned under the BSC framework are A, B, C, D, and E. There is no grade **F**. (FAA-N20, Chapter 4)',
-  },
-  {
-    id: 27,
+    id: 28,
     questionText:
       'The maximum period for which the dealing in units of a CIS may be suspended is:',
     options: ['14 days.', '20 days.', '21 days.', '30 days.'],
@@ -296,7 +311,7 @@ export const PART_ONE_QUESTIONS = [
       'Suspension must cease **within 21 days**, subject to weekly review by the Trustee (Chapter 11, CIS Code).',
   },
   {
-    id: 28,
+    id: 29,
     questionText:
       'What is the additional interest that a CPF member aged 55 and above receives on the first S$30,000 of their combined CPF balances?',
     options: ['1% per annum.', '1.5% per annum.', '2.5% per annum.', '2% per annum.'],
@@ -305,7 +320,7 @@ export const PART_ONE_QUESTIONS = [
       'They receive an extra **1%** interest on the first S\\$30,000 in the Retirement Account, on top of the 1% on the first S$60,000 of combined balances. For simplicity, the direct answer is often cited as 1% on top of existing interest. (Chapter 13, CPF).',
   },
   {
-    id: 29,
+    id: 30,
     questionText:
       'Which of the following is NOT one of the Four Pillars of Professionalism for Financial Advisers?',
     options: ['Integrity.', 'Objectivity.', 'Diligence.', 'Profitability.'],
@@ -314,7 +329,7 @@ export const PART_ONE_QUESTIONS = [
       'The four pillars are **Integrity, Objectivity, Diligence and Due Care, and Competence**. Profitability is not a pillar of professionalism. (Chapter 15)',
   },
   {
-    id: 30,
+    id: 31,
     questionText:
       "A firm's culture and practices promote fair dealing. This is categorized under which Fair Dealing Outcome (FDO)?",
     options: ['FDO 1.', 'FDO 3.', 'FDO 5.', 'FDO 4.'],
@@ -323,7 +338,7 @@ export const PART_ONE_QUESTIONS = [
       "**FDO 1** states that Fair dealing is central to the firm's corporate culture (GFA-G06). (Chapter 19)",
   },
   {
-    id: 31,
+    id: 32,
     questionText:
       'Which step in the Financial Needs Analysis (FNA) process is the Fact Find section primarily part of?',
     options: [
@@ -337,7 +352,7 @@ export const PART_ONE_QUESTIONS = [
       'The **Fact Find** is the core component of **Step 2: Gathering client information** (Chapter 21).',
   },
   {
-    id: 32,
+    id: 33,
     questionText:
       'Which ratio is used to assess a company’s immediate ability to meet its short-term debt obligations by excluding inventory?',
     options: [
@@ -351,7 +366,7 @@ export const PART_ONE_QUESTIONS = [
       'The **Quick Ratio (Acid-Test)** excludes inventory, providing a more conservative measure of immediate liquidity. (Chapter 23, Liquidity Ratios)',
   },
   {
-    id: 33,
+    id: 34,
     questionText:
       'Recommending an unsuitable product to a client solely because it pays the highest commission is a violation of which ethical pillar?',
     options: ['Competence.', 'Objectivity.', 'Diligence.', 'None of the above.'],
@@ -360,7 +375,7 @@ export const PART_ONE_QUESTIONS = [
       "This violates **Objectivity**, as the representative's recommendation is biased by a conflict of interest (the commission). (Chapter 15/17)",
   },
   {
-    id: 34,
+    id: 35,
     questionText:
       'According to the Practical Financial Planning Guide (Chapter 22), which core need should typically be prioritized after managing high-interest debt?',
     options: [
@@ -374,7 +389,7 @@ export const PART_ONE_QUESTIONS = [
       'The guide prioritizes establishing **Emergency Funds** immediately after managing high-interest debt, as liquidity is essential. (Chapter 22)',
   },
   {
-    id: 35,
+    id: 36,
     questionText:
       'When presenting a Product Highlights Sheet (PHS) to a client, which FDO is the financial adviser fulfilling?',
     options: [
@@ -388,7 +403,7 @@ export const PART_ONE_QUESTIONS = [
       'The PHS is a mandatory tool for providing clear, accurate, and timely product information, fulfilling **FDO 2**. (Chapter 20)',
   },
   {
-    id: 36,
+    id: 37,
     questionText:
       'An FA representative failed to meet the annual CPD requirement. This is a violation of which ethical pillar?',
     options: ['Integrity.', 'Objectivity.', 'Diligence.', 'Competence.'],
@@ -397,7 +412,7 @@ export const PART_ONE_QUESTIONS = [
       'Failing to maintain the required professional knowledge and training violates **Competence**. (Chapter 15/18)',
   },
   {
-    id: 37,
+    id: 38,
     questionText: 'The MAS is responsible for all of the following EXCEPT:',
     options: [
       'Acting as the central bank of Singapore.',
@@ -410,14 +425,14 @@ export const PART_ONE_QUESTIONS = [
       'Setting income tax rates is the responsibility of the Ministry of Finance, not the MAS. (Chapter 1)',
   },
   {
-    id: 38,
+    id: 39,
     questionText: 'An advertisement for an investment product must NOT be:',
     options: ['Informative.', 'Clear.', 'False or misleading.', 'Prominently displayed.'],
     correctAnswer: 'False or misleading.',
     explanation: 'Under FAA-N11, advertisements must not be false or misleading. (Chapter 9)',
   },
   {
-    id: 39,
+    id: 40,
     questionText:
       'Which of the following is considered a "complex product" and requires a Customer Knowledge Assessment (CKA)?',
     options: [
@@ -431,7 +446,7 @@ export const PART_ONE_QUESTIONS = [
       'Structured Deposits are considered Specified Investment Products (SIPs) and are subject to CKA requirements. (Chapter 3)',
   },
   {
-    id: 40,
+    id: 41,
     questionText:
       "The Balanced Scorecard framework is designed to assess the quality of a representative's advisory and sales process. Which of the following is NOT a category in the BSC?",
     options: [
@@ -445,14 +460,14 @@ export const PART_ONE_QUESTIONS = [
       'The Balanced Scorecard focuses on the quality of advice, not purely on sales volume like the number of new clients. (FAA-N20, Chapter 4)',
   },
   {
-    id: 41,
+    id: 42,
     questionText: 'A financial adviser must keep records of documents for a minimum of:',
     options: ['3 years.', '5 years.', '7 years.', '10 years.'],
     correctAnswer: '5 years.',
     explanation: 'FAA-N03 requires that records be kept for a minimum of 5 years. (Chapter 5)',
   },
   {
-    id: 42,
+    id: 43,
     questionText: 'A "related party" of a financial adviser includes all of the following EXCEPT:',
     options: [
       'Its director or partner.',
@@ -465,7 +480,7 @@ export const PART_ONE_QUESTIONS = [
       "A client is not considered a related party in the context of the FAA's conflict of interest rules. (Chapter 6)",
   },
   {
-    id: 43,
+    id: 44,
     questionText:
       'An exempt financial adviser is one that provides services to no more than ____ accredited investors.',
     options: ['10', '20', '30', '50'],
@@ -474,7 +489,7 @@ export const PART_ONE_QUESTIONS = [
       'An exempt FA can serve up to 30 accredited investors without needing a full license. (Chapter 7)',
   },
   {
-    id: 44,
+    id: 45,
     questionText: 'An independent financial adviser (IFA) CANNOT receive any commission that is:',
     options: [
       'Volume-based.',
@@ -487,7 +502,7 @@ export const PART_ONE_QUESTIONS = [
       'To maintain independence, an IFA should not receive commissions that are dependent on the volume of business placed with a product provider. (FAA-G05, Chapter 8)',
   },
   {
-    id: 45,
+    id: 46,
     questionText: 'A Product Highlights Sheet (PHS) must be given to a client:',
     options: [
       'After the sale is completed.',
@@ -500,7 +515,7 @@ export const PART_ONE_QUESTIONS = [
       'The PHS must be provided to the client at the point of sale or offer to allow for an informed decision. (Chapter 9)',
   },
   {
-    id: 46,
+    id: 47,
     questionText:
       'A supervisor is responsible for which of the following activities of their representatives?',
     options: [
@@ -514,7 +529,7 @@ export const PART_ONE_QUESTIONS = [
       'The primary role of a supervisor is to oversee the sales process and ensure the quality and suitability of the advice given by representatives. (FAA-G08, Chapter 10)',
   },
   {
-    id: 47,
+    id: 48,
     questionText:
       'A Collective Investment Scheme (CIS) must have a trustee that is independent of the:',
     options: ['Scheme participants.', 'Fund manager.', 'Auditor.', 'Regulator.'],
@@ -523,7 +538,7 @@ export const PART_ONE_QUESTIONS = [
       'The trustee must be independent of the fund manager to ensure there are checks and balances in the governance of the CIS. (Chapter 11)',
   },
   {
-    id: 48,
+    id: 49,
     questionText: 'Which of the following is NOT a type of life insurance policy?',
     options: [
       'Term life.',
@@ -535,7 +550,7 @@ export const PART_ONE_QUESTIONS = [
     explanation: 'Motor insurance is a type of general insurance, not life insurance. (Chapter 12)',
   },
   {
-    id: 49,
+    id: 50,
     questionText:
       'CPF LIFE is a national longevity insurance scheme that provides a monthly payout for how long?',
     options: [
@@ -549,7 +564,16 @@ export const PART_ONE_QUESTIONS = [
       "CPF LIFE (Lifelong Income For the Elderly) is an annuity scheme that provides monthly payouts for the entire duration of the member's life. (Chapter 13)",
   },
   {
-    id: 50,
+    id: 51,
+    questionText:
+      'There is a change in the collateral policy from that disclosed in the product summary of an investment linked policy sub-fund (the "change"). The insurer must inform the relevant Authority within a certain time-period before the change is to take effect (the "time-period"). Which one of following is the time-period?',
+    options: ['Within 1 month.', 'Within 2 months.', 'Within 3 months.', 'Within 4 months.'],
+    correctAnswer: 'Within 1 month.',
+    explanation:
+      'The insurer must inform the relevant Authority at least 1 month before the change in the collateral policy takes effect. (CIS Code)',
+  },
+  {
+    id: 52,
     questionText:
       'Under the Insurance Act, a nomination of a beneficiary for an insurance policy can be made by:',
     options: [
@@ -563,16 +587,7 @@ export const PART_ONE_QUESTIONS = [
       'Only the policy owner has the right to nominate beneficiaries for their insurance policy. (Chapter 14)',
   },
   {
-    id: 51,
-    questionText:
-      'There is a change in the collateral policy from that disclosed in the product summary of an investment linked policy sub-fund (the "change"). The insurer must inform the relevant Authority within a certain time-period before the change is to take effect (the "time-period"). Which one of following is the time-period?',
-    options: ['Within 1 month.', 'Within 2 months.', 'Within 3 months.', 'Within 4 months.'],
-    correctAnswer: 'Within 1 month.',
-    explanation:
-      'The insurer must inform the relevant Authority at least 1 month before the change in the collateral policy takes effect. (CIS Code)',
-  },
-  {
-    id: 52,
+    id: 53,
     questionText: 'The "Do Not Call" (DNC) Registry provisions under the PDPA apply to:',
     options: [
       'All forms of communication',
@@ -585,7 +600,7 @@ export const PART_ONE_QUESTIONS = [
       'The DNC Registry covers telemarketing messages sent to Singapore telephone numbers, including voice calls, SMS/MMS, and faxes. (PDPA, Chapter 16)',
   },
   {
-    id: 53,
+    id: 54,
     questionText: 'A conflict of interest arises when:',
     options: [
       'A client disagrees with a recommendation.',
@@ -598,7 +613,7 @@ export const PART_ONE_QUESTIONS = [
       'A conflict of interest occurs when the personal interests of the adviser or their firm could potentially compromise their duty to act in the best interest of the client. (Chapter 17)',
   },
   {
-    id: 54,
+    id: 55,
     questionText:
       'Continuing Professional Development (CPD) for financial adviser representatives aims to ensure:',
     options: [
@@ -612,7 +627,7 @@ export const PART_ONE_QUESTIONS = [
       'The primary purpose of CPD is to ensure that representatives maintain and enhance their knowledge and skills to provide competent advice. (FAA-N26, Chapter 4/18)',
   },
   {
-    id: 55,
+    id: 56,
     questionText: 'The Fair Dealing Outcomes (FDO) apply to:',
     options: [
       'Banks only.',
@@ -625,7 +640,7 @@ export const PART_ONE_QUESTIONS = [
       'The Fair Dealing Outcomes are a set of principles that MAS expects all regulated financial institutions to observe. (Chapter 19)',
   },
   {
-    id: 56,
+    id: 57,
     questionText: 'Which of the following would be considered a "vulnerable client"?',
     options: [
       'A high-net-worth individual.',
@@ -638,7 +653,7 @@ export const PART_ONE_QUESTIONS = [
       'Vulnerable clients may include those who have difficulty understanding the advice due to language barriers, age, or mental capacity. (Chapter 20)',
   },
   {
-    id: 57,
+    id: 58,
     questionText: 'The "Know Your Client" (KYC) process is primarily for:',
     options: [
       'Marketing new products to the client.',
@@ -651,7 +666,7 @@ export const PART_ONE_QUESTIONS = [
       'KYC is the cornerstone of providing suitable advice. It involves gathering and analyzing client information to make appropriate recommendations. (Chapter 21)',
   },
   {
-    id: 58,
+    id: 59,
     questionText: "A client's risk tolerance is a measure of their:",
     options: [
       'Ability to take financial risks.',
@@ -664,25 +679,12 @@ export const PART_ONE_QUESTIONS = [
       'Risk tolerance refers to the level of market volatility and potential loss a client is emotionally and psychologically comfortable with. (Chapter 22)',
   },
   {
-    id: 59,
+    id: 60,
     questionText: 'If a company has a high debt-to-equity ratio, it indicates:',
     options: ['High liquidity.', 'High profitability.', 'High financial leverage.', 'Low operational efficiency.'],
     correctAnswer: 'High financial leverage.',
     explanation:
       'A high debt-to-equity ratio means the company is heavily financed by debt, which indicates high financial leverage and potentially higher risk. (Chapter 23)',
-  },
-  {
-    id: 60,
-    questionText: 'Systematic risk, also known as market risk, is the risk that:',
-    options: [
-      'Can be eliminated through diversification.',
-      'Is specific to a particular company or industry.',
-      'Affects the entire market and cannot be diversified away.',
-      "Is related to a company's management.",
-    ],
-    correctAnswer: 'Affects the entire market and cannot be diversified away.',
-    explanation:
-      'Systematic risk is inherent to the overall market (e.g., interest rate changes, economic recessions) and affects all investments to some degree. (Chapter 24)',
   },
   {
     id: 61,
@@ -700,6 +702,19 @@ export const PART_ONE_QUESTIONS = [
   },
   {
     id: 62,
+    questionText: 'Systematic risk, also known as market risk, is the risk that:',
+    options: [
+      'Can be eliminated through diversification.',
+      'Is specific to a particular company or industry.',
+      'Affects the entire market and cannot be diversified away.',
+      "Is related to a company's management.",
+    ],
+    correctAnswer: 'Affects the entire market and cannot be diversified away.',
+    explanation:
+      'Systematic risk is inherent to the overall market (e.g., interest rate changes, economic recessions) and affects all investments to some degree. (Chapter 24)',
+  },
+  {
+    id: 63,
     questionText:
       'Treating Customers Fairly (TCF) is a key regulatory initiative that is demonstrated through:',
     options: [
@@ -713,7 +728,7 @@ export const PART_ONE_QUESTIONS = [
       'MAS has embedded the principles of Treating Customers Fairly within the five Fair Dealing Outcomes. (Chapter 19)',
   },
   {
-    id: 63,
+    id: 64,
     questionText: 'A person must not act as a financial adviser unless they are:',
     options: [
       'A licensed financial adviser.',
@@ -726,7 +741,7 @@ export const PART_ONE_QUESTIONS = [
       "A person must either hold a financial adviser's licence or be an exempt financial adviser to provide financial advisory services. (Chapter 3/7)",
   },
   {
-    id: 64,
+    id: 65,
     questionText:
       'The minimum number of Core CPD hours that a representative must complete annually is:',
     options: ['5 hours.', '9 hours.', '10 hours.', '15 hours.'],
@@ -735,7 +750,7 @@ export const PART_ONE_QUESTIONS = [
       'Representatives are required to complete a minimum of 9 Core CPD hours per year under FAA-N26. (Chapter 4)',
   },
   {
-    id: 65,
+    id: 66,
     questionText: 'Which of the following information is NOT typically found in a Fact-Find form?',
     options: [
       "Client's financial objectives.",
@@ -748,7 +763,7 @@ export const PART_ONE_QUESTIONS = [
       "While building rapport is important, a client's hobbies are not a required or essential component of a formal fact-find for financial analysis. (Chapter 21)",
   },
   {
-    id: 66,
+    id: 67,
     questionText: 'An FA must disclose any conflict of interest to the client:',
     options: ['Verbally.', 'In writing.', 'Only if the client asks.', 'After the transaction is complete.'],
     correctAnswer: 'In writing.',
@@ -756,7 +771,7 @@ export const PART_ONE_QUESTIONS = [
       'Disclosure of conflicts of interest must be made in writing to ensure there is a clear record and the client fully understands the situation. (Chapter 6/17)',
   },
   {
-    id: 67,
+    id: 68,
     questionText:
       'The base capital requirement for a licensed financial adviser that advises on investment products but does not handle client money is:',
     options: ['S$100,000.', 'S$150,000.', 'S$300,000.', 'S$500,000.'],
@@ -765,7 +780,7 @@ export const PART_ONE_QUESTIONS = [
       'The base capital requirement for an FA that does not handle client money or custody is S$150,000. (FAA-N13, Chapter 8)',
   },
   {
-    id: 68,
+    id: 69,
     questionText:
       'A warning statement in an advertisement for a non-listed, non-rated debenture should state that the product is:',
     options: [
@@ -779,7 +794,7 @@ export const PART_ONE_QUESTIONS = [
       'The warning statement must clearly inform potential investors of the nature of the security, including that it is unlisted and unrated, to highlight the risks. (FAA-N11, Chapter 9)',
   },
   {
-    id: 69,
+    id: 70,
     questionText: 'A restricted Collective Investment Scheme (CIS) is one that is offered only to:',
     options: [
       'Retail investors.',
@@ -792,7 +807,7 @@ export const PART_ONE_QUESTIONS = [
       'Restricted schemes are not available to the retail public and are offered exclusively to sophisticated investors like accredited and institutional investors. (Chapter 11)',
   },
   {
-    id: 70,
+    id: 71,
     questionText:
       'A CPF member can use their Ordinary Account (OA) savings to invest under the CPF Investment Scheme (CPFIS) after setting aside:',
     options: ['S$10,000.', 'S$20,000.', 'S$30,000.', 'S$40,000.'],
@@ -801,7 +816,7 @@ export const PART_ONE_QUESTIONS = [
       'A member must set aside S$20,000 in their OA before they can invest the excess savings under CPFIS-OA. (Chapter 13)',
   },
   {
-    id: 71,
+    id: 72,
     questionText: 'The Financial Advisers Act (FAA) is administered by:',
     options: [
       'The Ministry of Finance (MOF).',
@@ -814,7 +829,7 @@ export const PART_ONE_QUESTIONS = [
       'The MAS is the integrated regulator for the financial industry in Singapore and is responsible for administering the FAA. (Chapter 1)',
   },
   {
-    id: 72,
+    id: 73,
     questionText:
       "A \"reasonable basis\" for a recommendation does NOT require the adviser to consider the client's:",
     options: [
@@ -828,7 +843,7 @@ export const PART_ONE_QUESTIONS = [
       "While a client's preferences can be noted, the adviser's duty is to base the recommendation on the client's objectives, financial situation, and needs, not their broker preference. (FAA S. 36, Chapter 2)",
   },
   {
-    id: 73,
+    id: 74,
     questionText:
       'To be classified as an "accredited investor", an individual must have net personal assets exceeding:',
     options: ['S$1 million.', 'S$2 million.', 'S$3 million.', 'S$5 million.'],
@@ -837,7 +852,7 @@ export const PART_ONE_QUESTIONS = [
       'An individual is an accredited investor if their net personal assets exceed S$2 million (or their income in the preceding 12 months is not less than S$300,000). (Securities and Futures (Classes of Investors) Regulations)',
   },
   {
-    id: 74,
+    id: 75,
     questionText:
       'A representative with a "Good" sales and advisory process grade under the Balanced Scorecard will have their remuneration:',
     options: ['Fully paid out.', 'Partially deferred.', 'Reduced by 10%.', 'Forfeited.'],
@@ -846,7 +861,7 @@ export const PART_ONE_QUESTIONS = [
       'A "Good" grade indicates that the representative has met the required standards, and their variable remuneration can be paid out in full. (FAA-N20, Chapter 4)',
   },
   {
-    id: 75,
+    id: 76,
     questionText:
       'If a client refuses to provide complete information during the fact-finding process, the financial adviser should:',
     options: [
@@ -860,7 +875,7 @@ export const PART_ONE_QUESTIONS = [
       "The adviser must explain to the client that the lack of information may lead to an unsuitable recommendation and must document this warning and the client's decision. (FAA-N16, Chapter 3/5)",
   },
   {
-    id: 76,
+    id: 77,
     questionText: 'The register of representatives is maintained by:',
     options: [
       'The individual financial advisers.',
@@ -873,7 +888,7 @@ export const PART_ONE_QUESTIONS = [
       'The MAS maintains a public Register of Representatives, which contains particulars of all individuals who provide financial advisory services. (Chapter 7)',
   },
   {
-    id: 77,
+    id: 78,
     questionText: 'A licensed financial adviser must maintain a minimum Net Asset Value (NAV) of:',
     options: [
       'S$100,000 at all times.',
@@ -886,7 +901,7 @@ export const PART_ONE_QUESTIONS = [
       'An FA must maintain a minimum NAV that is the higher of its paid-up ordinary share capital or its financial resources, which should not fall below the base capital requirement. (FAA-N13, Chapter 8)',
   },
   {
-    id: 78,
+    id: 79,
     questionText:
       'The manager of a Collective Investment Scheme (CIS) has a primary duty to:',
     options: ['The trustee.', 'The MAS.', 'The holders of the units in the scheme.', 'The auditors.'],
@@ -895,7 +910,7 @@ export const PART_ONE_QUESTIONS = [
       "The manager's foremost fiduciary duty is to act in the best interests of the unitholders of the scheme. (SFA Part 13, Chapter 11)",
   },
   {
-    id: 79,
+    id: 80,
     questionText:
       "What is the current CPF contribution rate for an employee aged 55 and below (for the employer's contribution)?",
     options: ['15%', '17%', '20%', '23%'],
@@ -904,7 +919,7 @@ export const PART_ONE_QUESTIONS = [
       "For employees aged 55 and below, the employer contributes 17% of their monthly wages to their CPF account. (Chapter 13)",
   },
   {
-    id: 80,
+    id: 81,
     questionText: 'A "revocable nomination" under the Insurance Act means that the policy owner can:',
     options: [
       'Never change the beneficiary.',
@@ -917,7 +932,7 @@ export const PART_ONE_QUESTIONS = [
       'A revocable nomination gives the policy owner the flexibility to change or revoke the nomination at any time without needing the consent of the nominated beneficiaries. (Chapter 14)',
   },
   {
-    id: 81,
+    id: 82,
     questionText: 'The ethical principle of "Confidentiality" requires an adviser to:',
     options: [
       'Share client information with colleagues for training purposes.',
@@ -930,7 +945,7 @@ export const PART_ONE_QUESTIONS = [
       'Confidentiality is a cornerstone of the client-adviser relationship, requiring that all client information be protected unless disclosure is required by law or permitted by the client. (Chapter 15/16)',
   },
   {
-    id: 82,
+    id: 83,
     questionText:
       'Which Fair Dealing Outcome relates to providing clients with suitable recommendations and advice?',
     options: ['Outcome 1', 'Outcome 2', 'Outcome 3', 'Outcome 4'],
@@ -938,7 +953,7 @@ export const PART_ONE_QUESTIONS = [
     explanation: 'Fair Dealing Outcome 3 states that "Customers receive suitable advice". (Chapter 19)',
   },
   {
-    id: 83,
+    id: 84,
     questionText: 'What is the primary purpose of a "Letter of Authorisation" in the FNA process?',
     options: [
       "To confirm the client's identity.",
@@ -952,7 +967,7 @@ export const PART_ONE_QUESTIONS = [
       "This letter authorises the adviser to gather data on the client's existing policies and investments, which is crucial for a comprehensive analysis. (Chapter 21)",
   },
   {
-    id: 84,
+    id: 85,
     questionText: "A client's \"investment horizon\" refers to:",
     options: [
       'The amount of money they plan to invest.',
@@ -965,7 +980,7 @@ export const PART_ONE_QUESTIONS = [
       'The investment horizon is the time period over which an investor expects to hold their investments before they need to liquidate them for a specific goal. (Chapter 22)',
   },
   {
-    id: 85,
+    id: 86,
     questionText: 'Inflation risk is the risk that:',
     options: [
       'An investment will default.',
@@ -979,7 +994,7 @@ export const PART_ONE_QUESTIONS = [
       'Inflation risk, or purchasing power risk, is the danger that the real return on an investment (after accounting for inflation) will be negative. (Chapter 24)',
   },
   {
-    id: 86,
+    id: 87,
     questionText:
       'A person who carries on a business of providing any financial advisory service is a:',
     options: ['Financial adviser', 'Financial planner', 'Wealth manager', 'Investment consultant'],
@@ -988,7 +1003,7 @@ export const PART_ONE_QUESTIONS = [
       'The term "financial adviser" is the legal definition under the FAA for a person who conducts a business of providing financial advisory services. (FAA S. 2(1), Chapter 1)',
   },
   {
-    id: 87,
+    id: 88,
     questionText: 'Which entity is NOT considered an "institutional investor"?',
     options: [
       'A bank licensed under the Banking Act.',
@@ -1001,8 +1016,9 @@ export const PART_ONE_QUESTIONS = [
       'A high-net-worth individual would be classified as an "accredited investor", not an "institutional investor". Institutional investors are entities like banks, insurers, and the government. (Securities and Futures (Classes of Investors) Regulations)',
   },
   {
-    id: 88,
-    questionText: 'A representative who leaves their principal must have their BSC grade assigned within:',
+    id: 89,
+    questionText:
+      'A representative who leaves their principal must have their BSC grade assigned within:',
     options: [
       '1 month from the date of cessation.',
       '2 months from the date of cessation.',
@@ -1014,7 +1030,7 @@ export const PART_ONE_QUESTIONS = [
       'The former principal must assign a BSC grade to the representative within one month from the date of cessation of service. (FAA-N20, Chapter 4)',
   },
   {
-    id: 89,
+    id: 90,
     questionText:
       'A financial adviser must immediately notify the MAS if its Net Asset Value falls below:',
     options: [
@@ -1028,7 +1044,7 @@ export const PART_ONE_QUESTIONS = [
       'An FA must notify MAS if its NAV falls below 120% of the required minimum. This is an early warning trigger. (FAA-N13, Chapter 8)',
   },
   {
-    id: 90,
+    id: 91,
     questionText: 'Which CPF account is primarily used for housing-related payments?',
     options: [
       'Ordinary Account (OA).',
@@ -1041,7 +1057,7 @@ export const PART_ONE_QUESTIONS = [
       'The Ordinary Account (OA) can be used for housing, insurance, investment, and education. (Chapter 13)',
   },
   {
-    id: 91,
+    id: 92,
     questionText: 'A trust nomination under the Insurance Act is:',
     options: [
       'Always revocable.',
@@ -1054,7 +1070,7 @@ export const PART_ONE_QUESTIONS = [
       'A trust nomination (or Form 4 nomination) is irrevocable. The policy owner gives up their rights to the policy and cannot change beneficiaries or deal with the policy without their consent. (Chapter 14)',
   },
   {
-    id: 92,
+    id: 93,
     questionText:
       'Under the PDPA, an organization must designate at least one individual to be responsible for ensuring compliance. This individual is known as the:',
     options: [
@@ -1068,7 +1084,7 @@ export const PART_ONE_QUESTIONS = [
       'The PDPA requires organisations to appoint a Data Protection Officer (DPO) to oversee data protection responsibilities. (Chapter 16)',
   },
   {
-    id: 93,
+    id: 94,
     questionText: 'Which of the following is an acceptable way to manage a conflict of interest?',
     options: ['Ignoring the conflict.', 'Disclosing the conflict to the client.', 'Avoiding the conflict.', 'All of the above.'],
     correctAnswer: 'All of the above.',
@@ -1076,7 +1092,7 @@ export const PART_ONE_QUESTIONS = [
       'Conflicts of interest can be managed by avoiding them, controlling them (e.g., through internal barriers), or disclosing them to the client. (Chapter 17)',
   },
   {
-    id: 94,
+    id: 95,
     questionText:
       'Which Fair Dealing Outcome ensures that customer complaints are handled in a prompt, independent, and effective manner?',
     options: ['Outcome 1', 'Outcome 2', 'Outcome 4', 'Outcome 5'],
@@ -1085,7 +1101,7 @@ export const PART_ONE_QUESTIONS = [
       'Fair Dealing Outcome 4 states: "Customers are handled in an independent, effective and prompt manner when they make a complaint or claim." (Chapter 19)',
   },
   {
-    id: 95,
+    id: 96,
     questionText: "Return on Equity (ROE) is a measure of a company's:",
     options: ['Liquidity.', 'Profitability.', 'Solvency.', 'Efficiency.'],
     correctAnswer: 'Profitability.',
@@ -1093,7 +1109,7 @@ export const PART_ONE_QUESTIONS = [
       'ROE measures how much profit a company generates with the money shareholders have invested. It is a key indicator of profitability. (Chapter 23)',
   },
   {
-    id: 96,
+    id: 97,
     questionText: 'Unsystematic risk is also known as:',
     options: ['Market risk.', 'Diversifiable risk.', 'Interest rate risk.', 'Inflation risk.'],
     correctAnswer: 'Diversifiable risk.',
@@ -1101,7 +1117,7 @@ export const PART_ONE_QUESTIONS = [
       'Unsystematic risk is specific to a company or industry and can be reduced or eliminated through diversification. (Chapter 24)',
   },
   {
-    id: 97,
+    id: 98,
     questionText: 'Which of the following activities constitutes "advising on investment products"?',
     options: [
       'Marketing a life policy.',
@@ -1114,7 +1130,7 @@ export const PART_ONE_QUESTIONS = [
       'Providing a report that contains an opinion or recommendation on an investment product falls under the definition of "advising on investment products". (FAA S. 2(1), Chapter 1)',
   },
   {
-    id: 98,
+    id: 99,
     questionText:
       'A representative who receives a BSC grade of "C" for two consecutive quarters may be subject to:',
     options: [
@@ -1128,7 +1144,7 @@ export const PART_ONE_QUESTIONS = [
       "Consistently average performance may trigger enhanced monitoring and supervision by the financial adviser to improve the representative's performance. (FAA-G14, Chapter 4)",
   },
   {
-    id: 99,
+    id: 100,
     questionText: 'An Independent Financial Adviser (IFA) must conduct its business with:',
     options: ['Impartiality.', 'Objectivity.', 'No conflicts of interest.', 'All of the above.'],
     correctAnswer: 'All of the above.',
@@ -1136,7 +1152,7 @@ export const PART_ONE_QUESTIONS = [
       'An IFA must be free from any restrictions or conflicts of interest that could affect its ability to recommend the best products for a client, demonstrating impartiality and objectivity. (FAA-G05, Chapter 8)',
   },
   {
-    id: 100,
+    id: 101,
     questionText:
       'The CPF interest rate for the Special and Medisave Accounts (SMA) is based on the 12-month average yield of the:',
     options: [
@@ -1150,7 +1166,7 @@ export const PART_ONE_QUESTIONS = [
       'The interest rate for the SMA is pegged to the 12-month average yield of 10-year Singapore Government Securities plus 1%. (Chapter 13)',
   },
   {
-    id: 101,
+    id: 102,
     questionText:
       'Which Act governs the sale and marketing of Collective Investment Schemes (CIS) in Singapore?',
     options: ['Financial Advisers Act (FAA)', 'Securities and Futures Act (SFA)', 'Insurance Act', 'Companies Act'],
@@ -1159,7 +1175,7 @@ export const PART_ONE_QUESTIONS = [
       'The offering of units in a CIS is regulated under Part 13 of the Securities and Futures Act (SFA). (Chapter 1, 11)',
   },
   {
-    id: 102,
+    id: 103,
     questionText: 'When a financial adviser arranges a life policy, they are acting as an agent for the:',
     options: ['Client', 'Insurer', 'MAS', 'Product provider'],
     correctAnswer: 'Client',
@@ -1167,7 +1183,7 @@ export const PART_ONE_QUESTIONS = [
       'When arranging life policies, a financial adviser (especially a broker) acts as an agent for the client, not the insurer. (Chapter 2)',
   },
   {
-    id: 103,
+    id: 104,
     questionText:
       'A provisional representative can provide financial advisory services for a maximum of:',
     options: ['1 month', '3 months', '6 months', '1 year'],
@@ -1176,7 +1192,7 @@ export const PART_ONE_QUESTIONS = [
       'A provisional representative can operate for a maximum period of 3 months while they complete their examinations. (FAA-N26, Chapter 3)',
   },
   {
-    id: 104,
+    id: 105,
     questionText: 'Which of the following is NOT a Non-Sales KPI under the Balanced Scorecard framework?',
     options: [
       'Number of training hours completed',
@@ -1189,7 +1205,7 @@ export const PART_ONE_QUESTIONS = [
       'Client referrals are still related to sales generation. Non-sales KPIs focus on the quality of the advisory process and professionalism. (FAA-N20, Chapter 4)',
   },
   {
-    id: 105,
+    id: 106,
     questionText: 'A Needs Analysis is required when recommending which type of product?',
     options: [
       'Any investment product',
@@ -1203,7 +1219,7 @@ export const PART_ONE_QUESTIONS = [
       'A needs analysis is mandatory for any recommendation on life policies, with certain exemptions for sophisticated clients. (Chapter 5)',
   },
   {
-    id: 106,
+    id: 107,
     questionText: 'An FA should have in place a remuneration framework that is independent of:',
     options: [
       "The representative's experience",
@@ -1216,14 +1232,14 @@ export const PART_ONE_QUESTIONS = [
       'Remuneration should not create a bias towards any specific product provider, which could lead to a conflict of interest. (Chapter 6)',
   },
   {
-    id: 107,
+    id: 108,
     questionText: 'Which form must be lodged with MAS for the appointment of a representative?',
     options: ['Form 1A', 'Form 3A', 'Form 11', 'Form 26'],
     correctAnswer: 'Form 3A',
     explanation: 'Form 3A is the "Appointment of Representative" form to be submitted to MAS. (Chapter 7)',
   },
   {
-    id: 108,
+    id: 109,
     questionText:
       'A financial adviser must submit its audited financial statements to MAS within:',
     options: [
@@ -1237,7 +1253,7 @@ export const PART_ONE_QUESTIONS = [
       "Audited annual accounts and statements must be submitted to MAS within 5 months of the FA's financial year-end. (FAA-N13, Chapter 8)",
   },
   {
-    id: 109,
+    id: 110,
     questionText: 'If an advertisement contains a forecast, it must be:',
     options: [
       'Guaranteed',
@@ -1249,8 +1265,11 @@ export const PART_ONE_QUESTIONS = [
     explanation:
       'Any forecast must be based on reasonable assumptions, which must be clearly disclosed in the advertisement. (FAA-N11, Chapter 9)',
   },
-  {
-    id: 110,
+];
+
+export const PART_TWO_QUESTIONS = [
+    {
+    id: 111,
     questionText: 'A supervisor’s responsibilities include all of the following EXCEPT:',
     options: [
       'Reviewing the documentation of their representatives',
@@ -1262,11 +1281,8 @@ export const PART_ONE_QUESTIONS = [
     explanation:
       'While a firm has policies on personal trading, it is not the direct, day-to-day responsibility of a sales supervisor to approve every trade. Their focus is on the advisory process. (FAA-G08, Chapter 10)',
   },
-];
-
-export const PART_TWO_QUESTIONS = [
   {
-    id: 111,
+    id: 112,
     questionText:
       'A CIS that invests in property must have its properties valued by an independent valuer at least:',
     options: [
@@ -1280,7 +1296,7 @@ export const PART_TWO_QUESTIONS = [
       'Properties held by a CIS must be valued annually by an independent professional valuer. (Code on CIS, Chapter 11)',
   },
   {
-    id: 112,
+    id: 113,
     questionText: 'An Investment-Linked Policy (ILP) offers:',
     options: [
       'Guaranteed returns',
@@ -1293,7 +1309,7 @@ export const PART_TWO_QUESTIONS = [
       'ILPs are life insurance policies that have both a protection component and an investment component, where premiums are used to purchase units in investment funds. (Chapter 12)',
   },
   {
-    id: 113,
+    id: 114,
     questionText:
       'CPF members can withdraw up to what percentage of their SA and OA savings as a lump sum at age 55?',
     options: [
@@ -1307,7 +1323,7 @@ export const PART_TWO_QUESTIONS = [
       'From age 55, CPF members can withdraw up to S$5,000 from their Special and Ordinary Accounts unconditionally. (Chapter 13)',
   },
   {
-    id: 114,
+    id: 115,
     questionText: 'What is the "free-look" period for a life insurance policy?',
     options: ['7 days', '14 days', '21 days', '30 days'],
     correctAnswer: '14 days',
@@ -1315,7 +1331,7 @@ export const PART_TWO_QUESTIONS = [
       'A policy owner has a 14-day free-look period from the date of receiving the policy document to cancel the policy and get a refund of premiums. (Chapter 14)',
   },
   {
-    id: 115,
+    id: 116,
     questionText: 'The ethical principle of "Diligence" means an adviser must:',
     options: [
       'Act with skill, care, and thoroughness',
@@ -1328,7 +1344,7 @@ export const PART_TWO_QUESTIONS = [
       'Diligence requires a financial adviser to provide services in a reasonably prompt and thorough manner, including proper planning and supervision. (Chapter 15)',
   },
   {
-    id: 116,
+    id: 117,
     questionText: 'Under PDPA, consent is NOT required for collecting personal data if:',
     options: [
       'The data is publicly available',
@@ -1341,15 +1357,16 @@ export const PART_TWO_QUESTIONS = [
       'Consent is not needed to collect, use, or disclose data that is publicly available. (PDPA, Chapter 16)',
   },
   {
-    id: 117,
-    questionText: 'The annual CPD requirement for a representative is:',
+    id: 118,
+    questionText:
+      'The annual CPD requirement for a representative is:',
     options: ['15 hours', '20 hours', '30 hours', '40 hours'],
     correctAnswer: '30 hours',
     explanation:
       'A representative is required to complete 30 hours of CPD, of which at least 9 must be Core hours and 4 in Ethics. (FAA-N26, Chapter 4/18)',
   },
   {
-    id: 118,
+    id: 119,
     questionText: 'Which of the following is an example of "churning"?',
     options: [
       "Recommending a client switch to a better-performing fund",
@@ -1362,7 +1379,7 @@ export const PART_TWO_QUESTIONS = [
       "Churning is the unethical and illegal practice of excessive trading in a client's account to generate commissions, with no benefit to the client. (Chapter 20)",
   },
   {
-    id: 119,
+    id: 120,
     questionText: 'A "capital preservation" investment objective means the client wants to:',
     options: [
       'Achieve high capital growth',
@@ -1375,7 +1392,7 @@ export const PART_TWO_QUESTIONS = [
       'Capital preservation is the most conservative investment objective, prioritizing the safety of the principal amount over high returns. (Chapter 22)',
   },
   {
-    id: 120,
+    id: 121,
     questionText:
       "The price-to-earnings (P/E) ratio is calculated by dividing the company's stock price by its:",
     options: [
@@ -1389,7 +1406,7 @@ export const PART_TWO_QUESTIONS = [
       'P/E Ratio = Market Price per Share / Earnings per Share (EPS). It indicates how much investors are willing to pay per dollar of earnings. (Chapter 23)',
   },
   {
-    id: 121,
+    id: 122,
     questionText: 'The FAA covers advice on all of the following EXCEPT:',
     options: ['Securities', 'Life policies', 'Real estate', 'Futures contracts'],
     correctAnswer: 'Real estate',
@@ -1397,7 +1414,7 @@ export const PART_TWO_QUESTIONS = [
       'The FAA regulates financial products. Real estate is a physical asset and is not considered an investment product under the FAA. (Chapter 1)',
   },
   {
-    id: 122,
+    id: 123,
     questionText: 'A representative with a BSC grade of "D" is considered to have performed:',
     options: ['Well', 'Satisfactorily', 'Poorly', 'Unacceptably'],
     correctAnswer: 'Poorly',
@@ -1405,7 +1422,7 @@ export const PART_TWO_QUESTIONS = [
       'Grade "D" indicates poor performance in the sales and advisory process, requiring close supervision. (FAA-N20, Chapter 4)',
   },
   {
-    id: 123,
+    id: 124,
     questionText:
       'A licensed financial adviser must have a Letter of Undertaking from its PII insurer for at least:',
     options: ['S$200,000', 'S$300,000', 'S$400,000', 'S$500,000'],
@@ -1414,7 +1431,7 @@ export const PART_TWO_QUESTIONS = [
       'The Letter of Undertaking from the PII insurer must be for at least S$500,000, which is the minimum PII coverage required. (FAA-G01, Chapter 8)',
   },
   {
-    id: 124,
+    id: 125,
     questionText:
       "Which CPF scheme allows members to top-up their own or their loved ones' CPF accounts in cash?",
     options: [
@@ -1428,16 +1445,15 @@ export const PART_TWO_QUESTIONS = [
       'The RSTU allows voluntary cash top-ups to the Special Account (for those below 55) or Retirement Account (for those 55 and above). (Chapter 13)',
   },
   {
-    id: 125,
-    questionText:
-      'A section 73 nomination under the Conveyancing and Law of Property Act (CLPA) creates a:',
+    id: 126,
+    questionText: 'A section 73 nomination under the Conveyancing and Law of Property Act (CLPA) creates a:',
     options: ['Statutory trust', 'Revocable trust', 'Constructive trust', 'Resulting trust'],
     correctAnswer: 'Statutory trust',
     explanation:
       'This type of nomination, also known as a trust nomination, creates a statutory trust in favour of the nominated spouse and/or children. (Chapter 14)',
   },
   {
-    id: 126,
+    id: 127,
     questionText: 'Which of these is NOT a "financial advisory service" under the FAA?',
     options: [
       'Advising on any investment product.',
@@ -1450,7 +1466,7 @@ export const PART_TWO_QUESTIONS = [
       'Executing a transaction is a dealing activity regulated under the SFA, not an advisory service under the FAA. (Chapter 1)',
   },
   {
-    id: 127,
+    id: 128,
     questionText: "The CKA/CAR framework aims to assess a client's:",
     options: [
       'Financial status',
@@ -1463,7 +1479,7 @@ export const PART_TWO_QUESTIONS = [
       'The Customer Knowledge Assessment (CKA) or Customer Account Review (CAR) is designed to ascertain if a client has the relevant knowledge or experience to transact in SIPs. (FAA-N16, Chapter 3)',
   },
   {
-    id: 128,
+    id: 129,
     questionText:
       "What percentage of a representative's variable income must be deferred if they receive a BSC grade of \"C\"?",
     options: ['0%', '10%', '20%', '30%'],
@@ -1472,7 +1488,7 @@ export const PART_TWO_QUESTIONS = [
       'A grade of "C" (Satisfactory) does not trigger any mandatory deferment of variable income. (FAA-N20, Chapter 4)',
   },
   {
-    id: 129,
+    id: 130,
     questionText: 'An exempt corporate finance adviser provides advice on:',
     options: [
       'Life policies',
@@ -1485,7 +1501,7 @@ export const PART_TWO_QUESTIONS = [
       'An exempt corporate finance adviser is restricted to advising on corporate finance matters, typically to non-retail clients. (Chapter 7)',
   },
   {
-    id: 130,
+    id: 131,
     questionText:
       'Financial advisers are required to conduct a risk assessment of their business operations at least:',
     options: ['Every 6 months', 'Once a year', 'Every 2 years', 'Every 3 years'],
@@ -1494,7 +1510,7 @@ export const PART_TWO_QUESTIONS = [
       'Firms are expected to perform and document a comprehensive risk assessment of their operations at least annually to identify and mitigate risks. (FAA-G03, Chapter 8)',
   },
   {
-    id: 131,
+    id: 132,
     questionText: 'The "risk-return trade-off" principle suggests that:',
     options: [
       'Higher risk is associated with lower potential returns',
@@ -1507,7 +1523,7 @@ export const PART_TWO_QUESTIONS = [
       'This is a fundamental concept in finance, stating that to achieve higher potential returns, an investor must typically accept a higher level of risk. (Chapter 9/24)',
   },
   {
-    id: 132,
+    id: 133,
     questionText: 'The Net Asset Value (NAV) per unit of a CIS is calculated as:',
     options: [
       'Total Assets / Number of Units',
@@ -1520,7 +1536,7 @@ export const PART_TWO_QUESTIONS = [
       "The NAV per unit represents the market value of the fund's net assets (assets minus liabilities) on a per-unit basis. (Chapter 11)",
   },
   {
-    id: 133,
+    id: 134,
     questionText: "The Dependants' Protection Scheme (DPS) is a:",
     options: [
       'Disability income insurance',
@@ -1533,7 +1549,7 @@ export const PART_TWO_QUESTIONS = [
       'DPS is an opt-out term insurance scheme that provides a basic lump sum payout to family members upon the death or terminal illness of the insured member. (Chapter 13)',
   },
   {
-    id: 134,
+    id: 135,
     questionText:
       'Which pillar of professionalism requires an adviser to have a sound understanding of the products they recommend?',
     options: ['Integrity', 'Objectivity', 'Competence', 'Diligence'],
@@ -1542,7 +1558,7 @@ export const PART_TWO_QUESTIONS = [
       'Competence involves having the necessary knowledge, skills, and expertise to provide professional services, which includes thorough product knowledge. (Chapter 15)',
   },
   {
-    id: 135,
+    id: 136,
     questionText: 'The "Do Not Call" (DNC) Registry provisions under the PDPA apply to:',
     options: [
       'All forms of communication',
@@ -1555,7 +1571,7 @@ export const PART_TWO_QUESTIONS = [
       'The DNC Registry covers telemarketing messages sent to Singapore telephone numbers, including voice calls, SMS/MMS, and faxes. (PDPA, Chapter 16)',
   },
   {
-    id: 136,
+    id: 137,
     questionText: 'Receiving a gift of significant value from a client could be perceived as a:',
     options: [
       'Standard business practice',
@@ -1568,7 +1584,7 @@ export const PART_TWO_QUESTIONS = [
       "Accepting a significant gift could compromise or be seen to compromise the adviser's objectivity and create an inappropriate sense of obligation. (Chapter 17)",
   },
   {
-    id: 137,
+    id: 138,
     questionText: 'The first Fair Dealing Outcome is that:',
     options: [
       'Customers receive suitable advice',
@@ -1581,7 +1597,7 @@ export const PART_TWO_QUESTIONS = [
       "The five outcomes are built on the foundation that the firm's board and senior management have a culture where fair dealing is central. (Note: Some models list this as #1, others as #5. The core principle is its centrality.) The most common presentation places Culture as FDO 1.",
   },
   {
-    id: 138,
+    id: 139,
     questionText: 'A "soft fact" gathered during a fact-find refers to:',
     options: [
       "The client's date of birth",
@@ -1594,7 +1610,7 @@ export const PART_TWO_QUESTIONS = [
       '"Soft facts" are qualitative and subjective pieces of information, such as a client\'s goals, values, and attitudes towards risk, as opposed to "hard facts" which are quantitative data. (Chapter 21)',
   },
   {
-    id: 139,
+    id: 140,
     questionText: 'Asset allocation is the process of:',
     options: [
       'Choosing the best individual stocks',
@@ -1607,7 +1623,7 @@ export const PART_TWO_QUESTIONS = [
       'Asset allocation is a key investment strategy that involves deciding how to spread investments across various asset classes like stocks, bonds, and cash. (Chapter 22)',
   },
   {
-    id: 140,
+    id: 141,
     questionText: 'Liquidity risk is the risk that:',
     options: [
       'An investment cannot be sold quickly without a significant price concession',
@@ -1620,7 +1636,7 @@ export const PART_TWO_QUESTIONS = [
       'Liquidity risk is the risk of not being able to sell an investment at or near its market value when desired, often due to a lack of buyers. (Chapter 24)',
   },
   {
-    id: 141,
+    id: 142,
     questionText:
       'A financial adviser must not make a recommendation on a life policy to a client if the client does not:',
     options: [
@@ -1634,7 +1650,7 @@ export const PART_TWO_QUESTIONS = [
       'If a client is assessed to not have the knowledge or experience for an unlisted SIP (which can include ILPs), the adviser must not make a recommendation unless they advise the client again and the client wishes to proceed. (FAA-N16)',
   },
   {
-    id: 142,
+    id: 143,
     questionText:
       'The total amount of CPD hours in Ethics that a representative must complete over a 3-year period is:',
     options: ['4 hours', '6 hours', '9 hours', '12 hours'],
@@ -1643,7 +1659,7 @@ export const PART_TWO_QUESTIONS = [
       'A representative must complete at least 4 hours in Ethics and Rules & Regulations per calendar year, totaling 12 hours over 3 years. (FAA-N26, Chapter 4)',
   },
   {
-    id: 143,
+    id: 144,
     questionText:
       'An FA must report to MAS any non-compliance with the minimum financial requirements within:',
     options: ['1 business day', '3 business days', '7 business days', '14 days'],
@@ -1652,7 +1668,7 @@ export const PART_TWO_QUESTIONS = [
       'The FA must lodge a report with MAS as soon as it becomes aware of its inability to meet the financial requirements, and no later than 14 days after. (FAA-N13, Chapter 8)',
   },
   {
-    id: 144,
+    id: 145,
     questionText: 'MediShield Life is a:',
     options: [
       'Basic health insurance plan',
@@ -1665,7 +1681,7 @@ export const PART_TWO_QUESTIONS = [
       'MediShield Life is a basic health insurance plan, administered by the CPF Board, which helps to pay for large hospital bills and selected costly outpatient treatments. (Chapter 13)',
   },
   {
-    id: 145,
+    id: 146,
     questionText: 'If a policy owner makes a trust nomination, who owns the policy?',
     options: ['The policy owner', 'The insurance company', 'The trustee', 'The beneficiaries'],
     correctAnswer: 'The trustee',
@@ -1673,7 +1689,7 @@ export const PART_TWO_QUESTIONS = [
       'Upon a trust nomination, the policy is held on trust by the trustee(s) for the benefit of the nominees. The policy owner loses their rights to the policy. (Chapter 14)',
   },
   {
-    id: 146,
+    id: 147,
     questionText:
       'An individual can withdraw their consent for the collection, use, or disclosure of their personal data by:',
     options: [
@@ -1687,7 +1703,7 @@ export const PART_TWO_QUESTIONS = [
       'An individual can withdraw consent by giving reasonable notice. The organization must inform the individual of the likely consequences of withdrawing consent. (PDPA, Chapter 16)',
   },
   {
-    id: 147,
+    id: 148,
     questionText: 'A representative who fails to meet the annual CPD requirements may face:',
     options: [
       'A warning from their supervisor',
@@ -1700,7 +1716,7 @@ export const PART_TWO_QUESTIONS = [
       'Failure to comply with CPD requirements is a breach of MAS requirements and can lead to regulatory action, including suspension or removal from the public register. (FAA-N26, Chapter 4/18)',
   },
   {
-    id: 148,
+    id: 149,
     questionText: 'The "suitability" of a recommendation depends on:',
     options: [
       "The product's past performance",
@@ -1713,7 +1729,7 @@ export const PART_TWO_QUESTIONS = [
       "Suitability is determined by matching the features and risks of a product to the specific circumstances and goals of the client, as identified in the KYC process. (Chapter 2/20)",
   },
   {
-    id: 149,
+    id: 150,
     questionText: "A company's \"book value\" is its:",
     options: [
       'Market capitalization',
@@ -1726,7 +1742,7 @@ export const PART_TWO_QUESTIONS = [
       "Book value, or net asset value, represents the net worth of a company, calculated as its total assets minus intangible assets and liabilities. (Chapter 23)",
   },
   {
-    id: 150,
+    id: 151,
     questionText: 'Reinvestment risk is the risk that:',
     options: [
       "A bond issuer will default on its payments",
@@ -1740,7 +1756,7 @@ export const PART_TWO_QUESTIONS = [
       'Reinvestment risk primarily affects fixed-income investors, who may have to reinvest coupon payments or principal at a lower interest rate if rates have fallen. (Chapter 24)',
   },
   {
-    id: 151,
+    id: 152,
     questionText: 'An FA which is a bank is regulated by MAS under which Act(s)?',
     options: ['Banking Act and FAA', 'Banking Act only', 'FAA and SFA', 'Banking Act, FAA and SFA'],
     correctAnswer: 'Banking Act, FAA and SFA',
@@ -1748,7 +1764,7 @@ export const PART_TWO_QUESTIONS = [
       'A bank is regulated under the Banking Act for its deposit-taking business, and also under the FAA and SFA for its advisory and capital markets activities. (Chapter 1)',
   },
   {
-    id: 152,
+    id: 153,
     questionText:
       'An individual who passes the CMFAS Module 5 exam must be appointed as a representative within how many years?',
     options: ['1 year', '2 years', '3 years', '5 years'],
@@ -1757,7 +1773,7 @@ export const PART_TWO_QUESTIONS = [
       'The validity period for CMFAS examination passes is 3 years. (FAA-N26, Chapter 3/4)',
   },
   {
-    id: 153,
+    id: 154,
     questionText:
       'The Balanced Scorecard Framework applies to representatives advising which type of clients?',
     options: [
@@ -1771,7 +1787,7 @@ export const PART_TWO_QUESTIONS = [
       'The BSC framework is designed to protect retail clients and applies to the advisory and sales process for this segment. (FAA-N20, Chapter 4)',
   },
   {
-    id: 154,
+    id: 155,
     questionText:
       'The financial resources requirement for a licensed FA that handles or holds client money or assets is:',
     options: [
@@ -1785,7 +1801,7 @@ export const PART_TWO_QUESTIONS = [
       'An FA that holds client assets is subject to a much higher financial resources requirement to safeguard those assets. The actual rule is complex, but this reflects the higher tier. (FAA-N13, Chapter 8)',
   },
   {
-    id: 155,
+    id: 156,
     questionText: 'An authorised CIS is one that:',
     options: [
       'Can be offered to retail investors',
@@ -1798,7 +1814,7 @@ export const PART_TWO_QUESTIONS = [
       'An authorised scheme is one that has met all the regulatory requirements under the SFA to be offered to the retail public in Singapore. (Chapter 11)',
   },
   {
-    id: 156,
+    id: 157,
     questionText: 'Which of the following can CPF savings NOT be used for?',
     options: [
       'Buying a private property',
@@ -1811,7 +1827,7 @@ export const PART_TWO_QUESTIONS = [
       'CPF savings are meant for key retirement, housing, and healthcare needs. They cannot be used for purchasing vehicles. (Chapter 13)',
   },
   {
-    id: 157,
+    id: 158,
     questionText:
       "Upon the death of a policy owner who made a revocable nomination, the policy proceeds are paid to:",
     options: [
@@ -1825,7 +1841,7 @@ export const PART_TWO_QUESTIONS = [
       'With a revocable nomination, the death benefit is paid directly to the nominated beneficiaries, bypassing the estate and probate process. (Chapter 14)',
   },
   {
-    id: 158,
+    id: 159,
     questionText:
       "An adviser recommending their spouse's unit trust to a client is an example of what kind of conflict of interest?",
     options: ['Direct conflict', 'Indirect conflict', 'Potential conflict', 'No conflict'],
@@ -1834,7 +1850,7 @@ export const PART_TWO_QUESTIONS = [
       'This is an indirect conflict, as the adviser does not directly own the product but has a close personal relationship with someone who stands to benefit. (Chapter 17)',
   },
   {
-    id: 159,
+    id: 160,
     questionText: 'The final step in the 6-step financial planning process is:',
     options: [
       'Developing the financial plan',
@@ -1847,7 +1863,7 @@ export const PART_TWO_QUESTIONS = [
       "Step 6 is the ongoing process of reviewing the plan to ensure it remains suitable for the client's changing circumstances and goals. (Chapter 21)",
   },
   {
-    id: 160,
+    id: 161,
     questionText: 'Country risk is a form of:',
     options: ['Systematic risk', 'Unsystematic risk', 'Liquidity risk', 'Credit risk'],
     correctAnswer: 'Systematic risk',
@@ -1855,7 +1871,7 @@ export const PART_TWO_QUESTIONS = [
       'Country risk, which includes political and economic instability of a country, is a form of systematic risk that can affect all investments within that country. (Chapter 24)',
   },
   {
-    id: 161,
+    id: 162,
     questionText: 'The primary purpose of the Financial Advisers Act (FAA) is to:',
     options: [
       'Ensure the profitability of financial institutions.',
@@ -1868,7 +1884,7 @@ export const PART_TWO_QUESTIONS = [
       'The FAA framework is designed to safeguard the public by regulating the provision of financial advice and the conduct of advisers and their representatives. (Chapter 1)',
   },
   {
-    id: 162,
+    id: 163,
     questionText:
       "If an adviser provides advice to a client overseas via the internet, which jurisdiction's laws apply?",
     options: [
@@ -1882,7 +1898,7 @@ export const PART_TWO_QUESTIONS = [
       "Cross-border advisory is complex. The FAA asserts extraterritorial scope, and the client's home country laws may also apply, creating dual jurisdiction. (Chapter 2)",
   },
   {
-    id: 163,
+    id: 164,
     questionText: "A representative's BSC grade is determined by their:",
     options: [
       'Sales volume',
@@ -1895,7 +1911,7 @@ export const PART_TWO_QUESTIONS = [
       "The BSC grade is based on 4 non-sales KPIs: Understanding client's needs, suitability of recommendation, adequacy of disclosure, and professionalism. (FAA-N20, Chapter 4)",
   },
   {
-    id: 164,
+    id: 165,
     questionText: "If an FA's PII policy is cancelled, they must notify MAS:",
     options: ['Immediately', 'Within 7 days', 'Within 14 days', 'At the next annual filing'],
     correctAnswer: 'Immediately',
@@ -1903,7 +1919,7 @@ export const PART_TWO_QUESTIONS = [
       'The FA must notify MAS immediately if its PII policy is cancelled or not renewed, as this is a critical regulatory requirement. (FAA-N13, Chapter 8)',
   },
   {
-    id: 165,
+    id: 166,
     questionText: 'What is the maximum single-issuer exposure limit for a money market fund?',
     options: [
       "5% of the fund's NAV",
@@ -1916,7 +1932,7 @@ export const PART_TWO_QUESTIONS = [
       "To ensure diversification, a money market fund generally cannot invest more than 10% of its NAV in the securities of a single issuer. (Code on CIS, Chapter 11)",
   },
   {
-    id: 166,
+    id: 167,
     questionText: 'The payout eligibility age for CPF LIFE is currently:',
     options: ['55', '60', '62', '65'],
     correctAnswer: '65',
@@ -1924,8 +1940,9 @@ export const PART_TWO_QUESTIONS = [
       'Members can choose to start their CPF LIFE payouts anytime from the payout eligibility age of 65, up to age 70. (Chapter 13)',
   },
   {
-    id: 167,
-    questionText: 'If a policy owner with a trust nomination dies, the policy proceeds are protected from:',
+    id: 168,
+    questionText:
+      'If a policy owner with a trust nomination dies, the policy proceeds are protected from:',
     options: [
       'Market fluctuations',
       "The policy owner's creditors",
@@ -1937,7 +1954,7 @@ export const PART_TWO_QUESTIONS = [
       "Because a trust is created, the policy proceeds do not form part of the deceased's estate and are therefore protected from their creditors. (Chapter 14)",
   },
   {
-    id: 168,
+    id: 169,
     questionText: 'An organization can be fined up to what amount for a breach of the PDPA?',
     options: ['S$10,000', 'S$50,000', 'S$200,000', 'S$1 million'],
     correctAnswer: 'S$1 million',
@@ -1945,7 +1962,7 @@ export const PART_TWO_QUESTIONS = [
       'The Personal Data Protection Commission (PDPC) can impose a financial penalty of up to S$1 million for breaches of the data protection rules. (PDPA, Chapter 16)',
   },
   {
-    id: 169,
+    id: 170,
     questionText:
       'An emergency fund should typically cover how many months of living expenses?',
     options: ['1-2 months', '3-6 months', '7-9 months', '10-12 months'],
@@ -1954,7 +1971,7 @@ export const PART_TWO_QUESTIONS = [
       "The general financial planning guideline is to have an emergency fund of 3 to 6 months' worth of essential living expenses kept in a liquid and safe account. (Chapter 22)",
   },
   {
-    id: 170,
+    id: 171,
     questionText: "Which of the following is an example of diversifying a portfolio?",
     options: [
       'Investing only in technology stocks',
@@ -1968,7 +1985,7 @@ export const PART_TWO_QUESTIONS = [
       'Diversification involves spreading investments across various asset classes, industries, and geographical regions to reduce unsystematic risk. (Chapter 24)',
   },
   {
-    id: 171,
+    id: 172,
     questionText: 'The primary purpose of the Financial Advisers Act (FAA) is to:',
     options: [
       'Ensure the profitability of financial institutions.',
@@ -1981,7 +1998,7 @@ export const PART_TWO_QUESTIONS = [
       'The FAA framework is designed to safeguard the public by regulating the provision of financial advice and the conduct of advisers and their representatives. (Chapter 1)',
   },
   {
-    id: 172,
+    id: 173,
     questionText:
       'A representative who resigns from FA "A" and joins FA "B" must disclose their last BSC grade to:',
     options: ['The MAS', 'FA "B"', 'Their clients', 'The IBF'],
@@ -1990,7 +2007,7 @@ export const PART_TWO_QUESTIONS = [
       'The new principal (FA "B") must request, and the representative must disclose, their last assigned BSC grade as part of the due diligence process for hiring. (FAA-N20, Chapter 4)',
   },
   {
-    id: 173,
+    id: 174,
     questionText:
       'A financial adviser must establish and maintain an internal audit function that is independent of:',
     options: [
@@ -2004,7 +2021,7 @@ export const PART_TWO_QUESTIONS = [
       'For the internal audit function to be effective and objective, it must be independent of the day-to-day operations and activities that it is responsible for auditing. (FAA-G03, Chapter 8)',
   },
   {
-    id: 174,
+    id: 175,
     questionText: 'The "single-pricing" method for a CIS means that:',
     options: [
       'The fund can only be sold at one price all day.',
@@ -2017,7 +2034,7 @@ export const PART_TWO_QUESTIONS = [
       'Under single pricing, units are created (bought) and cancelled (sold) at the same price, which is the Net Asset Value (NAV) per unit. Any sales charges are separate. (Chapter 11)',
   },
   {
-    id: 175,
+    id: 176,
     questionText:
       'The Private Medical Insurance Scheme (PMIS) allows CPF members to use their Medisave savings to pay for:',
     options: [
@@ -2031,7 +2048,7 @@ export const PART_TWO_QUESTIONS = [
       'PMIS allows Medisave to be used to pay for the premiums of IPs, which are private health insurance plans that supplement the coverage of MediShield Life. (Chapter 13)',
   },
   {
-    id: 176,
+    id: 177,
     questionText: "A representative who forges a client's signature is in breach of which pillar of professionalism?",
     options: ['Competence', 'Diligence', 'Objectivity', 'Integrity'],
     correctAnswer: 'Integrity',
@@ -2039,7 +2056,7 @@ export const PART_TWO_QUESTIONS = [
       'Forgery is a serious act of dishonesty and a fundamental breach of the principle of Integrity. (Chapter 15)',
   },
   {
-    id: 177,
+    id: 178,
     questionText: 'Fair Dealing Outcome 2 is "Customers are provided with...":',
     options: [
       'Suitable products.',
@@ -2052,7 +2069,7 @@ export const PART_TWO_QUESTIONS = [
       'FDO 2 focuses on ensuring that customers are given adequate information to make informed financial decisions. (Chapter 19)',
   },
   {
-    id: 178,
+    id: 179,
     questionText: 'In the context of financial planning, what does "goal setting" involve?',
     options: [
       'Deciding on a risk tolerance level.',
@@ -2065,7 +2082,7 @@ export const PART_TWO_QUESTIONS = [
       'Effective goal setting involves defining specific, measurable, achievable, relevant, and time-bound (SMART) financial objectives. (Chapter 21)',
   },
   {
-    id: 179,
+    id: 180,
     questionText: "Which of the following is a measure of a company's solvency?",
     options: ['Current Ratio', 'Net Profit Margin', 'Debt-to-Equity Ratio', 'Return on Assets'],
     correctAnswer: 'Debt-to-Equity Ratio',
@@ -2073,7 +2090,7 @@ export const PART_TWO_QUESTIONS = [
       "Solvency ratios, like the debt-to-equity ratio, measure a company's ability to meet its long-term financial obligations. (Chapter 23)",
   },
   {
-    id: 180,
+    id: 181,
     questionText: 'The concept of "time value of money" means that:',
     options: [
       'Money loses value over time.',
@@ -2086,7 +2103,7 @@ export const PART_TWO_QUESTIONS = [
       'The time value of money is the concept that money available at the present time is worth more than the identical sum in the future due to its potential earning capacity. (Chapter 24)',
   },
   {
-    id: 181,
+    id: 182,
     questionText:
       'Which regulation governs the requirements for the segregation of customers\' money and assets?',
     options: [
@@ -2100,7 +2117,7 @@ export const PART_TWO_QUESTIONS = [
       'The segregation and custody of client assets for capital markets products are primarily governed by the SFA and its subsidiary regulations. (Chapter 2)',
   },
   {
-    id: 182,
+    id: 183,
     questionText: 'A "material non-compliance" with a BSC requirement could lead to:',
     options: [
       'A written warning from the FA',
@@ -2113,7 +2130,7 @@ export const PART_TWO_QUESTIONS = [
       'Depending on the severity, a material breach can result in a range of actions from internal warnings to formal directions from MAS. (FAA-N20, Chapter 4)',
   },
   {
-    id: 183,
+    id: 184,
     questionText:
       'Which of the following does NOT need to be lodged with the MAS Register of Representatives?',
     options: [
@@ -2127,7 +2144,7 @@ export const PART_TWO_QUESTIONS = [
       'While the FA must verify academic qualifications, the actual transcripts are not lodged in the public register. The register contains key identification and professional details. (Chapter 7)',
   },
   {
-    id: 184,
+    id: 185,
     questionText: 'A financial adviser’s compliance function should be headed by a person who is:',
     options: [
       'The CEO of the firm',
@@ -2140,7 +2157,7 @@ export const PART_TWO_QUESTIONS = [
       'The head of compliance must have the appropriate authority, independence, and resources to discharge their duties effectively. (FAA-G03, Chapter 8)',
   },
   {
-    id: 185,
+    id: 186,
     questionText: 'A "Feeder Fund" is a CIS that invests all or substantially all of its assets in:',
     options: [
       'A single underlying fund',
@@ -2153,7 +2170,7 @@ export const PART_TWO_QUESTIONS = [
       'A feeder fund is a structure where a local fund "feeds" its assets into a single master fund, which handles the actual investment management. (Chapter 11)',
   },
   {
-    id: 186,
+    id: 187,
     questionText: "What happens to a member's CPF savings upon their death?",
     options: [
       'They are forfeited to the government',
@@ -2167,7 +2184,7 @@ export const PART_TWO_QUESTIONS = [
       "CPF savings do not form part of a member's estate and are distributed according to their CPF nomination. If no nomination is made, they are distributed by the Public Trustee. (Chapter 13)",
   },
   {
-    id: 187,
+    id: 188,
     questionText: 'An "insurable interest" exists in all of the following relationships EXCEPT:',
     options: [
       'A person on their own life',
@@ -2180,7 +2197,7 @@ export const PART_TWO_QUESTIONS = [
       'Insurable interest requires the policy owner to suffer a financial or emotional loss upon the death of the insured. This relationship does not exist with a stranger. (Chapter 14)',
   },
   {
-    id: 188,
+    id: 189,
     questionText:
       'The "Purpose Limitation" obligation under the PDPA means that an organization can only:',
     options: [
@@ -2195,7 +2212,7 @@ export const PART_TWO_QUESTIONS = [
       'The Purpose Limitation Obligation states that an organization may collect, use or disclose personal data about an individual only for purposes that a reasonable person would consider appropriate in the circumstances. (PDPA, Chapter 16)',
   },
   {
-    id: 189,
+    id: 190,
     questionText: 'Which of the following is the most aggressive investment objective?',
     options: ['Capital Preservation', 'Balanced', 'Capital Growth', 'Speculation'],
     correctAnswer: 'Speculation',
@@ -2203,7 +2220,7 @@ export const PART_TWO_QUESTIONS = [
       'Speculation involves taking on very high risk in the hope of achieving very high, short-term returns, and is the most aggressive objective. (Chapter 22)',
   },
   {
-    id: 190,
+    id: 191,
     questionText: 'Interest rate risk is the risk that:',
     options: [
       "A bond's value will fall when interest rates rise",
@@ -2216,7 +2233,7 @@ export const PART_TWO_QUESTIONS = [
       'There is an inverse relationship between bond prices and interest rates. When market interest rates go up, newly issued bonds are more attractive, causing the price of existing, lower-coupon bonds to fall. (Chapter 24)',
   },
   {
-    id: 191,
+    id: 192,
     questionText: 'Which of the following is NOT a type of Specified Investment Product (SIP)?',
     options: [
       'Structured notes',
@@ -2229,7 +2246,7 @@ export const PART_TWO_QUESTIONS = [
       'SGS are considered non-complex products and are excluded from the list of SIPs that require a CKA/CAR. (Chapter 2/3)',
   },
   {
-    id: 192,
+    id: 193,
     questionText:
       "If a representative's misconduct is discovered, who has the primary responsibility to report it to MAS?",
     options: [
@@ -2243,7 +2260,7 @@ export const PART_TWO_QUESTIONS = [
       'FAA-N14 places the obligation on the financial adviser (the principal) to report any misconduct by its representatives to MAS. (Chapter 4)',
   },
   {
-    id: 193,
+    id: 194,
     questionText: 'A "Recognised CIS" is a scheme that is:',
     options: [
       'Managed in Singapore but offered overseas',
@@ -2257,7 +2274,7 @@ export const PART_TWO_QUESTIONS = [
       'Recognised schemes are foreign funds that MAS has permitted to be offered to the retail public in Singapore, based on the foreign jurisdiction having a comparable regulatory framework. (Chapter 11)',
   },
   {
-    id: 194,
+    id: 195,
     questionText:
       'The "suicide clause" in a life insurance policy typically states that the death benefit will not be paid if the insured commits suicide within:',
     options: [
@@ -2269,19 +2286,5 @@ export const PART_TWO_QUESTIONS = [
     correctAnswer: 'The first year of the policy',
     explanation:
       'Most life policies contain a suicide clause that voids the policy if the life insured commits suicide within one year of the policy inception date. The insurer will typically refund the premiums paid. (Chapter 14)',
-  },
-  {
-    id: 195,
-    questionText:
-      "Which financial statement shows a company's financial position at a single point in time?",
-    options: [
-      'Income Statement',
-      'Balance Sheet',
-      'Cash Flow Statement',
-      'Statement of Retained Earnings',
-    ],
-    correctAnswer: 'Balance Sheet',
-    explanation:
-      "The Balance Sheet provides a snapshot of a company's assets, liabilities, and shareholders' equity at a specific date. (Chapter 23)",
   },
 ];
