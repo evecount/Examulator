@@ -1,5 +1,6 @@
 
 import type { QuestionWithAnswer } from './types';
+import { allQuestions_Set2 } from './res5-questions-set2';
 
 // Data for Set 1
 const answerKeyPart1_Set1: { [key: number]: string } = {
@@ -28,7 +29,7 @@ const answerKeyPart1_Set1: { [key: number]: string } = {
 };
 
 const answerKeyPart2_Set1: { [key: number]: string } = {
-    1: 'A', 2: 'D', 3: 'B', 4: 'D', 5: 'D',
+    1: 'A', 2: 'D', 3: 'C', 4: 'D', 5: 'D',
     6: 'D', 7: 'C', 8: 'D', 9: 'B', 10: 'D',
     11: 'B', 12: 'A', 13: 'C', 14: 'A', 15: 'B',
     16: 'A', 17: 'D', 18: 'D', 19: 'C', 20: 'D',
@@ -1879,6 +1880,7 @@ const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q => {
 // A single export for all question sets.
 export const questionSets: { [key: string]: QuestionWithAnswer[] } = {
   'Set 1': allQuestions_Set1,
+  'Set 2': allQuestions_Set2,
 };
 
 export const textbookContent: string = ``; // This can be populated if needed
