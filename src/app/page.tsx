@@ -20,7 +20,7 @@ export default function Home() {
           Full Syllabus Audit (Corpus Size: {questions.length} Qs)
         </p>
       </header>
-      <ExamView questions={questions} duration={60} />
+      <ExamView questions={questions} duration={180} />
     </main>
   );
 }
