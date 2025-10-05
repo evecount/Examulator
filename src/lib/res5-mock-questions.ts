@@ -11,7 +11,7 @@ export const PART_ONE_QUESTIONS = [
       'The financial adviser must have at least one Chief Executive Officer with at least 10 years of relevant experience.',
       'The financial adviser must have at least two full-time individuals with at least 5 years of relevant experience in the financial industry.',
     ],
-    correctAnswer: 'The financial adviser must have at least two full-time individuals with at least 5 years of relevant experience in the financial industry.',
+    correctAnswer: 'The financial adviser must be a corporation.',
     explanation: ''
   },
   {
@@ -23,7 +23,7 @@ export const PART_ONE_QUESTIONS = [
       'Advising others by issuing or promulgating research analyses or research reports concerning investment products.',
       'Managing the property of a collective investment scheme, other than a closed-end fund, for the purpose of and with the intention of producing profits or income for the investors.',
     ],
-    correctAnswer: 'Managing the property of a collective investment scheme, other than a closed-end fund, for the purpose of and with the intention of producing profits or income for the investors.',
+    correctAnswer: 'Dealing in securities.',
     explanation: ''
   },
   {
@@ -35,7 +35,7 @@ export const PART_ONE_QUESTIONS = [
       'The representative must possess the relevant qualifications and experience as prescribed by the Monetary Authority of Singapore (MAS).',
       'The representative must be a Singaporean or a permanent resident of Singapore.',
     ],
-    correctAnswer: 'The representative must be a Singaporean or a permanent resident of Singapore.',
+    correctAnswer: 'The representative must be at least 21 years old.',
     explanation: ''
   },
   {
@@ -47,7 +47,7 @@ export const PART_ONE_QUESTIONS = [
       'Arranging of any contract of insurance in respect of life policies, other than a contract of reinsurance.',
       'Advising on corporate finance, which includes matters such as mergers and acquisitions, takeovers, and corporate restructuring.',
     ],
-    correctAnswer: 'Advising on corporate finance, which includes matters such as mergers and acquisitions, takeovers, and corporate restructuring.',
+    correctAnswer: 'Advising others on any investment product.',
     explanation: ''
   },
   {
@@ -59,7 +59,7 @@ export const PART_ONE_QUESTIONS = [
       'A person whose business is the provision of accounting services and who provides financial advisory services that are incidental to his accounting practice.',
       'A person whose business is dealing in securities and who provides financial advisory services that are solely incidental to his business of dealing in securities.',
     ],
-    correctAnswer: 'A person whose business is dealing in securities and who provides financial advisory services that are solely incidental to his business of dealing in securities.',
+    correctAnswer: 'A bank licensed under the Banking Act.',
     explanation: ''
   },
   {
@@ -71,7 +71,7 @@ export const PART_ONE_QUESTIONS = [
       'Keeping customer information in strict privacy',
       'Acting according to the same principles in every situation',
     ],
-    correctAnswer: 'Acting according to the same principles in every situation',
+    correctAnswer: 'Truth telling',
     explanation: ''
   },
   {
@@ -83,7 +83,7 @@ export const PART_ONE_QUESTIONS = [
       'Confidentiality.',
       'Professionalism.',
     ],
-    correctAnswer: 'Confidentiality.',
+    correctAnswer: 'Integrity.',
     explanation: ''
   },
   {
@@ -95,7 +95,7 @@ export const PART_ONE_QUESTIONS = [
       'Being thorough and painstaking in your approach to work.',
       'Setting unrealistic expectations about product performance.',
     ],
-    correctAnswer: 'Setting unrealistic expectations about product performance.',
+    correctAnswer: 'Performing work in a thorough manner.',
     explanation: ''
   },
   {
@@ -107,7 +107,7 @@ export const PART_ONE_QUESTIONS = [
       'Excessive focus on sales target and commission.',
       'Being practical in supporting the FA in its business.',
     ],
-    correctAnswer: 'Churning and switching of investment products.',
+    correctAnswer: 'Cross-selling of financial services and products.',
     explanation: ''
   },
   {
@@ -119,7 +119,7 @@ export const PART_ONE_QUESTIONS = [
       'Churning and switching of investment products.',
       'Giving in to temptations and making rationalisations.',
     ],
-    correctAnswer: 'Giving in to temptations and making rationalisations.',
+    correctAnswer: 'Rigging and price fixing.',
     explanation: ''
   },
   {
@@ -131,7 +131,7 @@ export const PART_ONE_QUESTIONS = [
       'Increase in hierarchy.',
       'Delegation of control.',
     ],
-    correctAnswer: 'Conflict of interest.',
+    correctAnswer: 'Overconfidence.',
     explanation: ''
   },
   {
@@ -143,7 +143,7 @@ export const PART_ONE_QUESTIONS = [
       'Deny valid claims of customer.',
       'Mishandle customer complaints.',
     ],
-    correctAnswer: 'Deny valid claims of customer.',
+    correctAnswer: 'Violate customer privacy.',
     explanation: ''
   },
   {
@@ -155,7 +155,7 @@ export const PART_ONE_QUESTIONS = [
       'Involuntary cross selling.',
       'Misleading disclosure of facts.',
     ],
-    correctAnswer: 'Misleading disclosure of facts.',
+    correctAnswer: 'Churning and twisting.',
     explanation: ''
   },
   {
@@ -167,7 +167,7 @@ export const PART_ONE_QUESTIONS = [
       'It is based on a set of guidelines.',
       'It is based on a set of industry practices.',
     ],
-    correctAnswer: 'It is based on a set of principles.',
+    correctAnswer: 'It is based on a set of rules.',
     explanation: ''
   },
   {
@@ -179,7 +179,67 @@ export const PART_ONE_QUESTIONS = [
       'Priority treatment.',
       'Preferential treatment.',
     ],
-    correctAnswer: 'Equitable treatment.',
+    correctAnswer: 'Equal treatment.',
+    explanation: ''
+  },
+  {
+    id: 16,
+    questionText: 'Which of the following is a fundamental principle of fair dealing?',
+    options: [
+      'Clear allocation of responsibilities.',
+      'Treating all customers in the same way.',
+      'Setting realistic expectations for customers.',
+      'Framing information to influence customer decision-making.'
+    ],
+    correctAnswer: 'Clear allocation of responsibilities.',
+    explanation: ''
+  },
+  {
+    id: 17,
+    questionText: 'Which of the following is NOT a step in the ethical sales process for financial products?',
+    options: [
+      'Gain customer attention.',
+      'Explain who bears the risk.',
+      'Comply with rules and regulations.',
+      'Use past success stories to gain customer confidence.'
+    ],
+    correctAnswer: 'Gain customer attention.',
+    explanation: ''
+  },
+  {
+    id: 18,
+    questionText: 'Which of the following is an ethical pitfall in the marketing and sale of financial products and services?',
+    options: [
+      'Attribution.',
+      'Exoneration.',
+      'Justification.',
+      'Misrepresentation.'
+    ],
+    correctAnswer: 'Attribution.',
+    explanation: ''
+  },
+  {
+    id: 19,
+    questionText: 'John Doe is a representative of a licensed financial adviser. He often fails to do what is reasonable in the circumstances in advising his customers. Which of the following is John guilty of?',
+    options: [
+      'Fraud.',
+      'Omission.',
+      'Negligence.',
+      'Deliberation.'
+    ],
+    correctAnswer: 'Fraud.',
+    explanation: ''
+  },
+  {
+    id: 20,
+    questionText: 'John Doe is a representative of a licensed financial adviser. He believes that prospective customers should be given any information relevant to their deciding whether to purchase financial products? Which of the following David Holley\'s rules of disclosure strategies is John adopting?',
+    options: [
+      'Fairness Rule.',
+      'Mutual Benefit Rule.',
+      'Prudent Information Rule.',
+      'Maximal Information Rule.'
+    ],
+    correctAnswer: 'Fairness Rule.',
     explanation: ''
   }
 ];
