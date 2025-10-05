@@ -409,6 +409,78 @@ export const PART_ONE_QUESTIONS = [
     ],
     correctAnswer: 'Insurance riders.',
     explanation: ''
+  },
+  {
+    id: 35,
+    questionText: "Jack Beanstalk is a retiree who had worked as a clerical officer with the Housing & Development Board. He has a GCE 'O' level education, and he has just celebrated his 70th birthday. John Doe, his financial adviser representative, considers him a vulnerable customer. Which of the following investment products would meet Jack's savings needs?",
+    options: [
+      'Real estate.',
+      'Treasury bills.',
+      'Options and futures.',
+      'Ordinary and preferred shares.'
+    ],
+    correctAnswer: 'Treasury bills.',
+    explanation: ''
+  },
+  {
+    id: 36,
+    questionText: "A 'Product Highlights Sheet' highlights the key features and risks of an insurance product. Which of the following would have a Products Highlights Sheet?",
+    options: [
+      'Critical illness insurance.',
+      'Long term care insurance.',
+      'Whole life insurance policy.',
+      'Investment-linked life policy.'
+    ],
+    correctAnswer: 'Investment-linked life policy.',
+    explanation: ''
+  },
+  {
+    id: 37,
+    questionText: "John Doe is a representative of an exempt financial adviser. He provides financial advisory services to several types of customers. Which of the following customers would John find it necessary to review their financial positions at the end of every year?",
+    options: [
+      'Customers who are civil servants.',
+      'Customers who are in the military service.',
+      'Customers who have tenure with their employers.',
+      'Customers who are entrepreneurs and self-employed.'
+    ],
+    correctAnswer: 'Customers who are entrepreneurs and self-employed.',
+    explanation: ''
+  },
+  {
+    id: 38,
+    questionText: "MAS collaborated with the FA industry to produce a financial planning guide which can be used by the financial adviser to have a purposeful financial planning conversation with their clients. Which of the following does not support the purpose of the collaborated basic financial guide?",
+    options: [
+      'Includes all the insurers that are able to address financial protection needs.',
+      'Provides simple product options.',
+      'Provides consistent guide for the financial advisory industry.',
+      'Includes a comprehensive set of rules of thumb for the key aspects of a financial plan.'
+    ],
+    correctAnswer: 'Includes all the insurers that are able to address financial protection needs.',
+    explanation: ''
+  },
+  {
+    id: 39,
+    questionText: "Which of the following is the recommended emergency funds purported by the basic financial planning guide?",
+    options: [
+      "One to three months' worth of expenses.",
+      "Three to six months' worth of expenses.",
+      "One to three months' worth of income.",
+      "Three months' worth of income."
+    ],
+    correctAnswer: "Three to six months' worth of expenses.",
+    explanation: ''
+  },
+  {
+    id: 40,
+    questionText: "Which of the following is the recommended emergency funds purported by the basic financial planning guide?",
+    options: [
+      "One to three months' worth of expenses.",
+      "Three to six months' worth of expenses.",
+      "One to three months' worth of income.",
+      "Three months' worth of income."
+    ],
+    correctAnswer: "Three to six months' worth of expenses.",
+    explanation: ''
   }
 ];
 
