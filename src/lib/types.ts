@@ -1,3 +1,4 @@
+
 export type QuestionWithAnswer = {
     id: number;
     questionText: string;
@@ -5,4 +6,11 @@ export type QuestionWithAnswer = {
     correctAnswer: string;
     explanation: string;
     part: 'Part I' | 'Part II';
+};
+
+export type MatchingQuestion = {
+    id: string;
+    notice: string;
+    content: string;
+    chapter: string;
 };

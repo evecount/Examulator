@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { BookOpen } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { questionSets } from '@/lib/res5-questions';
+import { questionSets, matchingQuestionSets } from '@/lib/res5-questions';
 import {
   Select,
   SelectContent,
@@ -30,6 +30,8 @@ export default function ExamSelection({ onStartExam }: ExamSelectionProps) {
       }
       return 0;
   }
+  
+  const hasPartTwoMatching = selectedSet === 'Set 3' && matchingQuestionSets['Set 3'];
 
   return (
     <div className="flex flex-col items-center space-y-8">
@@ -58,19 +60,32 @@ export default function ExamSelection({ onStartExam }: ExamSelectionProps) {
             onClick={() => onStartExam('Part I', selectedSet)}
             className="w-full"
             size="lg"
-            disabled={!selectedSet}
+            disabled={!selectedSet || getQuestionCount('Part I') === 0}
           >
             Start Part I ({getQuestionCount('Part I')} questions)
           </Button>
-          <Button
-            onClick={() => onStartExam('Part II', selectedSet)}
-            className="w-full"
-            size="lg"
-            variant="secondary"
-            disabled={!selectedSet}
-          >
-            Start Part II ({getQuestionCount('Part II')} questions)
-          </Button>
+
+          {hasPartTwoMatching ? (
+            <Button
+                onClick={() => onStartExam('Part II', selectedSet)}
+                className="w-full"
+                size="lg"
+                variant="secondary"
+                disabled={!selectedSet}
+            >
+                Start Part II (Matching Game)
+            </Button>
+          ) : (
+            <Button
+                onClick={() => onStartExam('Part II', selectedSet)}
+                className="w-full"
+                size="lg"
+                variant="secondary"
+                disabled={!selectedSet || getQuestionCount('Part II') === 0}
+            >
+                Start Part II ({getQuestionCount('Part II')} questions)
+            </Button>
+          )}
         </CardContent>
       </Card>
     </div>
