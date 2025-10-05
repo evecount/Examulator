@@ -606,7 +606,7 @@ export const PART_ONE_QUESTIONS = [
       'A client disagrees with a recommendation.',
       "An adviser's personal interest influences their professional advice.",
       'An adviser is paid via commissions.',
-      'An adviser recommends a product from их own company.',
+      'An adviser recommends a product from their own company.',
     ],
     correctAnswer: "An adviser's personal interest influences their professional advice.",
     explanation:
