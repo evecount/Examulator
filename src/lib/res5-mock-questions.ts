@@ -35,7 +35,7 @@ export const PART_ONE_QUESTIONS = [
       'The representative must possess the relevant qualifications and experience as prescribed by the Monetary Authority of Singapore (MAS).',
       'The representative must be a Singaporean or a permanent resident of Singapore.',
     ],
-    correctAnswer: 'The representative must be at least 21 years old.',
+    correctAnswer: 'The representative must be a Singaporean or a permanent resident of Singapore.',
     explanation: ''
   },
   {
@@ -348,6 +348,66 @@ export const PART_ONE_QUESTIONS = [
       'An individual with investment experience.'
     ],
     correctAnswer: 'A fit and proper individual.',
+    explanation: ''
+  },
+  {
+    id: 30,
+    questionText: "You are a representative of an exempt financial adviser. You ask for the balance sheet of your customer Jack Beanstalk. Jack asks you for the reason for wanting his balance sheet. Which of the following is the reason that you want Jack's balance sheet?",
+    options: [
+      'Assessing risk profile.',
+      'Ascertaining cash flow.',
+      'Determining net worth.',
+      'Calculating available contribution.'
+    ],
+    correctAnswer: 'Determining net worth.',
+    explanation: ''
+  },
+  {
+    id: 31,
+    questionText: 'Which of the following is an example of your investment asset?',
+    options: [
+      'The expensive watch on your hand.',
+      'The stocks and bonds that you hold.',
+      'The luxurious penthouse you live in.',
+      'The savings and fixed deposits in your bank.'
+    ],
+    correctAnswer: 'The stocks and bonds that you hold.',
+    explanation: ''
+  },
+  {
+    id: 32,
+    questionText: "Which of the following shows how much a customer's asset really belongs to him?",
+    options: [
+      'Savings ratio.',
+      'Liquidity ratio.',
+      'Solvency ratio.',
+      'Debt-to-asset ratio.'
+    ],
+    correctAnswer: 'Solvency ratio.',
+    explanation: ''
+  },
+  {
+    id: 33,
+    questionText: 'John Doe is a representative of an exempt financial adviser. He provides advisory services in the distribution and sale of insurance products including investment-linked life policies. Which of the following should John recommend to customers under the principle of product recommendation of financial products?',
+    options: [
+      'A basic product.',
+      'A suitable product.',
+      'A specialty product.',
+      'A premium product.'
+    ],
+    correctAnswer: 'A suitable product.',
+    explanation: ''
+  },
+  {
+    id: 34,
+    questionText: 'Which of the following provides insured customers with additional coverage options and protection at reduced costs?',
+    options: [
+      'Term insurance.',
+      'Endowment insurance.',
+      'Insurance riders.',
+      'Insurance options.'
+    ],
+    correctAnswer: 'Insurance riders.',
     explanation: ''
   }
 ];
