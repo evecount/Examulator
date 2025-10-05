@@ -81,13 +81,15 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
         throw new Error("Could not generate any question cards. Please check the exam PDF format.");
       }
 
-      const questionsWithAnswers: QuestionWithAnswer[] = generatedCards.map(card => {
+      const questionsWithAnswers: QuestionWithAnswer[] = generatedCards.map((card, index) => {
         if (!card.options || card.options.length === 0) {
           return null;
         }
         return {
+          id: index + 1,
           ...card,
           correctAnswer: card.options[0],
+          explanation: `Explanation for question ${index + 1}`
         };
       }).filter((q): q is QuestionWithAnswer => q !== null);
       

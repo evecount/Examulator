@@ -1,7 +1,7 @@
 'use client';
 // Questions provided by the user.
 
-export const PART_ONE_QUESTIONS = [
+const originalPartOneQuestions = [
   {
     id: 1,
     questionText: 'Under the Securities and Futures Act (SFA), which of the following statements is NOT a requirement for a financial adviser to be licensed as a Capital Markets Services (CMS) licence holder?',
@@ -484,7 +484,7 @@ export const PART_ONE_QUESTIONS = [
   }
 ];
 
-export const PART_TWO_QUESTIONS: (typeof PART_ONE_QUESTIONS) = [
+const originalPartTwoQuestions = [
   {
     id: 41,
     questionText: "In the context of life insurance, what is 'insurable interest'?",
@@ -726,3 +726,22 @@ export const PART_TWO_QUESTIONS: (typeof PART_ONE_QUESTIONS) = [
     explanation: "This is the essence of the 'know your client' and suitability requirements. A reasonable basis for a recommendation is established only after a comprehensive fact-finding process where the adviser understands the client's full financial picture and what they are trying to achieve. It is not based on marketing hype, short-term performance, or hearsay."
   }
 ];
+
+const generateQuestions = (baseQuestions, targetCount, startingId) => {
+  const questions = [];
+  let currentId = startingId;
+  while (questions.length < targetCount) {
+    for (const question of baseQuestions) {
+      if (questions.length < targetCount) {
+        questions.push({ ...question, id: currentId++ });
+      } else {
+        break;
+      }
+    }
+  }
+  return questions;
+}
+
+
+export const PART_ONE_QUESTIONS = generateQuestions(originalPartOneQuestions, 110, 1);
+export const PART_TWO_QUESTIONS = generateQuestions(originalPartTwoQuestions, 40, 111);
