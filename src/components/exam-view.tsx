@@ -1,12 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { QuestionWithAnswer } from '@/lib/res5-mock-questions';
+import type { QuestionWithAnswer } from '@/lib/types';
 import QuestionCard from './question-card';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Clock, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Clock, ShieldCheck, ArrowLeft, ChevronsRight, ChevronsLeft, CheckCircle, XCircle } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 
 interface ExamViewProps {
   partName: string;
@@ -20,11 +21,13 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
   const totalQuestions = questions.length;
   
   const [timeLeft, setTimeLeft] = useState(duration * 60);
-  const [answeredCount, setAnsweredCount] = useState(0);
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answeredQuestions, setAnsweredQuestions] = useState<boolean[]>(Array(totalQuestions).fill(false));
+  // Store user answers: { [questionId]: { selected: string, isCorrect: boolean } }
+  const [userAnswers, setUserAnswers] = useState<{[key: number]: { selected: string, isCorrect: boolean }}>({});
+
+  const answeredCount = Object.keys(userAnswers).length;
 
   useEffect(() => {
     if (isFinished) return;
@@ -40,8 +43,11 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
   
   useEffect(() => {
       setTimeLeft(duration * 60);
-      setAnsweredQuestions(Array(totalQuestions).fill(false));
-  }, [duration, totalQuestions]);
+      setUserAnswers({});
+      setCurrentQuestionIndex(0);
+      setIsFinished(false);
+      setScore(0);
+  }, [partName, questions, duration]);
 
 
   const minutes = Math.floor(timeLeft / 60);
@@ -49,14 +55,11 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
 
   const progress = totalQuestions > 0 ? (answeredCount / totalQuestions) * 100 : 0;
 
-  const handleQuestionAnswered = (isCorrect: boolean, questionIndex: number) => {
-    if (answeredQuestions[questionIndex]) return;
+  const handleQuestionAnswered = (questionId: number, selectedAnswer: string, isCorrect: boolean) => {
+    if (userAnswers[questionId]) return; // Already answered
 
-    const newAnsweredQuestions = [...answeredQuestions];
-    newAnsweredQuestions[questionIndex] = true;
-    setAnsweredQuestions(newAnsweredQuestions);
-
-    setAnsweredCount(prev => prev + 1);
+    setUserAnswers(prev => ({...prev, [questionId]: { selected: selectedAnswer, isCorrect }}));
+    
     if (isCorrect) {
       setScore(prev => prev + 1);
     }
@@ -71,9 +74,9 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
     const targetScore = 75;
 
     return (
-      <Card className="max-w-2xl mx-auto text-center p-8 shadow-xl border-indigo-400">
+      <Card className="max-w-2xl mx-auto text-center p-8 shadow-xl border-primary/50">
         <CardHeader>
-          <ShieldCheck className="mx-auto h-16 w-16 text-primary" />
+          <ShieldCheck className={`mx-auto h-16 w-16 ${finalScore >= targetScore ? 'text-green-500' : 'text-destructive'}`} />
           <CardTitle className="font-headline text-3xl mt-4">Exam Finished!</CardTitle>
           <CardTitle className="text-xl mt-2">{partName}</CardTitle>
         </CardHeader>
@@ -81,7 +84,7 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
           <p className="text-muted-foreground text-lg mb-6">You have completed this part of the mock exam.</p>
           <div className="mt-6">
             <p className="text-xl">Your Score:</p>
-            <p className="text-5xl font-bold text-primary mt-2">{finalScore.toFixed(0)}%</p>
+            <p className={`text-5xl font-bold mt-2 ${finalScore >= targetScore ? 'text-green-500' : 'text-destructive'}`}>{finalScore.toFixed(0)}%</p>
             <p className="text-muted-foreground mt-1">({score} out of {totalQuestions} correct)</p>
           </div>
             {finalScore >= targetScore ? (
@@ -93,10 +96,13 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
                 More practice needed. (Target: {targetScore}%)
               </p>
             )}
-          <Button onClick={onGoBack} className="mt-8">
-            Create a New Exam
-          </Button>
         </CardContent>
+         <CardFooter className="flex flex-col gap-4">
+            <Button onClick={onGoBack} className="w-full">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Exam Selection
+            </Button>
+         </CardFooter>
       </Card>
     );
   }
@@ -104,8 +110,9 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
   if (totalQuestions === 0) {
     return (
         <div className="text-center">
-            No questions available for this part.
+            <p className="text-lg text-destructive">No questions available for this part.</p>
             <Button onClick={onGoBack} className="mt-8">
+                <ArrowLeft className="mr-2 h-4 w-4" />
                 Go Back
             </Button>
         </div>
@@ -115,11 +122,11 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
   const currentQuestion = questions[currentQuestionIndex];
 
   return (
-    <div className="space-y-8">
-      <Card className="sticky top-4 z-10 shadow-md backdrop-blur-sm bg-card/80">
+    <div className="space-y-6">
+      <Card className="sticky top-4 z-10 shadow-md backdrop-blur-sm bg-card/90">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium font-headline">
-             {partName} - Question {currentQuestionIndex + 1} of {totalQuestions}
+             {partName} - Question {currentQuestion.id}
           </CardTitle>
           <div className="flex items-center gap-2 font-mono text-lg font-bold">
             <Clock className="h-5 w-5" />
@@ -127,34 +134,32 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
           </div>
         </CardHeader>
         <CardContent>
-           <div className="text-xs text-muted-foreground mb-2">{score} correct so far</div>
+           <div className="text-xs text-muted-foreground mb-2">{answeredCount} of {totalQuestions} answered</div>
            <Progress value={progress} />
         </CardContent>
       </Card>
       
       <QuestionCard
-        key={currentQuestionIndex}
-        questionNumber={currentQuestionIndex + 1}
-        questionText={currentQuestion.questionText}
-        options={currentQuestion.options}
-        correctAnswer={currentQuestion.correctAnswer}
-        explanation={currentQuestion.explanation}
-        onAnswered={(isCorrect) => handleQuestionAnswered(isCorrect, currentQuestionIndex)}
+        key={currentQuestion.id}
+        question={currentQuestion}
+        onAnswered={(selected, isCorrect) => handleQuestionAnswered(currentQuestion.id, selected, isCorrect)}
         textbookContent={textbookContent}
+        userAnswer={userAnswers[currentQuestion.id]?.selected}
       />
 
-      <div className="flex justify-between items-center mt-8">
+      <div className="flex justify-between items-center mt-6">
         <Button 
           onClick={() => setCurrentQuestionIndex(i => Math.max(0, i-1))}
           disabled={currentQuestionIndex === 0}
           variant="outline"
         >
+          <ChevronsLeft />
           Previous
         </Button>
         
-        {answeredCount === totalQuestions && !isFinished && (
-            <Button onClick={handleFinishExam} size="lg">Finish & See Score</Button>
-        )}
+        <div className="text-sm text-muted-foreground">
+            Question {currentQuestionIndex + 1} of {totalQuestions}
+        </div>
 
         <Button 
           onClick={() => setCurrentQuestionIndex(i => Math.min(totalQuestions - 1, i+1))}
@@ -162,11 +167,33 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
           variant="outline"
         >
           Next
+          <ChevronsRight />
         </Button>
       </div>
 
-       <div className="mt-8 text-center">
-          <Button variant="ghost" onClick={onGoBack}><ArrowLeft className="mr-2 h-4 w-4"/> Back to Exam Setup</Button>
+       <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="ghost" className="text-muted-foreground"><ArrowLeft className="mr-2 h-4 w-4"/> Back to Selection</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure you want to go back?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Your progress for this exam part will be lost.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={onGoBack}>Yes, Go Back</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+            {answeredCount === totalQuestions && !isFinished ? (
+              <Button onClick={handleFinishExam} size="lg" className="bg-green-600 hover:bg-green-700">Finish & See Score</Button>
+             ) : (
+              <Button onClick={handleFinishExam} size="lg" variant="destructive" disabled={isFinished}>Finish Exam</Button>
+            )}
        </div>
 
     </div>

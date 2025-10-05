@@ -4,5 +4,5 @@ export type QuestionWithAnswer = {
     options: string[];
     correctAnswer: string;
     explanation: string;
-    part: string;
+    part: 'Part I' | 'Part II';
 };
