@@ -12,7 +12,7 @@ export const PART_ONE_QUESTIONS = [
       'The financial adviser must have at least two full-time individuals with at least 5 years of relevant experience in the financial industry.',
     ],
     correctAnswer: 'The financial adviser must be a corporation.',
-    explanation: ''
+    explanation: '**The financial adviser must be a corporation** is incorrect. Under the SFA, a CMS licence may be granted to a corporation, but it does not preclude other business structures from being licensed. The key requirements focus on capital, experience, and personnel, not solely on the business structure being a corporation.'
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ export const PART_ONE_QUESTIONS = [
       'Managing the property of a collective investment scheme, other than a closed-end fund, for the purpose of and with the intention of producing profits or income for the investors.',
     ],
     correctAnswer: 'Dealing in securities.',
-    explanation: ''
+    explanation: '**Dealing in securities** is an activity that generally requires a CMS licence. However, there are specific exemptions. For example, if a person deals in securities as a principal, for their own account, and not as part of a business, they would not require a CMS licence.'
   },
   {
     id: 3,
@@ -36,7 +36,7 @@ export const PART_ONE_QUESTIONS = [
       'The representative must be a Singaporean or a permanent resident of Singapore.',
     ],
     correctAnswer: 'The representative must be a Singaporean or a permanent resident of Singapore.',
-    explanation: ''
+    explanation: 'The FAA does not require a representative to be a Singaporean or a permanent resident. The requirements focus on age, character, and qualifications, but not on nationality.'
   },
   {
     id: 4,
@@ -48,7 +48,7 @@ export const PART_ONE_QUESTIONS = [
       'Advising on corporate finance, which includes matters such as mergers and acquisitions, takeovers, and corporate restructuring.',
     ],
     correctAnswer: 'Advising on corporate finance, which includes matters such as mergers and acquisitions, takeovers, and corporate restructuring.',
-    explanation: ''
+    explanation: 'Advising on corporate finance is generally regulated under the Securities and Futures Act (SFA), not the Financial Advisers Act (FAA). The FAA focuses on advising on investment products and life policies.'
   },
   {
     id: 5,
@@ -60,7 +60,7 @@ export const PART_ONE_QUESTIONS = [
       'A person whose business is dealing in securities and who provides financial advisory services that are solely incidental to his business of dealing in securities.',
     ],
     correctAnswer: 'A person whose business is dealing in securities and who provides financial advisory services that are solely incidental to his business of dealing in securities.',
-    explanation: ''
+    explanation: '**A person whose business is dealing in securities** and provides incidental financial advisory services is generally required to hold a financial adviser\'s licence, unless they fall under a specific exemption. The other options are generally exempt from holding a financial adviser\'s licence.'
   },
   {
     id: 6,
@@ -72,7 +72,7 @@ export const PART_ONE_QUESTIONS = [
       'Acting according to the same principles in every situation',
     ],
     correctAnswer: 'Acting according to the same principles in every situation',
-    explanation: ''
+    explanation: '**Acting according to the same principles in every situation** is the best definition of integrity, as it encompasses consistency in moral and ethical principles, regardless of the circumstances. Truth telling, lack of bias, and confidentiality are components of integrity, but consistency is its core.'
   },
   {
     id: 7,
@@ -84,7 +84,7 @@ export const PART_ONE_QUESTIONS = [
       'Professionalism.',
     ],
     correctAnswer: 'Confidentiality.',
-    explanation: ''
+    explanation: 'The Personal Data Protection Act is primarily concerned with the protection of personal data, which directly relates to the principle of **confidentiality**. Breaching this act means John failed to keep customer information private.'
   },
   {
     id: 8,
@@ -96,7 +96,7 @@ export const PART_ONE_QUESTIONS = [
       'Setting unrealistic expectations about product performance.',
     ],
     correctAnswer: 'Setting unrealistic expectations about product performance.',
-    explanation: ''
+    explanation: 'Diligence involves being careful, thorough, and realistic. **Setting unrealistic expectations** is a direct violation of this principle as it misleads the client and is not a diligent representation of the product.'
   },
   {
     id: 9,
@@ -108,7 +108,7 @@ export const PART_ONE_QUESTIONS = [
       'Being practical in supporting the FA in its business.',
     ],
     correctAnswer: 'Churning and switching of investment products.',
-    explanation: ''
+    explanation: '**Churning and switching** specifically refers to the practice of encouraging clients to frequently buy and sell investments with no real benefit to them, primarily to generate commissions for the adviser. This perfectly describes John\'s actions.'
   },
   {
     id: 10,
@@ -120,7 +120,7 @@ export const PART_ONE_QUESTIONS = [
       'Giving in to temptations and making rationalisations.',
     ],
     correctAnswer: 'Giving in to temptations and making rationalisations.',
-    explanation: ''
+    explanation: '**Giving in to temptations and making rationalisations** are internal, psychological obstacles to ethical decision-making. The other options are examples of unethical actions, but not the underlying obstacles themselves.'
   },
   {
     id: 11,
@@ -132,7 +132,7 @@ export const PART_ONE_QUESTIONS = [
       'Delegation of control.',
     ],
     correctAnswer: 'Conflict of interest.',
-    explanation: ''
+    explanation: 'Due to the diverse roles financial institutions play (e.g., advising, selling, underwriting), **conflicts of interest** are a natural and recurring challenge. For instance, an institution might be tempted to recommend a product it underwrites, even if it\'s not the best for the client.'
   },
   {
     id: 12,
@@ -144,7 +144,7 @@ export const PART_ONE_QUESTIONS = [
       'Mishandle customer complaints.',
     ],
     correctAnswer: 'Deny valid claims of customer.',
-    explanation: ''
+    explanation: '**Denying valid claims** is a direct example of misaligned interests. The customer\'s interest is to receive their rightful claim, while the institution\'s interest might be to minimize payouts. The other options are unethical behaviors but do not as clearly represent a direct misalignment of core financial interests.'
   },
   {
     id: 13,
@@ -156,7 +156,7 @@ export const PART_ONE_QUESTIONS = [
       'Misleading disclosure of facts.',
     ],
     correctAnswer: 'Misleading disclosure of facts.',
-    explanation: ''
+    explanation: '**Misleading disclosure of facts** directly exploits information asymmetry. Practitioners have more information than customers, and by misleading them, they take advantage of this imbalance. The other options are unethical practices, but this one is the most direct exploitation of the information gap.'
   },
   {
     id: 14,
@@ -168,7 +168,7 @@ export const PART_ONE_QUESTIONS = [
       'It is based on a set of industry practices.',
     ],
     correctAnswer: 'It is based on a set of rules.',
-    explanation: ''
+    explanation: 'The **Suitability Standard** is generally a rules-based approach, where a financial product must be "suitable" for a client based on their financial situation and objectives. This is often contrasted with the Fiduciary Standard, which is a higher, principles-based standard requiring the adviser to act in the client\'s best interest.'
   },
   {
     id: 15,
@@ -180,7 +180,7 @@ export const PART_ONE_QUESTIONS = [
       'Preferential treatment.',
     ],
     correctAnswer: 'Equitable treatment.',
-    explanation: ''
+    explanation: '**Equitable treatment** means being treated fairly and justly based on one\'s individual circumstances. This is different from equal treatment, which means everyone is treated the same, regardless of their needs. In finance, clients expect recommendations tailored to them, which is equitable, not equal.'
   },
   {
     id: 16,
@@ -192,7 +192,7 @@ export const PART_ONE_QUESTIONS = [
       'Framing information to influence customer decision-making.'
     ],
     correctAnswer: 'Setting realistic expectations for customers.',
-    explanation: ''
+    explanation: '**Setting realistic expectations** is a cornerstone of fair dealing. It ensures that customers are not misled about the potential outcomes of their investments. This is a key aspect of building trust and acting in the customer\'s best interest.'
   },
   {
     id: 17,
@@ -204,7 +204,7 @@ export const PART_ONE_QUESTIONS = [
       'Use past success stories to gain customer confidence.'
     ],
     correctAnswer: 'Use past success stories to gain customer confidence.',
-    explanation: ''
+    explanation: 'While sharing past successes might seem harmless, using them to **gain customer confidence** can be misleading as past performance is not indicative of future results. An ethical sales process focuses on suitability, risk disclosure, and compliance, not on potentially misleading marketing tactics.'
   },
   {
     id: 18,
@@ -216,7 +216,7 @@ export const PART_ONE_QUESTIONS = [
       'Misrepresentation.'
     ],
     correctAnswer: 'Misrepresentation.',
-    explanation: ''
+    explanation: '**Misrepresentation** is a major ethical pitfall. It involves providing false or misleading information about a product or service, which directly deceives the customer. The other options are not direct ethical pitfalls in the same way.'
   },
   {
     id: 19,
@@ -228,7 +228,7 @@ export const PART_ONE_QUESTIONS = [
       'Deliberation.'
     ],
     correctAnswer: 'Negligence.',
-    explanation: ''
+    explanation: '**Negligence** is the failure to exercise the care that a reasonably prudent person would exercise in like circumstances. John\'s failure to do what is reasonable falls squarely under this definition. It is different from fraud, which requires intent to deceive.'
   },
   {
     id: 20,
@@ -240,7 +240,7 @@ export const PART_ONE_QUESTIONS = [
       'Maximal Information Rule.'
     ],
     correctAnswer: 'Maximal Information Rule.',
-    explanation: ''
+    explanation: 'The **Maximal Information Rule** suggests that the seller should provide all information that might be relevant to the buyer\'s decision. John\'s belief aligns perfectly with this rule.'
   },
   {
     id: 21,
@@ -252,7 +252,7 @@ export const PART_ONE_QUESTIONS = [
       'Solomon Huebner.'
     ],
     correctAnswer: 'Ron Kaufman.',
-    explanation: ''
+    explanation: '**Ron Kaufman** is a well-known customer service consultant who champions the idea of "uplifting service," which focuses on turning service interactions into opportunities to build loyalty and create value.'
   },
   {
     id: 22,
@@ -264,7 +264,7 @@ export const PART_ONE_QUESTIONS = [
       'Reducing the time used to handle customer complaints'
     ],
     correctAnswer: 'Increasing customer choice of financial advisers',
-    explanation: ''
+    explanation: 'Good customer service benefits the adviser and the firm through increased productivity, customer attraction, and fewer complaints. However, it does not directly **increase the customer\'s choice of financial advisers**; in fact, good service is likely to reduce a customer\'s desire to look for other advisers.'
   },
   {
     id: 23,
@@ -276,7 +276,7 @@ export const PART_ONE_QUESTIONS = [
       'Communication.'
     ],
     correctAnswer: 'Coercion.',
-    explanation: ''
+    explanation: '**Coercion** involves compelling someone to act against their will through the use of force or threats. This is distinct from persuasion, which involves convincing someone through reasoning or argument.'
   },
   {
     id: 24,
@@ -288,7 +288,7 @@ export const PART_ONE_QUESTIONS = [
       'Be empathetic and apologetic for any inconvenience.'
     ],
     correctAnswer: 'Be empathetic and apologetic for any inconvenience.',
-    explanation: ''
+    explanation: 'In challenging situations, being **empathetic and apologetic** is a key de-escalation technique. It shows the customer that you understand their frustration and are on their side, which is far more effective than being confrontational or confusing them with jargon.'
   },
   {
     id: 25,
@@ -300,7 +300,7 @@ export const PART_ONE_QUESTIONS = [
       'Available contributions for investment.'
     ],
     correctAnswer: 'Needs of the customer.',
-    explanation: ''
+    explanation: 'The prime objective of fact-finding is to understand the **needs of the customer**. All other information, such as risk tolerance, income, and contributions, are gathered to serve this primary goal of addressing the client\'s specific needs.'
   },
   {
     id: 26,
@@ -312,7 +312,7 @@ export const PART_ONE_QUESTIONS = [
       'A range of investment products with more than 12% return per annum.'
     ],
     correctAnswer: 'A full fact-find exercise.',
-    explanation: ''
+    explanation: 'Even though Jack has a specific product in mind, the representative has an ethical and regulatory obligation to conduct a **full fact-find exercise**. This is to ensure the product is actually suitable for Jack\'s overall financial situation, needs, and risk tolerance, rather than just selling it to him based on hearsay.'
   },
   {
     id: 27,
@@ -324,7 +324,7 @@ export const PART_ONE_QUESTIONS = [
       'Accident insurance.'
     ],
     correctAnswer: 'Accident insurance.',
-    explanation: ''
+    explanation: 'The Life Insurance Advisory Form (LIAF) is designed for life insurance products. General insurance products, such as **Accident insurance**, are typically excluded from these specific guidelines.'
   },
   {
     id: 28,
@@ -336,7 +336,7 @@ export const PART_ONE_QUESTIONS = [
       'Customer raising insurance portfolio.'
     ],
     correctAnswer: 'Customer Knowledge assessment.',
-    explanation: ''
+    explanation: 'When advising on unlisted specified investment products (which are generally more complex and risky), a **Customer Knowledge Assessment (CKA)** is required. This is to ensure the client has the necessary knowledge or experience to understand the risks of the product being recommended.'
   },
   {
     id: 29,
@@ -348,7 +348,7 @@ export const PART_ONE_QUESTIONS = [
       'An individual with investment experience.'
     ],
     correctAnswer: 'A fit and proper individual.',
-    explanation: ''
+    explanation: 'For vulnerable clients, especially those who cannot read the language of the contract, it is recommended they be accompanied by a **fit and proper individual**. This person should be able to act in the client\'s best interests and help them understand the transaction, without having any conflicts of interest.'
   },
   {
     id: 30,
@@ -360,7 +360,7 @@ export const PART_ONE_QUESTIONS = [
       'Calculating available contribution.'
     ],
     correctAnswer: 'Determining net worth.',
-    explanation: ''
+    explanation: 'A balance sheet lists assets and liabilities. The primary reason for analyzing it in personal finance is to **determine the client\'s net worth** (Assets - Liabilities). This gives a snapshot of their overall financial health.'
   },
   {
     id: 31,
@@ -372,11 +372,11 @@ export const PART_ONE_QUESTIONS = [
       'The savings and fixed deposits in your bank.'
     ],
     correctAnswer: 'The stocks and bonds that you hold.',
-    explanation: ''
+    explanation: 'Investment assets are held with the expectation of generating income or appreciation. **Stocks and bonds** fit this definition perfectly. While a house can be an asset, it is primarily a personal use asset. Cash and watches are also assets, but not typically classified as investment assets in this context.'
   },
   {
     id: 32,
-    questionText: "Which of the following shows how much a customer's asset really belongs to him?",
+    questionText: "Which of the following shows how much of a customer's asset really belongs to him?",
     options: [
       'Savings ratio.',
       'Liquidity ratio.',
@@ -384,7 +384,7 @@ export const PART_ONE_QUESTIONS = [
       'Debt-to-asset ratio.'
     ],
     correctAnswer: 'Solvency ratio.',
-    explanation: ''
+    explanation: 'The **Solvency ratio** (Net Worth / Total Assets) measures the extent to which a person\'s assets exceed their liabilities. A higher ratio indicates a stronger financial position and shows how much of their assets are "theirs" after all debts are paid.'
   },
   {
     id: 33,
@@ -396,7 +396,7 @@ export const PART_ONE_QUESTIONS = [
       'A premium product.'
     ],
     correctAnswer: 'A suitable product.',
-    explanation: ''
+    explanation: 'The core principle of product recommendation in financial advisory is to recommend a **suitable product**. This means the product must match the client\'s financial objectives, risk tolerance, and personal circumstances, as determined through the fact-finding process.'
   },
   {
     id: 34,
@@ -408,7 +408,7 @@ export const PART_ONE_QUESTIONS = [
       'Insurance options.'
     ],
     correctAnswer: 'Insurance riders.',
-    explanation: ''
+    explanation: '**Insurance riders** are add-ons to a primary insurance policy that provide additional benefits or coverage (e.g., critical illness, disability waiver). They are typically cheaper than buying a separate standalone policy for the same coverage.'
   },
   {
     id: 35,
@@ -420,7 +420,7 @@ export const PART_ONE_QUESTIONS = [
       'Ordinary and preferred shares.'
     ],
     correctAnswer: 'Treasury bills.',
-    explanation: ''
+    explanation: 'For a vulnerable, elderly client with a low-risk profile and savings needs, **Treasury bills** are the most suitable option. They are short-term, low-risk debt securities backed by the government, making them a very safe choice for capital preservation. The other options are much higher risk.'
   },
   {
     id: 36,
@@ -432,7 +432,7 @@ export const PART_ONE_QUESTIONS = [
       'Investment-linked life policy.'
     ],
     correctAnswer: 'Investment-linked life policy.',
-    explanation: ''
+    explanation: 'Product Highlights Sheets are mandatory for more complex financial products to help consumers understand them. An **Investment-linked life policy (ILP)** is a specified investment product that requires a Product Highlights Sheet. The other options are more traditional insurance products and may not require one.'
   },
   {
     id: 37,
@@ -444,7 +444,7 @@ export const PART_ONE_QUESTIONS = [
       'Customers who are entrepreneurs and self-employed.'
     ],
     correctAnswer: 'Customers who are entrepreneurs and self-employed.',
-    explanation: ''
+    explanation: '**Entrepreneurs and self-employed** individuals often have fluctuating and irregular income streams. Therefore, it is crucial to review their financial positions annually to adjust their financial plan according to their changing circumstances.'
   },
   {
     id: 38,
@@ -456,7 +456,7 @@ export const PART_ONE_QUESTIONS = [
       'Includes a comprehensive set of rules of thumb for the key aspects of a financial plan.'
     ],
     correctAnswer: 'Includes all the insurers that are able to address financial protection needs.',
-    explanation: ''
+    explanation: 'The basic financial planning guide is meant to be a general framework. It provides rules of thumb and simple options but would not **include all the insurers** that can meet needs. Its purpose is to guide the conversation, not to be an exhaustive list of providers.'
   },
   {
     id: 39,
@@ -468,7 +468,7 @@ export const PART_ONE_QUESTIONS = [
       "Three months' worth of income."
     ],
     correctAnswer: "Three to six months' worth of expenses.",
-    explanation: ''
+    explanation: 'The standard financial planning rule of thumb, as reflected in the guide, is to have **three to six months\' worth of expenses** set aside in a liquid, low-risk account for emergencies.'
   },
   {
     id: 40,
@@ -480,7 +480,7 @@ export const PART_ONE_QUESTIONS = [
       "Three months' worth of income."
     ],
     correctAnswer: "Three to six months' worth of expenses.",
-    explanation: ''
+    explanation: 'The standard financial planning rule of thumb, as reflected in the guide, is to have **three to six months\' worth of expenses** set aside in a liquid, low-risk account for emergencies.'
   }
 ];
 
