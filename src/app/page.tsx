@@ -1,63 +1,26 @@
 'use client';
 
-import { useState } from 'react';
-import type { GenerateQuestionCardsOutput } from '@/ai/flows/generate-question-cards';
-import ExamSetup from '@/components/exam-setup';
 import ExamView from '@/components/exam-view';
-import { Loader2 } from 'lucide-react';
+import { MOCK_QUESTIONS } from '@/lib/res5-mock-questions';
+import { Zap } from 'lucide-react';
 
-export type QuestionWithAnswer = GenerateQuestionCardsOutput[0] & {
-  correctAnswer: string;
-};
+export type QuestionWithAnswer = (typeof MOCK_QUESTIONS)[0];
 
 export default function Home() {
-  const [questions, setQuestions] = useState<QuestionWithAnswer[]>([]);
-  const [textbookContent, setTextbookContent] = useState<string>('');
-  const [examDuration, setExamDuration] = useState<number>(0);
-  const [isExamStarted, setIsExamStarted] = useState<boolean>(false);
-  const [isGenerating, setIsGenerating] = useState<boolean>(false);
-
-  const handleExamStart = (
-    generatedQuestions: QuestionWithAnswer[],
-    tbContent: string,
-    duration: number
-  ) => {
-    setQuestions(generatedQuestions);
-    setTextbookContent(tbContent);
-    setExamDuration(duration);
-    setIsExamStarted(true);
-    setIsGenerating(false);
-  };
-
-  const handleGenerating = (generating: boolean) => {
-    setIsGenerating(generating);
-  };
+  const questions = MOCK_QUESTIONS;
 
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-8 md:mb-12">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-          Examplify
+        <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
+          RES5 Mock Exam
         </h1>
-        <p className="text-muted-foreground mt-2 text-lg">
-          Turn your PDF exams into interactive study sessions.
+        <p className="text-indigo-600 mt-2 text-lg flex items-center justify-center">
+          <Zap className="w-5 h-5 mr-2" />
+          Full Syllabus Audit (Corpus Size: {questions.length} Qs)
         </p>
       </header>
-
-      {isGenerating ? (
-        <div className="flex flex-col items-center justify-center gap-4 p-8">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="text-muted-foreground">Generating your exam, please wait...</p>
-        </div>
-      ) : !isExamStarted ? (
-        <ExamSetup onExamStart={handleExamStart} onGenerating={handleGenerating} />
-      ) : (
-        <ExamView
-          questions={questions}
-          textbookContent={textbookContent}
-          duration={examDuration}
-        />
-      )}
+      <ExamView questions={questions} duration={60} />
     </main>
   );
 }

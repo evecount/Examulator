@@ -1,19 +1,19 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { CheckCircle2, XCircle, Loader2, Lightbulb } from 'lucide-react';
-import { provideImmediateFeedback } from '@/ai/flows/provide-immediate-feedback';
+import { CheckCircle2, Lightbulb } from 'lucide-react';
+import React from 'react';
 
 interface QuestionCardProps {
   questionNumber: number;
   questionText: string;
   options: string[];
   correctAnswer: string;
-  textbookContent: string;
+  explanation: string;
   onAnswered: (isCorrect: boolean) => void;
 }
 
@@ -23,7 +23,13 @@ type FeedbackState = {
 } | null;
 
 const shuffleArray = <T,>(array: T[]): T[] => {
-  return [...array].sort(() => Math.random() - 0.5);
+  const [shuffled, setShuffled] = useState<T[]>([]);
+
+  useEffect(() => {
+    setShuffled([...array].sort(() => Math.random() - 0.5));
+  }, [array]);
+
+  return shuffled;
 };
 
 export default function QuestionCard({
@@ -31,17 +37,23 @@ export default function QuestionCard({
   questionText,
   options,
   correctAnswer,
-  textbookContent,
+  explanation,
   onAnswered,
 }: QuestionCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>(null);
-  const [isLoadingFeedback, setIsLoadingFeedback] = useState(false);
 
-  const shuffledOptions = useMemo(() => shuffleArray(options), [options]);
+  const shuffledOptions = useMemo(() => [...options].sort(() => Math.random() - 0.5), [options]);
 
-  const handleValueChange = async (value: string) => {
+  useEffect(() => {
+    setSelectedAnswer(null);
+    setIsAnswered(false);
+    setFeedback(null);
+  }, [questionNumber]);
+
+
+  const handleValueChange = (value: string) => {
     if (isAnswered) return;
 
     setSelectedAnswer(value);
@@ -50,31 +62,27 @@ export default function QuestionCard({
     onAnswered(isCorrect);
 
     if (isCorrect) {
-      setFeedback({ type: 'correct', message: 'Great job! That is the correct answer.' });
+      setFeedback({ type: 'correct', message: 'Correct! Well done.' });
     } else {
-      setIsLoadingFeedback(true);
-      try {
-        const feedbackResponse = await provideImmediateFeedback({
-          question: questionText,
-          selectedAnswer: value,
-          correctAnswer: correctAnswer,
-          textbookContent: textbookContent,
-        });
-        setFeedback({
-          type: 'incorrect',
-          message: feedbackResponse.explanation,
-        });
-      } catch (error) {
-        console.error('Failed to get feedback', error);
-        setFeedback({
-          type: 'incorrect',
-          message: 'Could not load explanation. The correct answer is highlighted above.',
-        });
-      } finally {
-        setIsLoadingFeedback(false);
-      }
+      setFeedback({ type: 'incorrect', message: explanation });
     }
   };
+  
+  const ExplanationWithMarkdown = ({ text }: { text: string }) => {
+    const parts = text.split(/(\*\*.*?\*\*)/g);
+    return (
+      <p>
+        {parts.map((part, index) =>
+          part.startsWith('**') && part.endsWith('**') ? (
+            <strong key={index}>{part.slice(2, -2)}</strong>
+          ) : (
+            part
+          )
+        )}
+      </p>
+    );
+  };
+
 
   return (
     <Card className="shadow-sm transition-all hover:shadow-lg">
@@ -94,43 +102,37 @@ export default function QuestionCard({
               key={index}
               htmlFor={`q${questionNumber}-o${index}`}
               className={`flex items-center space-x-3 p-4 rounded-md border-2 transition-all cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70
-                ${ isAnswered 
-                    ? option === correctAnswer 
-                        ? 'border-green-500 bg-green-500/10' 
-                        : selectedAnswer === option 
-                            ? 'border-destructive bg-destructive/10' 
-                            : 'border-border'
+                ${
+                  isAnswered
+                    ? option === correctAnswer
+                      ? 'border-green-500 bg-green-500/10'
+                      : selectedAnswer === option
+                      ? 'border-destructive bg-destructive/10'
+                      : 'border-border'
                     : 'border-input hover:border-primary'
-                }`
-            }>
+                }`}
+            >
               <RadioGroupItem value={option} id={`q${questionNumber}-o${index}`} />
               <span>{option}</span>
             </Label>
           ))}
         </RadioGroup>
 
-        {isLoadingFeedback && (
-          <div className="mt-4 flex items-center text-muted-foreground">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            Generating feedback...
-          </div>
-        )}
-
-        {feedback && !isLoadingFeedback && (
+        {feedback && (
           <Alert
             variant={feedback.type === 'incorrect' ? 'destructive' : 'default'}
-            className={`mt-4 ${feedback.type === 'correct' ? 'border-green-500 text-green-800 dark:text-green-300 [&>svg]:text-green-600' : ''}`}
+            className={`mt-4 ${
+              feedback.type === 'correct' ? 'border-green-500 text-green-800 dark:text-green-300 [&>svg]:text-green-600' : ''
+            }`}
           >
             {feedback.type === 'correct' ? (
               <CheckCircle2 className="h-4 w-4" />
             ) : (
               <Lightbulb className="h-4 w-4" />
             )}
-            <AlertTitle className="font-headline">
-              {feedback.type === 'correct' ? 'Correct!' : 'Explanation'}
-            </AlertTitle>
+            <AlertTitle className="font-headline">{feedback.type === 'correct' ? 'Correct!' : 'Explanation'}</AlertTitle>
             <AlertDescription>
-              {feedback.message}
+                <ExplanationWithMarkdown text={feedback.message} />
             </AlertDescription>
           </Alert>
         )}

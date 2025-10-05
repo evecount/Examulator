@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Examplify',
-  description: 'Turn your PDF exams into interactive study sessions.',
+  title: 'RES5 Mock Exam',
+  description: 'Practice for your RES5 exam.',
 };
 
 export default function RootLayout({
