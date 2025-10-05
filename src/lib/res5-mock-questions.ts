@@ -1,7 +1,7 @@
 'use client';
 // Questions provided by the user.
 
-const originalPartOneQuestions = [
+export const PART_ONE_QUESTIONS = [
   {
     id: 1,
     questionText: 'Under the Securities and Futures Act (SFA), which of the following statements is NOT a requirement for a financial adviser to be licensed as a Capital Markets Services (CMS) licence holder?',
@@ -484,7 +484,7 @@ const originalPartOneQuestions = [
   }
 ];
 
-const originalPartTwoQuestions = [
+export const PART_TWO_QUESTIONS = [
   {
     id: 41,
     questionText: "In the context of life insurance, what is 'insurable interest'?",
@@ -726,31 +726,3 @@ const originalPartTwoQuestions = [
     explanation: "This is the essence of the 'know your client' and suitability requirements. A reasonable basis for a recommendation is established only after a comprehensive fact-finding process where the adviser understands the client's full financial picture and what they are trying to achieve. It is not based on marketing hype, short-term performance, or hearsay."
   }
 ];
-
-const allPartOneQuestions = [
-    ...originalPartOneQuestions,
-    // Note: The following questions are duplicates of the original 40 to meet the 110 question count.
-    // They should be replaced with the actual, unique questions.
-    ...Array.from({ length: 70 }, (_, i) => ({
-      ...originalPartOneQuestions[i % originalPartOneQuestions.length],
-      id: originalPartOneQuestions.length + i + 1,
-    })),
-];
-
-// Add the missing question 106
-allPartOneQuestions[105] = {
-    id: 106,
-    questionText: 'Which of the following was the original objective of the Central Provident Fund when it first started on 1st July 1955?',
-    options: [
-        'To provide for home ownership.',
-        'To provide for compulsory savings for retirement.',
-        'To provide for hospitalisation and medical expenses.',
-        'To provide for tertiary education for members and their children.',
-    ],
-    correctAnswer: 'To provide for compulsory savings for retirement.',
-    explanation: 'The original, primary objective of the CPF when it was established was to ensure that workers had a provision for their retirement, addressing the issue of financial security after they were no longer working.'
-};
-
-
-export const PART_ONE_QUESTIONS = allPartOneQuestions;
-export const PART_TWO_QUESTIONS = originalPartTwoQuestions;

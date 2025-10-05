@@ -24,14 +24,14 @@ export default function Home() {
       return {
         partName: "Part 1",
         questions: PART_ONE_QUESTIONS,
-        duration: 120, // Example duration for Part 1 in minutes
+        duration: 90, // Approx 1.5 mins per question
       };
     }
     if (selectedPart === 'part2') {
       return {
         partName: "Part 2",
         questions: PART_TWO_QUESTIONS,
-        duration: 60, // Example duration for Part 2 in minutes
+        duration: 30, // Approx 1.5 mins per question
       };
     }
     return null;
@@ -47,7 +47,7 @@ export default function Home() {
         </h1>
         <p className="text-indigo-600 mt-2 text-lg flex items-center justify-center">
           <Zap className="w-5 h-5 mr-2" />
-          Full Syllabus Audit (Corpus Size: 150 Qs)
+          Corpus Size: {PART_ONE_QUESTIONS.length + PART_TWO_QUESTIONS.length} Questions
         </p>
       </header>
 
