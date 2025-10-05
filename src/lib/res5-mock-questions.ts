@@ -47,7 +47,7 @@ export const PART_ONE_QUESTIONS = [
       'Arranging of any contract of insurance in respect of life policies, other than a contract of reinsurance.',
       'Advising on corporate finance, which includes matters such as mergers and acquisitions, takeovers, and corporate restructuring.',
     ],
-    correctAnswer: 'Advising others on any investment product.',
+    correctAnswer: 'Advising on corporate finance, which includes matters such as mergers and acquisitions, takeovers, and corporate restructuring.',
     explanation: ''
   },
   {
@@ -59,7 +59,7 @@ export const PART_ONE_QUESTIONS = [
       'A person whose business is the provision of accounting services and who provides financial advisory services that are incidental to his accounting practice.',
       'A person whose business is dealing in securities and who provides financial advisory services that are solely incidental to his business of dealing in securities.',
     ],
-    correctAnswer: 'A bank licensed under the Banking Act.',
+    correctAnswer: 'A person whose business is dealing in securities and who provides financial advisory services that are solely incidental to his business of dealing in securities.',
     explanation: ''
   },
   {
@@ -71,7 +71,7 @@ export const PART_ONE_QUESTIONS = [
       'Keeping customer information in strict privacy',
       'Acting according to the same principles in every situation',
     ],
-    correctAnswer: 'Truth telling',
+    correctAnswer: 'Acting according to the same principles in every situation',
     explanation: ''
   },
   {
@@ -83,7 +83,7 @@ export const PART_ONE_QUESTIONS = [
       'Confidentiality.',
       'Professionalism.',
     ],
-    correctAnswer: 'Integrity.',
+    correctAnswer: 'Confidentiality.',
     explanation: ''
   },
   {
@@ -95,7 +95,7 @@ export const PART_ONE_QUESTIONS = [
       'Being thorough and painstaking in your approach to work.',
       'Setting unrealistic expectations about product performance.',
     ],
-    correctAnswer: 'Performing work in a thorough manner.',
+    correctAnswer: 'Setting unrealistic expectations about product performance.',
     explanation: ''
   },
   {
@@ -107,7 +107,7 @@ export const PART_ONE_QUESTIONS = [
       'Excessive focus on sales target and commission.',
       'Being practical in supporting the FA in its business.',
     ],
-    correctAnswer: 'Cross-selling of financial services and products.',
+    correctAnswer: 'Churning and switching of investment products.',
     explanation: ''
   },
   {
@@ -119,7 +119,7 @@ export const PART_ONE_QUESTIONS = [
       'Churning and switching of investment products.',
       'Giving in to temptations and making rationalisations.',
     ],
-    correctAnswer: 'Rigging and price fixing.',
+    correctAnswer: 'Giving in to temptations and making rationalisations.',
     explanation: ''
   },
   {
@@ -131,7 +131,7 @@ export const PART_ONE_QUESTIONS = [
       'Increase in hierarchy.',
       'Delegation of control.',
     ],
-    correctAnswer: 'Overconfidence.',
+    correctAnswer: 'Conflict of interest.',
     explanation: ''
   },
   {
@@ -143,7 +143,7 @@ export const PART_ONE_QUESTIONS = [
       'Deny valid claims of customer.',
       'Mishandle customer complaints.',
     ],
-    correctAnswer: 'Violate customer privacy.',
+    correctAnswer: 'Deny valid claims of customer.',
     explanation: ''
   },
   {
@@ -155,7 +155,7 @@ export const PART_ONE_QUESTIONS = [
       'Involuntary cross selling.',
       'Misleading disclosure of facts.',
     ],
-    correctAnswer: 'Churning and twisting.',
+    correctAnswer: 'Misleading disclosure of facts.',
     explanation: ''
   },
   {
@@ -179,7 +179,7 @@ export const PART_ONE_QUESTIONS = [
       'Priority treatment.',
       'Preferential treatment.',
     ],
-    correctAnswer: 'Equal treatment.',
+    correctAnswer: 'Equitable treatment.',
     explanation: ''
   },
   {
@@ -191,7 +191,7 @@ export const PART_ONE_QUESTIONS = [
       'Setting realistic expectations for customers.',
       'Framing information to influence customer decision-making.'
     ],
-    correctAnswer: 'Clear allocation of responsibilities.',
+    correctAnswer: 'Setting realistic expectations for customers.',
     explanation: ''
   },
   {
@@ -203,7 +203,7 @@ export const PART_ONE_QUESTIONS = [
       'Comply with rules and regulations.',
       'Use past success stories to gain customer confidence.'
     ],
-    correctAnswer: 'Gain customer attention.',
+    correctAnswer: 'Use past success stories to gain customer confidence.',
     explanation: ''
   },
   {
@@ -215,7 +215,7 @@ export const PART_ONE_QUESTIONS = [
       'Justification.',
       'Misrepresentation.'
     ],
-    correctAnswer: 'Attribution.',
+    correctAnswer: 'Misrepresentation.',
     explanation: ''
   },
   {
@@ -227,7 +227,7 @@ export const PART_ONE_QUESTIONS = [
       'Negligence.',
       'Deliberation.'
     ],
-    correctAnswer: 'Fraud.',
+    correctAnswer: 'Negligence.',
     explanation: ''
   },
   {
@@ -239,7 +239,7 @@ export const PART_ONE_QUESTIONS = [
       'Prudent Information Rule.',
       'Maximal Information Rule.'
     ],
-    correctAnswer: 'Fairness Rule.',
+    correctAnswer: 'Maximal Information Rule.',
     explanation: ''
   },
   {
@@ -263,7 +263,7 @@ export const PART_ONE_QUESTIONS = [
       'Increasing customer choice of financial advisers',
       'Reducing the time used to handle customer complaints'
     ],
-    correctAnswer: 'Increasing productivity',
+    correctAnswer: 'Increasing customer choice of financial advisers',
     explanation: ''
   },
   {
@@ -287,7 +287,7 @@ export const PART_ONE_QUESTIONS = [
       'Using technical terms to convince customers.',
       'Be empathetic and apologetic for any inconvenience.'
     ],
-    correctAnswer: 'Be charming and speaking.',
+    correctAnswer: 'Be empathetic and apologetic for any inconvenience.',
     explanation: ''
   },
   {
@@ -299,7 +299,55 @@ export const PART_ONE_QUESTIONS = [
       'Source(s) of income and wealth.',
       'Available contributions for investment.'
     ],
-    correctAnswer: 'Risk tolerance profile.',
+    correctAnswer: 'Needs of the customer.',
+    explanation: ''
+  },
+  {
+    id: 26,
+    questionText: 'Jack Bean is the sole proprietor of an export-import business in textiles. He is told by one of his customers that a certain investment-linked life policy (the "ILP") has the potential to make 12% return per annum. Jack approaches you as his financial adviser representative to buy the ILP. Which of the following would you offer Jack?',
+    options: [
+      'A full fact-find exercise.',
+      'A customer review assessment.',
+      'A customer knowledge assessment.',
+      'A range of investment products with more than 12% return per annum.'
+    ],
+    correctAnswer: 'A full fact-find exercise.',
+    explanation: ''
+  },
+  {
+    id: 27,
+    questionText: 'You are the senior representative of an exempt financial adviser ("FA"). During a skills training session, a management trainee asks you about the type(s) of insurance product(s) where the guidelines under \'The Life Insurance Advisory Form" is inapplicable? Which one of the following would your answer be?',
+    options: [
+      'Life Insurance.',
+      'Health insurance.',
+      'Personal insurance.',
+      'Accident insurance.'
+    ],
+    correctAnswer: 'Accident insurance.',
+    explanation: ''
+  },
+  {
+    id: 28,
+    questionText: 'John Doe is a representative of an exempt financial adviser. He provides financial advisory services on life insurance. He is giving advice on unlisted specified investment products to a customer. Which of the following under section 4 [b] of the Life Insurance Advisory Form must be completed?',
+    options: [
+      'Cash flow and budget.',
+      'Customer Assessment review.',
+      'Customer Knowledge assessment.',
+      'Customer raising insurance portfolio.'
+    ],
+    correctAnswer: 'Customer Knowledge assessment.',
+    explanation: ''
+  },
+  {
+    id: 29,
+    questionText: 'Jill Doe is an appointed representative of a life insurance company. She has a customer Jack Bean. Jack is 65 years old, and he is illiterate in the English Language. Jill intends to sell a new investment-linked life policy to Jack, and she advises Jack to bring along someone to accompany him (the "accompaniment"). Which of the following is recommended with respect to the accompaniment?',
+    options: [
+      'Trusted individual.',
+      'Proficient individual.',
+      'A fit and proper individual.',
+      'An individual with investment experience.'
+    ],
+    correctAnswer: 'A fit and proper individual.',
     explanation: ''
   }
 ];
