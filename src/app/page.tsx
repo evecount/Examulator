@@ -17,7 +17,7 @@ export default function Home() {
 
   const handleStartExam = (part: 'Part I' | 'Part II') => {
     const questionsForPart = allQuestions.filter(q => q.part === part);
-    setExamState({ questions: questionsForPart, part });
+    setExamState({ questions: questionsFor_part, part });
   };
   
   const handleGoBack = () => {
