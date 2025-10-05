@@ -6,18 +6,18 @@ import ExamView from '@/components/exam-view';
 import type { QuestionWithAnswer } from '@/lib/types';
 import { BrainCircuit } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
-import { allQuestions } from '@/lib/res5-questions';
-import { textbookContent } from '@/lib/res5-questions';
+import { questionSets, textbookContent } from '@/lib/res5-questions';
 
 export default function Home() {
   const [examState, setExamState] = useState<{
     questions: QuestionWithAnswer[];
     part: 'Part I' | 'Part II';
+    questionSet: string;
   } | null>(null);
 
-  const handleStartExam = (part: 'Part I' | 'Part II') => {
-    const questionsForPart = allQuestions.filter(q => q.part === part);
-    setExamState({ questions: questionsForPart, part });
+  const handleStartExam = (part: 'Part I' | 'Part II', questionSet: string) => {
+    const questionsForPart = questionSets[questionSet].filter(q => q.part === part);
+    setExamState({ questions: questionsForPart, part, questionSet });
   };
   
   const handleGoBack = () => {
@@ -38,7 +38,7 @@ export default function Home() {
 
       {examState ? (
         <ExamView
-          partName={examState.part}
+          partName={`${examState.questionSet} - ${examState.part}`}
           questions={examState.questions}
           duration={examState.part === 'Part I' ? 110 : 40}
           onGoBack={handleGoBack}
@@ -52,3 +52,5 @@ export default function Home() {
     </main>
   );
 }
+
+    

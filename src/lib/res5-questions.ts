@@ -1,7 +1,44 @@
-import type { QuestionWithAnswer } from './types';
-import { answerKeyPart1, answerKeyPart2 } from './answer-key';
 
-const rawQuestions = [
+import type { QuestionWithAnswer } from './types';
+
+// Data for Set 1
+const answerKeyPart1_Set1: { [key: number]: string } = {
+    1: 'C', 2: 'A', 3: 'A', 4: 'D', 5: 'C',
+    6: 'A', 7: 'A', 8: 'D', 9: 'C', 10: 'D',
+    11: 'D', 12: 'C', 13: 'B', 14: 'A', 15: 'C',
+    16: 'D', 17: 'A', 18: 'C', 19: 'B', 20: 'A',
+    21: 'B', 22: 'B', 23: 'C', 24: 'A', 25: 'D',
+    26: 'A', 27: 'C', 28: 'A', 29: 'A', 30: 'C',
+    31: 'C', 32: 'C', 33: 'C', 34: 'C', 35: 'C',
+    36: 'D', 37: 'B', 38: 'B', 39: 'C', 40: 'A',
+    41: 'C', 42: 'D', 43: 'D', 44: 'C', 45: 'D',
+    46: 'B', 47: 'C', 48: 'D', 49: 'B', 50: 'A',
+    51: 'A', 52: 'A', 53: 'D', 54: 'D', 55: 'B',
+    56: 'D', 57: 'A', 58: 'D', 59: 'D', 60: 'C',
+    61: 'A', 62: 'D', 63: 'D', 64: 'D', 65: 'A',
+    66: 'C', 67: 'A', 68: 'A', 69: 'B', 70: 'C',
+    71: 'C', 72: 'D', 73: 'B', 74: 'A', 75: 'A',
+    76: 'D', 77: 'B', 78: 'C', 79: 'C', 80: 'B',
+    81: 'C', 82: 'B', 83: 'D', 84: 'D', 85: 'A',
+    86: 'D', 87: 'C', 88: 'D', 89: 'A', 90: 'D',
+    91: 'C', 92: 'A', 93: 'A', 94: 'A', 95: 'A',
+    96: 'A', 97: 'B', 98: 'D', 99: 'A', 100: 'A',
+    101: 'B', 102: 'B', 103: 'A', 104: 'D', 105: 'C',
+    106: 'A', 107: 'C', 108: 'D', 109: 'D', 110: 'A'
+};
+
+const answerKeyPart2_Set1: { [key: number]: string } = {
+    1: 'A', 2: 'D', 3: 'B', 4: 'D', 5: 'D',
+    6: 'D', 7: 'C', 8: 'D', 9: 'B', 10: 'D',
+    11: 'B', 12: 'A', 13: 'C', 14: 'A', 15: 'B',
+    16: 'A', 17: 'D', 18: 'D', 19: 'C', 20: 'D',
+    21: 'C', 22: 'C', 23: 'A', 24: 'D', 25: 'B',
+    26: 'A', 27: 'C', 28: 'C', 29: 'A', 30: 'C',
+    31: 'B', 32: 'C', 33: 'B', 34: 'C', 35: 'B',
+    36: 'D', 37: 'D', 38: 'A', 39: 'B', 40: 'D'
+};
+
+const rawQuestions_Set1 = [
   // PART I
   {
     "id": 1,
@@ -1657,180 +1694,141 @@ const rawQuestions = [
   }
 ];
 
-const letterToOptionIndex = (letter: 'A' | 'B' | 'C' | 'D') => {
-    return letter.charCodeAt(0) - 65;
-}
+const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q => {
+    let correctAnswerLetter;
+    let questionNumberInPart;
 
-const getCorrectAnswerText = (questionId: number, part: 'Part I' | 'Part II', options: string[]): string => {
-    let answerLetter: 'A' | 'B' | 'C' | 'D' | undefined;
-    if (part === 'Part I') {
-        const key = questionId as keyof typeof answerKeyPart1;
-        answerLetter = answerKeyPart1[key];
-    } else {
-        // Adjust ID for part 2's key which starts from 1
-        const key = (questionId - 110) as keyof typeof answerKeyPart2;
-        answerLetter = answerKeyPart2[key];
+    if (q.part === 'Part I') {
+        questionNumberInPart = q.id;
+        correctAnswerLetter = answerKeyPart1_Set1[questionNumberInPart];
+    } else { // Part II
+        questionNumberInPart = q.id - 110;
+        correctAnswerLetter = answerKeyPart2_Set1[questionNumberInPart];
     }
     
-    if (answerLetter) {
-        const optionIndex = letterToOptionIndex(answerLetter);
-        if (options[optionIndex]) {
-            return options[optionIndex];
-        }
+    if (!correctAnswerLetter) {
+        throw new Error(`Could not find answer for question id ${q.id}`);
     }
 
-    // Fallback if something goes wrong, though with accurate keys it shouldn't.
-    return options[0]; 
-};
-
-export const allQuestions: QuestionWithAnswer[] = rawQuestions.map(q => {
-    const { id, part, questionText, options } = q;
-    
-    // For Part II, the question IDs in the answer key start from 1, so we need to adjust.
-    const keyId = part === 'Part I' ? id : id - 110;
-    const answerKey = part === 'Part I' ? answerKeyPart1 : answerKeyPart2;
-    const correctLetter = answerKey[keyId as keyof typeof answerKey];
-    
-    if (!correctLetter) {
-        console.error(`No answer key for question ${id} in ${part}`);
-        return {
-            id,
-            part,
-            questionText,
-            options,
-            correctAnswer: 'Error: No answer key found',
-            explanation: 'The answer key for this question is missing.'
-        }
-    }
-    
-    const correctOptionIndex = correctLetter.charCodeAt(0) - 'A'.charCodeAt(0);
-    const correctAnswer = options[correctOptionIndex];
+    const correctAnswer = q.options.find(opt => opt.startsWith(`${correctAnswerLetter}.`));
 
     if (!correctAnswer) {
-         console.error(`Correct answer option not found for question ${id} in ${part}`);
-         return {
-            id,
-            part,
-            questionText,
-            options,
-            correctAnswer: `Error: Correct option '${correctLetter}' not found`,
-            explanation: 'The correct answer option specified in the key could not be found.'
-        }
+        throw new Error(`Could not map answer for question id ${q.id} with letter ${correctAnswerLetter}`);
     }
 
     const explanationMap: { [key: number]: string } = {
-        1: "The FAA consolidated the regulatory regimes of the Insurance Intermediaries Act, the Securities Industry Act, and the Futures Trading Act. The Securities & Futures Act was a separate piece of legislation.",
-        2: "The mission of the MAS is to promote sustained, non-inflationary economic growth, and a sound and progressive financial centre.",
-        3: "Under the FAA, investment products include securities like stocks and bonds, but exclude loans, mortgages, and general insurance policies.",
-        4: "Omitting a material fact that makes other statements misleading is considered a misleading statement under the FAA.",
-        5: "The FAA requires that a financial adviser must have a reasonable basis for any recommendation made to a client, based on their investment objectives, financial situation, and particular needs.",
-        6: "Insurance broking premiums must be kept in a separate bank account with a licensed bank in Singapore.",
-        7: "Where a conflict of interest cannot be avoided, the adviser must subordinate its own interests to those of the customer and treat the customer fairly.",
-        8: "The definition of a director for this regulation includes immediate family members like a spouse, son, and daughter (including adopted/step), but does not explicitly include 'close associate'.",
-        9: "The appointment of a CEO of a licensed financial adviser requires the prior approval of the Monetary Authority of Singapore (MAS).",
-        10: "Investment-linked life policies (ILPs) are considered unlisted specified investment products. Futures, ETNs, and ETFs are typically listed.",
-        11: "FAA-N16 applies to recommendations on investment products. Among the options, a Mortgage Reducing Term Assurance (MRTA) plan is a life policy often complex enough to fall under this notice, unlike simpler credit-related insurances.",
-        12: "The 'Know Your Customer' process under FAA-N16 involves understanding their financial situation, investment experience, and objectives, but does not mandate a 'probity check' in the sense of a formal investigation into their moral character.",
-        13: "Before recommending a Specified Investment Product (SIP), a financial adviser must conduct a Customer Knowledge Assessment (CKA) to determine if the customer has the relevant knowledge or experience to understand the risks.",
-        14: "When recommending overseas-listed investment products, the FA must provide the customer with a written risk warning statement highlighting the additional risks involved.",
-        15: "A switch is generally considered beneficial if the replacement product offers better benefits for the same cost, or the same benefits at a lower cost. Incurring costs is a negative factor, not a benefit.",
-        16: "Information disclosed to customers should be clear, adequate, and presented in an objective manner. The use of jargon should be avoided as it can be confusing.",
-        17: "A representative must disclose the principal (the financial adviser firm) they are acting for in writing to the customer.",
-        18: "The protections and requirements under FAA-N11 for dual currency investments are specifically targeted at retail investors, which would include those classified as vulnerable, not sophisticated investors like accredited or institutional ones.",
-        19: "An introducer's role is limited to referring clients or providing factual information. Providing financial advisory services is explicitly excluded and must be done by a licensed representative.",
-        20: "An exempt financial adviser can provide advice to no more than 30 accredited investors.",
-        21: "A provisional representative must pass all the applicable CMFAS examination modules within 3 months from the date of appointment.",
-        22: "The minimum age for an appointed or provisional representative of a financial adviser is 21 years.",
-        23: "Under FAA-N24, a financial adviser must lodge a report with the MAS as soon as practicable, but no later than 14 days, after it has reason to believe that its representative has committed any misconduct.",
-        24: "If no misconduct report is made during a calendar year, the FA must submit a written declaration to MAS to that effect within 14 days after the end of that calendar year.",
-        25: "FAA-N26 sets out requirements for the principals (the FAs) regarding their representatives, including entry, examination, and CPD requirements. It does not primarily detail the direct obligations of the representatives themselves.",
-        26: "A 'selected representative' is one who is not performing well, typically those receiving unsatisfactory grades (like C or worse). A representative with Grade A would not be considered a 'selected representative' for close supervision.",
-        27: "The ISA Unit must be independent from the sales and advisory units. Therefore, personnel from compliance, risk management, or finance could be members, but not heads of sales, representatives, or their direct supervisors.",
-        28: "The Independent Sales Audit Unit is required to conduct post-transaction checks. While the exact number can vary, the framework suggests a structure that typically involves up to 3 rounds of checks to manage infractions.",
-        29: "Category 1 infractions are the most severe and include those that impinge on the fitness and propriety of the representative, such as dishonesty or fraud.",
-        30: "Under the balanced scorecard remuneration framework, Grade C typically corresponds to an entitlement of 60-80% of the variable income, making 70% fall into this grade.",
-        31: "For supervisors, a grade of 'Satisfactory' typically corresponds to receiving a significant portion of their variable income, but not the full amount. 65% falls within this range.",
-        32: "The balanced scorecard framework has four non-sales Key Performance Indicators (KPIs): Understanding of client's needs, suitability of recommendation, adequacy of information disclosure, and professionalism & ethical conduct.",
-        33: "The four non-sales KPIs are: 1. Needs Analysis, 2. Product Suitability, 3. Information Disclosure, and 4. Professionalism and Ethical Conduct.",
-        34: "The Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act (CDSA) is the primary legislation in Singapore that criminalizes money laundering from such predicate offenses.",
-        35: "The Financial Action Task Force (FATF) is an inter-governmental body that sets international standards and develops policies to combat money laundering and terrorism financing.",
-        36: "Financial institutions are required to retain customer due diligence (CDD) records for a period of at least 5 years following the termination of the business relationship.",
-        37: "A Politically Exposed Person (PEP) refers to individuals entrusted with prominent public functions. This includes Members of Parliament (MPs), NMPs, and NCMPs, but not general staff members working in Parliament.",
-        38: "Individuals who hold or have held prominent positions in international organizations are considered Politically Exposed Persons (PEPs). Dealings with PEPs require Enhanced Due Diligence (EDD).",
-        39: "The financial adviser, as the financial institution with the direct relationship, is responsible for conducting on-going monitoring of its customers' transactions and activities.",
-        40: "MAS Notice FAA-N06 requires a financial adviser to appoint a single reference point (typically the Money Laundering Reporting Officer or MLRO) within the organization to whom all suspicious transaction reports are to be made.",
-        41: "FAA-N17 requires financial advisers to report incidents of fraud to MAS not later than 21 calendar days from the date of discovery of the incident.",
-        42: "The notice on Technology Risk Management focuses on ensuring the reliability, availability, and recoverability of critical systems. 'Transferability' is not a specified requirement.",
-        43: "The MAS guidelines on Technology Risk Management stipulate that the Recovery Time Objective (RTO) for critical systems should not exceed 4 hours.",
-        44: "All life insurance policies, including Direct Purchase Insurance (DPI) products, come with a 14-day free-look period, during which the policyholder can cancel the policy for a full refund of premiums paid.",
-        45: "Product information and documents related to DPIs should be reviewed at least annually to ensure they remain accurate and up-to-date.",
-        46: "Network perimeter defence is about establishing controls (like firewalls) at the boundary of the network to block unauthorized incoming and outgoing traffic.",
-        47: "An organised market is generally defined as being open to the public, of good repute, and where instruments are traded regularly. It is not restricted to high net worth investors.",
-        48: "For the 'second method' of audit for ILP sub-funds, the inaugural audit must be completed not later than 4 months after the ILP sub-fund’s financial year-end.",
-        49: "For bond and money market ILP sub-funds, redemption proceeds should be paid out within T+4 business days.",
-        50: "The valuation of quoted investments in an ILP sub-fund should be based on the official closing price on the organised market.",
-        51: "The insurer must give MAS at least 1 month's prior written notice of changes to the collateral policy of an ILP sub-fund.",
-        52: "MAS Notice 307 specifies two methods for the external audit of ILP sub-funds.",
-        53: "If a valuation error in an ILP sub-fund's Net Asset Value (NAV) per unit is 0.5% or more of the correct NAV per unit, the insurer must compensate the sub-fund or policy owners for any losses.",
-        54: "Performance fees should be calculated after all other payments, including management fees, have been deducted. Calculating it before would inflate the fee.",
-        55: "The second method of audit focuses on the internal controls and processes of the ILP sub-funds, whereas the first method is a direct audit of the financial statements of the sub-funds.",
-        56: "To be an Executive Director of a financial adviser, an individual generally needs to have at least 5 years of relevant working experience in the financial advisory industry.",
-        57: "The experience requirements for a CEO can sometimes be assessed differently if they are a substantial shareholder. The question is tricky, but lower thresholds are often considered in specific contexts. However, the standard requirement is typically 10 years experience.",
-        58: "The Fit and Proper criteria as set out by MAS include honesty, integrity, reputation, competency, capability, and financial soundness. The percentage of shareholding is not a direct criterion for being a fit and proper person.",
-        59: "Being subject to disciplinary proceedings by a former employer directly impacts an individual's reputation and raises questions about their honesty and integrity.",
-        60: "The circular requires representatives to declare information on matters such as convictions or judgments against them over the past 10 years.",
-        61: "Integrity is the standard of conduct that encompasses honesty, fairness, and the maintenance of good faith and public trust.",
-        62: "FAA-G05 is highly prescriptive. It sets out very specific, detailed conditions that must be met for an FA to use the term 'independent', such as not receiving commissions and operating free from conflicts of interest.",
-        63: "Advice that is solely incidental to the execution of a transaction does not require a separate financial adviser's license, provided that no separate or discrete fee is charged for that advice.",
-        64: "The Fit and Proper criteria require a declaration regarding financial soundness, including any bankruptcy proceedings or debt judgments, over the past 10 years.",
-        65: "The guidelines on structured deposits are primarily aimed at protecting retail investors, who are considered less sophisticated than accredited, expert, or institutional investors.",
-        66: "Financial institutions must seek prior approval from the MAS before conducting business, including roadshows for financial advisory services, at a location that is not their approved place of business.",
-        67: "While analyzing a customer's needs is a fundamental part of financial advice, the specific obligations for switching focus on ensuring the switch is beneficial, documenting the basis, and making sure the customer understands the consequences. The initial needs analysis should have already been done.",
-        68: "Front-end monitoring involves checks done at the point of sale. Requiring a customer to sign a declaration that they understand the switch is a form of front-end control. The other options are forms of back-end or post-transaction monitoring.",
-        69: "The Fair Dealing Guidelines are based on five key outcomes, covering areas from corporate culture to handling customer complaints.",
-        70: "The Board of Directors and senior management are ultimately responsible for ensuring that the institution's culture, policies, and practices are aligned with the Fair Dealing outcomes.",
-        71: "The 'effective date' relates to the start of the policy. Termination is the end of the policy and is therefore not part of the definition of its effective date.",
-        72: "The lowest grades on the balanced scorecard (such as D and E, or 'Unsatisfactory') trigger closer supervision and potential remedial actions by the financial adviser.",
-        73: "This is a failure of KPI 2: Suitability of Product Recommendation. The representative ignored the client's identified need for protection and recommended an unsuitable product.",
-        74: "The separation of research analysts from sales and corporate finance staff (often called 'Chinese Walls') is designed to ensure the objectivity and independence of research reports, free from commercial pressure.",
-        75: "The guidelines describe two main types of monitoring for switching: front-end monitoring (at the point of sale) and back-end monitoring (post-transaction analysis).",
-        76: "The statements must make it clear that a life policy is NOT a savings account or deposit and that returns are not guaranteed. This statement is false because it's the opposite of what must be disclosed.",
-        77: "Fair Dealing Outcome 2 is that FIs offer products and services that are suitable for their target customer segments. Conducting product due diligence and marketing to the right segments directly addresses this outcome.",
-        78: "The regulation requires the entity to have a corporate track record of at least 10 years in the relevant financial advisory service in its home jurisdiction.",
-        79: "Robo-advisers, digital advisers, and automated investment advisers are all terms for services that use client-facing digital tools. Conventional advisers traditionally provide advice through human interaction.",
-        80: "The ASEAN CIS Framework, which this regulation relates to, includes Singapore, Malaysia, and Thailand as its initial signatories.",
-        81: "The guidelines for digital advisory services are issued under the authority of both the Financial Advisers Act (FAA) and the Securities and Futures Act (SFA).",
-        82: "The guideline FSG-G02 sets out six key market conduct safeguards for the proper oversight of marketing activities.",
-        83: "The Code on Collective Investment Schemes is issued by MAS under the SFA. While compliance is not a direct statutory requirement, MAS expects adherence and can use its regulatory powers to enforce it, making it effectively binding but technically non-statutory.",
-        84: "The code generally prohibits the use of simulated past performance data, as it can be misleading. The other options were key changes introduced in revisions to the code.",
-        85: "For significant changes such as a change in investment approach, the manager must give existing participants at least one month's prior written notice before the change takes effect.",
-        86: "Modifications that are prejudicial to the rights of participants, such as releasing the manager or trustee from responsibility, require approval by an extraordinary resolution of the participants.",
-        87: "The code requires that if a significant portion of a scheme's assets are sub-managed overseas, the Singapore-based manager must have a substantial presence, defined as managing at least S$500 million of discretionary funds in Singapore.",
-        88: "The Code on CIS states that performance fees should accrue and be crystallized no more frequently than once every 12 months.",
-        89: "A fulcrum fee is a type of performance fee where the base fee is adjusted up or down based on the fund's performance relative to a specified benchmark.",
-        90: "Permissible investments for a CIS include transferable securities, financial derivatives, and units in other schemes. Reinsurance recoverables are assets on an insurer's balance sheet, not a permissible investment for a retail CIS.",
-        91: "Acceptable collateral for securities lending must be of high quality and liquidity. While cash, bonds, and treasury bills are typically acceptable, equities (shares) are generally considered too volatile to be used as collateral.",
-        92: "A CIS is permitted to borrow on a temporary basis an amount up to 10% of its Net Asset Value (NAV) to meet redemption requests.",
-        93: "The Securities and Futures Act has extraterritorial reach. If the misconduct affects Singapore's markets, the offence is considered to be committed in Singapore, regardless of where the perpetrator is located. The penalties can include fines and/or imprisonment.",
-        94: "Insider trading is one of the key forms of market misconduct explicitly prohibited under the SFA. The other options are methods or locations of trading, which are not inherently prohibited.",
-        95: "The act of taking action to interfere with the fair and orderly operation of the market, including creating artificial price volatility, falls under the offence of securities market manipulation.",
-        96: "A wash sale is a form of market rigging where a transaction or series of transactions give the misleading appearance of active trading, but there is no change in beneficial ownership. It's done to manipulate the market.",
-        97: "Market manipulation is the broad term for intentionally interfering with the free and fair operation of financial markets by creating an artificial, false, or misleading appearance with respect to the price of, or market for, a product.",
-        98: "Making a statement known to be false, misleading, or deceptive for the purpose of inducing another person to subscribe to a capital markets product is a form of employing a manipulative or deceptive device.",
-        99: "Securities hawking is the act of offering securities to a person during an unsolicited meeting. Approaching John about an investment when he came in for a credit card constitutes an unsolicited meeting and subsequent sales pitch.",
-        100: "There are two main types of short selling: covered short selling (where the seller has borrowed the securities before selling) and naked short selling (where the seller has not borrowed the securities).",
-        101: "The CPF Ordinary Account (OA) can be used for housing, including down payments and mortgage servicing.",
-        102: "The CPF LIFE scheme was updated. The current plans are the Standard Plan, the Basic Plan, and the Escalating Plan. The Income Plan is no longer offered.",
-        103: "This is false. CareShield Life and MediShield Life are two different schemes. CareShield Life is for long-term care (severe disability), while MediShield Life is for hospitalisation bills.",
-        104: "DPS is a term life insurance scheme that provides a lump sum payout to the insured member's family upon death, terminal illness, or total permanent disability.",
-        105: "Medisave can be used to pay for Integrated Shield Plan premiums for the member and their immediate family members, which includes spouse, children, parents, and grandparents.",
-        106: "The original objective of the CPF when it was established was to provide a compulsory savings scheme for workers to set aside funds for their retirement.",
-        107: "The SRS is a voluntary scheme. Contributions are flexible up to a yearly cap, and participants can invest in a wide range of instruments. Withdrawals can be made penalty-free at the statutory retirement age.",
-        108: "CareShield Life provides lifetime cash payouts for as long as the insured remains severely disabled.",
-        109: "The CKA is a requirement for investing in unlisted SIPs, but the CPFIS has its own specific requirements, such as the Self-Awareness Questionnaire (SAQ), not the CKA.",
-        110: "A CPF member must be at least 18 years old to be eligible to participate in the CPF Investment Scheme (CPFIS).",
-        111: "Socrates is famously associated with the idea that ethics and moral choices are complex and require deep examination, often pointing out the difficulties in arriving at a clear 'best' course of action.",
-        112: "Motivations to act in a client's best interest can be moral (doing the right thing), self-interested (good reputation leads to more business), or even based on affection. Machiavellianism, which is characterized by cunning and a lack of morality, is the opposite of acting in a client's best interest.",
+        1: "The Securities & Futures Act was enacted in 2001, at the same time as the FAA, to create a more robust regulatory framework. The FAA consolidated the Securities Industry Act, the Futures Trading Act, and the Insurance Intermediaries Act.",
+        2: "MAS's mission is to promote sustained non-inflationary economic growth, and a sound and progressive financial centre.",
+        3: "Under the FAA, investment products include securities, futures, and life insurance policies. Loans, mortgages, and deposits are banking products, and general insurance is regulated under the Insurance Act.",
+        4: "A statement from which a material fact is omitted, causing the statement to be misleading in the form and context in which it appears, is defined as a 'misleading statement' under the FAA.",
+        5: "Section 27 of the FAA requires a financial adviser to have a 'reasonable basis' for any recommendation made to a client. This is often referred to as the 'know your client' rule.",
+        6: "Regulation 20 of the Financial Advisers Regulations (FAR) specifies that insurance broking premiums must be kept in a separate account with a bank licensed under the Banking Act.",
+        7: "Where a conflict of interest cannot be avoided, the representative must subordinate their own interests to those of the customer and ensure the customer is treated fairly and equitably.",
+        8: "Regulation 18(2) defines a 'director' to include their spouse, parent, stepparent, child, stepchild, adopted child, sibling, or stepsibling. A 'close associate' is not included in this specific definition for unsecured loans.",
+        9: "Under the FAA, the appointment of a Chief Executive Officer of a licensed financial adviser requires prior approval from the Monetary Authority of Singapore (MAS).",
+        10: "Futures, exchange-traded notes (ETNs), and exchange-traded funds (ETFs) are listed products. Investment-linked life policies (ILPs) are unlisted specified investment products.",
+        11: "FAA-N16 applies to recommendations on all designated investment products. While it has some exemptions, it specifically applies to mortgage reducing assurance plans as they are considered designated investment products requiring advice.",
+        12: "The key pillars of making a recommendation under FAA-N16 are: Know Your Customer, Assess Suitability, and Document Basis for Recommendation. A 'probity check' (a check of integrity/honesty) is not a specified step in this process.",
+        13: "Before recommending an unlisted Specified Investment Product (SIP) to a retail customer, the representative must conduct a Customer Knowledge Assessment (CKA) to determine if the customer has the relevant knowledge and experience to understand the risks.",
+        14: "FAA-N16 requires that for overseas-listed investment products, the adviser must provide the client with a written 'Risk Warning Statement' highlighting the additional risks involved.",
+        15: "A switch is considered beneficial if the replacement product provides the same level of benefit at a lower cost, or a higher level of benefit for the same or lower cost.",
+        16: "FAA-N03 requires disclosures to be clear, adequate, and made in a timely manner. It discourages the use of jargon and technical terms that may confuse the customer.",
+        17: "A representative must disclose, in writing, their status as a representative of a specific financial adviser (the 'principal'). They are not required to disclose their designation, qualifications, or past performance in this specific disclosure.",
+        18: "The requirements under FAA-N11 for dual currency investments are specifically targeted at protecting 'vulnerable investors', defined as individuals aged 62 or over and who are not accredited or institutional investors.",
+        19: "An introducer's role is limited to referring clients and providing factual information. 'Providing financial advisory services' is a regulated activity that an introducer is explicitly prohibited from doing.",
+        20: "An exempt financial adviser can provide advice to not more than 30 accredited investors without needing a full license.",
+        21: "A provisional representative who deals with clients in a language other than English (e.g., Japanese) and who is servicing clients in Singapore is given a grace period of 3 months to pass the relevant CMFAS examinations.",
+        22: "The minimum age requirement to be appointed as a representative or provisional representative under the FAA is 21 years old.",
+        23: "Under Notice FAA-N17, a financial adviser must lodge a report with the Monetary Authority of Singapore (MAS) upon discovering any act of fraud, forgery, or misappropriation by its representatives.",
+        24: "If no misconduct report has been made in a calendar year, the financial adviser must submit a declaration to that effect to MAS within 14 days after the end of that calendar year.",
+        25: "Notice FAA-N26 sets out the minimum entry, examination, and continuing professional development (CPD) requirements for representatives, as well as the obligations of their principals. It does not, however, detail the specific obligations of the representatives themselves; these are covered in other notices and the FAA itself.",
+        26: "A 'selected representative' is one who has been assigned a balanced scorecard grade of 'C' or worse for two consecutive quarters. A representative with a Grade A is performing well and would not be 'selected' for close supervision.",
+        27: "The Independent Sales Audit Unit (ISA Unit) must be independent of the sales and advisory process. The Head of Sales, representatives, and their supervisors are all part of the sales process. The Head of Finance is typically separate and could be part of the ISA Unit.",
+        28: "The ISA Unit must conduct post-transaction checks in at least 3 rounds for each representative every quarter to ensure a sample of transactions is reviewed for quality.",
+        29: "Category 1 infractions are the most severe and include those that impinge on the fitness and propriety of the representative. This would include complaints involving dishonesty, fraud, or severe misconduct.",
+        30: "Under the Representative Grading Table in the balanced scorecard framework, entitlement to 70% of specified income for a quarter corresponds to a 'Grade C'.",
+        31: "For supervisors, being entitled to only 65% of the total specified variable income indicates significant issues with the quality of advice from their representatives, resulting in a 'Satisfactory' grade. (Note: The scale for supervisors is different from representatives).",
+        32: "The balanced scorecard framework has four non-sales Key Performance Indicators (KPIs): KPI 1 (Understanding Client's Needs), KPI 2 (Suitability of Recommendation), KPI 3 (Adequacy of Information Disclosure), and KPI 4 (Professionalism and Ethical Conduct).",
+        33: "KPI 4 specifically relates to the standards of professionalism and ethical conduct of the representative.",
+        34: "The Corruption, Drug Trafficking and Other Serious Crimes (Confiscation of Benefits) Act, or CDSA, is the primary legislation in Singapore that criminalizes money laundering from such predicate offenses.",
+        35: "The Financial Action Task Force (FATF) is an inter-governmental body that develops and promotes policies to protect the global financial system against money laundering and terrorist financing.",
+        36: "Financial institutions are required to retain customer due diligence records for a period of at least 5 years following the termination of the business relationship.",
+        37: "A politically exposed person (PEP) in Singapore includes Members of Parliament, Nominated MPs, and Non-Constituency MPs. A 'member working in Parliament' (e.g., a staffer) is not considered a PEP.",
+        38: "John held a prominent position in an international organization, making him a Politically Exposed Person (PEP). Even though he has stepped down, enhanced due diligence is required for a reasonable period (usually at least one year) after leaving the position.",
+        39: "The financial adviser, as the institution with the direct relationship with the customer, is responsible for conducting on-going monitoring of the customer's transactions and account behavior.",
+        40: "For effective oversight and consistency, a financial adviser should establish a single reference point (typically the Compliance Officer or a designated AML officer) within the organization for the reporting of suspicious transactions.",
+        41: "FAA-N17 requires a financial adviser to report incidents of fraud to MAS as soon as possible, but not later than 21 working days from the date of discovery.",
+        42: "The key requirements for critical IT systems under FAA-N18 are Reliability, Availability, and Recoverability. 'Transferability' is not a specified requirement.",
+        43: "The Recovery Time Objective (RTO) for each critical system of a financial adviser must not exceed 4 hours. This is the maximum time within which a system must be restored after a disaster to avoid unacceptable consequences.",
+        44: "Direct Purchase Insurance (DPI) products come with a 14-day free-look period, during which a customer can cancel the policy for a full refund of the premium paid.",
+        45: "Documents related to DPIs, such as the product summary and fact sheet, must be reviewed and, if necessary, updated at least annually to ensure they remain accurate.",
+        46: "Network perimeter defence is about establishing a secure boundary between the institution's internal network and the external internet to inspect and restrict all unauthorised network traffic.",
+        47: "An 'organised market' is defined as being open to the public, having regular trading, and being in good repute. Being a 'market for high worth investors' is not part of the definition; in fact, it implies exclusivity, which is the opposite of being open to the public.",
+        48: "For an ILP sub-fund using the 'second method' audit (an audit of internal controls), the inaugural audit must be completed not later than 4 months after the fund's financial year-end.",
+        49: "For bond and money market ILP sub-funds, redemption proceeds must be paid out within T+4 business days, where T is the day the valid redemption request is received.",
+        50: "The valuation of quoted investments in an ILP sub-fund must be based on the official closing price on the organized market where the investment is quoted.",
+        51: "Any material change to the collateral policy of an ILP sub-fund requires the insurer to notify MAS at least 1 month before the change is to take effect.",
+        52: "MAS Notice 307 specifies two permissible methods for the annual audit of ILP sub-funds: the first method (direct audit of the fund) and the second method (audit of internal controls).",
+        53: "If a valuation error in an ILP sub-fund's NAV is 0.5% or more of the NAV, the insurer must compensate the sub-fund or affected policyholders for any loss.",
+        54: "Performance fees must be calculated after all other payments (custodian fees, management fees, etc.) have been deducted. Calculating it before would inflate the performance and the fee.",
+        55: "The 'second method' of auditing an ILP sub-fund involves the external auditor reviewing and reporting on the effectiveness of the insurer's internal controls and processes related to the administration of the sub-fund.",
+        56: "To be an Executive Director of a financial adviser dealing in life insurance and ILPs, a person must have at least 5 years of relevant working experience.",
+        57: "If a proposed CEO does not meet the 3-year track record requirement, they may still be approved if they have a substantial shareholding in the applicant company. The threshold for this is at least 5%.",
+        58: "The 'fit and proper' criteria assess a person's honesty, integrity, reputation, competency, capability, and financial soundness. The percentage of shareholding is not a direct criterion for being a fit and proper person, although it can be a factor in other assessments.",
+        59: "Past disciplinary proceedings by a professional body or former employer directly call into question a person's 'Honesty, integrity and reputation', which is a key pillar of the Fit and Proper Test.",
+        60: "The self-declaration form for representatives requires them to declare any issues related to the fit and proper criteria that have occurred within the past 10 years.",
+        61: "Acting in good faith and preserving public trust is the essence of 'Integrity'. It means being honest and having strong moral principles.",
+        62: "The guidelines on the use of the term 'independent' (FAA-G05) are 'detailed prescriptive based'. They set out very specific rules that a firm must meet to call itself independent, such as not receiving commissions that could create product bias.",
+        63: "Advice is considered 'execution-related' and incidental if it is given in the course of dealing in securities and no separate or discrete fee is charged for that advice.",
+        64: "The self-declaration of financial soundness, which includes questions about bankruptcy or defaults on judgments, requires the representative to declare any such events within the past 10 years.",
+        65: "The guidelines on structured deposits (FAA-G09) are primarily aimed at protecting 'Retail investors' due to the complexity and potential risks of these products.",
+        66: "Conducting financial advisory services at a temporary location like a roadshow at an MRT station is considered a new place of business and requires prior approval from the Monetary Authority of Singapore (MAS).",
+        67: "When recommending a switch, the representative must analyse the customer's needs, document the basis for the switch, ensure the switch benefits the customer, and ensure the customer makes an informed decision. The analysis of the customer's needs should already have been done as part of the initial fact-find, not as part of the switch recommendation itself.",
+        68: "Front-end monitoring involves checks done at the point of sale. Requiring a customer declaration that they have been advised of the costs and consequences of a switch is a form of front-end control.",
+        69: "The Fair Dealing Guidelines (FAA-G11) are built around 5 key outcomes that financial institutions are expected to deliver to their customers.",
+        70: "The Board of Directors and Senior Management of a financial institution are ultimately responsible for ensuring that the institution's culture and practices are aligned with the Fair Dealing outcomes.",
+        71: "'Effective date' refers to when the policy begins. A policy that has 'terminated' is no longer in effect and thus this is not a valid definition of the effective date.",
+        72: "A representative who receives a grade of 'D' or 'E' (Unsatisfactory) on the balanced scorecard must be placed under close supervision by the financial adviser.",
+        73: "This is a failure of KPI 2: 'Suitability of product recommendations'. The representative failed to recommend a product that was suitable for the client's identified need for protection.",
+        74: "To manage conflicts of interest, research analysts must be separated from sales and corporate finance staff. This is to ensure the 'Objectivity' of the research is not compromised by business interests.",
+        75: "The guidelines (FAA-G10) outline two main types of monitoring for switching: front-end monitoring (at the point of sale) and back-end monitoring (post-sale trend analysis).",
+        76: "It is false and misleading to suggest that a life insurance policy is equivalent to a savings account or a bank deposit. This is a key negative statement that must be prominently displayed during the online sale process without advice.",
+        77: "Conducting product due diligence and ensuring products are offered to suitable target customer segments directly corresponds to Fair Dealing Outcome 2: 'FIs offer products and services that are suitable for their target customer segments.'",
+        78: "For a foreign entity to provide financial advisory services in Singapore under an arrangement, it must have a corporate track record of at least 10 years in that specific area of advice.",
+        79: "Robo-advisers, digital advisers, and automated investment advisers all use client-facing tools (websites, apps) to provide advice directly. 'Conventional advisers' are human advisers who may use tools but provide advice in person.",
+        80: "The ASEAN Capital Markets Forum (ACMF) includes regulators from Malaysia, Singapore, and Thailand. Under this framework, a broker from Thailand can serve clients in Singapore under an approved arrangement.",
+        81: "The guidelines on digital advisory services are issued under section 64 of the Financial Advisers Act (FAA) and section 321 of the Securities and Futures Act (SFA).",
+        82: "FSG-G02 sets out 6 market conduct safeguards for the marketing and distribution of financial products. These cover areas like oversight, training, information provided to clients, and handling of complaints.",
+        83: "The Code on Collective Investment Schemes is issued by MAS under the SFA. While it sets out 'best practices', compliance is expected, and MAS can take action against non-compliance. Therefore, it is considered 'non-statutory' but effectively obligatory.",
+        84: "The revised code specifically prohibits the use of simulated past performance data in most contexts, as it can be misleading. The other options were all key changes introduced.",
+        85: "A change in the investment approach of a scheme is a material change. The manager must give existing participants at least 1 month's prior written notice before the change takes effect.",
+        86: "Modifications that could be prejudicial to the rights or interests of participants, such as releasing the manager from responsibility for a breach of duty, require an extraordinary resolution of the participants.",
+        87: "If a significant portion of a scheme's assets is managed abroad, MAS requires the manager to demonstrate a substantial commitment to Singapore by managing at least S$500 million in discretionary funds locally.",
+        88: "To prevent the rewarding of short-term volatility, performance fees for a collective investment scheme should not be crystallized more frequently than once every 12 months.",
+        89: "A 'fulcrum fee' arrangement is one where the base management fee is adjusted up or down based on the fund's performance relative to a specified benchmark. This is a common way to structure performance fees.",
+        90: "The code lists permissible investments for a CIS, which include transferable securities, financial derivatives, and units in other schemes. 'Reinsurance recoverables' are assets on an insurer's balance sheet, not a permissible underlying investment for a retail CIS.",
+        91: "Collateral for securities lending must be of high quality and liquidity. While cash, government bonds, and treasury bills are acceptable, 'shares' are generally not, due to their higher volatility and potential for correlation with the lent securities.",
+        92: "A collective investment scheme is permitted to borrow on a temporary basis (e.g., for redemptions) up to a maximum of 10% of its net asset value.",
+        93: "The SFA has extraterritorial reach. If an act of market misconduct is committed overseas but has an effect on a Singapore market, the person can be prosecuted in Singapore. Committing the offence in China would not be a defence if it impacted the Singapore market.",
+        94: "Insider trading, false trading, market manipulation, and other deceptive conducts are all prohibited market conduct under the SFA.",
+        95: "Creating artificial price volatility through deceptive means falls under the category of 'Securities Market Manipulation'.",
+        96: "A 'wash sale' is a form of market manipulation where a person simultaneously buys and sells the same security to create a misleading appearance of market activity, with no change in beneficial ownership.",
+        97: "This is the definition of 'market manipulation' – intentionally interfering with the free and fair operation of supply and demand in the market.",
+        98: "Making a statement known to be false or misleading to induce someone to subscribe to a capital markets product is a market misconduct offence known as 'employment of manipulative and deceptive devices'.",
+        99: "The unsolicited approach to sell a CIS unit to a person in a public place falls under the definition of 'securities hawking', which is a prohibited conduct under the SFA.",
+        100: "There are two main types of short selling: 'Covered' short selling (where the seller has borrowed the securities before the sale) and 'Naked' short selling (where the seller has not borrowed the securities).",
+        101: "Funds in the CPF Ordinary Account (OA) can be used for housing purposes, including the down payment for a residential property.",
+        102: "The CPF LIFE Income Plan was one of the original plans but was phased out and is no longer offered to new members joining the scheme since 2016.",
+        103: "CareShield Life is a long-term care insurance scheme for severe disability. MediShield Life is a medical expense insurance scheme. They are separate schemes, so the statement 'CareShield Life is previously known as MediShield Life' is false.",
+        104: "The Dependants’ Protection Scheme (DPS) is a term-life insurance scheme that pays out a lump sum to the insured member's family upon death or terminal illness. It is not a mortgage-reducing insurance.",
+        105: "A CPF member can use their Medisave to pay for the premiums of an approved Integrated Shield Plan for themselves and their immediate family members, which includes their spouse, children, parents, and grandparents.",
+        106: "When the Central Provident Fund (CPF) was established in 1955, its sole and original objective was to provide a retirement savings plan for workers.",
+        107: "The Supplementary Retirement Scheme (SRS) is a voluntary scheme. Contributions are capped annually, and participants can choose how much to contribute up to that cap. Withdrawals before the statutory retirement age are subject to a 5% penalty.",
+        108: "CareShield Life provides monthly cash payouts for as long as the individual remains severely disabled, for life.",
+        109: "While CPF members can invest under CPFIS to enhance savings, and ETFs are allowed, the statement that new investors must take the CKA on the CPF website is false. The CKA is typically administered by the financial institution or broker through which the investment is made.",
+        110: "To participate in the CPF Investment Scheme (CPFIS), a CPF member must be at least 18 years old.",
+        111: "Socrates, through his method of questioning, highlighted the complexities and difficulties in defining absolute ethical principles and determining the best course of action in society.",
+        112: "Moral motivation (doing what's right), self-interest (maintaining business), and affection (caring for clients) can all motivate acting in a client's best interest. Machiavellianism, which is characterized by cunning and a lack of morality, is the opposite of acting in a client's best interest.",
         113: "Compliance is motivated by a desire to avoid penalties (A), a moral commitment (B), and the necessity of staying in business (D). Seeking a promotion is a personal career goal, not a direct motivation for regulatory compliance.",
         114: "Professionalism includes collaboration, mentorship, and loyalty to the profession's standards. Establishing a 'strict business and commercial position' can imply prioritizing profit over client interests, which violates the principle of professionalism.",
         115: "A core ethical and regulatory duty of a financial adviser is to place the customer's interests first, ahead of their own or their company's interests.",
@@ -1874,8 +1872,14 @@ export const allQuestions: QuestionWithAnswer[] = rawQuestions.map(q => {
     return {
         ...q,
         correctAnswer: correctAnswer,
-        explanation: explanationMap[id] || 'No explanation available.'
+        explanation: explanationMap[q.id] || 'No explanation available.'
     };
 });
 
+// A single export for all question sets.
+export const questionSets: { [key: string]: QuestionWithAnswer[] } = {
+  'Set 1': allQuestions_Set1,
+};
+
 export const textbookContent: string = ``; // This can be populated if needed
+    

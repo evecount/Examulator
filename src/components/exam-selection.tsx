@@ -3,15 +3,17 @@
 import { Button } from '@/components/ui/button';
 import { BookOpen } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { allQuestions } from '@/lib/res5-questions';
+import { questionSets } from '@/lib/res5-questions';
 
 interface ExamSelectionProps {
-  onStartExam: (part: 'Part I' | 'Part II') => void;
+  onStartExam: (part: 'Part I' | 'Part II', questionSet: string) => void;
 }
 
 export default function ExamSelection({ onStartExam }: ExamSelectionProps) {
-  const part1QuestionsCount = allQuestions.filter(q => q.part === 'Part I').length;
-  const part2QuestionsCount = allQuestions.filter(q => q.part === 'Part II').length;
+  // For now, we only have "Set 1"
+  const questionSet = "Set 1";
+  const part1QuestionsCount = questionSets[questionSet]?.filter(q => q.part === 'Part I').length || 0;
+  const part2QuestionsCount = questionSets[questionSet]?.filter(q => q.part === 'Part II').length || 0;
 
   return (
     <div className="flex flex-col items-center space-y-8">
@@ -23,14 +25,14 @@ export default function ExamSelection({ onStartExam }: ExamSelectionProps) {
         </CardHeader>
         <CardContent className="space-y-4">
           <Button
-            onClick={() => onStartExam('Part I')}
+            onClick={() => onStartExam('Part I', questionSet)}
             className="w-full"
             size="lg"
           >
             Start Part I ({part1QuestionsCount} questions)
           </Button>
           <Button
-            onClick={() => onStartExam('Part II')}
+            onClick={() => onStartExam('Part II', questionSet)}
             className="w-full"
             size="lg"
             variant="secondary"
@@ -42,3 +44,5 @@ export default function ExamSelection({ onStartExam }: ExamSelectionProps) {
     </div>
   );
 }
+
+    
