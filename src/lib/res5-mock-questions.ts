@@ -241,6 +241,66 @@ export const PART_ONE_QUESTIONS = [
     ],
     correctAnswer: 'Fairness Rule.',
     explanation: ''
+  },
+  {
+    id: 21,
+    questionText: 'Which of the following expresses the view that customer\'s service creates an opportunity to create a new relationship with a person and convert that person into a loyal customer?',
+    options: [
+      'Ron Kaufman.',
+      'Charles Lamont.',
+      'Richard Shapiro.',
+      'Solomon Huebner.'
+    ],
+    correctAnswer: 'Ron Kaufman.',
+    explanation: ''
+  },
+  {
+    id: 22,
+    questionText: 'Which of the following is NOT a benefit of providing good customer service in the financial industry?',
+    options: [
+      'Increasing productivity',
+      'Attracting more new customers',
+      'Increasing customer choice of financial advisers',
+      'Reducing the time used to handle customer complaints'
+    ],
+    correctAnswer: 'Increasing productivity',
+    explanation: ''
+  },
+  {
+    id: 23,
+    questionText: 'Which of the following is used to convince others to do something they really do not want to do?',
+    options: [
+      'Coercion.',
+      'Persuasion.',
+      'Rationalisation.',
+      'Communication.'
+    ],
+    correctAnswer: 'Coercion.',
+    explanation: ''
+  },
+  {
+    id: 24,
+    questionText: 'Which of the following is a method to deal with challenging situations in the financial industry?',
+    options: [
+      'Be charming and speaking.',
+      'Challenging the customer perspective.',
+      'Using technical terms to convince customers.',
+      'Be empathetic and apologetic for any inconvenience.'
+    ],
+    correctAnswer: 'Be charming and speaking.',
+    explanation: ''
+  },
+  {
+    id: 25,
+    questionText: 'John Doe is a senior representative of a licensed financial adviser ("FA"). An intern of the FA asks John a question regarding the prime objective of fact-finding in respect of financial planning for a customer. Which of the following would John\'s answer be regarding the prime objective of fact-finding?',
+    options: [
+      'Risk tolerance profile.',
+      'Needs of the customer.',
+      'Source(s) of income and wealth.',
+      'Available contributions for investment.'
+    ],
+    correctAnswer: 'Risk tolerance profile.',
+    explanation: ''
   }
 ];
 
