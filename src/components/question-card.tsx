@@ -22,16 +22,6 @@ type FeedbackState = {
   message: string;
 } | null;
 
-const shuffleArray = <T,>(array: T[]): T[] => {
-  const [shuffled, setShuffled] = useState<T[]>([]);
-
-  useEffect(() => {
-    setShuffled([...array].sort(() => Math.random() - 0.5));
-  }, [array]);
-
-  return shuffled;
-};
-
 const indexToLetter = (index: number) => String.fromCharCode(65 + index);
 
 export default function QuestionCard({
@@ -45,8 +35,6 @@ export default function QuestionCard({
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>(null);
-
-  const shuffledOptions = useMemo(() => [...options].sort(() => Math.random() - 0.5), [options]);
 
   useEffect(() => {
     setSelectedAnswer(null);
@@ -99,8 +87,7 @@ export default function QuestionCard({
           value={selectedAnswer ?? undefined}
           className="space-y-3"
         >
-          {shuffledOptions.map((option, index) => {
-            const originalIndex = options.indexOf(option);
+          {options.map((option, index) => {
             return (
             <Label
               key={index}
@@ -117,7 +104,7 @@ export default function QuestionCard({
                 }`}
             >
               <RadioGroupItem value={option} id={`q${questionNumber}-o${index}`} />
-              <span className="font-mono text-indigo-600 mr-2">{indexToLetter(originalIndex)}.</span>
+              <span className="font-mono text-indigo-600 mr-2">{indexToLetter(index)}.</span>
               <span>{option}</span>
             </Label>
           )})}

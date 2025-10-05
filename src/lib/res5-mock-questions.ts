@@ -714,7 +714,7 @@ export const MOCK_QUESTIONS = [
   },
   {
     id: 89,
-    chapter_no: 8,
+    chapter: 8,
     questionText: 'A financial adviser must immediately notify the MAS if its Net Asset Value falls below:',
     options: ['100% of the required amount.', '110% of the required amount.', '120% of the required amount.', '150% of the required amount.'],
     correctAnswer: '120% of the required amount.',
@@ -1034,7 +1034,7 @@ export const MOCK_QUESTIONS = [
   },
   {
     id: 129,
-    chapter_no: 7,
+    chapter: 7,
     questionText: 'An exempt corporate finance adviser provides advice on:',
     options: ['Life policies', 'Listed securities to retail investors', 'Corporate finance matters to accredited investors', 'Futures contracts'],
     correctAnswer: 'Corporate finance matters to accredited investors',
@@ -1146,7 +1146,7 @@ export const MOCK_QUESTIONS = [
   },
   {
     id: 143,
-    chapter_no: 8,
+    chapter: 8,
     questionText: 'An FA must report to MAS any non-compliance with the minimum financial requirements within:',
     options: ['1 business day', '3 business days', '7 business days', '14 days'],
     correctAnswer: '14 days',
@@ -1306,7 +1306,7 @@ export const MOCK_QUESTIONS = [
   },
   {
     id: 163,
-    chapter_no: 4,
+    chapter: 4,
     questionText: 'A representative\'s BSC grade is determined by their:',
     options: ['Sales volume', 'Supervisor\'s discretion', 'Performance against a set of 8 KPIs', 'Performance against a set of 4 non-sales KPIs'],
     correctAnswer: 'Performance against a set of 4 non-sales KPIs',
@@ -1538,7 +1538,7 @@ export const MOCK_QUESTIONS = [
   },
   {
     id: 192,
-    chapter_no: 4,
+    chapter: 4,
     questionText: 'If a representative\'s misconduct is discovered, who has the primary responsibility to report it to MAS?',
     options: ['The representative', 'The client who was affected', 'The representative\'s supervisor', 'The financial adviser (the firm)'],
     correctAnswer: 'The financial adviser (the firm)',
