@@ -39,7 +39,7 @@ export default function Home() {
         <ExamView
           partName={examState.part}
           questions={examState.questions}
-          duration={examState.part === 'Part I' ? 90 : 45} // 110 questions -> ~90 mins, 40 questions -> ~33 mins, round to 45
+          duration={examState.part === 'Part I' ? 110 : 40}
           onGoBack={handleGoBack}
           textbookContent={textbookContent}
         />
