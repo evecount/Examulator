@@ -2,8 +2,7 @@
 // --- ML Coherence Corpus (FULL VERBATIM MOCK EXAM DATA SET: Qset 1 & Qset 2) ---
 // Note: Answers below reflect the official key for the provided mock PDFs.
 export const MOCK_QUESTIONS = [
-  // --- PART I: RULES (Qset 1: 1-110) & (Qset 2: 1-70) ---
-  // --- QSET 1: QUESTIONS 1-38 (A CONCENTRATED SAMPLE OF PART I) ---
+  // --- PART I: RULES (Qset 1: 1-110) ---
   {
     id: 1,
     chapter: 1,
@@ -230,7 +229,7 @@ export const MOCK_QUESTIONS = [
     correctAnswer: '1% per annum.',
     explanation: 'They receive an extra **1%** interest on the first S\\$30,000 in the Retirement Account, on top of the 1% on the first S$60,000 of combined balances. For simplicity, the direct answer is often cited as 1% on top of existing interest. (Chapter 13, CPF).',
   },
-  // --- PART II: ETHICS AND SKILLS (A CONCENTRATED SAMPLE OF PART II) ---
+  // --- PART II: ETHICS AND SKILLS ---
   {
     id: 29,
     chapter: 15,
@@ -295,7 +294,6 @@ export const MOCK_QUESTIONS = [
     correctAnswer: 'Competence.',
     explanation: 'Failing to maintain the required professional knowledge and training violates **Competence**. (Chapter 15/18)',
   },
-  // --- ADDITIONAL QUESTIONS TO REACH 195 ---
   {
     id: 37,
     chapter: 1,
