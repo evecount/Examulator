@@ -16,11 +16,10 @@ const answerKeyPart1_Set2: { [key: number]: string } = {
 };
 
 const answerKeyPart2_Set2: { [key: number]: string } = {
-    // Populated from Set 2 answer key
-    1: "A", 2: "B", 3: "C", 4: "D", 5: "A", 6: "B", 7: "C", 8: "D", 9: "A", 10: "B",
-    11: "C", 12: "D", 13: "A", 14: "B", 15: "C", 16: "D", 17: "A", 18: "B", 19: "C", 20: "D",
-    21: "A", 22: "B", 23: "C", 24: "D", 25: "A", 26: "B", 27: "C", 28: "D", 29: "A", 30: "B",
-    31: "C", 32: "D", 33: "A", 34: "B", 35: "C", 36: "D", 37: "A", 38: "B", 39: "C", 40: "D"
+    1: "C", 2: "D", 3: "D", 4: "A", 5: "D", 6: "B", 7: "A", 8: "A", 9: "C", 10: "C",
+    11: "D", 12: "A", 13: "B", 14: "D", 15: "A", 16: "B", 17: "D", 18: "B", 19: "B", 20: "A",
+    21: "A", 22: "D", 23: "B", 24: "A", 25: "D", 26: "A", 27: "C", 28: "B", 29: "D", 30: "D",
+    31: "D", 32: "A", 33: "A", 34: "B", 35: "A", 36: "A", 37: "A", 38: "A", 39: "D", 40: "B"
 };
 
 const rawQuestions_Set2: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation'>[] = [
@@ -685,22 +684,447 @@ const rawQuestions_Set2: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
         questionText: 'The insurer shall appoint an external auditor to carry out an audit. How many methods of audit are there?',
         options: [ 'A. 1', 'B. 2', 'C. 3', 'D. 4' ]
     },
-
-    // Part 2 placeholders
-    ...Array.from({ length: 40 }, (_, i) => {
-        const id = 111 + i;
-        return {
-            id: id,
-            part: 'Part II' as const,
-            questionText: `This is question ${i + 1} for Set 2, Part II. Please replace with real question text.`,
-            options: [
-                `A. Option A for question ${id}`,
-                `B. Option B for question ${id}`,
-                `C. Option C for question ${id}`,
-                `D. Option D for question ${id}`,
-            ]
-        };
-    })
+    // Part 2 from user
+    {
+        "id": 111,
+        "part": "Part II",
+        "questionText": "The role of a financial adviser representative is a privilege. What is this privilege referring to?",
+        "options": [
+            "A. The privilege of planning for clients' future.",
+            "B. The privilege of representing Financial Advisers.",
+            "C. The unique position to ask for sensitive financial information from a stranger.",
+            "D. The unique position of making substantial income from marketing financial products."
+        ]
+    },
+    {
+        "id": 112,
+        "part": "Part II",
+        "questionText": "In the marketing and sales of financial products, financial adviser representatives should act in a professional and ethical manner in their dealings with:",
+        "options": [
+            "A. clients only.",
+            "B. clients and company only.",
+            "C. clients, company, and regulatory bodies.",
+            "D. clients, company, and relevant stakeholders."
+        ]
+    },
+    {
+        "id": 113,
+        "part": "Part II",
+        "questionText": "A professional who is engaged in a specific activity should exhibit certain characteristics. Which of the following is NOT characteristic of a professional?",
+        "options": [
+            "A. Reliability.",
+            "B. Evidence of mastery of subject matter.",
+            "C. Spirit of loyalty to fellow financial adviser representatives.",
+            "D. Allowing the professional's interest to prevail whenever there is a conflict of interest."
+        ]
+    },
+    {
+        "id": 114,
+        "part": "Part II",
+        "questionText": "To ensure accountability, Section 27(1) of the FAA states that a representative is to:",
+        "options": [
+            "A. act for only 1 principal.",
+            "B. act for up to 2 principals.",
+            "C. act for up to 3 principals.",
+            "D. act for multiple principals."
+        ]
+    },
+    {
+        "id": 115,
+        "part": "Part II",
+        "questionText": "Oliver is a representative of a licensed financial adviser ('FA'). He recommended his client to invest in the shares of a company where his wife is a substantial shareholder. This is a violation of the __________________________________________.",
+        "options": [
+            "A. principle of integrity",
+            "B. principle of fairness",
+            "C. principle of diligence",
+            "D. principle of objectivity"
+        ]
+    },
+    {
+        "id": 116,
+        "part": "Part II",
+        "questionText": "Which of the following is considered to be a ‘built-in’ conflict of interest?",
+        "options": [
+            "A. Favouring high net-worth clients over retail clients.",
+            "B. Selling products that earn the highest commission.",
+            "C. Selling client's information to a third party without the consent of the client.",
+            "D. Acting in the interest of the husband at the expense of the wife"
+        ]
+    },
+    {
+        "id": 117,
+        "part": "Part II",
+        "questionText": "Charlie attended a new product launch training by his company. From the training, he knows that this new product offers him a higher commission than other products. After the training, he started recommending the product to all his clients regardless of suitability. What manifestation of misaligned interests is this?",
+        "options": [
+            "A. Biased advice.",
+            "B. Excessive trading.",
+            "C. Insufficient disclosure.",
+            "D. Involuntary cross selling."
+        ]
+    },
+    {
+        "id": 118,
+        "part": "Part II",
+        "questionText": "Which of the following is a manifestation of misaligned interest in the financial industry?",
+        "options": [
+            "A. Involuntary cross selling.",
+            "B. Denying valid claims of clients.",
+            "C. Mishandling customers complaints.",
+            "D. Using technical terms to confuse customers."
+        ]
+    },
+    {
+        "id": 119,
+        "part": "Part II",
+        "questionText": "Calvin, a financial adviser representative recommended his client to switch from a whole life insurance plan to a term insurance. This would be considered to be churning if:",
+        "options": [
+            "A. he earns commission from this switch.",
+            "B. the disadvantages of the switch is not explained.",
+            "C. the switch to the term insurance has no real benefits.",
+            "D. the client is paying the same premium to get a higher coverage."
+        ]
+    },
+    {
+        "id": 120,
+        "part": "Part II",
+        "questionText": "Under the FAA-N16 provisions, when recommending investment products to clients, representatives are NOT required to comply with the following requirements:",
+        "options": [
+            "A. Know your client.",
+            "B. Conduct needs analysis.",
+            "C. Review client's estate planning needs.",
+            "D. Complete documentation and record keeping."
+        ]
+    },
+    {
+        "id": 121,
+        "part": "Part II",
+        "questionText": "Which of the following is NOT a core principal for fair dealing?",
+        "options": [
+            "A. Clear allocation of responsibilities.",
+            "B. Transparency in all dealings with clients.",
+            "C. Management of any conflict of interest to avoid self-serving outcomes.",
+            "D. Having a sustainable profitable business to reward its shareholders, contribute to the community at large and care for the sustainability of the environment."
+        ]
+    },
+    {
+        "id": 122,
+        "part": "Part II",
+        "questionText": "For a participating life insurance plan, who bears the risk of the non-guaranteed element of the policy?",
+        "options": [
+            "A. The client.",
+            "B. The reinsurer.",
+            "C. The life insurer.",
+            "D. The representative."
+        ]
+    },
+    {
+        "id": 123,
+        "part": "Part II",
+        "questionText": "Which of the following is NOT an ethical pitfall in the marketing and sales process of financial products and services?",
+        "options": [
+            "A. Misrepresentation.",
+            "B. Failure to disclose remuneration and bonus.",
+            "C. Failure to recommend and sell only suitable products.",
+            "D. Failure to recognise and disclose relevant conflicts of interest."
+        ]
+    },
+    {
+        "id": 124,
+        "part": "Part II",
+        "questionText": "Owen has a US dollar fixed deposit with a bank meant for his retirement. He was advised by a bank representative to use the money to purchase a universal life insurance and to take up premium financing. 3 years later, due to an increase in interest rate, the premium financing was no longer sustainable. Owen had to terminate the plan and suffered losses as a result. Which condition must be satisfied before Owen can seek remedies for misrepresentation?",
+        "options": [
+            "A. The representation of fact was true.",
+            "B. The misrepresentation must be intentional.",
+            "C. Owen has to prove that he would have not suffered the losses if he had remained with the US dollar fixed deposit.",
+            "D. There was a representation of fact made by the representative to Owen before the purchase of the universal life insurance."
+        ]
+    },
+    {
+        "id": 125,
+        "part": "Part II",
+        "questionText": "Client service is the service that is provided to the client before, during and after purchasing, and in using the product and service. Which of the following is NOT required to provide client service?",
+        "options": [
+            "A. Providing gifts of significant value.",
+            "B. Positive delightful client experience.",
+            "C. Clear, accurate and fast information.",
+            "D. Competent and professional staff members and intermediaries."
+        ]
+    },
+    {
+        "id": 126,
+        "part": "Part II",
+        "questionText": "When encountering conflicts or challenges with clients, which of the following is NOT a way to deal with conflicts?",
+        "options": [
+            "A. Find an appropriate solution.",
+            "B. Using an unpleasant tone of voice.",
+            "C. Determine the facts of the situation.",
+            "D. Empathise and apologise for the inconvenience."
+        ]
+    },
+    {
+        "id": 127,
+        "part": "Part II",
+        "questionText": "Which of the following is a guideline for interacting with clients?",
+        "options": [
+            "A. Take what the client says personally.",
+            "B. Cover client's losses with the commission earned by the representative.",
+            "C. Prioritise facts first, then feelings and action later during a conversation with a difficult client.",
+            "D. Summarise the actions that you and the client have agreed to adopt and send a written acknowledgement following that."
+        ]
+    },
+    {
+        "id": 128,
+        "part": "Part II",
+        "questionText": "Olivia has an appointment with a selected client. Just before the meeting, the client informed Olivia that his trusted individual is unable to attend. What should Olivia do?",
+        "options": [
+            "A. Reschedule the appointment as the trusted individual must be present.",
+            "B. Proceed with the appointment but inform her company of the situation.",
+            "C. Go to the appointment with her manager and ask her manager to be the client's trusted individual.",
+            "D. Proceed with the appointment and give the trusted individual a call about how the appointment went."
+        ]
+    },
+    {
+        "id": 129,
+        "part": "Part II",
+        "questionText": "What should be done to access clients' financial knowledge and experience to determine if they understand the risks and features of unlisted Specified Investment Products (SIPs)?",
+        "options": [
+            "A. Customer Account Review.",
+            "B. Customer Knowledge Assessment.",
+            "C. Customer Self-Awareness Questionnaire.",
+            "D. Customer Financial Knowledge Questionnaire."
+        ]
+    },
+    {
+        "id": 130,
+        "part": "Part II",
+        "questionText": "Which of the following is NOT a criteria use for client knowledge assessment?",
+        "options": [
+            "A. Source of wealth.",
+            "B. Working experience.",
+            "C. Investment experience.",
+            "D. Education qualification."
+        ]
+    },
+    {
+        "id": 131,
+        "part": "Part II",
+        "questionText": "A percentage of income is used to determine the level of income protection insurance that a client needs. What is this income referring to?",
+        "options": [
+            "A. Pre-tax income.",
+            "B. Post-tax income.",
+            "C. Income after deducting CPF.",
+            "D. Total income less off expenditures."
+        ]
+    },
+    {
+        "id": 132,
+        "part": "Part II",
+        "questionText": "Which category of assets is CPF classified under?",
+        "options": [
+            "A. Liquid Assets.",
+            "B. Tangible Assets.",
+            "C. Personal Assets.",
+            "D. Investment Assets."
+        ]
+    },
+    {
+        "id": 133,
+        "part": "Part II",
+        "questionText": "In a balance sheet, how is the net worth calculated?",
+        "options": [
+            "A. Net Assets - Net Liabilities",
+            "B. Total Assets - Total Liabilities",
+            "C. Total Assets - Total Expenditure",
+            "D. Total Income - Total Expenditure"
+        ]
+    },
+    {
+        "id": 134,
+        "part": "Part II",
+        "questionText": "When will an income statement show a deficit?",
+        "options": [
+            "A. Income less than expenditure.",
+            "B. Investments more than savings.",
+            "C. Income more than expenditure.",
+            "D. Total liabilities more than total assets."
+        ]
+    },
+    {
+        "id": 135,
+        "part": "Part II",
+        "questionText": "Which of the following is NOT an option to monetise property for retirement?",
+        "options": [
+            "A. Silver Housing Bonus.",
+            "B. Lease Buyback Scheme.",
+            "C. Renting out the property.",
+            "D. Selling the property away and staying with children."
+        ]
+    },
+    {
+        "id": 136,
+        "part": "Part II",
+        "questionText": "How much income should a person invest for retirement?",
+        "options": [
+            "A. 10%",
+            "B. 15%",
+            "C. 20%",
+            "D. 25%"
+        ]
+    },
+    {
+        "id": 137,
+        "part": "Part II",
+        "questionText": "Which of the statements best describes inflation?",
+        "options": [
+            "A. Inflation is caused by government actions.",
+            "B. Inflation results in higher investment returns.",
+            "C. Inflation erodes the purchasing power of money over time.",
+            "D. Inflation causes a dollar today to be worth more than a dollar promised at some time in the future."
+        ]
+    },
+    {
+        "id": 138,
+        "part": "Part II",
+        "questionText": "Which of the following statement is TRUE about the Lasting Power of Attorney?",
+        "options": [
+            "A. It is activated upon the death of a person.",
+            "B. It is activated when a person loses mental capacity.",
+            "C. It must be activated together with an Advance Care Plan.",
+            "D. It is activated irrevocably before a person loses mental capacity."
+        ]
+    },
+    {
+        "id": 139,
+        "part": "Part II",
+        "questionText": "The Product Highlights Sheet is provided to clients when they purchased:",
+        "options": [
+            "A. term insurance plans.",
+            "B. health insurance plans.",
+            "C. personal insurance plans.",
+            "D. investment-linked insurance plans."
+        ]
+    },
+    {
+        "id": 140,
+        "part": "Part II",
+        "questionText": "When is a review with the client NOT needed?",
+        "options": [
+            "A. Changes in CPF rules.",
+            "B. New product launches.",
+            "C. Significant changes to a client’s personal circumstances.",
+            "D. When the products originally purchased by the client is removed off the shelf."
+        ]
+    },
+    {
+        "id": 141,
+        "part": "Part II",
+        "questionText": "What can be used for emergency funds?",
+        "options": [
+            "A. CPF.",
+            "B. Singapore shares.",
+            "C. Global balanced fund.",
+            "D. Singapore Savings Bond."
+        ]
+    },
+    {
+        "id": 142,
+        "part": "Part II",
+        "questionText": "In the basic financial planning guide, what is the recommended coverage for critical illness?",
+        "options": [
+            "A. 4x annual income.",
+            "B. 5x annual income.",
+            "C. 6x annual income.",
+            "D. 9x annual income."
+        ]
+    },
+    {
+        "id": 143,
+        "part": "Part II",
+        "questionText": "Which of the following is a motivation to act in the best interest of customers in the financial services industry?",
+        "options": [
+            "A. Affection.",
+            "B. Reputation.",
+            "C. Peer Pressure.",
+            "D. Rationalisation."
+        ]
+    },
+    {
+        "id": 144,
+        "part": "Part II",
+        "questionText": "Which of the following is a duty and responsibility of financial adviser representatives in providing financial services to customers?",
+        "options": [
+            "A. Provide simple product options.",
+            "B. Comply with the spirit and letter of the law.",
+            "C. Put the company’s interests ahead of the customers interests.",
+            "D. Sell products to their customers which earns them the highest commission."
+        ]
+    },
+    {
+        "id": 145,
+        "part": "Part II",
+        "questionText": "Which of the following is a step in the ethical sales process for financial products?",
+        "options": [
+            "A. Explain who bears the risk.",
+            "B. Use past success stories to gain customer confidence.",
+            "C. Explain and illustrate the potential return to convince the customer to invest.",
+            "D. Selling customers products which provides the most benefits to the representative."
+        ]
+    },
+    {
+        "id": 146,
+        "part": "Part II",
+        "questionText": "Calvin is a representative of a licensed financial adviser. Due to liquidity issues, he decided to use the premiums that his clients have paid him to settle his debts. Which of the following is he guilty of?",
+        "options": [
+            "A. Fraud.",
+            "B. Omission.",
+            "C. Negligence.",
+            "D. Deliberation."
+        ]
+    },
+    {
+        "id": 147,
+        "part": "Part II",
+        "questionText": "Based on the basic financial planning guide under legacy planning, which of the following tools is mentioned?",
+        "options": [
+            "A. CPF Nomination.",
+            "B. Trust Nomination.",
+            "C. Revocable Nomination.",
+            "D. Irrevocable Nomination."
+        ]
+    },
+    {
+        "id": 148,
+        "part": "Part II",
+        "questionText": "Which of the following is the recommended emergency funds purported by the basic financial planning guide?",
+        "options": [
+            "A. 3 to 6 months' worth of expenses.",
+            "B. 3 to 6 months' worth of post-tax income.",
+            "C. 3 to 6 months' worth of income after deducting CPF.",
+            "D. 3 to 6 months' worth of income before deducting CPF."
+        ]
+    },
+    {
+        "id": 149,
+        "part": "Part II",
+        "questionText": "Which of the following violates the principle of professionalism?",
+        "options": [
+            "A. Not giving each person that which is due to him.",
+            "B. Setting unrealistic expectations about product performance.",
+            "C. Not being thorough and painstaking in your approach to work.",
+            "D. Not caring about clients' interests and making use of them to earn commission."
+        ]
+    },
+    {
+        "id": 150,
+        "part": "Part II",
+        "questionText": "Which of the following regarding the fiduciary standard in managing conflict of interests is TRUE?",
+        "options": [
+            "A. It is based on a set of rules.",
+            "B. It is based on a set of principles.",
+            "C. It is based on a set of guidelines.",
+            "D. It is based on a set of industry practices."
+        ]
+    }
 ];
 
 
