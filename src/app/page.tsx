@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { GenerateQuestionCardsOutput } from '@/ai/flows/generate-question-cards';
 import ExamSetup from '@/components/exam-setup';
 import ExamView from '@/components/exam-view';
+import { Loader2 } from 'lucide-react';
 
 export type QuestionWithAnswer = GenerateQuestionCardsOutput[0] & {
   correctAnswer: string;
@@ -14,6 +15,7 @@ export default function Home() {
   const [textbookContent, setTextbookContent] = useState<string>('');
   const [examDuration, setExamDuration] = useState<number>(0);
   const [isExamStarted, setIsExamStarted] = useState<boolean>(false);
+  const [isGenerating, setIsGenerating] = useState<boolean>(false);
 
   const handleExamStart = (
     generatedQuestions: QuestionWithAnswer[],
@@ -24,6 +26,11 @@ export default function Home() {
     setTextbookContent(tbContent);
     setExamDuration(duration);
     setIsExamStarted(true);
+    setIsGenerating(false);
+  };
+
+  const handleGenerating = (generating: boolean) => {
+    setIsGenerating(generating);
   };
 
   return (
@@ -37,8 +44,13 @@ export default function Home() {
         </p>
       </header>
 
-      {!isExamStarted ? (
-        <ExamSetup onExamStart={handleExamStart} />
+      {isGenerating ? (
+        <div className="flex flex-col items-center justify-center gap-4 p-8">
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
+          <p className="text-muted-foreground">Generating your exam, please wait...</p>
+        </div>
+      ) : !isExamStarted ? (
+        <ExamSetup onExamStart={handleExamStart} onGenerating={handleGenerating} />
       ) : (
         <ExamView
           questions={questions}

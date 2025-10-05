@@ -27,9 +27,10 @@ const formSchema = z.object({
 
 interface ExamSetupProps {
   onExamStart: (questions: QuestionWithAnswer[], textbookContent: string, duration: number) => void;
+  onGenerating: (isGenerating: boolean) => void;
 }
 
-export default function ExamSetup({ onExamStart }: ExamSetupProps) {
+export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -54,6 +55,7 @@ export default function ExamSetup({ onExamStart }: ExamSetupProps) {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
+    onGenerating(true);
     try {
       const examFile = values.examFile[0];
       const textbookFile = values.textbookFile[0];
@@ -102,6 +104,7 @@ export default function ExamSetup({ onExamStart }: ExamSetupProps) {
         title: 'An error occurred',
         description: error instanceof Error ? error.message : 'Failed to set up the exam. Please try again.',
       });
+      onGenerating(false);
     } finally {
         setIsLoading(false);
     }
@@ -123,7 +126,7 @@ export default function ExamSetup({ onExamStart }: ExamSetupProps) {
                 <FormItem>
                   <FormLabel className="flex items-center gap-2"><FileText size={16}/> Exam PDF</FormLabel>
                   <FormControl>
-                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} />
+                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} disabled={isLoading} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -136,7 +139,7 @@ export default function ExamSetup({ onExamStart }: ExamSetupProps) {
                 <FormItem>
                   <FormLabel className="flex items-center gap-2"><Book size={16}/> Textbook PDF</FormLabel>
                   <FormControl>
-                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} />
+                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} disabled={isLoading} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -149,7 +152,7 @@ export default function ExamSetup({ onExamStart }: ExamSetupProps) {
                 <FormItem>
                   <FormLabel className="flex items-center gap-2"><Timer size={16}/> Exam Duration (minutes)</FormLabel>
                   <FormControl>
-                    <Input type="number" placeholder="e.g., 60" {...field} />
+                    <Input type="number" placeholder="e.g., 60" {...field} disabled={isLoading} value={field.value ?? ''} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
