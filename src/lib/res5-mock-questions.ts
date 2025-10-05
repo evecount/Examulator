@@ -230,7 +230,6 @@ export const PART_ONE_QUESTIONS = [
     correctAnswer: '1% per annum.',
     explanation: 'They receive an extra **1%** interest on the first S\\$30,000 in the Retirement Account, on top of the 1% on the first S$60,000 of combined balances. For simplicity, the direct answer is often cited as 1% on top of existing interest. (Chapter 13, CPF).',
   },
-  // --- PART II: ETHICS AND SKILLS ---
   {
     id: 29,
     chapter: 15,
@@ -1574,3 +1573,4 @@ export const PART_TWO_QUESTIONS = [
     
 export const MOCK_QUESTIONS = [...PART_ONE_QUESTIONS, ...PART_TWO_QUESTIONS];
 
+    
