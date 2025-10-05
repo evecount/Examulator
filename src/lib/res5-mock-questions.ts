@@ -1292,10 +1292,10 @@ export const PART_TWO_QUESTIONS = [
   {
     id: 161,
     chapter: 1,
-    questionText: 'Which entity is responsible for the conduct of its representatives?',
-    options: ['The representative themselves', 'The Monetary Authority of Singapore', 'The financial adviser (the principal)', 'The client'],
-    correctAnswer: 'The financial adviser (the principal)',
-    explanation: 'Under the FAA, the principal (the FA firm) is responsible for the conduct of its appointed representatives. (FAA S. 27, Chapter 1)',
+    questionText: 'The primary purpose of the Financial Advisers Act (FAA) is to:',
+    options: ['Ensure the profitability of financial institutions.', 'Protect the interests of consumers of financial advisory services.', 'Promote Singapore as a financial hub.', 'Regulate the stock market.'],
+    correctAnswer: 'Protect the interests of consumers of financial advisory services.',
+    explanation: 'The FAA framework is designed to safeguard the public by regulating the provision of financial advice and the conduct of advisers and their representatives. (Chapter 1)',
   },
   {
     id: 162,
@@ -1572,5 +1572,7 @@ export const PART_TWO_QUESTIONS = [
 ];
     
 export const MOCK_QUESTIONS = [...PART_ONE_QUESTIONS, ...PART_TWO_QUESTIONS];
+
+    
 
     
