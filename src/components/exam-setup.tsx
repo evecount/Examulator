@@ -1,0 +1,173 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
+import { Loader2, Book, FileText, Timer } from 'lucide-react';
+import { generateQuestionCards } from '@/ai/flows/generate-question-cards';
+import type { QuestionWithAnswer } from '@/app/page';
+
+// Importing pdfjs-dist
+import * as pdfjs from 'pdfjs-dist';
+
+// This is a bit of a hack to get the worker to load in different environments.
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+
+const formSchema = z.object({
+  examFile: z.custom<FileList>().refine(files => files?.length > 0, 'Exam PDF is required.'),
+  textbookFile: z.custom<FileList>().refine(files => files?.length > 0, 'Textbook PDF is required.'),
+  duration: z.coerce.number().min(1, 'Duration must be at least 1 minute.'),
+});
+
+interface ExamSetupProps {
+  onExamStart: (questions: QuestionWithAnswer[], textbookContent: string, duration: number) => void;
+}
+
+export default function ExamSetup({ onExamStart }: ExamSetupProps) {
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      duration: 60,
+    },
+  });
+
+  const extractTextFromPdf = async (file: File): Promise<string> => {
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjs.getDocument(arrayBuffer).promise;
+    let fullText = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const textContent = await page.getTextContent();
+      fullText += textContent.items.map(item => 'str' in item ? item.str : '').join(' ');
+    }
+    return fullText;
+  };
+
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    setIsLoading(true);
+    try {
+      const examFile = values.examFile[0];
+      const textbookFile = values.textbookFile[0];
+
+      toast({
+        title: 'Processing PDFs...',
+        description: 'This may take a moment. Please wait.',
+      });
+
+      const [examText, textbookText] = await Promise.all([
+        extractTextFromPdf(examFile),
+        extractTextFromPdf(textbookFile),
+      ]);
+      
+      toast({
+        title: 'Generating questions...',
+        description: 'The AI is creating your interactive exam.',
+      });
+      
+      const generatedCards = await generateQuestionCards({ pdfText: examText });
+
+      if (!generatedCards || generatedCards.length === 0) {
+        throw new Error("Could not generate any question cards. Please check the exam PDF format.");
+      }
+
+      const questionsWithAnswers: QuestionWithAnswer[] = generatedCards.map(card => {
+        if (!card.options || card.options.length === 0) {
+          return null;
+        }
+        return {
+          ...card,
+          correctAnswer: card.options[0],
+        };
+      }).filter((q): q is QuestionWithAnswer => q !== null);
+      
+      if(questionsWithAnswers.length === 0){
+        throw new Error("Generated questions do not have any options. Please check the PDF.");
+      }
+
+      onExamStart(questionsWithAnswers, textbookText, values.duration);
+
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'An error occurred',
+        description: error instanceof Error ? error.message : 'Failed to set up the exam. Please try again.',
+      });
+    } finally {
+        setIsLoading(false);
+    }
+  };
+
+  return (
+    <Card className="max-w-2xl mx-auto shadow-lg border-2 border-border/60">
+      <CardHeader>
+        <CardTitle className="font-headline text-2xl">Create Your Exam</CardTitle>
+        <CardDescription>Upload your materials and set the timer to begin.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="examFile"
+              render={({ field: { onChange, ...rest }}) => (
+                <FormItem>
+                  <FormLabel className="flex items-center gap-2"><FileText size={16}/> Exam PDF</FormLabel>
+                  <FormControl>
+                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="textbookFile"
+              render={({ field: { onChange, ...rest } }) => (
+                <FormItem>
+                  <FormLabel className="flex items-center gap-2"><Book size={16}/> Textbook PDF</FormLabel>
+                  <FormControl>
+                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="duration"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="flex items-center gap-2"><Timer size={16}/> Exam Duration (minutes)</FormLabel>
+                  <FormControl>
+                    <Input type="number" placeholder="e.g., 60" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Generating Exam...
+                </>
+              ) : (
+                'Start Exam'
+              )}
+            </Button>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}
