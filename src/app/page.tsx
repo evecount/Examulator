@@ -1,13 +1,13 @@
 'use client';
 
 import ExamView from '@/components/exam-view';
-import { MOCK_QUESTIONS } from '@/lib/res5-mock-questions';
+import { PART_ONE_QUESTIONS, PART_TWO_QUESTIONS } from '@/lib/res5-mock-questions';
 import { Zap } from 'lucide-react';
 
-export type QuestionWithAnswer = (typeof MOCK_QUESTIONS)[0];
+export type QuestionWithAnswer = (typeof PART_ONE_QUESTIONS)[0];
 
 export default function Home() {
-  const questions = MOCK_QUESTIONS;
+  const allQuestions = [...PART_ONE_QUESTIONS, ...PART_TWO_QUESTIONS];
 
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
@@ -17,10 +17,14 @@ export default function Home() {
         </h1>
         <p className="text-indigo-600 mt-2 text-lg flex items-center justify-center">
           <Zap className="w-5 h-5 mr-2" />
-          Full Syllabus Audit (Corpus Size: {questions.length} Qs)
+          Full Syllabus Audit (Corpus Size: {allQuestions.length} Qs)
         </p>
       </header>
-      <ExamView questions={questions} duration={180} />
+      <ExamView 
+        partOneQuestions={PART_ONE_QUESTIONS}
+        partTwoQuestions={PART_TWO_QUESTIONS}
+        duration={180} 
+      />
     </main>
   );
 }

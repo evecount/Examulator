@@ -9,17 +9,21 @@ import { Button } from '@/components/ui/button';
 import { Clock, ShieldCheck } from 'lucide-react';
 
 interface ExamViewProps {
-  questions: QuestionWithAnswer[];
+  partOneQuestions: QuestionWithAnswer[];
+  partTwoQuestions: QuestionWithAnswer[];
   duration: number;
 }
 
-export default function ExamView({ questions, duration }: ExamViewProps) {
+export default function ExamView({ partOneQuestions, partTwoQuestions, duration }: ExamViewProps) {
+  const questions = [...partOneQuestions, ...partTwoQuestions];
+  const totalQuestions = questions.length;
+  
   const [timeLeft, setTimeLeft] = useState(duration * 60);
   const [answeredCount, setAnsweredCount] = useState(0);
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answeredQuestions, setAnsweredQuestions] = useState<boolean[]>(Array(questions.length).fill(false));
+  const [answeredQuestions, setAnsweredQuestions] = useState<boolean[]>(Array(totalQuestions).fill(false));
 
   useEffect(() => {
     if (isFinished) return;
@@ -36,7 +40,7 @@ export default function ExamView({ questions, duration }: ExamViewProps) {
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
 
-  const progress = (answeredCount / questions.length) * 100;
+  const progress = (answeredCount / totalQuestions) * 100;
 
   const handleQuestionAnswered = (isCorrect: boolean, questionIndex: number) => {
     if (answeredQuestions[questionIndex]) return;
@@ -58,10 +62,26 @@ export default function ExamView({ questions, duration }: ExamViewProps) {
   const handleRestartExam = () => {
     window.location.reload();
   };
+  
+  const getPartInfo = () => {
+    if (currentQuestionIndex < partOneQuestions.length) {
+      return {
+        part: 1,
+        questionNumber: currentQuestionIndex + 1,
+        totalInPart: partOneQuestions.length,
+      };
+    } else {
+      return {
+        part: 2,
+        questionNumber: currentQuestionIndex - partOneQuestions.length + 1,
+        totalInPart: partTwoQuestions.length,
+      };
+    }
+  };
 
 
   if (isFinished) {
-    const finalScore = (score / questions.length) * 100;
+    const finalScore = (score / totalQuestions) * 100;
     const targetScore = 75;
 
     return (
@@ -75,7 +95,7 @@ export default function ExamView({ questions, duration }: ExamViewProps) {
           <div className="mt-6">
             <p className="text-xl">Your Score:</p>
             <p className="text-5xl font-bold text-primary mt-2">{finalScore.toFixed(0)}%</p>
-            <p className="text-muted-foreground mt-1">({score} out of {questions.length} correct)</p>
+            <p className="text-muted-foreground mt-1">({score} out of {totalQuestions} correct)</p>
           </div>
             {finalScore >= targetScore ? (
               <p className="mt-4 text-green-600 font-bold text-lg">
@@ -95,14 +115,14 @@ export default function ExamView({ questions, duration }: ExamViewProps) {
   }
   
   const currentQuestion = questions[currentQuestionIndex];
-  const isQuestionAnswered = answeredQuestions[currentQuestionIndex];
+  const partInfo = getPartInfo();
 
   return (
     <div className="space-y-8">
       <Card className="sticky top-4 z-10 shadow-md backdrop-blur-sm bg-card/80">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium font-headline">
-             Question {currentQuestionIndex + 1} of {questions.length}
+             Part {partInfo.part} - Question {partInfo.questionNumber} of {partInfo.totalInPart}
           </CardTitle>
           <div className="flex items-center gap-2 font-mono text-lg font-bold">
             <Clock className="h-5 w-5" />
@@ -110,14 +130,14 @@ export default function ExamView({ questions, duration }: ExamViewProps) {
           </div>
         </CardHeader>
         <CardContent>
-           <div className="text-xs text-muted-foreground mb-2">{score} correct so far</div>
+           <div className="text-xs text-muted-foreground mb-2">{score} correct so far (Total Exam)</div>
            <Progress value={progress} />
         </CardContent>
       </Card>
       
       <QuestionCard
         key={currentQuestionIndex}
-        questionNumber={currentQuestionIndex + 1}
+        questionNumber={partInfo.questionNumber}
         questionText={currentQuestion.questionText}
         options={currentQuestion.options}
         correctAnswer={currentQuestion.correctAnswer}
@@ -134,13 +154,13 @@ export default function ExamView({ questions, duration }: ExamViewProps) {
           Previous
         </Button>
         
-        {answeredCount === questions.length && !isFinished && (
+        {answeredCount === totalQuestions && !isFinished && (
             <Button onClick={handleFinishExam} size="lg">Finish & See Score</Button>
         )}
 
         <Button 
-          onClick={() => setCurrentQuestionIndex(i => Math.min(questions.length - 1, i+1))}
-          disabled={currentQuestionIndex === questions.length - 1}
+          onClick={() => setCurrentQuestionIndex(i => Math.min(totalQuestions - 1, i+1))}
+          disabled={currentQuestionIndex === totalQuestions - 1}
           variant="outline"
         >
           Next

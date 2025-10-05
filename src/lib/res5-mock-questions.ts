@@ -1,7 +1,8 @@
 'use client';
 // --- ML Coherence Corpus (FULL VERBATIM MOCK EXAM DATA SET: Qset 1 & Qset 2) ---
 // Note: Answers below reflect the official key for the provided mock PDFs.
-export const MOCK_QUESTIONS = [
+
+export const PART_ONE_QUESTIONS = [
   // --- PART I: RULES (Qset 1: 1-110) ---
   {
     id: 1,
@@ -32,7 +33,7 @@ export const MOCK_QUESTIONS = [
     id: 4,
     chapter: 2,
     questionText: 'A financial adviser is required under the law to have a basis when making a recommendation of a designated investment product to a customer (the "recommendation"). Which one of the following is the correct basis for making the recommendation?',
-    options: ['ethical.', 'fiduciary.', 'reasonable.', 'discretionary.'],
+    options: ['ethical.', 'fiduciary.', 'discretionary.', 'reasonable.'],
     correctAnswer: 'reasonable.',
     explanation: "FAA S. 36(1) requires a **reasonable basis** for all recommendations, meaning the adviser has considered the client's needs, objectives, and financial situation. (Chapter 2)",
   },
@@ -885,7 +886,10 @@ export const MOCK_QUESTIONS = [
     options: ['Reviewing the documentation of their representatives', 'Providing guidance and training', 'Approving the personal trades of their representatives', 'Conducting periodic client call-backs'],
     correctAnswer: 'Approving the personal trades of their representatives',
     explanation: 'While a firm has policies on personal trading, it is not the direct, day-to-day responsibility of a sales supervisor to approve every trade. Their focus is on the advisory process. (FAA-G08, Chapter 10)'
-  },
+  }
+];
+
+export const PART_TWO_QUESTIONS = [
   {
     id: 111,
     chapter: 11,
@@ -1567,5 +1571,5 @@ export const MOCK_QUESTIONS = [
     explanation: 'The Balance Sheet provides a snapshot of a company\'s assets, liabilities, and shareholders\' equity at a specific date. (Chapter 23)',
   },
 ];
-
     
+export const MOCK_QUESTIONS = [...PART_ONE_QUESTIONS, ...PART_TWO_QUESTIONS];
