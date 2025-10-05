@@ -61,6 +61,66 @@ export const PART_ONE_QUESTIONS = [
     ],
     correctAnswer: 'Put the company\'s interests ahead of the customer\'s interests.',
     explanation: 'Explanation for question 5'
+  },
+  {
+    id: 6,
+    questionText: 'Which of the following is the best definition of integrity?',
+    options: [
+        'Truth telling',
+        'Thinking free of bias and prejudice',
+        'Keeping customer information in strict privacy',
+        'Acting according to the same principles in every situation'
+    ],
+    correctAnswer: 'Thinking free of bias and prejudice',
+    explanation: 'Explanation for question 6'
+  },
+  {
+    id: 7,
+    questionText: 'John Doe is a representative of a licensed financial adviser. He was found to be in breach of the Personal Data Protection Act. Which of the following principle has John violated?',
+    options: [
+        'Integrity.',
+        'Prudence.',
+        'Confidentiality.',
+        'Professionalism.'
+    ],
+    correctAnswer: 'Confidentiality.',
+    explanation: 'Explanation for question 7'
+  },
+  {
+    id: 8,
+    questionText: 'Which of the following violates the principle of diligence?',
+    options: [
+        'Performing work in a thorough manner.',
+        'Effectively supervising the people who report to you.',
+        'Being thorough and painstaking in your approach to work.',
+        'Setting unrealistic expectations about your performance.'
+    ],
+    correctAnswer: 'Setting unrealistic expectations about your performance.',
+    explanation: 'Explanation for question 8'
+  },
+  {
+    id: 9,
+    questionText: 'John Doe is a representative of a licensed financial adviser ("FA"). The FA is aggressively promoting a unit trust product (the "product"). He persuades his customers to terminate their existing insurance policies after a short period of time and use the funds to buy the product with no real benefit to the customers. Which of the following best describes John\'s behaviour?',
+    options: [
+        'Cross-selling of financial services and products.',
+        'Churning and switching of investment products.',
+        'Excessive focus on sales target and commission.',
+        'Being practical in supporting the FA in its business.'
+    ],
+    correctAnswer: 'Churning and switching of investment products.',
+    explanation: 'Explanation for question 9'
+  },
+  {
+    id: 10,
+    questionText: 'Which of the following are obstacles to ethical decision-making?',
+    options: [
+        'Rigging and price fixing.',
+        'Delaying and prolonging insurance payouts.',
+        'Churning and switching of investment products.',
+        'Giving in to temptations and making rationalisations.'
+    ],
+    correctAnswer: 'Giving in to temptations and making rationalisations.',
+    explanation: 'Explanation for question 10'
   }
 ];
 
