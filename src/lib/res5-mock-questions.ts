@@ -121,6 +121,66 @@ export const PART_ONE_QUESTIONS = [
     ],
     correctAnswer: 'Giving in to temptations and making rationalisations.',
     explanation: ''
+  },
+  {
+    id: 11,
+    questionText: 'Which of the following will occur from time to time due to the complexity of financial institutions and the multi-functional nature of their businesses?',
+    options: [
+      'Overconfidence.',
+      'Conflict of interest.',
+      'Increase in hierarchy.',
+      'Delegation of control.',
+    ],
+    correctAnswer: 'Conflict of interest.',
+    explanation: ''
+  },
+  {
+    id: 12,
+    questionText: 'Which of the following is a manifestation of misaligned interest in the financial industry?',
+    options: [
+      'Violate customer privacy.',
+      'Confuse customer with jargon.',
+      'Deny valid claims of customer.',
+      'Mishandle customer complaints.',
+    ],
+    correctAnswer: 'Deny valid claims of customer.',
+    explanation: ''
+  },
+  {
+    id: 13,
+    questionText: 'Which of the following exploits the information asymmetry between financial institutions and practitioners on the one end and customers on the other?',
+    options: [
+      'Churning and twisting.',
+      'Voluntary cross selling.',
+      'Involuntary cross selling.',
+      'Misleading disclosure of facts.',
+    ],
+    correctAnswer: 'Misleading disclosure of facts.',
+    explanation: ''
+  },
+  {
+    id: 14,
+    questionText: 'Which of the following regarding the Suitability Standard in managing conflict of interests is TRUE?',
+    options: [
+      'It is based on a set of rules.',
+      'It is based on a set of principles.',
+      'It is based on a set of guidelines.',
+      'It is based on a set of industry practices.',
+    ],
+    correctAnswer: 'It is based on a set of principles.',
+    explanation: ''
+  },
+  {
+    id: 15,
+    questionText: 'You are a representative of a licensed financial adviser. You have heard customers telling you that they expect a "fair deal" in a business relationship with you (the "expectation"). Which of the following best describes the expectation?',
+    options: [
+      'Equal treatment.',
+      'Equitable treatment.',
+      'Priority treatment.',
+      'Preferential treatment.',
+    ],
+    correctAnswer: 'Equitable treatment.',
+    explanation: ''
   }
 ];
 
