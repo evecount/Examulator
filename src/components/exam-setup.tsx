@@ -9,9 +9,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Book, FileText, Timer } from 'lucide-react';
+import { Loader2, Book, FileText } from 'lucide-react';
 import { generateQuestionCards } from '@/ai/flows/generate-question-cards';
-import type { QuestionWithAnswer } from '@/lib/res5-mock-questions';
+import type { QuestionWithAnswer } from '@/lib/types';
+import { answerKeyPart1, answerKeyPart2 } from '@/lib/answer-key';
 
 // Importing pdfjs-dist
 import * as pdfjs from 'pdfjs-dist';
@@ -20,25 +21,22 @@ import * as pdfjs from 'pdfjs-dist';
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 const formSchema = z.object({
-  examFile: z.custom<FileList>().refine(files => files?.length > 0, 'Exam PDF is required.'),
-  textbookFile: z.custom<FileList>().refine(files => files?.length > 0, 'Textbook PDF is required.'),
-  duration: z.coerce.number().min(1, 'Duration must be at least 1 minute.'),
+  examFile: z.custom<FileList>().refine(files => files?.length > 0, 'Exam PDF/TXT is required.'),
+  textbookFile: z.custom<FileList>().refine(files => files?.length > 0, 'Textbook PDF/TXT is required.'),
 });
 
 interface ExamSetupProps {
-  onExamStart: (questions: QuestionWithAnswer[], textbookContent: string, duration: number) => void;
+  onExamGenerated: (questions: QuestionWithAnswer[], textbookContent: string) => void;
   onGenerating: (isGenerating: boolean) => void;
 }
 
-export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps) {
+export default function ExamSetup({ onExamGenerated, onGenerating }: ExamSetupProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      duration: 60,
-    },
+    defaultValues: {},
   });
 
   const extractTextFromFile = async (file: File): Promise<string> => {
@@ -49,7 +47,8 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const textContent = await page.getTextContent();
-        fullText += textContent.items.map(item => 'str' in item ? item.str : '').join(' ');
+        fullText += textContent.items.map(item => ('str' in item ? item.str : '')).join(' ');
+        fullText += '\n\n'; // Add space between pages
       }
       return fullText;
     } else {
@@ -66,7 +65,7 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
 
       toast({
         title: 'Processing Files...',
-        description: 'This may take a moment. Please wait.',
+        description: 'Extracting text from your documents. Please wait.',
       });
 
       const [examText, textbookText] = await Promise.all([
@@ -76,7 +75,7 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
       
       toast({
         title: 'Generating questions...',
-        description: 'The AI is creating your interactive exam.',
+        description: 'The AI is creating your interactive exam. This might take a moment.',
       });
       
       const generatedCards = await generateQuestionCards({ pdfText: examText });
@@ -86,23 +85,44 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
       }
 
       const questionsWithAnswers: QuestionWithAnswer[] = generatedCards.map((card, index) => {
-        if (!card.options || card.options.length === 0) {
-          return null;
+        const questionNumber = card.id;
+        const answerKey = card.part === 'Part I' ? answerKeyPart1 : answerKeyPart2;
+        const correctLetter = answerKey[questionNumber];
+        
+        if (!correctLetter) {
+            console.warn(`No answer key found for question ${questionNumber} in ${card.part}`);
+            return null;
         }
+
+        const optionMap: { [key: string]: string } = {
+            'A': card.options[0],
+            'B': card.options[1],
+            'C': card.options[2],
+            'D': card.options[3],
+        };
+        
+        const correctAnswerText = optionMap[correctLetter];
+
+        if (!correctAnswerText) {
+            console.warn(`Could not find correct answer text for question ${questionNumber} with letter ${correctLetter}`);
+            return null;
+        }
+
         return {
-          id: index + 1,
-          ...card,
-          // The first option is assumed to be the correct answer.
-          correctAnswer: card.options[0],
-          explanation: `Explanation for question ${index + 1}`
+          id: questionNumber,
+          part: card.part,
+          questionText: card.questionText,
+          options: card.options,
+          correctAnswer: correctAnswerText,
+          explanation: `Explanation for question ${questionNumber}`
         };
       }).filter((q): q is QuestionWithAnswer => q !== null);
       
       if(questionsWithAnswers.length === 0){
-        throw new Error("Generated questions do not have any options. Please check the file.");
+        throw new Error("Generated questions do not have any valid answers. Please check the file and answer keys.");
       }
 
-      onExamStart(questionsWithAnswers, textbookText, values.duration);
+      onExamGenerated(questionsWithAnswers, textbookText);
 
     } catch (error) {
       console.error(error);
@@ -121,7 +141,7 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
     <Card className="max-w-2xl mx-auto shadow-lg border-2 border-border/60">
       <CardHeader>
         <CardTitle className="font-headline text-2xl">Create Your Exam</CardTitle>
-        <CardDescription>Upload your materials and set the timer to begin.</CardDescription>
+        <CardDescription>Upload your materials to begin.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -152,19 +172,6 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="duration"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="flex items-center gap-2"><Timer size={16}/> Exam Duration (minutes)</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="e.g., 60" {...field} disabled={isLoading} value={field.value ?? ''} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? (
                 <>
@@ -172,7 +179,7 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
                   Generating Exam...
                 </>
               ) : (
-                'Start Exam'
+                'Generate Exam'
               )}
             </Button>
           </form>

@@ -3,28 +3,31 @@
 import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import ExamSetup from '@/components/exam-setup';
-import type { QuestionWithAnswer } from '@/lib/res5-mock-questions';
+import type { QuestionWithAnswer } from '@/lib/types';
 import { Zap, BrainCircuit } from 'lucide-react';
+import ExamSelection from '@/components/exam-selection';
 
 export default function Home() {
   const [examState, setExamState] = useState<{
     questions: QuestionWithAnswer[];
     textbookContent: string;
-    duration: number;
   } | null>(null);
+  
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedQuestions, setGeneratedQuestions] = useState<QuestionWithAnswer[] | null>(null);
 
-  const handleExamStart = (
+  const handleExamGenerated = (
     questions: QuestionWithAnswer[],
     textbookContent: string,
-    duration: number
   ) => {
-    setExamState({ questions, textbookContent, duration });
+    setGeneratedQuestions(questions);
+    setExamState({ questions, textbookContent });
     setIsGenerating(false);
   };
   
   const handleGoBack = () => {
     setExamState(null);
+    setGeneratedQuestions(null);
   };
   
   return (
@@ -39,18 +42,15 @@ export default function Home() {
         </p>
       </header>
 
-      {examState ? (
-        <ExamView 
-          key={examState.questions.length} // Force re-mount when questions change
-          partName="Generated Exam"
-          questions={examState.questions}
-          duration={examState.duration} 
+      {generatedQuestions ? (
+        <ExamSelection 
+          allQuestions={generatedQuestions}
+          textbookContent={examState!.textbookContent}
           onGoBack={handleGoBack}
-          textbookContent={examState.textbookContent}
         />
       ) : (
          <ExamSetup 
-            onExamStart={handleExamStart}
+            onExamGenerated={handleExamGenerated}
             onGenerating={setIsGenerating}
         />
       )}

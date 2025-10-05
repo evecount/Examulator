@@ -17,8 +17,10 @@ const GenerateQuestionCardsInputSchema = z.object({
 export type GenerateQuestionCardsInput = z.infer<typeof GenerateQuestionCardsInputSchema>;
 
 const QuestionCardSchema = z.object({
+  id: z.number().describe('The question number.'),
+  part: z.string().describe('The part of the exam (e.g., "Part I" or "Part II").'),
   questionText: z.string().describe('The verbatim text of the question.'),
-  options: z.array(z.string()).describe('The verbatim list of options for the question.'),
+  options: z.array(z.string()).describe('The verbatim list of options for the question, labeled A, B, C, D.'),
 });
 
 const GenerateQuestionCardsOutputSchema = z.array(QuestionCardSchema).describe('An array of question cards extracted from the text.');
@@ -32,18 +34,20 @@ const prompt = ai.definePrompt({
   name: 'generateQuestionCardsPrompt',
   input: {schema: GenerateQuestionCardsInputSchema},
   output: {schema: GenerateQuestionCardsOutputSchema},
-  prompt: `You are an expert at extracting multiple-choice questions from raw text.
+  prompt: `You are an expert at parsing and extracting multiple-choice questions from raw text.
 
-  Given the following text extracted from an exam document, identify each question and its corresponding options.
+Given the following text extracted from an exam document, identify each question, its corresponding options, and which part of the exam it belongs to.
 
-  - Each question starts with a number followed by a period (e.g., "1.", "2.").
-  - Options for each question are typically labeled with letters (e.g., "A.", "B.", "C.", "D.").
-  - Extract the question text and all of its options verbatim.
-  - The first option listed should be considered the correct answer.
+- The document is split into two sections: "PART I" and "PART II".
+- Each question starts with a number followed by a period (e.g., "1.", "2.").
+- Options for each question are typically labeled with capital letters (e.g., "A.", "B.", "C.", "D.").
+- Extract the question number, the part it belongs to, the full question text, and all of its options verbatim.
+- Ensure the options are returned in the correct order (A, B, C, D).
+- The entire document text is provided. Process all questions from both Part I and Part II.
 
-  Return a valid JSON array of objects, where each object represents a question and has two fields: "questionText" and "options".
+Return a valid JSON array of objects, where each object represents a question and has four fields: "id", "part", "questionText", and "options".
 
-  Text: {{{pdfText}}}
+Text: {{{pdfText}}}
   `,
 });
 
