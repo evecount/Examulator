@@ -64,51 +64,51 @@ const originalPartOneQuestions = [
   },
   {
     id: 6,
-    questionText: 'Which of the following is the best definition of integrity?',
+    questionText: 'John Doe is a representative of a licensed financial adviser in life insurance. He tells his customers that life insurance broking premiums are kept in a separate account with a duly licensed financial institution. Which of the following is where insurance moneys are kept and maintained?',
     options: [
-      'Truth telling',
-      'Thinking free of bias and prejudice',
-      'Keeping customer information in strict privacy',
-      'Acting according to the same principles in every situation',
+      'A bank.',
+      'A merchant bank.',
+      'A finance company.',
+      'A co-operative society.',
     ],
-    correctAnswer: 'Acting according to the same principles in every situation',
-    explanation: '**Acting according to the same principles in every situation** is the best definition of integrity, as it encompasses consistency in moral and ethical principles, regardless of the circumstances. Truth telling, lack of bias, and confidentiality are components of integrity, but consistency is its core.'
+    correctAnswer: 'A bank.',
+    explanation: 'Insurance regulations require that premiums and other insurance-related funds be kept in a separate account with a licensed commercial **bank** to protect policyholder funds.'
   },
   {
     id: 7,
-    questionText: 'John Doe is a representative of a licensed financial adviser. He was found to be in breach of the Personal Data Protection Act. Which of the following principle has John violated?',
+    questionText: 'The provision in section 45 of the Financial Advisers Act is to avoid conflict of interest situations. Which of the following should a representative of a financial adviser do where such conflict of interests cannot be avoided?',
     options: [
-      'Integrity.',
-      'Prudence.',
-      'Confidentiality.',
-      'Professionalism.',
+      'Treat the customer fairly and equitably.',
+      'Treat the customer equally and professionally.',
+      'Introduce the customer to another financial adviser.',
+      'Refer the customer to seek independent professional advice.',
     ],
-    correctAnswer: 'Confidentiality.',
-    explanation: 'The Personal Data Protection Act is primarily concerned with the protection of personal data, which directly relates to the principle of **confidentiality**. Breaching this act means John failed to keep customer information private.'
+    correctAnswer: 'Refer the customer to seek independent professional advice.',
+    explanation: 'When a conflict of interest is unavoidable, the most ethical course of action is to disclose the conflict fully and **refer the customer to seek independent professional advice**. This ensures the customer\'s interests are protected and they can receive an unbiased opinion.'
   },
   {
     id: 8,
-    questionText: 'Which of the following violates the principle of diligence?',
+    questionText: "Which of the following is NOT a 'director' under Regulation 18(2) of the Financial Advisers Regulations in relation to the granting of unsecured loans and unsecured facilities to a director of a licensed financial adviser?",
     options: [
-      'Performing work in a thorough manner.',
-      'Effectively supervising the people who report to you.',
-      'Being thorough and painstaking in your approach to work.',
-      'Setting unrealistic expectations about product performance.',
+      'Spouse.',
+      'Adopted son.',
+      'Step-daughter.',
+      'Close associate.',
     ],
-    correctAnswer: 'Setting unrealistic expectations about product performance.',
-    explanation: 'Diligence involves being careful, thorough, and realistic. **Setting unrealistic expectations** is a direct violation of this principle as it misleads the client and is not a diligent representation of the product.'
+    correctAnswer: 'Close associate.',
+    explanation: "Regulations define 'director' in this context to include immediate family members like a spouse, adopted son, and step-daughter to prevent circumvention of rules against providing unsecured credit to directors. A **close associate**, while potentially a related party, is not automatically included in this specific definition."
   },
   {
     id: 9,
-    questionText: 'John Doe is a representative of a licensed financial adviser ("FA"). The FA is aggressively promoting a unit trust product (the "product") and persuades his customers to terminate their existing insurance policies after a short period of time and use the funds to buy the product with no real benefit to the customers. Which of the following best describes John\'s behaviour?',
+    questionText: 'ABC is a licensed financial adviser, and it wishes to appoint John Doe as its Chief Executive Officer (the "appointment"). Which of the following should ABC seek approval from for the appointment?',
     options: [
-      'Cross-selling of financial services and products.',
-      'Churning and switching of investment products.',
-      'Excessive focus on sales target and commission.',
-      'Being practical in supporting the FA in its business.',
+      'Ministry of Finance.',
+      'Ministry of Trade and Industry.',
+      'Monetary Authority of Singapore.',
+      'Accounting And Corporate Regulatory Authority.',
     ],
-    correctAnswer: 'Churning and switching of investment products.',
-    explanation: '**Churning and switching** specifically refers to the practice of encouraging clients to frequently buy and sell investments with no real benefit to them, primarily to generate commissions for the adviser. This perfectly describes John\'s actions.'
+    correctAnswer: 'Monetary Authority of Singapore.',
+    explanation: 'The **Monetary Authority of Singapore (MAS)** is the regulatory body for all financial institutions in Singapore. The appointment of key personnel like a Chief Executive Officer of a licensed financial adviser requires prior approval from MAS.'
   },
   {
     id: 10,
