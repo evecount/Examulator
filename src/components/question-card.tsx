@@ -1,12 +1,14 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { CheckCircle2, Lightbulb } from 'lucide-react';
+import { CheckCircle2, Lightbulb, Loader2 } from 'lucide-react';
 import React from 'react';
+import { provideImmediateFeedback } from '@/ai/flows/provide-immediate-feedback';
+import { Button } from './ui/button';
 
 interface QuestionCardProps {
   questionNumber: number;
@@ -15,6 +17,7 @@ interface QuestionCardProps {
   correctAnswer: string;
   explanation: string;
   onAnswered: (isCorrect: boolean) => void;
+  textbookContent: string;
 }
 
 type FeedbackState = {
@@ -31,15 +34,18 @@ export default function QuestionCard({
   correctAnswer,
   explanation,
   onAnswered,
+  textbookContent,
 }: QuestionCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>(null);
+  const [isGeneratingFeedback, setIsGeneratingFeedback] = useState(false);
 
   useEffect(() => {
     setSelectedAnswer(null);
     setIsAnswered(false);
     setFeedback(null);
+    setIsGeneratingFeedback(false);
   }, [questionNumber]);
 
 
@@ -54,7 +60,29 @@ export default function QuestionCard({
     if (isCorrect) {
       setFeedback({ type: 'correct', message: 'Correct! Well done.' });
     } else {
-      setFeedback({ type: 'incorrect', message: explanation });
+      // For incorrect answers, we'll show a loading state first
+      setFeedback({ type: 'incorrect', message: '' });
+      // We don't generate feedback automatically anymore
+    }
+  };
+
+  const getFeedback = async () => {
+    if (!selectedAnswer || selectedAnswer === correctAnswer) return;
+
+    setIsGeneratingFeedback(true);
+    try {
+      const result = await provideImmediateFeedback({
+        question: questionText,
+        selectedAnswer,
+        correctAnswer,
+        textbookContent,
+      });
+      setFeedback({ type: 'incorrect', message: result.explanation });
+    } catch (error) {
+      console.error("Failed to generate feedback:", error);
+      setFeedback({ type: 'incorrect', message: "Sorry, I couldn't generate feedback for this question." });
+    } finally {
+      setIsGeneratingFeedback(false);
     }
   };
   
@@ -92,7 +120,7 @@ export default function QuestionCard({
             <Label
               key={index}
               htmlFor={`q${questionNumber}-o${index}`}
-              className={`flex items-center space-x-3 p-4 rounded-md border-2 transition-all cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70
+              className={`flex items-start space-x-3 p-4 rounded-md border-2 transition-all cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70
                 ${
                   isAnswered
                     ? option === correctAnswer
@@ -104,8 +132,10 @@ export default function QuestionCard({
                 }`}
             >
               <RadioGroupItem value={option} id={`q${questionNumber}-o${index}`} />
-              <span className="font-mono text-indigo-600 mr-2">{indexToLetter(index)}.</span>
-              <span>{option}</span>
+              <div className="flex flex-col">
+                <span className="font-mono text-indigo-600 mr-2">{indexToLetter(index)}.</span>
+                <span>{option}</span>
+              </div>
             </Label>
           )})}
         </RadioGroup>
@@ -124,7 +154,22 @@ export default function QuestionCard({
             )}
             <AlertTitle className="font-headline">{feedback.type === 'correct' ? 'Correct!' : 'Explanation'}</AlertTitle>
             <AlertDescription>
-                <ExplanationWithMarkdown text={feedback.message} />
+                {feedback.message ? (
+                  <ExplanationWithMarkdown text={feedback.message} />
+                ) : (
+                  <div>
+                    <Button onClick={getFeedback} disabled={isGeneratingFeedback} size="sm" variant="destructive">
+                      {isGeneratingFeedback ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Generating Explanation...
+                        </>
+                      ) : (
+                        'Show me why'
+                      )}
+                    </Button>
+                  </div>
+                )}
             </AlertDescription>
           </Alert>
         )}

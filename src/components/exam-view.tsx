@@ -1,22 +1,22 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { QuestionWithAnswer } from '@/app/page';
+import type { QuestionWithAnswer } from '@/lib/res5-mock-questions';
 import QuestionCard from './question-card';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Clock, ShieldCheck, ArrowLeft } from 'lucide-react';
-import ExamSetup from './exam-setup';
 
 interface ExamViewProps {
   partName: string;
   questions: QuestionWithAnswer[];
   duration: number;
   onGoBack: () => void;
+  textbookContent: string;
 }
 
-export default function ExamView({ partName, questions, duration, onGoBack }: ExamViewProps) {
+export default function ExamView({ partName, questions, duration, onGoBack, textbookContent }: ExamViewProps) {
   const totalQuestions = questions.length;
   
   const [timeLeft, setTimeLeft] = useState(duration * 60);
@@ -66,10 +66,6 @@ export default function ExamView({ partName, questions, duration, onGoBack }: Ex
     setIsFinished(true);
   };
   
-  const handleRestartExam = () => {
-    window.location.reload();
-  };
-
   if (isFinished) {
     const finalScore = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
     const targetScore = 75;
@@ -98,7 +94,7 @@ export default function ExamView({ partName, questions, duration, onGoBack }: Ex
               </p>
             )}
           <Button onClick={onGoBack} className="mt-8">
-            Back to Exam Selection
+            Create a New Exam
           </Button>
         </CardContent>
       </Card>
@@ -110,7 +106,7 @@ export default function ExamView({ partName, questions, duration, onGoBack }: Ex
         <div className="text-center">
             No questions available for this part.
             <Button onClick={onGoBack} className="mt-8">
-                Go to Selection
+                Go Back
             </Button>
         </div>
     )
@@ -144,7 +140,7 @@ export default function ExamView({ partName, questions, duration, onGoBack }: Ex
         correctAnswer={currentQuestion.correctAnswer}
         explanation={currentQuestion.explanation}
         onAnswered={(isCorrect) => handleQuestionAnswered(isCorrect, currentQuestionIndex)}
-        textbookContent={''}
+        textbookContent={textbookContent}
       />
 
       <div className="flex justify-between items-center mt-8">
@@ -170,7 +166,7 @@ export default function ExamView({ partName, questions, duration, onGoBack }: Ex
       </div>
 
        <div className="mt-8 text-center">
-          <Button variant="ghost" onClick={onGoBack}><ArrowLeft className="mr-2 h-4 w-4"/> Back to Exam Selection</Button>
+          <Button variant="ghost" onClick={onGoBack}><ArrowLeft className="mr-2 h-4 w-4"/> Back to Exam Setup</Button>
        </div>
 
     </div>

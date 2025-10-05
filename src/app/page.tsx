@@ -2,69 +2,68 @@
 
 import { useState } from 'react';
 import ExamView from '@/components/exam-view';
-import ExamSelection from '@/components/exam-selection';
-import { PART_ONE_QUESTIONS, PART_TWO_QUESTIONS } from '@/lib/res5-mock-questions';
-import { Zap } from 'lucide-react';
-
-export type QuestionWithAnswer = (typeof PART_ONE_QUESTIONS)[0];
+import ExamSetup from '@/components/exam-setup';
+import type { QuestionWithAnswer } from '@/lib/res5-mock-questions';
+import { Zap, BrainCircuit } from 'lucide-react';
 
 export default function Home() {
-  const [selectedPart, setSelectedPart] = useState<'part1' | 'part2' | null>(null);
+  const [examState, setExamState] = useState<{
+    questions: QuestionWithAnswer[];
+    textbookContent: string;
+    duration: number;
+  } | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
 
-  const handleSelectPart = (part: 'part1' | 'part2') => {
-    setSelectedPart(part);
+  const handleExamStart = (
+    questions: QuestionWithAnswer[],
+    textbookContent: string,
+    duration: number
+  ) => {
+    setExamState({ questions, textbookContent, duration });
+    setIsGenerating(false);
   };
   
   const handleGoBack = () => {
-    setSelectedPart(null);
+    setExamState(null);
   };
   
-  const getExamProps = () => {
-    if (selectedPart === 'part1') {
-      return {
-        partName: "Part 1",
-        questions: PART_ONE_QUESTIONS,
-        duration: 90, // Approx 1.5 mins per question
-      };
-    }
-    if (selectedPart === 'part2') {
-      return {
-        partName: "Part 2",
-        questions: PART_TWO_QUESTIONS,
-        duration: 30, // Approx 1.5 mins per question
-      };
-    }
-    return null;
-  };
-
-  const examProps = getExamProps();
-
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-8 md:mb-12">
         <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
-          RES5 Mock Exam
+          AI-Powered RES5 Mock Exam
         </h1>
         <p className="text-indigo-600 mt-2 text-lg flex items-center justify-center">
-          <Zap className="w-5 h-5 mr-2" />
-          Corpus Size: {PART_ONE_QUESTIONS.length + PART_TWO_QUESTIONS.length} Questions
+          <BrainCircuit className="w-5 h-5 mr-2" />
+          Generate an interactive exam from your own materials.
         </p>
       </header>
 
-      {examProps ? (
+      {examState ? (
         <ExamView 
-          key={selectedPart}
-          partName={examProps.partName}
-          questions={examProps.questions}
-          duration={examProps.duration} 
+          key={examState.questions.length} // Force re-mount when questions change
+          partName="Generated Exam"
+          questions={examState.questions}
+          duration={examState.duration} 
           onGoBack={handleGoBack}
+          textbookContent={examState.textbookContent}
         />
       ) : (
-         <ExamSelection 
-            onSelectPart={handleSelectPart}
-            partOneCount={PART_ONE_QUESTIONS.length}
-            partTwoCount={PART_TWO_QUESTIONS.length}
+         <ExamSetup 
+            onExamStart={handleExamStart}
+            onGenerating={setIsGenerating}
         />
+      )}
+
+      {isGenerating && (
+         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div className="bg-white p-8 rounded-lg shadow-lg text-center">
+              <Zap className="w-12 h-12 mx-auto text-primary animate-pulse" />
+              <h2 className="text-xl font-bold mt-4">Generating Your Exam...</h2>
+              <p className="text-muted-foreground mt-2">The AI is parsing your documents and building the questions.</p>
+              <p className="text-sm text-muted-foreground mt-4">(This may take a minute)</p>
+            </div>
+         </div>
       )}
     </main>
   );

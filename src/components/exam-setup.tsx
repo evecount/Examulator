@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Book, FileText, Timer } from 'lucide-react';
 import { generateQuestionCards } from '@/ai/flows/generate-question-cards';
-import type { QuestionWithAnswer } from '@/app/page';
+import type { QuestionWithAnswer } from '@/lib/res5-mock-questions';
 
 // Importing pdfjs-dist
 import * as pdfjs from 'pdfjs-dist';
@@ -41,16 +41,20 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
     },
   });
 
-  const extractTextFromPdf = async (file: File): Promise<string> => {
-    const arrayBuffer = await file.arrayBuffer();
-    const pdf = await pdfjs.getDocument(arrayBuffer).promise;
-    let fullText = '';
-    for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const textContent = await page.getTextContent();
-      fullText += textContent.items.map(item => 'str' in item ? item.str : '').join(' ');
+  const extractTextFromFile = async (file: File): Promise<string> => {
+    if (file.type === 'application/pdf') {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjs.getDocument(arrayBuffer).promise;
+      let fullText = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const textContent = await page.getTextContent();
+        fullText += textContent.items.map(item => 'str' in item ? item.str : '').join(' ');
+      }
+      return fullText;
+    } else {
+      return file.text();
     }
-    return fullText;
   };
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
@@ -61,13 +65,13 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
       const textbookFile = values.textbookFile[0];
 
       toast({
-        title: 'Processing PDFs...',
+        title: 'Processing Files...',
         description: 'This may take a moment. Please wait.',
       });
 
       const [examText, textbookText] = await Promise.all([
-        extractTextFromPdf(examFile),
-        extractTextFromPdf(textbookFile),
+        extractTextFromFile(examFile),
+        extractTextFromFile(textbookFile),
       ]);
       
       toast({
@@ -78,7 +82,7 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
       const generatedCards = await generateQuestionCards({ pdfText: examText });
 
       if (!generatedCards || generatedCards.length === 0) {
-        throw new Error("Could not generate any question cards. Please check the exam PDF format.");
+        throw new Error("Could not generate any question cards. Please check the exam file format.");
       }
 
       const questionsWithAnswers: QuestionWithAnswer[] = generatedCards.map((card, index) => {
@@ -88,13 +92,14 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
         return {
           id: index + 1,
           ...card,
+          // The first option is assumed to be the correct answer.
           correctAnswer: card.options[0],
           explanation: `Explanation for question ${index + 1}`
         };
       }).filter((q): q is QuestionWithAnswer => q !== null);
       
       if(questionsWithAnswers.length === 0){
-        throw new Error("Generated questions do not have any options. Please check the PDF.");
+        throw new Error("Generated questions do not have any options. Please check the file.");
       }
 
       onExamStart(questionsWithAnswers, textbookText, values.duration);
@@ -126,9 +131,9 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
               name="examFile"
               render={({ field: { onChange, ...rest }}) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2"><FileText size={16}/> Exam PDF</FormLabel>
+                  <FormLabel className="flex items-center gap-2"><FileText size={16}/> Exam Document (.pdf or .txt)</FormLabel>
                   <FormControl>
-                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} disabled={isLoading} />
+                    <Input type="file" accept=".pdf,.txt" onChange={e => onChange(e.target.files)} {...rest} disabled={isLoading} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -139,9 +144,9 @@ export default function ExamSetup({ onExamStart, onGenerating }: ExamSetupProps)
               name="textbookFile"
               render={({ field: { onChange, ...rest } }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2"><Book size={16}/> Textbook PDF</FormLabel>
+                  <FormLabel className="flex items-center gap-2"><Book size={16}/> Reference/Textbook Document (.pdf or .txt)</FormLabel>
                   <FormControl>
-                    <Input type="file" accept=".pdf" onChange={e => onChange(e.target.files)} {...rest} disabled={isLoading} />
+                    <Input type="file" accept=".pdf,.txt" onChange={e => onChange(e.target.files)} {...rest} disabled={isLoading} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
