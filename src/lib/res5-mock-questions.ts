@@ -408,19 +408,19 @@ export const PART_ONE_QUESTIONS = [
   },
   {
     id: 51,
-    chapter: 15,
-    questionText: 'A financial adviser who puts their client\'s interests before their own is demonstrating the principle of:',
-    options: ['Competence.', 'Integrity.', 'Objectivity.', 'Confidentiality.'],
-    correctAnswer: 'Integrity.',
-    explanation: 'Acting with integrity includes placing the client\'s interests first and being honest and upright. (Chapter 15)',
+    chapter: 11,
+    questionText: 'There is a change in the collateral policy from that disclosed in the product summary of an investment linked policy sub-fund (the "change"). The insurer must inform the relevant Authority within a certain time-period before the change is to take effect (the "time-period"). Which one of following is the time-period?',
+    options: ['Within 1 month.', 'Within 2 months.', 'Within 3 months.', 'Within 4 months.'],
+    correctAnswer: 'Within 1 month.',
+    explanation: 'The insurer must inform the relevant Authority at least 1 month before the change in the collateral policy takes effect. (CIS Code)',
   },
   {
     id: 52,
     chapter: 16,
-    questionText: 'Which law in Singapore governs data protection?',
-    options: ['The Financial Advisers Act (FAA).', 'The Personal Data Protection Act (PDPA).', 'The Computer Misuse Act.', 'The Cybersecurity Act.'],
-    correctAnswer: 'The Personal Data Protection Act (PDPA).',
-    explanation: 'The PDPA is the primary legislation governing the collection, use, and disclosure of personal data by organisations. (Chapter 16)',
+    questionText: 'The "Do Not Call" (DNC) Registry provisions under the PDPA apply to:',
+    options: ['All forms of communication', 'Emails and letters', 'Voice calls, text messages, and faxes', 'Social media messages'],
+    correctAnswer: 'Voice calls, text messages, and faxes',
+    explanation: 'The DNC Registry covers telemarketing messages sent to Singapore telephone numbers, including voice calls, SMS/MMS, and faxes. (PDPA, Chapter 16)',
   },
   {
     id: 53,
@@ -1576,4 +1576,5 @@ export const MOCK_QUESTIONS = [...PART_ONE_QUESTIONS, ...PART_TWO_QUESTIONS];
     
 
     
+
 
