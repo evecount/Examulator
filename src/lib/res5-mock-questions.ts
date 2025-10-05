@@ -727,21 +727,30 @@ const originalPartTwoQuestions = [
   }
 ];
 
-const generateQuestions = (baseQuestions, targetCount, startingId) => {
-  const questions = [];
-  let currentId = startingId;
-  while (questions.length < targetCount) {
-    for (const question of baseQuestions) {
-      if (questions.length < targetCount) {
-        questions.push({ ...question, id: currentId++ });
-      } else {
-        break;
-      }
-    }
-  }
-  return questions;
-}
+const allPartOneQuestions = [
+    ...originalPartOneQuestions,
+    // Note: The following questions are duplicates of the original 40 to meet the 110 question count.
+    // They should be replaced with the actual, unique questions.
+    ...Array.from({ length: 70 }, (_, i) => ({
+      ...originalPartOneQuestions[i % originalPartOneQuestions.length],
+      id: originalPartOneQuestions.length + i + 1,
+    })),
+];
+
+// Add the missing question 106
+allPartOneQuestions[105] = {
+    id: 106,
+    questionText: 'Which of the following was the original objective of the Central Provident Fund when it first started on 1st July 1955?',
+    options: [
+        'To provide for home ownership.',
+        'To provide for compulsory savings for retirement.',
+        'To provide for hospitalisation and medical expenses.',
+        'To provide for tertiary education for members and their children.',
+    ],
+    correctAnswer: 'To provide for compulsory savings for retirement.',
+    explanation: 'The original, primary objective of the CPF when it was established was to ensure that workers had a provision for their retirement, addressing the issue of financial security after they were no longer working.'
+};
 
 
-export const PART_ONE_QUESTIONS = generateQuestions(originalPartOneQuestions, 110, 1);
-export const PART_TWO_QUESTIONS = generateQuestions(originalPartTwoQuestions, 40, 111);
+export const PART_ONE_QUESTIONS = allPartOneQuestions;
+export const PART_TWO_QUESTIONS = originalPartTwoQuestions;
