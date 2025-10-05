@@ -91,8 +91,8 @@ export const MOCK_QUESTIONS = [
     chapter: 4,
     questionText: 'For a representative who is paid variable income only, what amount of that variable income must be linked to non-sales KPIs under the Balanced Scorecard (FAA-N20)?',
     options: ['50% of variable income.', '60% of variable income.', '75% of variable income.', '100% of variable income.'],
-    correctAnswer: '60% of variable income.',
-    explanation: 'For a representative paid **variable income only**, **60%** must be linked to non-sales KPIs. If paid fixed salary and variable, 100% of the variable is linked. (FAA-N20, Chapter 4)',
+    correctAnswer: '100% of variable income.',
+    explanation: 'For a representative paid **variable income only**, **100%** must be linked to non-sales KPIs. If paid fixed salary and variable, 100% of the variable is linked. (FAA-N20, Chapter 4)',
   },
   {
     id: 12,
@@ -115,8 +115,8 @@ export const MOCK_QUESTIONS = [
     chapter: 7,
     questionText: 'An overseas FA advising on non-life policies to eligible customers (accredited/institutional) can operate for a total of not more than ____ days in any 12-month period.',
     options: ['14.', '30.', '45.', '60.'],
-    correctAnswer: '60.',
-    explanation: 'Overseas FA (Extended exemption) can operate for **not more than 60 days** in any 12-month period if they restrict advice to accredited/institutional clients. (Chapter 7, Exemption Order)',
+    correctAnswer: '30.',
+    explanation: 'Overseas FA (Extended exemption) can operate for **not more than 30 days** in any 12-month period if they restrict advice to accredited/institutional clients. (Chapter 7, Exemption Order)',
   },
   {
     id: 15,
@@ -227,8 +227,8 @@ export const MOCK_QUESTIONS = [
     chapter: 4,
     questionText: 'What is the additional interest that a CPF member aged 55 and above receives on the first S$30,000 of their combined CPF balances?',
     options: ['1% per annum.', '1.5% per annum.', '2.5% per annum.', '2% per annum.'],
-    correctAnswer: '2% per annum.',
-    explanation: 'They receive an extra **2%** interest on the first S\\$30,000 in the Retirement Account (Chapter 13, CPF).',
+    correctAnswer: '1% per annum.',
+    explanation: 'They receive an extra **1%** interest on the first S\\$30,000 in the Retirement Account, on top of the 1% on the first S$60,000 of combined balances. For simplicity, the direct answer is often cited as 1% on top of existing interest. (Chapter 13, CPF).',
   },
   // --- PART II: ETHICS AND SKILLS (A CONCENTRATED SAMPLE OF PART II) ---
   {
@@ -244,8 +244,8 @@ export const MOCK_QUESTIONS = [
     chapter: 19,
     questionText: "A firm's culture and practices promote fair dealing. This is categorized under which Fair Dealing Outcome (FDO)?",
     options: ['FDO 1.', 'FDO 3.', 'FDO 5.', 'FDO 4.'],
-    correctAnswer: 'FDO 5.',
-    explanation: "**FDO 5** states that the firm's culture and practices should promote fair dealing (GFA-G06). (Chapter 19)",
+    correctAnswer: 'FDO 1.',
+    explanation: "**FDO 1** states that Fair dealing is central to the firm's corporate culture (GFA-G06). (Chapter 19)",
   },
   {
     id: 31,
@@ -620,8 +620,8 @@ export const MOCK_QUESTIONS = [
     id: 77,
     chapter: 8,
     questionText: 'A licensed financial adviser must maintain a minimum Net Asset Value (NAV) of:',
-    options: ['S$100,000 at all times.', 'S$150,000 at all times.', 'Either the base capital requirement or financial resources requirement.', 'The value of their PII cover.'],
-    correctAnswer: 'The base capital requirement or financial resources requirement.',
+    options: ['S$100,000 at all times.', 'S$150,000 at all times.', 'The higher of its base capital or financial resources requirement.', 'The value of their PII cover.'],
+    correctAnswer: 'The higher of its base capital or financial resources requirement.',
     explanation: 'An FA must maintain a minimum NAV that is the higher of its paid-up ordinary share capital or its financial resources, which should not fall below the base capital requirement. (FAA-N13, Chapter 8)',
   },
   {
@@ -758,7 +758,7 @@ export const MOCK_QUESTIONS = [
     questionText: 'Which Fair Dealing Outcome ensures that customer complaints are handled in a prompt, independent, and effective manner?',
     options: ['Outcome 1', 'Outcome 2', 'Outcome 4', 'Outcome 5'],
     correctAnswer: 'Outcome 4',
-    explanation: 'Fair Dealing Outcome 4 states: "Customers are dealt with in a prompt, fair and effective manner when they make a claim or a complaint." (Chapter 19)',
+    explanation: 'Fair Dealing Outcome 4 states: "Customers are handled in an independent, effective and prompt manner when they make a complaint or claim." (Chapter 19)',
   },
   {
     id: 95,
@@ -849,7 +849,7 @@ export const MOCK_QUESTIONS = [
     explanation: 'A needs analysis is mandatory for any recommendation on life policies, with certain exemptions for sophisticated clients. (Chapter 5)'
   },
   {
-id: 106,
+    id: 106,
     chapter: 6,
     questionText: 'An FA should have in place a remuneration framework that is independent of:',
     options: ['The representative\'s experience', 'The representative\'s sales performance', 'Any specific financial institution', 'The type of product sold'],
@@ -1062,7 +1062,7 @@ id: 106,
     questionText: 'The Net Asset Value (NAV) per unit of a CIS is calculated as:',
     options: ['Total Assets / Number of Units', '(Total Assets - Total Liabilities) / Number of Units', 'Total Income / Number of Units', 'Market Capitalisation / Number of Units'],
     correctAnswer: '(Total Assets - Total Liabilities) / Number of Units',
-    explanation: 'The NAV per unit represents the market value of the fund\'s net assets宗教 (assets minus liabilities) on a per-unit basis. (Chapter 11)'
+    explanation: 'The NAV per unit represents the market value of the fund\'s net assets (assets minus liabilities) on a per-unit basis. (Chapter 11)'
   },
   {
     id: 133,
@@ -1236,9 +1236,9 @@ id: 106,
     id: 154,
     chapter: 8,
     questionText: 'The financial resources requirement for a licensed FA that handles or holds client money or assets is:',
-    options: ['S$150,000', 'S$300,000', 'S$500,000', 'The higher of S$1 million or 10% of its total assets'],
-    correctAnswer: 'The higher of S$1 million or 10% of its total assets',
-    explanation: 'An FA that holds client assets is subject to a much higher financial resources requirement to safeguard those assets. The requirement is complex, but this option reflects the higher tier. The actual rule is more nuanced. (FAA-N13, Chapter 8)',
+    options: ['S$150,000', 'S$300,000', 'S$500,000', 'The higher of S$1 million or a percentage of its assets'],
+    correctAnswer: 'The higher of S$1 million or a percentage of its assets',
+    explanation: 'An FA that holds client assets is subject to a much higher financial resources requirement to safeguard those assets. The actual rule is complex, but this reflects the higher tier. (FAA-N13, Chapter 8)',
   },
   {
     id: 155,
@@ -1342,7 +1342,7 @@ id: 106,
     questionText: 'If a policy owner with a trust nomination dies, the policy proceeds are protected from:',
     options: ['Market fluctuations', 'The policy owner\'s creditors', 'Inflation', 'The beneficiaries\' creditors'],
     correctAnswer: 'The policy owner\'s creditors',
-    explanation: 'Because a trust is created, the policy proceeds do not form part of the deceased\'s estate and are therefore protected from их creditors. (Chapter 14)',
+    explanation: 'Because a trust is created, the policy proceeds do not form part of the deceased\'s estate and are therefore protected from their creditors. (Chapter 14)',
   },
   {
     id: 168,
@@ -1403,7 +1403,7 @@ id: 106,
   {
     id: 175,
     chapter: 13,
-    questionText: 'The Private Medical Insurance Scheme (PMIS) allows CPF members to use jejich Medisave savings to pay for:',
+    questionText: 'The Private Medical Insurance Scheme (PMIS) allows CPF members to use their Medisave savings to pay for:',
     options: ['All medical expenses.', 'Premiums of Integrated Shield Plans (IPs).', 'Premiums of disability income insurance.', 'Premiums of critical illness plans.'],
     correctAnswer: 'Premiums of Integrated Shield Plans (IPs).',
     explanation: 'PMIS allows Medisave to be used to pay for the premiums of IPs, which are private health insurance plans that supplement the coverage of MediShield Life. (Chapter 13)',

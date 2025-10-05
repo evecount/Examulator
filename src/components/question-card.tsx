@@ -32,6 +32,8 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return shuffled;
 };
 
+const indexToLetter = (index: number) => String.fromCharCode(65 + index);
+
 export default function QuestionCard({
   questionNumber,
   questionText,
@@ -97,7 +99,9 @@ export default function QuestionCard({
           value={selectedAnswer ?? undefined}
           className="space-y-3"
         >
-          {shuffledOptions.map((option, index) => (
+          {shuffledOptions.map((option, index) => {
+            const originalIndex = options.indexOf(option);
+            return (
             <Label
               key={index}
               htmlFor={`q${questionNumber}-o${index}`}
@@ -113,9 +117,10 @@ export default function QuestionCard({
                 }`}
             >
               <RadioGroupItem value={option} id={`q${questionNumber}-o${index}`} />
+              <span className="font-mono text-indigo-600 mr-2">{indexToLetter(originalIndex)}.</span>
               <span>{option}</span>
             </Label>
-          ))}
+          )})}
         </RadioGroup>
 
         {feedback && (
