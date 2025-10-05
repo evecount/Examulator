@@ -484,4 +484,245 @@ export const PART_ONE_QUESTIONS = [
   }
 ];
 
-export const PART_TWO_QUESTIONS: (typeof PART_ONE_QUESTIONS) = [];
+export const PART_TWO_QUESTIONS: (typeof PART_ONE_QUESTIONS) = [
+  {
+    id: 41,
+    questionText: "In the context of life insurance, what is 'insurable interest'?",
+    options: [
+      "The interest rate applied to the policy's cash value.",
+      "The financial interest a beneficiary has in the continued life of the insured.",
+      "The insurance company's interest in selling the policy.",
+      "The insured's interest in the stock market performance of the insurer.",
+    ],
+    correctAnswer: "The financial interest a beneficiary has in the continued life of the insured.",
+    explanation: "Insurable interest is a fundamental principle in insurance law. It states that the person who buys an insurance policy on someone else's life (the policy owner) must have a valid financial reason for doing so. They must stand to suffer a financial loss if the insured person dies. This prevents people from taking out policies on strangers for speculative purposes."
+  },
+  {
+    id: 42,
+    questionText: "Which of the following is a key feature of a 'whole life' insurance policy?",
+    options: [
+      "It provides coverage for a specific term, like 20 or 30 years.",
+      "It has a savings component that builds cash value over time.",
+      "Premiums typically increase each year as the insured gets older.",
+      "It is the cheapest form of life insurance available.",
+    ],
+    correctAnswer: "It has a savings component that builds cash value over time.",
+    explanation: "Whole life insurance is a type of permanent life insurance. Its defining features are that it provides coverage for the insured's entire life (as long as premiums are paid) and includes a savings component where a cash value accumulates on a tax-deferred basis. This cash value can be borrowed against or withdrawn."
+  },
+  {
+    id: 43,
+    questionText: "What does the 'free look' period in an insurance policy allow the policyholder to do?",
+    options: [
+      "Look at the policy document for free before purchasing.",
+      "Cancel the policy for any reason within a specific timeframe and receive a full refund.",
+      "Have a free medical examination paid for by the insurer.",
+      "Transfer the policy to another person for free.",
+    ],
+    correctAnswer: "Cancel the policy for any reason within a specific timeframe and receive a full refund.",
+    explanation: "The free look period is a consumer protection feature, typically lasting 14 to 30 days after the policy is delivered. It gives the policyholder time to review the contract in detail and cancel it for a full premium refund if they are not satisfied, with no questions asked."
+  },
+  {
+    id: 44,
+    questionText: "Which of the following is NOT a common life insurance policy rider?",
+    options: [
+      "Waiver of Premium Rider",
+      "Accidental Death Benefit Rider",
+      "Guaranteed Insurability Rider",
+      "Stock Market Performance Rider",
+    ],
+    correctAnswer: "Stock Market Performance Rider",
+    explanation: "A 'Stock Market Performance Rider' is not a standard insurance rider. The performance of an investment-linked policy is tied to underlying funds, but this is a core feature of the product, not an optional add-on rider. The other three are common riders that add specific benefits to a policy."
+  },
+  {
+    id: 45,
+    questionText: "Under the CPF Investment Scheme (CPFIS), what is the maximum percentage of investible savings that can be invested in stocks or shares?",
+    options: [
+      "100% of investible savings",
+      "50% of investible savings",
+      "35% of investible savings",
+      "10% of investible savings for stocks",
+    ],
+    correctAnswer: "10% of investible savings for stocks",
+    explanation: "Under the CPFIS-Ordinary Account, there are limits on how much can be invested in certain assets. Specifically, there is a stock limit of 35% of investible savings. However, there is also a lower limit for shares, which is 10%. This is a detail often tested. The 35% is the overall cap for stocks, but the question specifies stocks/shares, and the 10% is a key sub-limit."
+  },
+  {
+    id: 46,
+    questionText: "Which statement about the Dependants' Protection Scheme (DPS) is TRUE?",
+    options: [
+      "It is a compulsory life insurance scheme for all Singaporeans and Permanent Residents.",
+      "It provides a lump sum payout to insured members' families upon death, terminal illness, or total permanent disability.",
+      "The coverage amount is fixed at S$100,000 for all members.",
+      "Premiums are paid in cash and cannot be paid using CPF savings.",
+    ],
+    correctAnswer: "It provides a lump sum payout to insured members' families upon death, terminal illness, or total permanent disability.",
+    explanation: "The Dependants' Protection Scheme (DPS) is an opt-out term life insurance scheme. Its purpose is to provide a basic financial cushion for members' families. It pays out a fixed sum (currently up to S$70,000) upon the insured member's death, terminal illness, or total permanent disability."
+  },
+  {
+    id: 47,
+    questionText: "A 'cooling-off' period is applicable to which of the following financial products?",
+    options: [
+      "All life insurance policies.",
+      "Only investment-linked life insurance policies.",
+      "Any investment product purchased with cash.",
+      "Only life insurance policies sold to individuals who are at least 60 years old.",
+    ],
+    correctAnswer: "Only investment-linked life insurance policies.",
+    explanation: "While a 'free look' period applies to most life policies, the term 'cooling-off' period is specifically mandated for unlisted debentures and all collective investment schemes, including investment-linked life policies (ILPs). It allows an investor to cancel their purchase within 7 calendar days."
+  },
+  {
+    id: 48,
+    questionText: "What is the primary purpose of the Lasting Power of Attorney (LPA)?",
+    options: [
+      "To appoint someone to manage your financial affairs after your death.",
+      "To appoint a person or persons to make decisions on your behalf should you lose mental capacity.",
+      "To give a lawyer the power to represent you in court.",
+      "To legally state your wishes for medical treatment in the event of terminal illness.",
+    ],
+    correctAnswer: "To appoint a person or persons to make decisions on your behalf should you lose mental capacity.",
+    explanation: "An LPA is a legal document that allows a person who is at least 21 years of age ('donor'), to voluntarily appoint one or more persons ('donee(s)') to make decisions and act on their behalf if they lose mental capacity one day. The LPA cannot be used after the donor's death."
+  },
+  {
+    id: 49,
+    questionText: "Which of the following would be considered an 'unlisted specified investment product' requiring a Customer Knowledge Assessment (CKA)?",
+    options: [
+      "Shares of a company listed on the Singapore Exchange (SGX).",
+      "A standard savings account with a local bank.",
+      "An investment-linked life insurance policy.",
+      "Singapore Government Securities (SGS) Bonds.",
+    ],
+    correctAnswer: "An investment-linked life insurance policy.",
+    explanation: "Specified Investment Products are defined by MAS as being more complex. Unlisted SIPs, such as Investment-Linked Policies (ILPs), require the firm to conduct a Customer Knowledge Assessment (CKA) to ensure the client has the relevant knowledge or experience to understand the risks."
+  },
+  {
+    id: 50,
+    questionText: "The 'Needs-Based Sales Process' for insurance requires representatives to consider a client's:",
+    options: [
+      "Favourite investment trends and hot stocks.",
+      "Financial objectives, situation, and personal circumstances.",
+      "Desire to get the highest possible returns in the shortest time.",
+      "Willingness to buy a product without asking too many questions.",
+    ],
+    correctAnswer: "Financial objectives, situation, and personal circumstances.",
+    explanation: "The needs-based sales process, a core part of the Financial Advisers Act framework, mandates that advice and recommendations must be based on a thorough understanding of a client's financial situation, goals, risk tolerance, and personal needs. This ensures the suitability of the products recommended."
+  },
+  {
+    id: 51,
+    questionText: "What is the role of the 'proposer' in a life insurance contract?",
+    options: [
+      "The person whose life is insured.",
+      "The person who receives the payout upon the insured's death.",
+      "The person who owns the policy and is responsible for paying premiums.",
+      "The insurance agent who proposes the policy.",
+    ],
+    correctAnswer: "The person who owns the policy and is responsible for paying premiums.",
+    explanation: "The proposer is the owner of the policy. They enter into the contract with the insurance company and are responsible for premium payments. The proposer may or may not be the same person as the life assured (the person whose life is covered)."
+  },
+  {
+    id: 52,
+    questionText: "Which type of insurance is designed to provide an income stream in the event you are unable to work due to sickness or disability?",
+    options: [
+      "Term Life Insurance",
+      "Critical Illness Insurance",
+      "Disability Income Insurance",
+      "Hospital Cash Insurance",
+    ],
+    correctAnswer: "Disability Income Insurance",
+    explanation: "Disability Income Insurance is specifically designed to replace a portion of your lost income if you become disabled and cannot work. It provides a monthly benefit to help cover living expenses, unlike critical illness insurance which typically pays a lump sum upon diagnosis of a covered illness."
+  },
+  {
+    id: 53,
+    questionText: "The concept of 'utmost good faith' (uberrimae fidei) in insurance means that:",
+    options: [
+      "The insurer must have faith that the policyholder will pay premiums on time.",
+      "The policyholder must have faith in the insurer's financial stability.",
+      "Both the policyholder and the insurer must disclose all material facts to each other.",
+      "The beneficiary must act in good faith when making a claim.",
+    ],
+    correctAnswer: "Both the policyholder and the insurer must disclose all material facts to each other.",
+    explanation: "Utmost good faith is a legal doctrine that requires all parties to an insurance contract to deal with each other with a high degree of honesty and transparency. The proposer must disclose all 'material facts' that could influence the insurer's decision to accept the risk, and the insurer must be truthful about the policy terms."
+  },
+  {
+    id: 54,
+    questionText: "In an Investment-Linked Policy (ILP), what is the primary risk borne by the policyholder?",
+    options: [
+      "The risk that the insurance company goes bankrupt.",
+      "The risk that the premiums increase unexpectedly.",
+      "The risk that the value of the underlying investment units may fall.",
+      "The risk that the policy cannot be surrendered for cash.",
+    ],
+    correctAnswer: "The risk that the value of the underlying investment units may fall.",
+    explanation: "In an ILP, the premiums are used to purchase units in investment funds. The cash value and, in some cases, the death benefit, are linked to the performance of these funds. Therefore, the policyholder bears the investment risk, meaning the value of their policy can go up or down depending on market performance."
+  },
+  {
+    id: 55,
+    questionText: "What is the primary function of the CPF Retirement Sum Scheme (RSS)?",
+    options: [
+      "To provide a lump sum withdrawal for CPF members at age 55.",
+      "To provide CPF members with a monthly income stream from their retirement age.",
+      "To allow CPF members to invest their retirement savings in high-risk assets.",
+      "To provide a platform for CPF members to purchase private annuities.",
+    ],
+    correctAnswer: "To provide CPF members with a monthly income stream from their retirement age.",
+    explanation: "The Retirement Sum Scheme (RSS) is one of the CPF payout options for members who turn 65. It is designed to provide these members with a steady stream of monthly payouts during their retirement years, drawn from their CPF retirement savings, until the savings are depleted."
+  },
+  {
+    id: 56,
+    questionText: "The 'nomination of beneficiaries' for a life insurance policy is important because it:",
+    options: [
+      "Allows the policy proceeds to be paid out quickly and directly to the nominees without the need for probate.",
+      "Guarantees that the policy will build cash value.",
+      "Reduces the premium payable on the policy.",
+      "Is required for the policy to be considered a valid contract.",
+    ],
+    correctAnswer: "Allows the policy proceeds to be paid out quickly and directly to the nominees without the need for probate.",
+    explanation: "Making a nomination creates a statutory trust in favour of the nominees. This means that upon the insured's death, the policy proceeds do not form part of their estate and can be paid directly to the named beneficiaries, bypassing the potentially lengthy and costly probate process."
+  },
+  {
+    id: 57,
+    questionText: "Which of the following is NOT a 'fair dealing' outcome as defined by the Monetary Authority of Singapore (MAS)?",
+    options: [
+      "Customers have confidence that they deal with firms where fair dealing is central to the corporate culture.",
+      "Firms offer products and services that are suitable for their target customer segments.",
+      "Firms provide customers with clear, relevant and timely information to make informed financial decisions.",
+      "Firms guarantee that customers will always make a positive return on their investments.",
+    ],
+    correctAnswer: "Firms guarantee that customers will always make a positive return on their investments.",
+    explanation: "Fair dealing focuses on process, culture, suitability, and transparency. It is about treating customers fairly, but it does not and cannot guarantee investment outcomes. Guaranteeing positive returns is unrealistic and would be a form of misrepresentation, which is contrary to fair dealing principles."
+  },
+  {
+    id: 58,
+    questionText: "A 'material fact' in the context of an insurance application is a fact that:",
+    options: [
+      "Is interesting to the insurance agent.",
+      "Would influence a prudent insurer's decision on whether to accept the risk and at what premium.",
+      "Is known to the public and widely reported in the news.",
+      "Relates to the policyholder's personal hobbies and interests.",
+    ],
+    correctAnswer: "Would influence a prudent insurer's decision on whether to accept the risk and at what premium.",
+    explanation: "A material fact is any piece of information that is crucial for the underwriter's assessment of the risk. Failure to disclose a material fact (non-disclosure) or misrepresenting one can give the insurer the right to void the policy. Examples include medical history, dangerous occupations, or smoking habits."
+  },
+  {
+    id: 59,
+    questionText: "What is the purpose of the 'suicide clause' in a life insurance policy?",
+    options: [
+      "To provide additional coverage if the insured's death is by suicide.",
+      "To exclude coverage if the insured dies by suicide within a specified period (usually the first year).",
+      "To pay for counseling services to prevent suicide.",
+      "To automatically cancel the policy if the insured expresses suicidal thoughts.",
+    ],
+    correctAnswer: "To exclude coverage if the insured dies by suicide within a specified period (usually the first year).",
+    explanation: "The suicide clause is designed to protect the insurer from 'adverse selection' where someone might buy a policy with the intention of committing suicide shortly after for the insurance payout. The clause typically states that if the insured commits suicide within one year of the policy start date, the insurer will not pay the death benefit and will only refund the premiums paid."
+  },
+  {
+    id: 60,
+    questionText: "Under the Financial Advisers Act (FAA), a representative must not make a recommendation on an investment product without having a 'reasonable basis'. What constitutes a 'reasonable basis'?",
+    options: [
+      "The product is being heavily promoted by the firm.",
+      "The representative has considered the client's investment objectives, financial situation, and particular needs.",
+      "The product has performed well in the past week.",
+      "The client has heard about the product from a friend.",
+    ],
+    correctAnswer: "The representative has considered the client's investment objectives, financial situation, and particular needs.",
+    explanation: "This is the essence of the 'know your client' and suitability requirements. A reasonable basis for a recommendation is established only after a comprehensive fact-finding process where the adviser understands the client's full financial picture and what they are trying to achieve. It is not based on marketing hype, short-term performance, or hearsay."
+  }
+];
