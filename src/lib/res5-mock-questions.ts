@@ -1045,7 +1045,8 @@ export const PART_ONE_QUESTIONS = [
   },
   {
     id: 91,
-    questionText: 'Which CPF account is primarily used for housing-related payments?',
+    questionText:
+      'Which CPF account is primarily used for housing-related payments?',
     options: [
       'Ordinary Account (OA).',
       'Special Account (SA).',
