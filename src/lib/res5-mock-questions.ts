@@ -209,7 +209,7 @@ export const PART_ONE_QUESTIONS = [
   {
     id: 26,
     chapter: 4,
-    questionText: "A representative who received a grade of 'E' under the Balanced Scorecard Framework (FAA-N20). The individual is prohibited from performing any supervisory or managerial role for a period of at least:",
+    questionText: 'A representative who received a grade of \'E\' under the Balanced Scorecard Framework (FAA-N20). The individual is prohibited from performing any supervisory or managerial role for a period of at least:',
     options: ['6 months.', '9 months.', '1 year.', '2 years.'],
     correctAnswer: '1 year.',
     explanation: 'The prohibition must last for a period of **at least one year** (FAA-G14). (Chapter 9)',
