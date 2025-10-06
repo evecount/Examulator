@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, BookMarked } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { questionSets, matchingQuestionSets } from '@/lib/res5-questions';
 import {
@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Label } from './ui/label';
+import Link from 'next/link';
 
 interface ExamSelectionProps {
   onStartExam: (part: 'Part I' | 'Part II', questionSet: string) => void;
@@ -86,6 +87,13 @@ export default function ExamSelection({ onStartExam }: ExamSelectionProps) {
                 Start Part II ({getQuestionCount('Part II')} questions)
             </Button>
           )}
+
+          <Link href="/ratios" passHref className='w-full'>
+            <Button variant="outline" className="w-full">
+              <BookMarked className="mr-2 h-4 w-4" />
+              View Ratio Reference
+            </Button>
+          </Link>
         </CardContent>
       </Card>
     </div>
