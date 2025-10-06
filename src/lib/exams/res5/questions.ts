@@ -7,7 +7,6 @@ import { allQuestions_Audit } from './res5-questions-audit';
 // A single export for all question sets.
 export const questionSets: { [key: string]: QuestionWithAnswer[] } = {
   'Coherence Audit': allQuestions_Audit,
-  'Set 1': [], // This will be populated later
   'Set 2': allQuestions_Set2,
   'Set 3': allQuestions_Set3,
 };
