@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -48,7 +49,7 @@ export default function QuestionCard({
   return (
     <Card className="shadow-sm transition-all hover:shadow-lg">
       <CardHeader>
-        <CardTitle className="font-headline">Question {questionId}</CardTitle>
+        <CardTitle className="font-headline">Question</CardTitle>
         <CardDescription className="text-base text-foreground/90 pt-2 leading-relaxed">{questionText}</CardDescription>
       </CardHeader>
       <CardContent>

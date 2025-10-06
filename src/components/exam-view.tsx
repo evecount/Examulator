@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -145,7 +146,7 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
       <Card className="sticky top-4 z-10 shadow-md backdrop-blur-sm bg-card/90">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium font-headline">
-             {partName} - Question {currentQuestion.id}
+             {partName} - Question {currentQuestionIndex + 1} of {totalQuestions}
           </CardTitle>
           <div className="flex items-center gap-2 font-mono text-lg font-bold">
             <Clock className="h-5 w-5" />
