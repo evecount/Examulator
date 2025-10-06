@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A flow for generating quiz questions from a textbook.
@@ -19,7 +20,7 @@ const QuestionSchema = z.object({
 });
 
 const GenerateQuestionsInputSchema = z.object({
-  textbookContent: z.string().describe('The full content of the study material to generate questions from.'),
+  textbookContent: z.string().describe('The source content to generate questions from. This can be textbook material or a collection of existing questions.'),
   numQuestions: z.number().int().positive().describe('The number of questions to generate.'),
 });
 
@@ -42,17 +43,18 @@ const prompt = ai.definePrompt({
   output: { schema: GenerateQuestionsOutputSchema },
   prompt: `You are an expert quiz creator for financial certification exams in Singapore.
   
-  Based on the provided textbook content below, generate exactly {{{numQuestions}}} unique multiple-choice questions.
+  Based on the provided source material below, generate exactly {{{numQuestions}}} unique multiple-choice questions that are similar in style and topic to the source.
   
   Each question must:
   1.  Be in the format defined by the output schema (id, questionText, options, correctAnswer, explanation, part).
   2.  Have 4 distinct options (A, B, C, D style, but just the text).
   3.  Have a clearly identified correct answer that exists in the options array.
-  4.  Include a concise explanation that references the relevant concept or rule from the textbook.
+  4.  Include a concise explanation that references the relevant concept or rule from the source material.
   5.  Be assigned to 'Part I'.
   6.  IDs should be sequential starting from 1.
+  7.  Do NOT simply copy questions from the source. Create new, unique questions inspired by the topics.
 
-  Textbook Content:
+  Source Material:
   ---
   {{{textbookContent}}}
   ---

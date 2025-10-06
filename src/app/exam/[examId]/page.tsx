@@ -56,10 +56,17 @@ export default function ExamPage() {
   const handleStartAiQuiz = async () => {
     setIsGenerating(true);
     try {
+      // Consolidate all available questions into a single text block to be used as context.
+      const allMockQuestionsText = Object.values(questionSets)
+        .flat()
+        .map(q => `Q: ${q.questionText}\nOptions: ${q.options.join(', ')}\nA: ${q.correctAnswer}\nExplanation: ${q.explanation}`)
+        .join('\n\n');
+      
       const generatedQuestions = await generateQuestions({
-        textbookContent: textbookContent,
+        textbookContent: allMockQuestionsText, // Use mock questions as the source
         numQuestions: 15,
       });
+
       setExamState({
         questions: generatedQuestions,
         part: 'AI Speed Quiz',
