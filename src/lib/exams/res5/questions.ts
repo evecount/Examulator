@@ -3,7 +3,7 @@ import type { QuestionWithAnswer, MatchingQuestion } from '../../types';
 import { allQuestions_Set2 } from './res5-questions-set2';
 import { allQuestions_Set3, matchingQuestions_Set3 } from './res5-questions-set3';
 import { allQuestions_Audit } from './res5-questions-audit';
-import textbookContent from '../../../../resources/res5-textbook.txt';
+import { textbookContent } from './res5-textbook';
 
 // A single export for all question sets.
 export const questionSets: { [key: string]: QuestionWithAnswer[] } = {

@@ -1,4 +1,5 @@
 
+export const textbookContent: string = `
     The Financial Advisers Act (FAA) consolidated three previous regulatory regimes: the Futures Trading Act (FTA), the Securities Industry Act (SIA), and the Insurance Intermediaries Act (IIA). The Securities & Futures Act (SFA) is a separate framework. The mission of the Monetary Authority of Singapore (MAS) is to promote and sustain economic growth.
     Designated Investment Products (DIPs) under the FAA include stocks, bonds, life policies, and units in collective investment schemes. General insurance policies, loans, and mortgages are excluded.
     A financial adviser (FA) must have a reasonable basis for any recommendation made to a client, as per FAA Section 36(1).
@@ -29,4 +30,4 @@
     The Practical Financial Planning Guide sequence is: manage high-interest debt, build Emergency Funds, get Protection, then start Savings/Investment.
     Presenting a Product Highlights Sheet (PHS) fulfills Fair Dealing Outcome (FDO) 2: providing clear, accurate information.
     Failure to meet CPD requirements is a violation of the ethical pillar of Competence.
-    
+`;
