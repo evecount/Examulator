@@ -6,7 +6,7 @@ import QuestionCard from './question-card';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Clock, ShieldCheck, ArrowLeft, ChevronsRight, ChevronsLeft } from 'lucide-react';
+import { Clock, ShieldCheck, ArrowLeft, ChevronsRight, ChevronsLeft, Timer } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 
 interface ExamViewProps {
@@ -24,6 +24,8 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [completionTime, setCompletionTime] = useState<number | null>(null);
+
   // Store user answers: { [questionId]: { selected: string, isCorrect: boolean } }
   const [userAnswers, setUserAnswers] = useState<{[key: number]: { selected: string, isCorrect: boolean }}>({});
 
@@ -47,6 +49,7 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
       setCurrentQuestionIndex(0);
       setIsFinished(false);
       setScore(0);
+      setCompletionTime(null);
   }, [partName, questions, duration]);
 
 
@@ -66,12 +69,18 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
   };
 
   const handleFinishExam = () => {
+    const timeTaken = (duration * 60) - timeLeft;
+    setCompletionTime(timeTaken);
     setIsFinished(true);
   };
   
   if (isFinished) {
     const finalScore = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
-    const targetScore = 75;
+    const targetScore = partName.includes('Part I') ? 75 : 80;
+
+    const completionMinutes = completionTime ? Math.floor(completionTime / 60) : 0;
+    const completionSeconds = completionTime ? completionTime % 60 : 0;
+
 
     return (
       <Card className="max-w-2xl mx-auto text-center p-8 shadow-xl border-primary/50">
@@ -82,6 +91,16 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground text-lg mb-6">You have completed this part of the mock exam.</p>
+
+          {completionTime !== null && (
+            <div className="flex items-center justify-center gap-2 text-muted-foreground mb-6">
+              <Timer className="h-5 w-5" />
+              <span className="text-lg">
+                Completion Time: {String(completionMinutes).padStart(2, '0')}:{String(completionSeconds).padStart(2, '0')}
+              </span>
+            </div>
+          )}
+
           <div className="mt-6">
             <p className="text-xl">Your Score:</p>
             <p className={`text-5xl font-bold mt-2 ${finalScore >= targetScore ? 'text-green-500' : 'text-destructive'}`}>{finalScore.toFixed(0)}%</p>
