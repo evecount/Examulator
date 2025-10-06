@@ -1,5 +1,5 @@
 
-import type { QuestionWithAnswer } from './types';
+import type { QuestionWithAnswer } from '../../types';
 
 const rawQuestions_Audit: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation'>[] = [
     {
@@ -220,7 +220,7 @@ const rawQuestions_Audit: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanatio
     }
 ];
 
-const answerKey = {
+const answerKey: { [key: number]: { correct: string, explanation: string } } = {
     1: { correct: 'C', explanation: 'The FAA consolidated the FTA, SIA, and IIA. The SFA is a separate legislative framework. [Ch 1, Consolidation]' },
     2: { correct: 'A', explanation: 'Mission is the \'why\' (growth). B, C, and D are Functions (the \'how\'). [Ch 1, MAS Mission]' },
     3: { correct: 'A', explanation: 'Stocks and bonds are Designated Investment Products (DIPs). General Insurance is excluded. [Ch 1, DIP Definition]' },

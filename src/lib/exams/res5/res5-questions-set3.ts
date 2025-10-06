@@ -1,5 +1,5 @@
 
-import type { QuestionWithAnswer, MatchingQuestion } from './types';
+import type { QuestionWithAnswer, MatchingQuestion } from '../../types';
 
 const answerKeyPart1_Set3: { [key: number]: string } = {
     1: 'D', 2: 'C', 3: 'A', 4: 'D', 5: 'B', 6: 'C', 7: 'A', 8: 'C', 9: 'B', 10: 'D',
@@ -818,7 +818,7 @@ const rawQuestions_Set3: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 ];
 
 export const allQuestions_Set3: QuestionWithAnswer[] = rawQuestions_Set3.map(q => {
-    const correctAnswerLetter = answerKeyPart1_Set3[q.id];
+    const correctAnswerLetter = answerKeyPart1_Set3[q.id as keyof typeof answerKeyPart1_Set3];
     
     if (!correctAnswerLetter) {
         // This should not happen if the answer key is complete

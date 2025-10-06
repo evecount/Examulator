@@ -1,5 +1,5 @@
 
-import type { QuestionWithAnswer } from './types';
+import type { QuestionWithAnswer } from '../../types';
 
 const answerKeyPart1_Set2: { [key: number]: string } = {
     1: "D", 2: "B", 3: "D", 4: "A", 5: "C", 6: "D", 7: "A", 8: "D", 9: "C", 10: "B",
@@ -1134,10 +1134,10 @@ export const allQuestions_Set2: QuestionWithAnswer[] = rawQuestions_Set2.map(q =
 
     if (q.part === 'Part I') {
         questionNumberInPart = q.id;
-        correctAnswerLetter = answerKeyPart1_Set2[questionNumberInPart];
+        correctAnswerLetter = answerKeyPart1_Set2[questionNumberInPart as keyof typeof answerKeyPart1_Set2];
     } else { // Part II
         questionNumberInPart = q.id - 110;
-        correctAnswerLetter = answerKeyPart2_Set2[questionNumberInPart];
+        correctAnswerLetter = answerKeyPart2_Set2[questionNumberInPart as keyof typeof answerKeyPart2_Set2];
     }
     
     if (!correctAnswerLetter) {
