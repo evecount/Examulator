@@ -5,17 +5,18 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit } from 'lucide-react';
+import { BrainCircuit, Loader2 } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Home } from 'lucide-react';
 import { useParams } from 'next/navigation';
+import { generateQuestions } from '@/ai/flows/question-generator-flow';
 
 type ExamState = {
   questions: QuestionWithAnswer[];
-  part: 'Part I' | 'Part II';
+  part: 'Part I' | 'Part II' | 'AI Speed Quiz';
   questionSet: string;
   type: 'quiz';
 } | {
@@ -27,6 +28,7 @@ type ExamState = {
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
   const params = useParams();
   const examId = params.examId as string;
 
@@ -50,12 +52,43 @@ export default function ExamPage() {
       });
     }
   };
+  
+  const handleStartAiQuiz = async () => {
+    setIsGenerating(true);
+    try {
+      const generatedQuestions = await generateQuestions({
+        textbookContent: textbookContent,
+        numQuestions: 15,
+      });
+      setExamState({
+        questions: generatedQuestions,
+        part: 'AI Speed Quiz',
+        questionSet: 'AI Generated',
+        type: 'quiz'
+      });
+    } catch (error) {
+      console.error("Failed to generate AI quiz:", error);
+      // Optionally, show a toast or error message to the user
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
   const handleGoBack = () => {
     setExamState(null);
   };
 
   const renderContent = () => {
+    if (isGenerating) {
+        return (
+            <div className="flex flex-col items-center justify-center text-center p-8">
+                <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+                <p className="text-lg font-semibold">Generating your AI Speed Quiz...</p>
+                <p className="text-muted-foreground">This may take a moment.</p>
+            </div>
+        )
+    }
+
     if (!examState) {
       return (
         <ExamSelection 
@@ -63,6 +96,8 @@ export default function ExamPage() {
           examId={examId}
           questionSets={questionSets}
           matchingQuestionSets={matchingQuestionSets}
+          onStartAiQuiz={handleStartAiQuiz}
+          hasAiQuiz={examId === 'res5'}
         />
       );
     }
@@ -81,7 +116,7 @@ export default function ExamPage() {
       <ExamView
         partName={`${examState.questionSet} - ${examState.part}`}
         questions={examState.questions}
-        duration={examState.part === 'Part I' ? 110 : 40}
+        duration={examState.part === 'Part I' ? 110 : (examState.part === 'AI Speed Quiz' ? 20 : 40)}
         onGoBack={handleGoBack}
         textbookContent={textbookContent}
       />

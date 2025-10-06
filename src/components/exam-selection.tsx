@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { BookOpen, BookMarked } from 'lucide-react';
+import { BookOpen, BookMarked, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import {
   Select,
@@ -15,15 +15,18 @@ import {
 import { Label } from './ui/label';
 import Link from 'next/link';
 import { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
+import { Separator } from './ui/separator';
 
 interface ExamSelectionProps {
   onStartExam: (part: 'Part I' | 'Part II', questionSet: string) => void;
   examId: string;
   questionSets: { [key: string]: QuestionWithAnswer[] };
   matchingQuestionSets: { [key: string]: MatchingQuestion[] } | null;
+  onStartAiQuiz: () => void;
+  hasAiQuiz: boolean;
 }
 
-export default function ExamSelection({ onStartExam, examId, questionSets, matchingQuestionSets }: ExamSelectionProps) {
+export default function ExamSelection({ onStartExam, examId, questionSets, matchingQuestionSets, onStartAiQuiz, hasAiQuiz }: ExamSelectionProps) {
   const questionSetNames = Object.keys(questionSets);
   const [selectedSet, setSelectedSet] = useState<string>(questionSetNames[0] || '');
   
@@ -43,13 +46,13 @@ export default function ExamSelection({ onStartExam, examId, questionSets, match
         <CardHeader>
           <BookOpen className="mx-auto h-12 w-12 text-primary"/>
           <CardTitle className="font-headline text-2xl">Choose Your Exam</CardTitle>
-          <CardDescription>Select which mock exam set and part you would like to take.</CardDescription>
+          <CardDescription>Select a mock exam or try an AI-generated quiz.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {questionSetNames.length > 0 ? (
             <>
               <div className="space-y-2 text-left">
-                <Label htmlFor="question-set-select">Exam Set</Label>
+                <Label htmlFor="question-set-select">Mock Exam Set</Label>
                 <Select onValueChange={setSelectedSet} value={selectedSet}>
                   <SelectTrigger id="question-set-select">
                     <SelectValue placeholder="Select a question set" />
@@ -90,6 +93,15 @@ export default function ExamSelection({ onStartExam, examId, questionSets, match
                     disabled={!selectedSet || getQuestionCount('Part II') === 0}
                 >
                     Start Part II ({getQuestionCount('Part II')} questions)
+                </Button>
+              )}
+
+              <Separator />
+
+              {hasAiQuiz && (
+                <Button onClick={onStartAiQuiz} className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Start AI Speed Quiz (15 Qs)
                 </Button>
               )}
 

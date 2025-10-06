@@ -3,6 +3,7 @@ import type { QuestionWithAnswer, MatchingQuestion } from '../../types';
 import { allQuestions_Set2 } from './res5-questions-set2';
 import { allQuestions_Set3, matchingQuestions_Set3 } from './res5-questions-set3';
 import { allQuestions_Audit } from './res5-questions-audit';
+import { res5_corpus } from './res5_corpus';
 
 // A single export for all question sets.
 export const questionSets: { [key: string]: QuestionWithAnswer[] } = {
@@ -15,5 +16,5 @@ export const matchingQuestionSets: { [key: string]: MatchingQuestion[] } = {
     'Set 3': matchingQuestions_Set3,
 }
 
-export const textbookContent: string = ``; // This can be populated if needed
+export const textbookContent: string = res5_corpus;
     
