@@ -22,6 +22,8 @@ const exams = [
 ];
 
 export default function Home() {
+  const enabledExams = ['res5', 'm9', 'm9a', 'hi'];
+
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-8 md:mb-12">
@@ -37,7 +39,7 @@ export default function Home() {
       <div className="max-w-4xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {exams.map((exam) => {
-            const isDisabled = exam.id !== 'res5';
+            const isDisabled = !enabledExams.includes(exam.id);
             return (
               <Card key={exam.name} className={`flex flex-col ${isDisabled ? 'bg-muted/50' : 'hover:border-primary/50 hover:shadow-md transition-all'}`}>
                 <CardHeader>
