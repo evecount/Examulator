@@ -1,8 +1,11 @@
 
 import type { QuestionWithAnswer, MatchingQuestion } from '../../types';
+import { allQuestions_Set1 } from './m9-questions-set1';
 
 // A single export for all question sets.
-export const questionSets: { [key: string]: QuestionWithAnswer[] } = {};
+export const questionSets: { [key: string]: QuestionWithAnswer[] } = {
+  'Set 1': allQuestions_Set1,
+};
 
 export const matchingQuestionSets: { [key: string]: MatchingQuestion[] } = {};
 
