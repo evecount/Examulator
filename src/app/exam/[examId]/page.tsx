@@ -5,13 +5,14 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2 } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Home } from 'lucide-react';
 import { useParams } from 'next/navigation';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 type ExamState = {
   questions: QuestionWithAnswer[];
@@ -36,6 +37,12 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   }
   return array;
 }
+
+const m9Reminders = [
+    { goal: 'Net Units Purchased', steps: '1. Calculate Allocated Premium (if RP). 2. Calculate Units Purchased (AP/OP). 3. Calculate Bid Price (OP×(1−BOS)). 4. Calculate Units Cancelled (Charges/BP). 5. Net Units = Step 2 - Step 4.' },
+    { goal: 'DB4 Payout', steps: '1. Calculate Bid Price (BP). 2. Calculate Unit Value (Units×BP). 3. Calculate DB4 = Max(Unit Value, Sum Assured).' },
+    { goal: 'Mortality Charge', steps: '1. Calculate NAR. (If DB3: NAR=Sum Assured. If DB4: NAR=Sum Assured−Unit Value). 2. Apply the rate: (q/1,000) × NAR.' },
+]
 
 
 export default function ExamPage() {
@@ -97,14 +104,45 @@ export default function ExamPage() {
 
     if (!examState) {
       return (
-        <ExamSelection 
-          onStartExam={handleStartExam} 
-          examId={examId}
-          questionSets={questionSets}
-          matchingQuestionSets={matchingQuestionSets}
-          onStartAiQuiz={handleStartSpeedQuiz}
-          hasAiQuiz={examId === 'res5'}
-        />
+        <div className="flex flex-col gap-8 items-center">
+            {examId === 'm9' && (
+                <Card className="w-full max-w-4xl">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <Calculator className="mr-3 h-7 w-7 text-primary"/>
+                            Coherence Reminders: M9 Calculations
+                        </CardTitle>
+                        <CardDescription>Key calculation sequences for ILP questions.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[30%]">Goal</TableHead>
+                                    <TableHead>Sequence of Steps</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {m9Reminders.map(reminder => (
+                                    <TableRow key={reminder.goal}>
+                                        <TableCell className="font-bold">{reminder.goal}</TableCell>
+                                        <TableCell className="font-mono text-xs">{reminder.steps}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+            )}
+            <ExamSelection 
+              onStartExam={handleStartExam} 
+              examId={examId}
+              questionSets={questionSets}
+              matchingQuestionSets={matchingQuestionSets}
+              onStartAiQuiz={handleStartSpeedQuiz}
+              hasAiQuiz={examId === 'res5'}
+            />
+        </div>
       );
     }
 
