@@ -371,7 +371,7 @@ export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q =
         explanation = 'Intrinsic Value (IV) = Market Price - Strike Price = $115 - $100 = $15. Net Profit = IV - Premium = $15 - $4 = $11.';
     }
     if (q.id === 24) {
-        explanation = 'Breakeven Point for a Covered Call = Stock Purchase Price - Premium Received = $45 - $5 = $40.';
+        explanation = 'Breakeven Point for a Covered Call = Stock Purchase Price - Premium Received = $45 - $5 = $40. The original rationale had a typo and used $2 for the premium.';
     }
      if (q.id === 25) {
         explanation = 'In the worst-case scenario, only the guaranteed return is paid. Payout = Principal + (Principal * Guaranteed Rate) = $50,000 + ($50,000 * 0.005) = $50,000 + $250 = $50,250.';
@@ -399,3 +399,5 @@ export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q =
         explanation
     };
 });
+
+    
