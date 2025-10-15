@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -16,7 +16,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 
 type ExamState = {
   questions: QuestionWithAnswer[];
-  part: 'Part I' | 'Part II' | 'Speed Quiz';
+  part: 'Part I' | 'Part II' | 'Speed Quiz' | 'M9A Exam Mastery';
   questionSet: string;
   type: 'quiz';
 } | {
@@ -44,6 +44,19 @@ const m9Reminders = [
     { goal: 'Mortality Charge', steps: '1. Calculate NAR. (If DB3: NAR=Sum Assured. If DB4: NAR=Sum Assured−Unit Value). 2. Apply the rate: (q/1,000) × NAR.' },
 ]
 
+const m9aReminders = [
+    { concept: '1. Max Loss (Buyer)', rule: 'The maximum potential loss for any option buyer (Long Call/Put) is strictly Limited to the Premium Paid.', rationale: 'This is the fundamental benefit of buying an option (The Right).' },
+    { concept: '2. Deposit Insurance', rule: 'Structured Deposits are NOT covered by the Deposit Insurance Scheme in Singapore.', rationale: 'They are legally classified as investment products, despite the name.' },
+    { concept: '3. Principal Guarantee Risk', rule: 'Capital protection relies entirely on the Creditworthiness of the Bond Issuer. If the issuer defaults, the principal protection fails.', rationale: 'Structured Notes are unsecured debentures (debt).' },
+    { concept: '4. Max Gain Strategy', rule: 'A Long Call is the only strategy that provides a bullish view with Limited Downside Risk and Maximum Gearing (Leverage).', rationale: 'The ideal instrument for speculation (Mock Q28).' },
+    { concept: '5. Liquidation Priority (ILP)', rule: "In an insurer's liquidation, Policy Owners are granted priority claims over the General Unsecured Creditors under the Insurance Act.", rationale: 'This is the core regulatory safety advantage of an ILP.' },
+    { concept: '6. Unsuitable Investor', rule: 'A client with High Risk Appetite but NO Investment Knowledge is generally UNSUITABLE for complex Structured ILPs.', rationale: 'High risk appetite does NOT override the FAA requirement for product comprehension.' },
+    { concept: '7. Policy Statement Timeline', rule: 'The annual policy performance statement must be sent within 30 days after each policy anniversary.', rationale: 'This is the mandatory disclosure timeline (Rote Memory).' },
+    { concept: '8. Hedge Fund Restriction', rule: 'Structured ILP retail sub-funds are strictly prohibited from investing in Hedge Funds or Funds of Hedge Funds.', rationale: 'This is due to the MAS requirement for daily valuation and liquidity.' },
+    { concept: '9. Reinvestment Risk Cause', rule: 'This risk occurs when the issuer calls the bond (redeems it early) because interest rates have fallen.', rationale: 'The investor must then reinvest the principal at a lower, less favorable rate.' },
+    { concept: '10. Contango', rule: 'The market condition where the Futures Price is GREATER than the Spot Price (resulting in a Negative Basis).', rationale: 'This reflects the Cost of Carry (storage, financing) included in the futures price (Mock Q21).' }
+];
+
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -53,7 +66,7 @@ export default function ExamPage() {
 
   const { questionSets, matchingQuestionSets, textbookContent, examName } = getExamData(examId);
 
-  const handleStartExam = (part: 'Part I' | 'Part II', questionSet: string) => {
+  const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
     if (matchingQuestionSets && matchingQuestionSets[questionSet] && part === 'Part II') {
       setExamState({
         questions: matchingQuestionSets[questionSet],
@@ -62,7 +75,8 @@ export default function ExamPage() {
         type: 'matching',
       });
     } else {
-      const questionsForPart = questionSets[questionSet]?.filter(q => q.part === part) || [];
+      const questionsForSet = questionSets[questionSet] || [];
+      const questionsForPart = part === 'M9A Exam Mastery' ? questionsForSet : questionsForSet.filter(q => q.part === part);
       setExamState({
         questions: questionsForPart,
         part,
@@ -105,6 +119,37 @@ export default function ExamPage() {
     if (!examState) {
       return (
         <div className="flex flex-col gap-8 items-center">
+            {examId === 'm9a' && (
+                <Card className="w-full max-w-6xl">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <Star className="mr-3 h-7 w-7 text-primary"/>
+                            M9A Rote Learning: Top 10 Must-Know Facts
+                        </CardTitle>
+                        <CardDescription>Frequently tested concepts requiring exact recall.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[20%]">Concept</TableHead>
+                                    <TableHead className="w-[40%]">The Rule to Memorize</TableHead>
+                                    <TableHead className="w-[40%]">Rationale/Context</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {m9aReminders.map(reminder => (
+                                    <TableRow key={reminder.concept}>
+                                        <TableCell className="font-bold">{reminder.concept}</TableCell>
+                                        <TableCell className="font-sans text-sm">{reminder.rule}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{reminder.rationale}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+            )}
             {examId === 'm9' && (
                 <Card className="w-full max-w-4xl">
                     <CardHeader>

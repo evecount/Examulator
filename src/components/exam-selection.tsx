@@ -18,7 +18,7 @@ import { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
 import { Separator } from './ui/separator';
 
 interface ExamSelectionProps {
-  onStartExam: (part: 'Part I' | 'Part II', questionSet: string) => void;
+  onStartExam: (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => void;
   examId: string;
   questionSets: { [key: string]: QuestionWithAnswer[] };
   matchingQuestionSets: { [key: string]: MatchingQuestion[] } | null;
@@ -39,6 +39,30 @@ export default function ExamSelection({ onStartExam, examId, questionSets, match
   
   const hasPartTwoMatching = selectedSet && matchingQuestionSets && matchingQuestionSets[selectedSet];
   const hasRatioReference = examId === 'res5';
+  const isM9A = examId === 'm9a';
+
+  if (isM9A) {
+    return (
+      <div className="flex flex-col items-center space-y-8">
+      <Card className="w-full max-w-md text-center">
+        <CardHeader>
+          <BookOpen className="mx-auto h-12 w-12 text-primary"/>
+          <CardTitle className="font-headline text-2xl">Choose Your Exam</CardTitle>
+          <CardDescription>Select a mock exam.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <Button
+            onClick={() => onStartExam('M9A Exam Mastery', 'M9A Exam Mastery')}
+            className="w-full"
+            size="lg"
+          >
+            Start M9A Exam Mastery (100 Questions)
+          </Button>
+        </CardContent>
+      </Card>
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col items-center space-y-8">
