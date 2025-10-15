@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -196,6 +196,29 @@ const marketConductSafeguards = [
     { id: 12, focus: 'Payment Security', requirement: 'Ensure that marketing and distribution arrangements, including payment and data handling, do not compromise the security or confidentiality of customer information.', relevance: 'Protecting customer data integrity during the sales process.' },
 ];
 
+const cisConcepts = {
+    title: 'Collective Investment Schemes (CIS) & ILP Sub-Funds',
+    description: 'Rules governing Unit Trusts, ILP sub-funds, and their management under the MAS Code on CIS.',
+    definition: 'A CIS pools money from multiple investors to invest in a portfolio of assets. Unit Trusts and ILP sub-funds are common examples. They are regulated to ensure investor protection.',
+    sections: [
+        {
+            title: 'ILP Sub-Fund Investment Restrictions (Retail)',
+            points: [
+                '**Prohibited Investments:** Retail ILP sub-funds are strictly prohibited from investing in Hedge Funds or Funds of Hedge Funds. This is due to liquidity concerns and the difficulty of daily valuation required by MAS.',
+                '**Derivatives:** Use of derivatives is generally limited to hedging purposes. Any derivatives used must be liquid and able to be closed out at fair value at any time.',
+            ],
+        },
+        {
+            title: 'Performance Fee Calculation: The High Water Mark (HWM)',
+            points: [
+                '**What it is:** The HWM is the highest Net Asset Value (NAV) per unit the fund has ever achieved. It is the standard regulatory requirement for calculating performance fees.',
+                '**Why it matters:** A performance fee can **only** be charged if the fund\'s current NAV exceeds the HWM. This prevents fund managers from earning a fee simply for recovering prior losses, aligning their interests with the investor\'s profit.',
+                '**Exam Note:** If a question asks for the basis of a performance fee calculation, the answer is the "High water mark arrangement".',
+            ],
+        },
+    ],
+};
+
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -260,6 +283,31 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Library className="mr-3 h-7 w-7 text-primary"/>
+                                {cisConcepts.title}
+                            </CardTitle>
+                            <CardDescription>{cisConcepts.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">What is a CIS?</h3>
+                                <p className="text-sm text-muted-foreground">{cisConcepts.definition}</p>
+                            </div>
+                            {cisConcepts.sections.map((section, index) => (
+                                <div key={index}>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
+                                    <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+                                        {section.points.map((point, pIndex) => (
+                                            <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
