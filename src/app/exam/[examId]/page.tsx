@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -78,6 +78,22 @@ const res5Hierarchy = [
     { level: '3B. Tertiary (Guidelines & Circulars)', type: 'Example: Circulars on disclosure standards, risk management guides.', status: 'Best Practice/Advisory', compliance: 'Expected. Not legally binding, but MAS may cite non-adherence as evidence of a breach of a higher-level statutory duty.' }
 ];
 
+const res5RoteLearning = [
+  { topic: 'Conflict of Interest (Q1)', requirement: 'Timeframe for a rep to register personal shareholding interest in a listed specified product.', figure: 'Within 7 days', context: 'Core FA Code of Conduct rule for managing conflicts of interest.' },
+  { topic: 'AML/CFT Reporting (Q37)', requirement: 'Timeframe to report a suspicious incident or fraud to the relevant authority (MAS) under MAS Notice FAA-N17.', figure: 'Within 5 working days', context: 'Regulatory timeline for reporting serious incidents.' },
+  { topic: 'AML/CFT Forms (Q39)', requirement: 'Form required to be lodged for reporting suspicious activities and fraud.', figure: 'Form F1', context: "MAS Notice FAA-N17's prescribed form for incident reporting." },
+  { topic: 'Record Retention (Q32)', requirement: 'Minimum period to retain CDD records after termination of a business relationship.', figure: '5 years', context: 'Statutory minimum under MAS AML/CFT Notice (FAA-N06).' },
+  { topic: 'CPD Hours (Q29)', requirement: 'Minimum Supplementary CPD hours for a new life insurance representative.', figure: '24 hours', context: 'Specific requirement for new entrants under MAS Notice FAA-N13/related guidelines.' },
+  { topic: 'CPD Hours (Experienced)', requirement: 'Standard Minimum Annual CPD hours for an experienced FAR.', figure: '15 hours', context: 'Standard requirement (after the initial period).' },
+  { topic: 'BSCF Infractions (Q17)', requirement: 'Total number of categories of infractions (non-sales KPIs) under the Balanced Scorecard Framework (FAA-N20).', figure: '8', context: 'The comprehensive set of audit categories used for assessing compliance.' },
+  { topic: 'Supervisor BSCF Grade (Q21)', requirement: 'SVI Entitlement range for a supervisor to receive an "Average" grade (or "Needs Improvement").', figure: '50% to < 75%', context: 'Specific grading threshold for supervisors under MAS Notice FAA-N20.' },
+  { topic: 'BSCF Infractions (Q26)', requirement: 'Infraction that "impinges on the fitness and propriety" of the representative.', figure: 'Category 1', context: 'Definition of the most severe breach of conduct under MAS Notice FAA-N20.' },
+  { topic: 'MAS Disclosure', requirement: 'Mandatory review frequency for Direct Purchase Insurance (DPI) documents (Q41).', figure: 'Annually', context: 'Requirement for regular review of product documents (Guideline No: ID01/17).' },
+  { topic: 'Incontestability Clause', requirement: 'Period after which the insurer cannot contest the policy\'s validity (except for fraud/non-payment of premiums).', figure: '2 years', context: 'Standard contract provision.' },
+  { topic: 'Suicide Clause', requirement: 'Period during which death by suicide voids the policy (limited refund).', figure: '1 year', context: 'Standard contract provision.' },
+  { topic: 'Free-Look Period', requirement: 'Client\'s time to review and cancel a policy after delivery.', figure: '14 days', context: 'Statutory cooling-off period.' },
+  { topic: 'MAS Claim Advance', requirement: 'Max amount insurer may advance to a proper claimant without probate (under Section 150(2) of Insurance Act 1966).', figure: 'S$150,000', context: 'Prescribed amount under Insurance (General Provisions) Regulations 2004.' }
+];
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -142,6 +158,37 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <BookText className="mr-3 h-7 w-7 text-primary"/>
+                                RES5 Rote Learning: Key Facts & Figures
+                            </CardTitle>
+                            <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Topic/Regulation</TableHead>
+                                        <TableHead className="w-[30%]">Specific Requirement</TableHead>
+                                        <TableHead className="w-[20%]">Exact Figure (Value to Memorize)</TableHead>
+                                        <TableHead className="w-[35%]">Source/Context</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {res5RoteLearning.map(item => (
+                                        <TableRow key={item.topic}>
+                                            <TableCell className="font-bold">{item.topic}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.requirement}</TableCell>
+                                            <TableCell className="font-sans text-sm font-bold">{item.figure}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.context}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
