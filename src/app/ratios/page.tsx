@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -36,6 +37,16 @@ const personalFinanceRatios = [
             { term: 'Total Income', description: 'Gross annual salary, bonuses, and other income sources.' }
         ],
         rule: 'A common target for young working professionals is 10% to 20% or more.'
+    },
+    {
+        title: '4. Solvency Ratio (Net Worth)',
+        purpose: 'Measures how much of a client\'s assets are truly theirs after all debts are paid off. It directly answers the question: "How much of my assets do I really own?"',
+        formula: 'Net Worth / Total Assets',
+        terms: [
+            { term: 'Net Worth', description: 'Total Assets minus Total Liabilities. This is the value of what you own.' },
+            { term: 'Total Assets', description: 'The total market value of everything the client owns (property, investments, cash, etc.).' }
+        ],
+        rule: 'A higher ratio indicates better financial health. A ratio below 50% suggests that more than half of the client\'s assets are financed by debt.'
     }
 ];
 
@@ -48,7 +59,7 @@ export default function RatiosPage() {
                 </h1>
                 <p className="text-indigo-600 mt-2 text-lg flex items-center justify-center">
                     <Percent className="w-5 h-5 mr-2" />
-                    Three essential ratios for financial health analysis.
+                    Four essential ratios for financial health analysis.
                 </p>
                 <Link href="/" passHref className="absolute top-0 left-0">
                     <Button variant="outline">
