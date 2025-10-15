@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -59,7 +59,6 @@ const m9aReminders = [
 
 const res5Reminders = [
     { topic: 'FAR', requirement: 'Registering personal interest in a listed specified product', timeframe: 'Within 7 days', context: 'MAS regulation to manage conflicts of interest.' },
-    { topic: 'FAA-N20 (BSCF)', requirement: 'Categories of Infractions', timeframe: '8 categories', context: 'Comprehensive risk categories for the independent sales audit.' },
     { topic: 'FAA-N17 (Suspicious Incidents)', requirement: 'Reporting a suspicious incident', timeframe: 'Within 5 working days', context: 'Requirement for FAs to report incidents to MAS.' },
     { topic: 'CPD Hours (New FAR)', requirement: 'Minimum Supplementary CPD hours', timeframe: '24 hours', context: 'First-year training requirement for a new life insurance representative.' },
     { topic: 'CPD Hours (Experienced FAR)', requirement: 'Standard Minimum Annual CPD hours', timeframe: '15 hours', context: 'Total minimum annual training after the first year.' },
@@ -86,6 +85,7 @@ const res5RoteLearning = [
   { topic: 'CPD Hours (New)', requirement: 'Minimum Supplementary CPD hours for a new life insurance representative.', figure: '24 hours', context: 'Specific requirement for new entrants under MAS Notice FAA-N13/related guidelines.' },
   { topic: 'CPD Hours (Experienced)', requirement: 'Standard Minimum Annual CPD hours for an experienced FAR.', figure: '15 hours', context: 'Standard requirement (after the initial period).' },
   { topic: 'BSCF Infractions', requirement: 'Total number of categories of infractions (non-sales KPIs) under the Balanced Scorecard Framework (FAA-N20).', figure: '8', context: 'The comprehensive set of audit categories used for assessing compliance.' },
+  { topic: 'Market Conduct', requirement: 'Number of market conduct safeguards in FSG-G02.', figure: '12', context: 'MAS Guideline FSG-G02 sets out 12 specific safeguards for marketing activities at retailers and public places.' },
   { topic: 'Supervisor BSCF Grade', requirement: 'SVI Entitlement range for a supervisor to receive an "Average" grade (or "Needs Improvement").', figure: '50% to < 75%', context: 'Specific grading threshold for supervisors under MAS Notice FAA-N20.' },
   { topic: 'BSCF Infractions (Severity)', requirement: 'Infraction that "impinges on the fitness and propriety" of the representative.', figure: 'Category 1', context: 'Definition of the most severe breach of conduct under MAS Notice FAA-N20.' },
   { topic: 'MAS Disclosure', requirement: 'Mandatory review frequency for Direct Purchase Insurance (DPI) documents.', figure: 'Annually', context: 'Requirement for regular review of product documents (Guideline No: ID01/17).' },
@@ -158,10 +158,10 @@ const bscfGrading = [
 
 const fitAndProperTimeframes = [
     { criterion: 'Financial Soundness', requirement: 'Declaration regarding bankruptcy, ability to meet financial obligations, and financial mismanagement.', timeframe: 'Within the past 10 years', rationale: 'Measures sustained financial stability and integrity.' },
-    { criterion: 'ACMF Corporate Track Record', requirement: 'Minimum proven track record for a foreign entity (ABC) seeking approval under the ASEAN Professional Mobility Framework.', timeframe: '5 years', rationale: 'Ensures the entity has a stable operational history before being granted cross-border privileges.' },
     { criterion: 'Criminal/Civil Proceedings', requirement: 'Declaration regarding involvement in civil proceedings (e.g., fraud, dishonesty) and criminal convictions.', timeframe: 'Within the past 5 years', rationale: 'Assesses recent history of dishonesty or non-compliance.' },
     { criterion: 'Regulatory Action', requirement: 'Declaration of disciplinary actions, withdrawal of licenses, or adverse findings by other financial regulators.', timeframe: 'Within the past 5 years', rationale: 'Assesses recent history of regulatory non-compliance.' },
     { criterion: 'Previous Employment History', requirement: 'Declaration of employment history, focusing on periods of unemployment or termination due to misconduct.', timeframe: 'Within the past 5 years', rationale: 'Tracks the continuous professional career path.' },
+    { criterion: 'ACMF Corporate Track Record', requirement: 'Minimum proven track record for a foreign entity (ABC) seeking approval under the ASEAN Professional Mobility Framework.', timeframe: '5 years', rationale: 'Ensures the entity has a stable operational history before being granted cross-border privileges.' },
     { criterion: 'Competence (Managerial)', requirement: 'Minimum relevant managerial experience for a CEO, Director, or high-level Fund Manager.', timeframe: '3 years', rationale: 'Ensures adequate, current expertise to manage the business or investment strategy.' },
 ];
 
@@ -173,6 +173,21 @@ const acmfCriteria = [
     { focus: 'Permitted Activity Scope', criteria: 'Limited Advice Scope', rationale: 'The RR is restricted. They are permitted to: 1. Issue research analysis/reports 2. Give general advice to investors. PROHIBITED from giving personalized advice.', timeframe: 'No personalized advice' },
     { focus: 'Singapore Entity (Oversight)', criteria: 'Local Supervision', rationale: 'The Singapore Entity (licensed or exempt FA) that partners with the foreign firm must ensure the RR is attached to them and fully supervised.', timeframe: 'N/A' },
     { focus: 'Retail Client Requirement', criteria: 'Accompanying Employee', rationale: 'If the RR is meeting any retail client (i.e., not an Accredited or Expert Investor), the Singapore Entity must ensure the RR is accompanied at all times by an authorized employee or representative of the Singapore Entity.', timeframe: '"At all times" with retail clients' },
+];
+
+const marketConductSafeguards = [
+    { id: 1, focus: 'Post-Sale Assurance', requirement: 'Conduct call-backs or surveys to all customers prospected at public places/retailers, before or during the free-look/cooling-off period, to ensure comprehension.', relevance: 'Mitigation for high-pressure sales/impulse purchases.' },
+    { id: 2, focus: 'Oversight', requirement: 'Conduct regular mystery shopping and site visits to monitor representatives\' marketing, sales, and advisory practices.', relevance: 'Auditing the field marketing teams.' },
+    { id: 3, focus: 'Marketing Material', requirement: 'Ensure marketing materials are clear, fair, and not misleading, and that they comply with all advertising regulations.', relevance: 'Ensuring honesty and clarity in collateral.' },
+    { id: 4, focus: 'Location Management', requirement: 'Ensure the physical environment (e.g., booth size, lighting, noise) is adequate and conducive for conducting a proper sales and advisory session.', relevance: 'Controlling the physical sales environment.' },
+    { id: 5, focus: 'Separation of Roles', requirement: 'Clearly differentiate the roles of the FI and any collaborating retailer (e.g., co-branded events) to avoid customer confusion.', relevance: 'Clarity on whose product is being sold.' },
+    { id: 6, focus: 'Disclosure of Identity', requirement: 'Ensure representatives clearly disclose upfront their identities and the FI they represent (and the relationship with any third-party products).', relevance: 'Honesty and transparency from first contact.' },
+    { id: 7, focus: 'Prospecting Boundaries', requirement: 'Representatives should only prospect in the immediate vicinity of the sales booth and must not be unreasonably persistent (anti-harassment).', relevance: 'Preventing aggressive or harassing sales tactics.' },
+    { id: 8, focus: 'Handling of Cash/Cheques', requirement: 'Have adequate controls in place to secure any payments (cash or cheques) collected from customers at the sales location.', relevance: 'Preventing fraud and mishandling of customer assets.' },
+    { id: 9, focus: 'Complaint Management', requirement: 'Ensure proper channels are available for customers to submit market conduct complaints, and handle them effectively and promptly.', relevance: 'Post-sale feedback loop.' },
+    { id: 10, focus: 'Training and Competency', requirement: 'Ensure that all representatives engaging in marketing and distribution are adequately trained on the FSG-G02 guidelines and internal standards.', relevance: 'Ensuring the sales force is knowledgeable and compliant.' },
+    { id: 11, focus: 'Gifts and Enticements', requirement: 'Ensure that any gift offered to customers does not influence the decision to purchase a product (gifts should not be prominently displayed or actively promoted).', relevance: 'Preventing sales from being driven by enticement/bribery rather than need.' },
+    { id: 12, focus: 'Payment Security', requirement: 'Ensure that marketing and distribution arrangements, including payment and data handling, do not compromise the security or confidentiality of customer information.', relevance: 'Protecting customer data integrity during the sales process.' },
 ];
 
 
@@ -239,6 +254,37 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <ShoppingCart className="mr-3 h-7 w-7 text-primary"/>
+                                The 12 Market Conduct Safeguards (FSG-G02)
+                            </CardTitle>
+                            <CardDescription>Rules for marketing financial products at retailers and public places.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[5%]">#</TableHead>
+                                        <TableHead className="w-[15%]">Focus Area</TableHead>
+                                        <TableHead className="w-[45%]">Requirement</TableHead>
+                                        <TableHead className="w-[35%]">Marketing Relevance</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {marketConductSafeguards.map(item => (
+                                        <TableRow key={item.id}>
+                                            <TableCell className="font-bold text-center">{item.id}</TableCell>
+                                            <TableCell className="font-sans text-sm font-semibold">{item.focus}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.relevance}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
