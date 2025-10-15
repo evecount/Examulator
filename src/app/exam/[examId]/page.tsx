@@ -4,7 +4,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -102,7 +102,8 @@ const res5RoteLearning = [
   { topic: 'ILP Management Fee', requirement: 'Typical annual percentage range for the Sub-Fund Management Fee (calculated on AUM).', figure: '0.5% to 2%', context: 'Standard fee charged by the fund manager for portfolio supervision.' },
   { topic: 'Policy Owner Age', requirement: 'Minimum age a person must be to be the policy owner and make a Revocable Nomination.', figure: '18 years old', context: 'Aligns with the age of contractual capacity under the Civil Law Act.' },
   { topic: 'Trustee Age', requirement: 'Minimum age for a person to be named as a Trustee in a Trust Nomination.', figure: '18 years old', context: 'They must be capable of managing the benefit on behalf of minor nominees.' },
-  { topic: 'Witness Age', requirement: 'Minimum age for the two witnesses required for making an insurance nomination.', figure: '21 years old', context: 'Ensures the witnesses have full legal capacity.' }
+  { topic: 'Witness Age', requirement: 'Minimum age for the two witnesses required for making an insurance nomination.', figure: '21 years old', context: 'Ensures the witnesses have full legal capacity.' },
+  { topic: 'SFA Market Misconduct', requirement: 'Total number of prohibited Market Misconduct types under the Securities and Futures Act.', figure: '7', context: 'Enumerated list of civil market misconduct offenses (insider trading, false trading, etc.).' },
 ];
 
 const bscfAuditCategories = [
@@ -196,6 +197,16 @@ const marketConductSafeguards = [
     { id: 10, focus: 'Training and Competency', requirement: 'Ensure that all representatives engaging in marketing and distribution are adequately trained on the FSG-G02 guidelines and internal standards.', relevance: 'Ensuring the sales force is knowledgeable and compliant.' },
     { id: 11, focus: 'Gifts and Enticements', requirement: 'Ensure that any gift offered to customers does not influence the decision to purchase a product (gifts should not be prominently displayed or actively promoted).', relevance: 'Preventing sales from being driven by enticement/bribery rather than need.' },
     { id: 12, focus: 'Payment Security', requirement: 'Ensure that marketing and distribution arrangements, including payment and data handling, do not compromise the security or confidentiality of customer information.', relevance: 'Protecting customer data integrity during the sales process.' },
+];
+
+const marketMisconductTypes = [
+    { id: 1, type: 'Insider Trading', description: 'Trading based on non-public, price-sensitive information.' },
+    { id: 2, type: 'False Trading', description: 'Creating a misleading appearance of active trading (e.g., wash sales).' },
+    { id: 3, type: 'Market Rigging', description: 'Artificially controlling or manipulating the price of securities.' },
+    { id: 4, type: 'Market Manipulation', description: 'Artificially raising or lowering the price of securities through deceptive means.' },
+    { id: 5, type: 'Deceptive Conduct', description: 'Engaging in conduct, in relation to any financial product, that is likely to deceive or mislead.' },
+    { id: 6, type: 'Dissemination of False or Misleading Information', description: 'Circulating false information about a security that may affect its price.' },
+    { id: 7, type: 'Fraudulently Inducing Trading', description: 'Making dishonest statements, promises, or forecasts to encourage trading.' },
 ];
 
 const cisConcepts = {
@@ -325,6 +336,35 @@ export default function ExamPage() {
                                     </ul>
                                 </div>
                             ))}
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Ban className="mr-3 h-7 w-7 text-primary"/>
+                                The 7 Types of Prohibited Market Misconduct (SFA)
+                            </CardTitle>
+                            <CardDescription>The seven categories of civil market misconduct prohibited under the Securities and Futures Act.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[5%]">#</TableHead>
+                                        <TableHead className="w-[30%]">Type of Misconduct</TableHead>
+                                        <TableHead className="w-[65%]">Description</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {marketMisconductTypes.map(item => (
+                                        <TableRow key={item.id}>
+                                            <TableCell className="font-bold text-center">{item.id}</TableCell>
+                                            <TableCell className="font-sans text-sm font-semibold">{item.type}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.description}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
                         </CardContent>
                     </Card>
                     <Card>
