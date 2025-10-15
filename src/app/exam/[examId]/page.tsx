@@ -209,11 +209,12 @@ const cisConcepts = {
             ],
         },
         {
-            title: 'Performance Fee Calculation: The High Water Mark (HWM)',
+            title: 'Performance Fee Calculation: HWM vs. Other Methods',
             points: [
-                '**What it is:** The HWM is the highest Net Asset Value (NAV) per unit the fund has ever achieved. It is the standard regulatory requirement for calculating performance fees.',
-                '**Why it matters:** A performance fee can **only** be charged if the fund\'s current NAV exceeds the HWM. This prevents fund managers from earning a fee simply for recovering prior losses, aligning their interests with the investor\'s profit.',
-                '**Exam Note:** If a question asks for the basis of a performance fee calculation, the answer is the "High water mark arrangement".',
+                '**High Water Mark (HWM):** The HWM is the highest Net Asset Value (NAV) per unit the fund has ever achieved. This is the **standard regulatory requirement** for calculating performance fees. A fee can **only** be charged if the current NAV exceeds the HWM, preventing managers from earning fees for recovering prior losses.',
+                '**Fulcrum Fee:** A fee that adjusts symmetrically (up or down) based on the fund\'s performance relative to a pre-defined benchmark or index. Not the standard for CIS.',
+                '**Hurdle Rate:** A minimum rate of return (e.g., 5%) that a fund must achieve before any performance fee can be charged. Often used in conjunction with HWM.',
+                '**Exam Note:** If a question asks for the basis of a performance fee calculation for a CIS, the answer is the **"High water mark arrangement"**.',
             ],
         },
         {
