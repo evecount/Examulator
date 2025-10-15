@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -143,6 +143,12 @@ const indemnityVsBenefit = [
     { feature: 'MAS Policy Status', indemnity: 'Often classified as General Insurance or Indemnity Health Insurance (like Integrated Shield Plans).', benefit: 'Classified as Life Insurance or Benefit Health Insurance.' },
 ];
 
+const bscfGrading = [
+    { range: '75% and above', grade: 'Satisfactory', mockTerm: 'Good, Excellent', meaning: 'Standard Compliance. The supervisor has met the required standards of oversight. They receive their full (or near-full) specified variable income.' },
+    { range: '50% to less than 75%', grade: 'Needs Improvement', mockTerm: 'Average', meaning: 'Warning/Remediation Required. The supervisor\'s oversight is deficient. They receive a reduced specified variable income and must undergo mandatory review and take remedial action on their team.' },
+    { range: 'Less than 50%', grade: 'Unsatisfactory', mockTerm: 'Acceptable, Poor', meaning: 'Severe Breach. The supervisor has consistently failed to oversee their team\'s compliance. They receive the lowest possible variable income and face stringent remediation, potentially including demotion or removal from a supervisory role.' }
+];
+
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -206,6 +212,37 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Award className="mr-3 h-7 w-7 text-primary"/>
+                                BSCF Supervisor Grading (FAA-N20)
+                            </CardTitle>
+                            <CardDescription>Mapping SVI entitlement percentages to supervisor grades and their consequences.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">SVI Entitlement Range</TableHead>
+                                        <TableHead className="w-[15%]">Official MAS Grade</TableHead>
+                                        <TableHead className="w-[15%]">Common Mock Exam Term</TableHead>
+                                        <TableHead className="w-[55%]">Meaning & Consequence</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {bscfGrading.map(item => (
+                                        <TableRow key={item.grade}>
+                                            <TableCell className="font-bold">{item.range}</TableCell>
+                                            <TableCell className="font-sans text-sm font-semibold">{item.grade}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.mockTerm}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.meaning}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
