@@ -150,11 +150,11 @@ const bscfGrading = [
 ];
 
 const fitAndProperTimeframes = [
-    { criterion: 'Financial Soundness', requirement: 'Representative\'s self-declaration on **bankruptcy and financial ability** (Q66)', timeframe: '10 years', rationale: 'The longest period, reflecting the importance of sustained financial stability and integrity.' },
-    { criterion: 'Integrity & Reputation', requirement: 'Declaration of **criminal/civil proceedings** and regulatory actions (misconduct, adverse findings)', timeframe: '5 years', rationale: 'Standard regulatory look-back for assessing recent history of dishonesty or non-compliance.' },
-    { criterion: 'Competence & Capability', requirement: "Representative's declaration of **employment/unemployment history**", timeframe: '5 years', rationale: 'Standard period for tracking the continuous professional career path of the individual.' },
-    { criterion: 'Competence (Managerial)', requirement: 'Minimum relevant **managerial experience** for a CEO, Director, or high-level Fund Manager.', timeframe: '3 years', rationale: 'Ensures the individual has adequate, current expertise to manage the business or the investment strategy.' },
-    { criterion: 'Competence (Firm Track Record)', requirement: 'Minimum period an **overseas licensed firm** must have operated to rely on its foreign licensing/track record.', timeframe: '3 years', rationale: 'Ensures the firm has a proven history of stability and compliance in another jurisdiction before being licensed locally.' },
+    { criterion: 'Financial Soundness', requirement: 'Declaration regarding bankruptcy, ability to meet financial obligations, and financial mismanagement.', timeframe: 'Within the past 10 years', rationale: 'Measures sustained financial stability and integrity.' },
+    { criterion: 'Criminal/Civil Proceedings', requirement: 'Declaration regarding involvement in civil proceedings (e.g., fraud, dishonesty) and criminal convictions.', timeframe: 'Within the past 5 years', rationale: 'Assesses recent history of dishonesty or non-compliance.' },
+    { criterion: 'Regulatory Action', requirement: 'Declaration of disciplinary actions, withdrawal of licenses, or adverse findings by other financial regulators.', timeframe: 'Within the past 5 years', rationale: 'Assesses recent history of regulatory non-compliance.' },
+    { criterion: 'Previous Employment History', requirement: 'Declaration of employment history, focusing on periods of unemployment or termination due to misconduct.', timeframe: 'Within the past 5 years', rationale: 'Tracks the continuous professional career path.' },
+    { criterion: 'Competence (Managerial)', requirement: 'Minimum relevant managerial experience for a CEO, Director, or high-level Fund Manager.', timeframe: '3 years', rationale: 'Ensures adequate, current expertise to manage the business or investment strategy.' },
 ];
 
 export default function ExamPage() {
@@ -232,18 +232,18 @@ export default function ExamPage() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead className="w-[15%]">Criterion</TableHead>
-                                        <TableHead className="w-[35%]">Role / Requirement</TableHead>
-                                        <TableHead className="w-[10%]">Timeframe (Years)</TableHead>
-                                        <TableHead className="w-[40%]">Rationale (What it Measures)</TableHead>
+                                        <TableHead className="w-[20%]">Criterion</TableHead>
+                                        <TableHead className="w-[40%]">Requirement / Declaration</TableHead>
+                                        <TableHead className="w-[15%]">Look-back Period</TableHead>
+                                        <TableHead className="w-[25%]">Rationale</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {fitAndProperTimeframes.map(item => (
                                         <TableRow key={item.criterion}>
                                             <TableCell className="font-bold">{item.criterion}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground"><span dangerouslySetInnerHTML={{ __html: item.requirement.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></TableCell>
-                                            <TableCell className="font-sans text-sm font-bold text-center">{item.timeframe}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
+                                            <TableCell className="font-sans text-sm font-bold">{item.timeframe}</TableCell>
                                             <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
                                         </TableRow>
                                     ))}
