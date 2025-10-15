@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1 } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -33,7 +33,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
     randomIndex = Math.floor(Math.random() * currentIndex);
     currentIndex--;
     [array[currentIndex], array[randomIndex]] = [
-      array[randomIndex], array[currentIndex]];
+      array[randomIndex], [randomIndex]];
   }
   return array;
 }
@@ -130,6 +130,11 @@ const fairDealingOutcomes = [
   { outcome: 'Outcome 5', focus: 'Complaints', definition: 'Financial institutions handle customer complaints in an independent, effective, and prompt manner.' },
 ];
 
+const churningSwitching = [
+    { term: 'Switching', definition: 'The act of replacing an existing product with a new one.', status: 'Legal, but Highly Regulated', focus: 'Only acceptable if it demonstrably puts the client in a better position (e.g., lower cost, better benefits).' },
+    { term: 'Churning', definition: 'Unethical switching where the primary motivation is to generate new commission at the client\'s expense.', status: 'Illegal/Unethical (Category 1 Infraction)', focus: 'A severe breach of the FAA and Code of Conduct, often causing financial detriment to the client.' }
+];
+
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -193,6 +198,55 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Repeat1 className="mr-3 h-7 w-7 text-primary"/>
+                                Churning vs. Switching: Regulatory Breakdown
+                            </CardTitle>
+                            <CardDescription>Understanding the critical difference between legitimate policy replacement and unethical sales practices.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Terminology</TableHead>
+                                        <TableHead className="w-[30%]">Definition</TableHead>
+                                        <TableHead className="w-[20%]">Regulatory Status</TableHead>
+                                        <TableHead className="w-[35%]">MAS Focus (Why it's monitored)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {churningSwitching.map(item => (
+                                        <TableRow key={item.term}>
+                                            <TableCell className="font-bold">{item.term}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.definition}</TableCell>
+                                            <TableCell className="font-sans text-sm font-bold">{item.status}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                             <div className="mt-6 space-y-4 text-sm">
+                                <div>
+                                    <h4 className="font-bold text-base">Why Switching is So Closely Monitored</h4>
+                                    <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
+                                        <li>**Loss of Guarantees/Benefits:** Old policies may have valuable guarantees or lower premium rates that are lost upon cancellation.</li>
+                                        <li>**New Fees/Charges:** The client typically incurs new initial charges, transaction costs, and sometimes new waiting periods.</li>
+                                        <li>**Reset of Clauses:** The 2-year incontestability and 1-year suicide clauses are reset, creating new risk periods for the client.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 className="font-bold text-base">Regulatory Requirements for Switching</h4>
+                                     <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
+                                        <li>**Demonstrate Benefit:** The representative must prove the client will be better off after the switch.</li>
+                                        <li>**Full Written Disclosure:** A clear written statement of all implications (lost benefits, new charges, reset clauses) is mandatory.</li>
+                                        <li>**Supervisory Review:** Recommendations must be reviewed and signed off by a supervisor as a front-end monitoring procedure to prevent churning.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
