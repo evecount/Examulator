@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -113,6 +113,15 @@ const redemptionDeadlines = [
     { type: 'Property Funds', deadline: 'Up to 12 months', rationale: 'Property is illiquid. Managers can defer redemptions for much longer because physical assets cannot be liquidated quickly.' },
 ];
 
+const standardOfConduct = [
+    { duty: 'Duty of Care & Skill', term: 'Reasonable Care and Judgment', requirement: 'FAs must exercise the care, skill, and diligence that a prudent person would exercise when providing advice.', guideline: 'FAA-G04' },
+    { duty: 'Duty of Impartiality', term: 'Objectivity', requirement: "FAs must act without bias or conflict of interest, ensuring recommendations are fair and based solely on the client's needs.", guideline: 'FAA-G04' },
+    { duty: 'Highest Duty', term: 'Utmost Good Faith (Uberrima Fides)', requirement: 'All parties (insurer and client) must disclose all material facts honestly.', guideline: 'Insurance Act' },
+    { duty: 'Core Client Focus', term: "Act in the Client's Best Interest", requirement: "The adviser's actions and recommendations must prioritize the client's financial well-being.", guideline: 'Financial Advisers Act (FAA)' },
+    { duty: 'Risk Mitigation', term: 'Know Your Client (KYC)', requirement: "A comprehensive understanding of the client's financial situation, risk appetite, knowledge, and investment objectives.", guideline: 'FAA-N06 (AML/CFT)' },
+    { duty: 'Process Integrity', term: 'Suitability', requirement: 'The recommendation must be appropriate for the client, based on the information gathered during KYC/Fact-Finding.', guideline: 'FAA-N16' },
+];
+
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -176,6 +185,37 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Handshake className="mr-3 h-7 w-7 text-primary"/>
+                                Standard of Conduct: Key Duties
+                            </CardTitle>
+                            <CardDescription>The core duties and terminology defining the conduct of a financial adviser.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Core Duty</TableHead>
+                                        <TableHead className="w-[20%]">Specific Terminology</TableHead>
+                                        <TableHead className="w-[45%]">Key Requirement/Principle</TableHead>
+                                        <TableHead className="w-[20%]">Relevant Notice/Guideline</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {standardOfConduct.map(item => (
+                                        <TableRow key={item.duty}>
+                                            <TableCell className="font-bold">{item.duty}</TableCell>
+                                            <TableCell className="font-sans text-sm font-semibold">{item.term}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
+                                            <TableCell className="font-mono text-xs">{item.guideline}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
