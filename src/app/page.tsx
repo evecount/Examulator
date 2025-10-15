@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookCopy, DollarSign } from 'lucide-react';
+import { ArrowRight, BookCopy } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
@@ -44,20 +44,6 @@ export default function Home() {
               </CardContent>
             </Card>
           ))}
-           <Card className={'md:col-span-2 hover:border-primary/50 hover:shadow-md transition-all flex flex-col'}>
-              <CardHeader>
-                <CardTitle className="font-headline flex items-center"><DollarSign className="mr-3 h-6 w-6 text-green-600"/>CPF & SRS Reference</CardTitle>
-                <CardDescription>A master guide to all Central Provident Fund (CPF) and Supplementary Retirement Scheme (SRS) rules, thresholds, and acronyms.</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow flex items-end">
-                <Link href="/cpf" passHref className="w-full">
-                  <Button className="w-full" variant="secondary">
-                    View CPF Guide
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
         </div>
       </div>
     </main>
