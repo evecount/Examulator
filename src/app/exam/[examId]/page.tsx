@@ -216,6 +216,13 @@ const cisConcepts = {
                 '**Exam Note:** If a question asks for the basis of a performance fee calculation, the answer is the "High water mark arrangement".',
             ],
         },
+        {
+            title: 'Risk Management: Global Exposure Calculation (NAV & VaR)',
+            points: [
+                '**Commitment Approach (Default):** This simpler method converts all derivative positions into an equivalent position in the underlying asset. It imposes a hard leverage limit of **100% of the scheme\'s Net Asset Value (NAV)**, meaning the fund\'s total exposure cannot exceed its NAV.',
+                '**Value-at-Risk (VaR) Approach (Advanced):** This sophisticated method uses advanced statistical models to estimate the potential loss to the fund at a given probability over a specific time. Funds using complex derivative strategies **must** use the VaR approach.'
+            ]
+        }
     ],
 };
 
