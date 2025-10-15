@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -149,6 +149,14 @@ const bscfGrading = [
     { range: 'Less than 50%', grade: 'Unsatisfactory', mockTerm: 'Acceptable, Poor', meaning: 'Severe Breach. The supervisor has consistently failed to oversee their team\'s compliance. They receive the lowest possible variable income and face stringent remediation, potentially including demotion or removal from a supervisory role.' }
 ];
 
+const fitAndProperTimeframes = [
+    { criterion: 'Financial Soundness', requirement: 'Representative\'s self-declaration on **bankruptcy and financial ability** (Q66)', timeframe: '10 years', rationale: 'The longest period, reflecting the importance of sustained financial stability and integrity.' },
+    { criterion: 'Integrity & Reputation', requirement: 'Declaration of **criminal/civil proceedings** and regulatory actions (misconduct, adverse findings)', timeframe: '5 years', rationale: 'Standard regulatory look-back for assessing recent history of dishonesty or non-compliance.' },
+    { criterion: 'Competence & Capability', requirement: "Representative's declaration of **employment/unemployment history**", timeframe: '5 years', rationale: 'Standard period for tracking the continuous professional career path of the individual.' },
+    { criterion: 'Competence (Managerial)', requirement: 'Minimum relevant **managerial experience** for a CEO, Director, or high-level Fund Manager.', timeframe: '3 years', rationale: 'Ensures the individual has adequate, current expertise to manage the business or the investment strategy.' },
+    { criterion: 'Competence (Firm Track Record)', requirement: 'Minimum period an **overseas licensed firm** must have operated to rely on its foreign licensing/track record.', timeframe: '3 years', rationale: 'Ensures the firm has a proven history of stability and compliance in another jurisdiction before being licensed locally.' },
+];
+
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -212,6 +220,37 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <UserCheck className="mr-3 h-7 w-7 text-primary"/>
+                                Fit and Proper Declaration Timeframes
+                            </CardTitle>
+                            <CardDescription>Key "look-back" periods for assessing competence, integrity, and financial soundness under MAS Guidelines.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Criterion</TableHead>
+                                        <TableHead className="w-[35%]">Role / Requirement</TableHead>
+                                        <TableHead className="w-[10%]">Timeframe (Years)</TableHead>
+                                        <TableHead className="w-[40%]">Rationale (What it Measures)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {fitAndProperTimeframes.map(item => (
+                                        <TableRow key={item.criterion}>
+                                            <TableCell className="font-bold">{item.criterion}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground"><span dangerouslySetInnerHTML={{ __html: item.requirement.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></TableCell>
+                                            <TableCell className="font-sans text-sm font-bold text-center">{item.timeframe}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -528,35 +567,37 @@ export default function ExamPage() {
                 </div>
             )}
             {examId === 'm9a' && (
-                <Card className="w-full max-w-6xl">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center">
-                            <Star className="mr-3 h-7 w-7 text-primary"/>
-                            M9A Rote Learning: Top 10 Must-Know Facts
-                        </CardTitle>
-                        <CardDescription>Frequently tested concepts requiring exact recall.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-[20%]">Concept</TableHead>
-                                    <TableHead className="w-[40%]">The Rule to Memorize</TableHead>
-                                    <TableHead className="w-[40%]">Rationale/Context</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {m9aReminders.map(reminder => (
-                                    <TableRow key={reminder.concept}>
-                                        <TableCell className="font-bold">{reminder.concept}</TableCell>
-                                        <TableCell className="font-sans text-sm">{reminder.rule}</TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">{reminder.rationale}</TableCell>
+                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Star className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Rote Learning: Top 10 Must-Know Facts
+                            </CardTitle>
+                            <CardDescription>Frequently tested concepts requiring exact recall.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[20%]">Concept</TableHead>
+                                        <TableHead className="w-[40%]">The Rule to Memorize</TableHead>
+                                        <TableHead className="w-[40%]">Rationale/Context</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
+                                </TableHeader>
+                                <TableBody>
+                                    {m9aReminders.map(reminder => (
+                                        <TableRow key={reminder.concept}>
+                                            <TableCell className="font-bold">{reminder.concept}</TableCell>
+                                            <TableCell className="font-sans text-sm" dangerouslySetInnerHTML={{ __html: reminder.rule.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="text-sm text-muted-foreground">{reminder.rationale}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                 </div>
             )}
             {examId === 'm9' && (
                 <Card className="w-full max-w-4xl">
