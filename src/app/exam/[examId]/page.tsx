@@ -23,6 +23,7 @@ type ExamState = {
   questions: MatchingQuestion[];
   part: 'Part II';
   questionSet: string;
+
   type: 'matching';
 };
 
@@ -111,6 +112,11 @@ const bscfAuditCategories = [
     { id: 6, category: 'Complaint Handling', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Complaints were properly recorded, investigated, and handled according to firm and regulatory timelines.' },
     { id: 7, category: 'Ethical Breaches / Misconduct', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'General ethical failures, misrepresentation, or unauthorized transactions (these often lead to Category 1 infractions).' },
     { id: 8, category: 'General Regulatory Compliance', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Compliance with other technical statutory requirements (e.g., proper representative licensing status).' },
+];
+
+const bscfInfractionCategories = [
+    { category: 'Category 1 (Cat 1)', severity: 'Most Severe Breaches. Conduct that has a material adverse impact on the client\'s interests OR impinges on the fitness and propriety (integrity) of the representative.', consequence: 'Automatic Grade \'E\' (Lowest Score). Results in maximum financial penalty (near 0% SVI entitlement) and mandatory severe remediation.', examples: 'Churning (unsuitable switching), falsification of client signatures, misrepresentation (e.g., calling an ILP a guaranteed savings plan).' },
+    { category: 'Category 2 (Cat 2)', severity: 'Less Severe Breaches. Failures that do not fall under Category 1 (i.e., technical or less material breaches that do not question the representative\'s basic honesty).', consequence: 'Graded based on volume. The final BSC Grade (e.g., B, C, or D) depends on the number or percentage of cases found with Category 2 infractions.', examples: 'Minor omission of product feature disclosure, incomplete documentation (e.g., missing a date), failure to fully record basis of recommendation (but recommendation was suitable).' },
 ];
 
 const redemptionDeadlines = [
@@ -520,11 +526,13 @@ export default function ExamPage() {
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                                 <ClipboardCheck className="mr-3 h-7 w-7 text-primary"/>
-                                Balanced Scorecard Framework (BSCF): 8 Audit Categories
+                                Balanced Scorecard Framework (BSCF)
                             </CardTitle>
-                            <CardDescription>The 8 specific audit categories used by the Independent Sales Audit (ISA) unit to check for infractions against the 4 core non-sales KPIs.</CardDescription>
+                            <CardDescription>The 8 audit categories used by ISA, and the two types of infractions.</CardDescription>
                         </CardHeader>
                         <CardContent>
+                            <h3 className="font-headline text-lg font-semibold mb-2">8 Audit Categories (The "How")</h3>
+                            <p className="text-sm text-muted-foreground mb-4">The 8 specific audit categories used by the Independent Sales Audit (ISA) unit to check for infractions against the 4 core non-sales KPIs.</p>
                             <Table>
                                 <TableHeader>
                                     <TableRow>
@@ -545,6 +553,34 @@ export default function ExamPage() {
                                     ))}
                                 </TableBody>
                             </Table>
+                            <h3 className="font-headline text-lg font-semibold mt-8 mb-2">BSCF Infractions: Category 1 vs. Category 2</h3>
+                            <p className="text-sm text-muted-foreground mb-4">The key difference is the impact on the client and the representative's integrity.</p>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Infraction Category</TableHead>
+                                        <TableHead className="w-[35%]">Severity & Definition</TableHead>
+                                        <TableHead className="w-[25%]">Consequence & Impact</TableHead>
+                                        <TableHead className="w-[25%]">Testable Examples</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {bscfInfractionCategories.map(item => (
+                                        <TableRow key={item.category}>
+                                            <TableCell className="font-bold">{item.category}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.severity}</TableCell>
+                                            <TableCell className="font-sans text-sm font-semibold">{item.consequence}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.examples}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Rote Learning Point</h4>
+                                <p className="text-sm text-muted-foreground mt-2">
+                                    For the exam, if the question uses the words: "Impinges on the fitness and propriety", "Fraud" or "Dishonesty", "Churning", or "Material adverse impact" — the answer is **Category 1**.
+                                </p>
+                             </div>
                         </CardContent>
                     </Card>
                      <Card>
@@ -778,5 +814,3 @@ export default function ExamPage() {
     </main>
   );
 }
-
-    
