@@ -221,7 +221,8 @@ const cisConcepts = {
             title: 'Risk Management: Global Exposure Calculation (NAV & VaR)',
             points: [
                 '**Commitment Approach (Default):** This simpler method converts all derivative positions into an equivalent position in the underlying asset. It imposes a hard leverage limit of **100% of the scheme\'s Net Asset Value (NAV)**, meaning the fund\'s total exposure cannot exceed its NAV.',
-                '**Value-at-Risk (VaR) Approach (Advanced):** This sophisticated method uses advanced statistical models to estimate the potential loss to the fund at a given probability over a specific time. Funds using complex derivative strategies **must** use the VaR approach.'
+                '**Value-at-Risk (VaR) Approach (Advanced):** This sophisticated method uses advanced statistical models to estimate the potential loss to the fund at a given probability over a specific time. Funds using complex derivative strategies **must** use the VaR approach.',
+                '**Back-Testing & Color Zones:** To ensure VaR models are accurate, managers must perform back-testing. When actual losses exceed the VaR estimate, it\'s an "exception". The number of exceptions over 250 days determines the zone: <ul><li class="ml-4">🟢 **Green Zone (0-4 exceptions):** Acceptable.</li><li class="ml-4">🟡 **Yellow Zone (5-9 exceptions):** Warning. Requires explanation.</li><li class="ml-4">🔴 **Red Zone (10+ exceptions):** Model failure, leading to penalties.</li></ul>'
             ]
         },
         {
