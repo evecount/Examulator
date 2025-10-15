@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -55,6 +55,20 @@ const m9aReminders = [
     { concept: '8. Hedge Fund Restriction', rule: 'Structured ILP retail sub-funds are strictly prohibited from investing in Hedge Funds or Funds of Hedge Funds.', rationale: 'This is due to the MAS requirement for daily valuation and liquidity.' },
     { concept: '9. Reinvestment Risk Cause', rule: 'This risk occurs when the issuer calls the bond (redeems it early) because interest rates have fallen.', rationale: 'The investor must then reinvest the principal at a lower, less favorable rate.' },
     { concept: '10. Contango', rule: 'The market condition where the Futures Price is GREATER than the Spot Price (resulting in a Negative Basis).', rationale: 'This reflects the Cost of Carry (storage, financing) included in the futures price (Mock Q21).' }
+];
+
+const res5Reminders = [
+    { topic: 'FAR', requirement: 'Registering personal interest in a listed specified product', timeframe: 'Within 7 days', context: 'MAS regulation to manage conflicts of interest.' },
+    { topic: 'FAA-N20 (BSCF)', requirement: 'Categories of Infractions', timeframe: '8 categories', context: 'Comprehensive risk categories for the independent sales audit.' },
+    { topic: 'FAA-N17 (Suspicious Incidents)', requirement: 'Reporting a suspicious incident', timeframe: 'Within 5 working days', context: 'Requirement for FAs to report incidents to MAS.' },
+    { topic: 'CPD Hours (New FAR)', requirement: 'Minimum Supplementary CPD hours', timeframe: '24 hours', context: 'First-year training requirement for a new life insurance representative.' },
+    { topic: 'CPD Hours (Experienced FAR)', requirement: 'Standard Minimum Annual CPD hours', timeframe: '15 hours', context: 'Total minimum annual training after the first year.' },
+    { topic: 'AML/CFT Record Retention', requirement: 'Minimum period to retain CDD records after termination', timeframe: '5 years', context: 'Statutory minimum under MAS AML/CFT Notice (e.g., FAA-N06).' },
+    { topic: 'Free-Look Period', requirement: 'Client\'s right to cancel an insurance policy', timeframe: '14 days', context: 'Statutory cooling-off period after policy delivery.' },
+    { topic: 'Incontestability Clause', requirement: 'Time period policy remains open to contest', timeframe: 'Typically 2 years', context: 'Common contractual term from issue or reinstatement date.' },
+    { topic: 'Suicide Clause', requirement: 'Time period during which death by suicide voids the policy', timeframe: '1 year', context: 'Common contractual term.' },
+    { topic: 'Policy Lapsation', requirement: 'Grace period for paying overdue premium', timeframe: '30 or 31 days', context: 'Standard contractual period to keep policy in force.' },
+    { topic: 'Reinstatement', requirement: 'Max period to reinstate a lapsed policy', timeframe: 'Usually 2 or 3 years', context: 'Varies by insurer, but typically 2-3 years from lapse date.' },
 ];
 
 
@@ -119,6 +133,39 @@ export default function ExamPage() {
     if (!examState) {
       return (
         <div className="flex flex-col gap-8 items-center">
+             {examId === 'res5' && (
+                <Card className="w-full max-w-6xl">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <Clock className="mr-3 h-7 w-7 text-primary"/>
+                            RES5 Rote Learning: Key Regulatory Timeframes
+                        </CardTitle>
+                        <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[15%]">Topic/Regulation</TableHead>
+                                    <TableHead className="w-[25%]">Requirement</TableHead>
+                                    <TableHead className="w-[20%]">Timeframe (Value to Memorize)</TableHead>
+                                    <TableHead className="w-[40%]">Source/Context</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {res5Reminders.map(reminder => (
+                                    <TableRow key={reminder.topic}>
+                                        <TableCell className="font-bold">{reminder.topic}</TableCell>
+                                        <TableCell className="font-sans text-sm">{reminder.requirement}</TableCell>
+                                        <TableCell className="font-sans text-sm font-bold">{reminder.timeframe}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{reminder.context}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+            )}
             {examId === 'm9a' && (
                 <Card className="w-full max-w-6xl">
                     <CardHeader>
