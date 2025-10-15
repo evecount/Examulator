@@ -4,7 +4,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -209,6 +209,15 @@ const marketMisconductTypes = [
     { id: 7, type: 'Fraudulently Inducing Trading', description: 'Making dishonest statements, promises, or forecasts to encourage trading.' },
 ];
 
+const marketMisconductTerms = [
+    { term: 'Wash Sale', sfa: 'SFA 197', definition: 'The simultaneous purchase and sale of a security where the transaction does not involve a change in beneficial ownership.', ownership: 'No' },
+    { term: 'Matched Orders', sfa: 'SFA 197', definition: 'Two or more parties (often in collusion) simultaneously place corresponding buy and sell orders at a similar price.', ownership: 'Yes, but deceitful' },
+    { term: 'Marking the Close', sfa: 'SFA 197', definition: 'Placing buy or sell orders near the end of the trading day to artificially affect the closing price.', ownership: 'Yes' },
+    { term: 'Ramping / Market Pumping', sfa: 'SFA 198', definition: 'Buying or causing a series of transactions that have the effect of raising the price of a security, often leading to a "Pump and Dump" scheme.', ownership: 'Yes' },
+    { term: 'Market Cornering', sfa: 'SFA 201B', definition: 'Achieving a dominant controlling position in a security or commodity to influence its price, often forcing short sellers to buy from them at an exorbitant price (a "Squeeze").', ownership: 'Yes' },
+    { term: 'Spoofing', sfa: 'Prohibited Practices', definition: 'Placing a large buy or sell order with the intention of cancelling it immediately before it is executed.', ownership: 'No' },
+];
+
 const cisConcepts = {
     title: 'Collective Investment Schemes (CIS) & ILP Sub-Funds',
     description: 'Rules governing Unit Trusts, ILP sub-funds, and their management under the MAS Code on CIS.',
@@ -365,6 +374,45 @@ export default function ExamPage() {
                                     ))}
                                 </TableBody>
                             </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <Eye className="mr-3 h-7 w-7 text-primary"/>
+                                Key Market Misconduct Terms (SFA)
+                            </CardTitle>
+                            <CardDescription>Definitions for specific methods of market misconduct under the Securities and Futures Act (SFA).</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Term</TableHead>
+                                        <TableHead>SFA Section</TableHead>
+                                        <TableHead>Definition / Mechanism</TableHead>
+                                        <TableHead>Change in Beneficial Ownership?</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {marketMisconductTerms.map(item => (
+                                        <TableRow key={item.term}>
+                                            <TableCell className="font-bold">{item.term}</TableCell>
+                                            <TableCell className="font-mono text-xs">{item.sfa}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.definition}</TableCell>
+                                            <TableCell className="font-sans text-sm font-semibold">{item.ownership}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                             <div className="mt-6 space-y-4 text-sm">
+                                <h4 className="font-bold text-base">Wash Sales vs. Matched Orders</h4>
+                                <p className="text-muted-foreground">Both are methods to achieve **False Trading and Market Rigging (SFA 197)** by creating a false appearance of active trading:</p>
+                                <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
+                                    <li>**Wash Sale:** The deception is achieved by **one person** (or closely associated accounts) where beneficial ownership does not change.</li>
+                                    <li>**Matched Order:** The deception is achieved between **two or more colluding parties** who pre-arrange trades. While ownership technically changes, it does not reflect genuine market forces.</li>
+                                </ul>
+                            </div>
                         </CardContent>
                     </Card>
                     <Card>
