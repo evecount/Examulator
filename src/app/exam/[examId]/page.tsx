@@ -4,7 +4,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -258,6 +258,21 @@ const cisConcepts = {
     ],
 };
 
+const misalignedInterestConcept = {
+  title: 'Core Concept: Misaligned Interest',
+  description: 'The root cause of misconduct, where an adviser\'s commercial gain is prioritized over the client\'s best interests.',
+  definition: [
+    { term: 'Aligned Interest (The Goal)', definition: "The financial adviser's interests (commissions, sales targets, firm profits) are aligned with the client's interests (getting suitable advice, achieving financial goals)." },
+    { term: 'Misaligned Interest (The Failure)', definition: "Occurs when the adviser prioritizes their own, or their firm's, commercial gain over the client's interests. This misalignment is the root cause of misconduct like churning and misrepresentation." },
+  ],
+  alternatives: [
+    { term: 'Confuse customer with jargon', classification: 'Failure of Disclosure & Fair Dealing Outcome 4 (Clear, relevant, and timely information).', rationale: 'This is a failure of communication/competency, not necessarily a personal gain/privacy violation.' },
+    { term: 'Deny valid claims of customer', classification: 'Failure of Claims Process & Fair Dealing Outcome 5 (Prompt and effective complaint/claim handling).', rationale: 'This is a failure of administration/claims processing, usually after the sale.' },
+    { term: 'Mishandle customer complaints', classification: 'Failure of Complaints Procedure (Covered under BSCF Infraction Category 6).', rationale: 'This is an operational/procedural failure, not the misuse of private information for personal gain.' },
+  ],
+  rationale: 'The correct answer is **Violate customer privacy**. This is a direct manifestation of an adviser prioritizing their own interest (e.g., selling client data, using private information for personal gain, or unauthorized contact for marketing) over the client\'s fundamental legal right to confidentiality and privacy.'
+};
+
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -322,6 +337,58 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <ShieldBan className="mr-3 h-7 w-7 text-primary"/>
+                                {misalignedInterestConcept.title}
+                            </CardTitle>
+                            <CardDescription>{misalignedInterestConcept.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">What is "Misaligned Interest"?</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[30%]">Concept</TableHead>
+                                            <TableHead>Definition in Context</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {misalignedInterestConcept.definition.map(item => (
+                                            <TableRow key={item.term}>
+                                                <TableCell className="font-bold">{item.term}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.definition}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">Rationale: Why "Violate customer privacy" is Correct</h3>
+                                <p className="text-sm text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: misalignedInterestConcept.rationale }} />
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Alternative Answer</TableHead>
+                                            <TableHead>Primary Classification of Failure</TableHead>
+                                            <TableHead>Why it is NOT the Correct Answer</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {misalignedInterestConcept.alternatives.map(item => (
+                                            <TableRow key={item.term}>
+                                                <TableCell className="font-bold">{item.term}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.classification}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
