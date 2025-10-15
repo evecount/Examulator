@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1 } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -33,7 +33,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
     randomIndex = Math.floor(Math.random() * currentIndex);
     currentIndex--;
     [array[currentIndex], array[randomIndex]] = [
-      array[randomIndex], [randomIndex]];
+      array[randomIndex], array[currentIndex]];
   }
   return array;
 }
@@ -135,6 +135,14 @@ const churningSwitching = [
     { term: 'Churning', definition: 'Unethical switching where the primary motivation is to generate new commission at the client\'s expense.', status: 'Illegal/Unethical (Category 1 Infraction)', focus: 'A severe breach of the FAA and Code of Conduct, often causing financial detriment to the client.' }
 ];
 
+const indemnityVsBenefit = [
+    { feature: 'Legal Principle', indemnity: 'Indemnity (You cannot profit from a loss).', benefit: 'Contingency (Payment is contingent on a defined event).' },
+    { feature: 'Purpose of Payout', indemnity: 'To restore the policyholder to the financial position they were in immediately before the loss occurred.', benefit: 'To pay a fixed, agreed-upon sum (the sum assured) upon the happening of a specific event.' },
+    { feature: 'Claim Payout Rule', indemnity: 'Proportionality applies. If the loss is covered by multiple policies, the total claim is split proportionally among all insurers, so the total payout does not exceed the loss.', benefit: 'No Proportionality. Each policy pays its full sum assured, regardless of other policies or the exact financial loss incurred.' },
+    { feature: 'Proof Required', indemnity: 'Proof of the actual financial loss (e.g., repair bills, medical invoices).', benefit: 'Proof of the occurrence of the event (e.g., death certificate, doctor\'s diagnosis of a covered illness).' },
+    { feature: 'MAS Policy Status', indemnity: 'Often classified as General Insurance or Indemnity Health Insurance (like Integrated Shield Plans).', benefit: 'Classified as Life Insurance or Benefit Health Insurance.' },
+];
+
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -198,6 +206,35 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <FileText className="mr-3 h-7 w-7 text-primary"/>
+                                Indemnity vs. Benefit Policies
+                            </CardTitle>
+                            <CardDescription>Understanding the legal principles governing insurance payouts.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Feature</TableHead>
+                                        <TableHead className="w-[42.5%]">Indemnity Policies</TableHead>
+                                        <TableHead className="w-[42.5%]">Benefit Policies</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {indemnityVsBenefit.map(item => (
+                                        <TableRow key={item.feature}>
+                                            <TableCell className="font-bold">{item.feature}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.indemnity}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.benefit}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -567,5 +604,3 @@ export default function ExamPage() {
     </main>
   );
 }
-
-    
