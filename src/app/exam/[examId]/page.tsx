@@ -222,6 +222,14 @@ const cisConcepts = {
                 '**Commitment Approach (Default):** This simpler method converts all derivative positions into an equivalent position in the underlying asset. It imposes a hard leverage limit of **100% of the scheme\'s Net Asset Value (NAV)**, meaning the fund\'s total exposure cannot exceed its NAV.',
                 '**Value-at-Risk (VaR) Approach (Advanced):** This sophisticated method uses advanced statistical models to estimate the potential loss to the fund at a given probability over a specific time. Funds using complex derivative strategies **must** use the VaR approach.'
             ]
+        },
+        {
+            title: 'Dealing Frequency (Liquidity)',
+            points: [
+                '**The Rule:** To ensure investor protection and liquidity, the MAS Code on CIS mandates a minimum dealing frequency. For a typical CIS offered to retail investors, the fund must have a policy for dealing **at least once a month**.',
+                '**Context:** While most highly liquid funds deal daily, this monthly minimum covers funds with less liquid assets, like certain structured products or unlisted securities.',
+                '**Exception (Property):** Funds that invest in highly illiquid assets, such as property, have special provisions allowing for **deferred redemption** for up to **12 months**.'
+            ]
         }
     ],
 };
