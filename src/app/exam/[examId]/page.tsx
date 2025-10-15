@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -945,6 +944,7 @@ export default function ExamPage() {
         duration={examState.part === 'Part I' ? 110 : (examState.part === 'Speed Quiz' ? 20 : 40)}
         onGoBack={handleGoBack}
         textbookContent={textbookContent}
+        examId={examId}
       />
     );
   }

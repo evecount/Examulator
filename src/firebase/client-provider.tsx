@@ -1,0 +1,24 @@
+'use client';
+import type { FirebaseApp } from 'firebase/app';
+import type { Auth } from 'firebase/auth';
+import type { Firestore } from 'firebase/firestore';
+import { FirebaseProvider } from './provider';
+
+// This is a client-side only provider that ensures Firebase is initialized only once.
+export function FirebaseClientProvider({
+  children,
+  app,
+  auth,
+  firestore,
+}: {
+  children: React.ReactNode;
+  app: FirebaseApp;
+  auth: Auth;
+  firestore: Firestore;
+}) {
+  return (
+    <FirebaseProvider app={app} auth={auth} firestore={firestore}>
+      {children}
+    </FirebaseProvider>
+  );
+}

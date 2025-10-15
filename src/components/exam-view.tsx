@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -9,6 +8,8 @@ import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Clock, ShieldCheck, ArrowLeft, ChevronsRight, ChevronsLeft, Timer } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
+import { useUser, useFirestore } from '@/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 interface ExamViewProps {
   partName: string;
@@ -16,11 +17,15 @@ interface ExamViewProps {
   duration: number;
   onGoBack: () => void;
   textbookContent: string;
+  examId: string;
 }
 
-export default function ExamView({ partName, questions, duration, onGoBack, textbookContent }: ExamViewProps) {
+export default function ExamView({ partName, questions, duration, onGoBack, textbookContent, examId }: ExamViewProps) {
   const totalQuestions = questions.length;
   
+  const { user } = useUser();
+  const firestore = useFirestore();
+
   const [timeLeft, setTimeLeft] = useState(duration * 60);
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
@@ -69,10 +74,28 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
     }
   };
 
-  const handleFinishExam = () => {
+  const handleFinishExam = async () => {
     const timeTaken = (duration * 60) - timeLeft;
     setCompletionTime(timeTaken);
     setIsFinished(true);
+
+    if (user && firestore) {
+      try {
+        const resultsCollection = collection(firestore, `users/${user.uid}/examResults`);
+        await addDoc(resultsCollection, {
+            userId: user.uid,
+            examId: examId,
+            score: totalQuestions > 0 ? (score / totalQuestions) * 100 : 0,
+            totalQuestions: totalQuestions,
+            correctAnswers: score,
+            partName: partName,
+            completedAt: serverTimestamp()
+        });
+      } catch (error) {
+        console.error("Error saving exam result: ", error);
+        // Optionally, show a toast to the user
+      }
+    }
   };
   
   if (isFinished) {
