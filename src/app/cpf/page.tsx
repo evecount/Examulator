@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Home, BrainCircuit } from 'lucide-react';
+import { Home, BrainCircuit, ShieldBan } from 'lucide-react';
 import Link from 'next/link';
 
 const cpfAcronyms = [
@@ -36,6 +36,26 @@ const schemeComparison = [
     { scheme: 'MediShield Life', covers: 'Hospital bills and selected costly outpatient treatments.', replaced: 'MediShield', payout: 'Direct payment to the hospital/clinic for subsidised bills.' },
     { scheme: 'CareShield Life', covers: 'Long-term care costs due to severe disability.', replaced: 'ElderShield', payout: 'Monthly cash payouts to the individual for care arrangements.' },
 ];
+
+const assetProtectionConcept = {
+  title: 'Statutory Asset Protection Status',
+  description: 'Understanding the client\'s liabilities position and the risk of bankruptcy is critical. This reviews which assets are protected from creditors by law.',
+  rationale: {
+    definition: 'Under the Insolvency, Restructuring and Dissolution Act (IRDA), bankruptcy is the legal status assigned when an individual is unable to pay their debts, typically because their total liabilities exceed their realizable assets.',
+    incorrectAlternatives: [
+      { statement: 'Client\'s CPF OA can be borrowed against to pay the creditors:', reason: 'FALSE. Funds held in any CPF account (OA, SA, MA, RA) are statutorily protected from the claims of creditors under the CPF Act.' },
+      { statement: 'Client will lose all his trust nominated insurance policies:', reason: 'FALSE. A life policy with a valid Trust Nomination (under Section 132(2) of the Insurance Act) is creditor-protected.' },
+      { statement: 'Client\'s SRS will be terminated and the funds are transferred to his CPF:', reason: 'FALSE. Funds in the Supplementary Retirement Scheme (SRS) are generally NOT protected from creditors and are liquidated, not transferred to CPF.' },
+    ],
+  },
+  protectionStatus: [
+    { asset: 'CPF Funds (OA, SA, MA, RA)', protected: 'YES', legislation: 'CPF Act' },
+    { asset: 'Trust Nomination (Sec 132 Policy)', protected: 'YES', legislation: 'Insurance Act (for spouse/children)' },
+    { asset: 'Revocable Nomination', protected: 'NO', legislation: 'Policy proceeds can be claimed by the Official Assignee.' },
+    { asset: 'Supplementary Retirement Scheme (SRS)', protected: 'NO', legislation: 'SRS funds are generally liquidatable for creditors.' },
+  ],
+};
+
 
 export default function CpfPage() {
     return (
@@ -109,6 +129,48 @@ export default function CpfPage() {
                                 ))}
                             </TableBody>
                         </Table>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <ShieldBan className="mr-3 h-7 w-7 text-primary"/>
+                            {assetProtectionConcept.title}
+                        </CardTitle>
+                        <CardDescription>{assetProtectionConcept.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div>
+                            <h3 className="font-headline text-lg font-semibold mb-2">Rationale: Default & Bankruptcy Risk</h3>
+                            <p className="text-sm text-muted-foreground mb-4">{assetProtectionConcept.rationale.definition}</p>
+                            <ul className="list-disc pl-5 space-y-2 text-sm">
+                                {assetProtectionConcept.rationale.incorrectAlternatives.map((alt, index) => (
+                                    <li key={index}><strong className="text-foreground">{alt.statement}</strong> <span className="text-muted-foreground">{alt.reason}</span></li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="font-headline text-lg font-semibold mb-2">Asset Protection Summary</h3>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[35%]">Asset/Policy Type</TableHead>
+                                        <TableHead className="w-[15%]">Creditor Protected?</TableHead>
+                                        <TableHead>Relevant Legislation/Rule</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {assetProtectionConcept.protectionStatus.map(item => (
+                                        <TableRow key={item.asset}>
+                                            <TableCell className="font-bold">{item.asset}</TableCell>
+                                            <TableCell className={`font-bold ${item.protected === 'YES' ? 'text-green-600' : 'text-destructive'}`}>{item.protected}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.legislation}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
                     </CardContent>
                 </Card>
 
