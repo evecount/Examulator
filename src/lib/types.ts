@@ -1,4 +1,3 @@
-import type { Timestamp } from 'firebase/firestore';
 
 export type QuestionWithAnswer = {
     id: number;
@@ -15,14 +14,3 @@ export type MatchingQuestion = {
     content: string;
     chapter: string;
 };
-
-export interface ExamResult {
-  id?: string;
-  userId: string;
-  examId: string;
-  score: number;
-  totalQuestions: number;
-  correctAnswers: number;
-  partName: string;
-  completedAt: Timestamp;
-}
