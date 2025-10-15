@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookCopy } from 'lucide-react';
+import { ArrowRight, BookCopy, DollarSign, BookMarked } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
@@ -11,6 +11,7 @@ const menuItems = [
   { name: 'M9: Life Insurance and Investment-Linked Policies', id: 'm9', description: 'Life Insurance and Investment-Linked Policies.', href: '/exam/m9' },
   { name: 'M9A: Life Insurance and Investment-Linked Policies II', id: 'm9a', description: 'Life Insurance and Investment-Linked Policies II.', href: '/exam/m9a' },
   { name: 'HI: Health Insurance', id: 'hi', description: 'Health Insurance.', href: '/exam/hi' },
+  { name: 'CPF Reference', id: 'cpf', description: 'Comprehensive guide to CPF schemes, rules, and acronyms.', href: '/cpf', icon: DollarSign },
 ];
 
 export default function Home() {
@@ -31,13 +32,16 @@ export default function Home() {
           {menuItems.map((item) => (
             <Card key={item.name} className={'hover:border-primary/50 hover:shadow-md transition-all flex flex-col'}>
               <CardHeader>
-                <CardTitle className="font-headline">{item.name}</CardTitle>
+                <CardTitle className="font-headline flex items-center">
+                  {item.icon && <item.icon className="mr-2 h-5 w-5 text-primary" />}
+                  {item.name}
+                </CardTitle>
                 <CardDescription>{item.description}</CardDescription>
               </CardHeader>
               <CardContent className="flex-grow flex items-end">
                 <Link href={item.href} passHref className="w-full">
                   <Button className="w-full">
-                    Go to Exam
+                    Go to Page
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
