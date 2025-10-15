@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -104,6 +104,13 @@ const bscfAuditCategories = [
     { id: 6, category: 'Complaint Handling', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Complaints were properly recorded, investigated, and handled according to firm and regulatory timelines.' },
     { id: 7, category: 'Ethical Breaches / Misconduct', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'General ethical failures, misrepresentation, or unauthorized transactions (these often lead to Category 1 infractions).' },
     { id: 8, category: 'General Regulatory Compliance', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Compliance with other technical statutory requirements (e.g., proper representative licensing status).' },
+];
+
+const redemptionDeadlines = [
+    { type: 'Complex/Funds-of-Funds', deadline: 'T + 7 business days', rationale: "Applies when an ILP sub-fund invests in another scheme, requiring extra time for the underlying transaction to settle. This is the maximum standard period for most complex funds." },
+    { type: 'Bond and Money Market', deadline: 'T + 4 business days', rationale: 'Standard period for highly liquid, low-risk funds, as they settle quickly.' },
+    { type: 'All Other ILP Sub-Funds', deadline: 'Within 6 business days', rationale: "A default or general period for sub-funds that don't fit the T+4 or T+7 categories." },
+    { type: 'Property Funds', deadline: 'Up to 12 months', rationale: 'Property is illiquid. Managers can defer redemptions for much longer because physical assets cannot be liquidated quickly.' },
 ];
 
 export default function ExamPage() {
@@ -235,11 +242,12 @@ export default function ExamPage() {
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                                 <Clock className="mr-3 h-7 w-7 text-primary"/>
-                                RES5 Rote Learning: Key Regulatory Timeframes
+                                RES5 Timeframes: General & ILP Redemption
                             </CardTitle>
-                            <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers.</CardDescription>
+                            <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers, including ILP T+X deadlines.</CardDescription>
                         </CardHeader>
                         <CardContent>
+                             <h3 className="font-headline text-lg font-semibold mb-2">General Regulatory Timeframes</h3>
                             <Table>
                                 <TableHeader>
                                     <TableRow>
@@ -260,6 +268,25 @@ export default function ExamPage() {
                                     ))}
                                 </TableBody>
                             </Table>
+                             <h3 className="font-headline text-lg font-semibold mt-8 mb-2">ILP Redemption Deadlines (T+X Days)</h3>
+                             <Table>
+                                 <TableHeader>
+                                     <TableRow>
+                                         <TableHead className="w-[20%]">Fund Type</TableHead>
+                                         <TableHead className="w-[20%]">Redemption Deadline</TableHead>
+                                         <TableHead className="w-[60%]">Rationale (Why)</TableHead>
+                                     </TableRow>
+                                 </TableHeader>
+                                 <TableBody>
+                                     {redemptionDeadlines.map(item => (
+                                         <TableRow key={item.type}>
+                                             <TableCell className="font-bold">{item.type}</TableCell>
+                                             <TableCell className="font-sans text-sm font-bold">{item.deadline}</TableCell>
+                                             <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                         </TableRow>
+                                     ))}
+                                 </TableBody>
+                             </Table>
                         </CardContent>
                     </Card>
                     <Card>
