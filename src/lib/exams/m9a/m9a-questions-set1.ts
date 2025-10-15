@@ -101,19 +101,19 @@ const answerKeyPart1_Set1: { [key: number]: { correct: string, explanation: stri
     97: { 'correct': 'B', 'explanation': 'If S$ strengthens, the value of overseas assets decreases in S$ terms.' },
     98: { 'correct': 'B', 'explanation': 'Suited for HNW due to high minimum premium and extreme investment flexibility.' },
     99: { 'correct': 'B', 'explanation': 'Futures Price > Spot Price (Negative Basis).' },
-    100: { 'correct': 'B', 'explanation': 'Policy owners have priority over General Unsecured Creditors under the Insurance Act.' },
+    100: { 'correct': 'B', 'explanation': 'Policy owners have priority over General Unsecured Creditors under the Insurance Act.' }
 };
 
 const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation'>[] = [
     {
         id: 1,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Structured products are created by combining traditional assets with financial derivatives. Due to this composition, they are formally known as:',
         options: ['A. Long-dated instruments.', 'B. Hybrid products.', 'C. Secured fixed income.', 'D. Exotic notes.']
     },
     {
         id: 2,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which statement regarding Structured Deposits is TRUE?',
         options: [
             'A. The principal is protected by Singapore\'s Deposit Insurance Scheme.',
@@ -124,7 +124,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 3,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The primary reason an investor would choose a structured product over a direct investment is that it provides access to:',
         options: [
             'A. Fully collateralized market derivatives.',
@@ -135,13 +135,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 4,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A structured product that offers full upside potential but provides NO downside protection is classified as a:',
         options: ['A. Capital Protected Product.', 'B. Yield Enhancement Product.', 'C. Performance Participation Product.', 'D. Callable Security.']
     },
     {
         id: 5,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The most critical structural risk facing a holder of an unsecured Structured Note is:',
         options: [
             'A. Liquidity risk upon early redemption.',
@@ -152,37 +152,37 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 6,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'In the event of an ordinary company\'s liquidation (e.g., SIA), which party has the highest claim priority after Secured Creditors?',
         options: ['A. Ordinary Shareholders.', 'B. Subordinated Bondholders.', 'C. Senior Bondholders.', 'D. Preference Shares.']
     },
     {
         id: 7,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which type of risk can generally be mitigated through portfolio diversification?',
         options: ['A. Interest Rate Risk.', 'B. Exchange Rate Risk.', 'C. General Market Risk.', 'D. Specific Risk (Unsystematic Risk).']
     },
     {
         id: 8,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A key disadvantage of structured products, which often leads to poor client satisfaction, is:',
         options: ['A. The inability to use derivatives.', 'B. The absence of Credit Risk.', 'C. The Loss of Investment Control.', 'D. The lack of standardized pricing.']
     },
     {
         id: 9,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The primary risk an investor faces when the issuer exercises the "call" feature on a structured bond is:',
         options: ['A. Market Risk.', 'B. Reinvestment Risk.', 'C. Credit Risk.', 'D. FX Risk.']
     },
     {
         id: 10,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'According to the risk-return matrix, an investor with High Risk Appetite and Good Investment Knowledge should seek:',
         options: ['A. Safe Investments.', 'B. Bold Investments.', 'C. Rare Gems.', 'D. Unworthy Investments.']
     },
     {
         id: 11,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Reverse Convertible Bond is classified as a Yield Enhancement Product because it:',
         options: [
             'A. Guarantees the principal return at maturity.',
@@ -193,7 +193,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 12,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Capital Protected structured products achieve their guarantee by allocating the majority of the premium to:',
         options: [
             'A. A Zero Coupon Bond (ZCB).',
@@ -204,7 +204,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 13,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The core feature that distinguishes a Structured ILP from a traditional participating life policy is that the Structured ILP:',
         options: [
             'A. Provides a higher guaranteed minimum death benefit.',
@@ -215,7 +215,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 14,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Structured ILPs are suitable for clients whose primary objective is:',
         options: [
             'A. Income generation and high insurance coverage.',
@@ -226,7 +226,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 15,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'In the event of an insurer\'s liquidation, policy owners are granted a specific priority over general creditors by which regulatory framework?',
         options: [
             'A. The Financial Advisers Act (FAA).',
@@ -237,13 +237,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 16,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Fluctuation in which of the following is most likely to affect the final S$ return of an ILP sub-fund invested primarily in US$ assets?',
         options: ['A. The domestic inflation rate.', 'B. The US$/S$ exchange rate.', 'C. The local interest rate (e.g., SIBOR).', 'D. The price of a Non-Callable Bond.']
     },
     {
         id: 17,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which factor is an example of Specific (Unsystematic) Risk for a bond issuer?',
         options: [
             'A. A change in the global interest rate environment.',
@@ -254,13 +254,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 18,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The \'A\' in the EARS acronym, defining an advantage of structured products, stands for:',
         options: ['A. Adjusted Liquidity.', 'B. Aligned Risk.', 'C. Arbitrage Opportunity.', 'D. Alternative to direct investment.']
     },
     {
         id: 19,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Discount Certificate holder is exposed to principal loss if the underlying share price falls below the cap-strike because the investor receives:',
         options: [
             'A. The cash settlement amount.',
@@ -271,7 +271,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 20,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which feature is characteristic of a Discount Certificate?',
         options: [
             'A. Principal is 100% guaranteed by a ZCB.',
@@ -282,7 +282,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 21,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The liquidity risk associated with a structured product is primarily defined by:',
         options: [
             'A. The collateral value provided by the counterparty.',
@@ -293,13 +293,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 22,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A portfolio worth S$1,000,000 has a Beta of 1.1. Index futures are priced at 2,000 with a S$50 multiplier. Calculate the number of contracts needed to hedge (sell):',
         options: ['A. 10.', 'B. 11.', 'C. 13.', 'D. 22.']
     },
     {
         id: 23,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which statement about Yield Enhancement products (like Reverse Convertibles) is FALSE?',
         options: [
             'A. They offer higher yields than traditional bonds.',
@@ -310,7 +310,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 24,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The downside protection of a Capital Protected structured product is undermined by the fact that:',
         options: [
             'A. The protection depends on the creditworthiness of the bond issuer.',
@@ -321,7 +321,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 25,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The MAS Notice 307 rules primarily govern which of the following risks within an ILP sub-fund?',
         options: [
             'A. Reinvestment Risk.',
@@ -332,7 +332,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 26,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A complex Structured ILP is generally unsuitable for a client who possesses:',
         options: [
             'A. High risk appetite and a long time horizon.',
@@ -343,7 +343,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 27,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The purpose of Portfolio Rebalancing in a Portfolio Bond is to:',
         options: [
             'A. Increase exposure to high-performing assets.',
@@ -354,7 +354,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 28,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The mandatory policy statement on performance and status must be sent to the policy owner within:',
         options: [
             'A. 30 days after each policy anniversary.',
@@ -365,7 +365,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 29,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Financial derivatives used within a retail Structured ILP fund must be:',
         options: [
             'A. Priced using a Black-Scholes model.',
@@ -376,7 +376,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 30,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Portfolio Bonds are attractive to HNW individuals because they may provide the policy owner with:',
         options: [
             'A. Tax benefit (e.g., tax-deferred growth) in certain jurisdictions.',
@@ -387,13 +387,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 31,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The relationship between a Forward Price (F) and a Spot Price (S) is defined by the Cost of Carry (CoC). If F < S, the CoC is classified as a:',
         options: ['A. Premium (Contango).', 'B. Premium (Backwardation).', 'C. Discount (Backwardation).', 'D. Discount (Contango).']
     },
     {
         id: 32,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The primary objective of purchasing a Long Call option is to achieve a bullish outcome with:',
         options: [
             'A. Unlimited downside risk and high premium received.',
@@ -404,7 +404,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 33,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The Intrinsic Value of any option (Call or Put) can be best described as:',
         options: [
             'A. The Option Premium minus the Time Value.',
@@ -415,13 +415,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 34,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Call Option with a Strike Price (X) of $80 is In-The-Money (ITM) when the Market Price (S) is:',
         options: ['A. $80.', 'B. $75.', 'C. $85.', 'D. $70.']
     },
     {
         id: 35,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The seller (writer) of a Short Put option has a maximum potential loss that is:',
         options: [
             'A. Unlimited, as the stock can rise indefinitely.',
@@ -432,7 +432,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 36,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The combination of a Long Call and a Long Put (Bull Straddle) is used when the investor expects:',
         options: [
             'A. The market to be stable (Little Price Movement).',
@@ -443,19 +443,19 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 37,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'In the futures market, the primary objective of a Hedger is to:',
         options: ['A. Contribute to market liquidity.', 'B. Profit from market volatility.', 'C. Minimise risk by locking in a future price.', 'D. Increase the spread between spot and forward prices.']
     },
     {
         id: 38,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Credit Default Swap (CDS) is fundamentally similar to an insurance policy because it transfers:',
         options: ['A. Liquidity risk.', 'B. Credit Risk (Default Risk).', 'C. Interest rate risk.', 'D. Market risk.']
     },
     {
         id: 39,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which of the following is a key distinguishing feature of a Futures contract?',
         options: [
             'A. They are customized.',
@@ -466,13 +466,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 40,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'In a fixed income security, the "call" feature grants the right to redeem the bond early to the:',
         options: ['A. Investor.', 'B. Issuer.', 'C. Underwriter.', 'D. Clearing House.']
     },
     {
         id: 41,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The P/L diagram for a Long Put position is characterized by:',
         options: [
             'A. Unlimited gain and unlimited loss.',
@@ -483,7 +483,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 42,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The premium received from selling a Covered Call option is used to:',
         options: [
             'A. Increase the upside cap of the position.',
@@ -494,7 +494,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 43,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The combined payoff of a Protective Put position (Long Stock + Long Put) is characterized by:',
         options: [
             'A. Limited gain and unlimited loss.',
@@ -505,19 +505,19 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 44,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'An increase in the volatility of the underlying asset will cause the premiums of both Call options and Put options to:',
         options: ['A. Decrease.', 'B. Increase.', 'C. Remain unchanged due to diversification.', 'D. Only affect In-The-Money options.']
     },
     {
         id: 45,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'At expiration, the value of an option is composed entirely of:',
         options: ['A. The time value.', 'B. The volatility factor.', 'C. Its intrinsic value.', 'D. The premium paid.']
     },
     {
         id: 46,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'In an Interest Rate Swap, the Notional Principal is used:',
         options: [
             'A. As the amount exchanged at maturity.',
@@ -528,7 +528,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 47,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The key structural difference between an Interest Rate Swap and a Currency Swap is that only the Currency Swap involves:',
         options: [
             'A. Exchange of principal at origination and maturity.',
@@ -539,37 +539,37 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 48,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which options strategy is used when an investor wishes to acquire a stock at a discount relative to the current market price?',
         options: ['A. Long Call.', 'B. Short Call.', 'C. Short Put (Selling Naked Put).', 'D. Long Put.']
     },
     {
         id: 49,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A grain seller wishes to hedge against the risk of falling grain prices. The appropriate action is to:',
         options: ['A. Buy a Call option on grain futures.', 'B. SELL grain futures contracts.', 'C. Buy physical grain stock.', 'D. Buy a Credit Default Swap.']
     },
     {
         id: 50,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The combination of a Short Call and a Short Put (Bear Straddle) is used when the investor expects:',
         options: ['A. LOW volatility (little or no price movement).', 'B. Unlimited downside risk protection.', 'C. The market to rally strongly.', 'D. Unlimited profit potential.']
     },
     {
         id: 51,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'An option that is automatically activated or nullified if the underlying asset price touches a specific level during its life is called a:',
         options: ['A. Asian Option.', 'B. Compound Option.', 'C. Barrier Option.', 'D. Swaption.']
     },
     {
         id: 52,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The primary purpose of demanding collateral in a Securities Lending transaction is to mitigate:',
         options: ['A. Market Risk.', 'B. Liquidity Risk.', 'C. Credit Risk (Borrower Default).', 'D. Interest Rate Risk.']
     },
     {
         id: 53,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Collateral Risk arises because:',
         options: [
             'A. The counterparty fails to provide any collateral.',
@@ -580,13 +580,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 54,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Due to their customized, bilateral nature, Swaps expose counterparties to a high degree of:',
         options: ['A. Market Risk.', 'B. Interest Rate Risk.', 'C. Counterparty Risk.', 'D. Systemic Risk.']
     },
     {
         id: 55,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'If the S$ weakens against the US$ (S1.30toS1.40 per US1),aninvestorholdingUS assets will experience:',
         options: [
             'A. An FX loss, reducing the S$ return.',
@@ -597,19 +597,19 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 56,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Put option with X=60 and P=5 has an Intrinsic Value (IV) of $8. This implies the Market Price (S) is:',
         options: ['A. $68.', 'B. $52.', 'C. $65.', 'D. $57.']
     },
     {
         id: 57,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which strategy is BEST suited for a bearish investor who wants to limit their maximum potential loss?',
         options: ['A. Short Selling the stock.', 'B. Selling a Naked Call option.', 'C. Buying a Long Put option.', 'D. Selling a Short Put option.']
     },
     {
         id: 58,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which method is NOT typically used to mitigate counterparty risk in a Forward Contract?',
         options: [
             'A. Requesting collateral.',
@@ -620,7 +620,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 59,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'If an option is Out-of-The-Money (OTM) close to expiration, its value consists primarily of:',
         options: [
             'A. The intrinsic value (which is positive).',
@@ -631,7 +631,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 60,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A key feature of Contracts for Difference (CFDs) is that the investor:',
         options: [
             'A. Owns the underlying asset.',
@@ -642,67 +642,67 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 61,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'An investor holds 5 Gold futures contracts. Total Initial Margin (IM) is S$3,500. Maintenance Margin (MM) per contract is S$600. What is the total allowable loss in equity before a margin call is triggered?',
         options: ['A. S$3,000.', 'B. S$500.', 'C. S$3,500.', 'D. S$1,200.']
     },
     {
         id: 62,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A portfolio worth S$1,000,000 has a Beta of 1.1. Index futures are priced at 2,000 with a S$50 multiplier. Calculate the number of contracts needed to hedge (sell):',
         options: ['A. 10.', 'B. 11.', 'C. 13.', 'D. 22.']
     },
     {
         id: 63,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Long Call is bought (X=100,C=4). The asset price settles at $115. Calculate the Net Profit/Loss.',
         options: ['A. $19.', 'B. $15.', 'C. $11.', 'D. $4.']
     },
     {
         id: 64,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Stock is bought at $45. A Covered Call (X=50) is sold, generating a premium (C) of $2. Calculate the Breakeven Point (BEP) for the position.',
         options: ['A. $50.', 'B. $45.', 'C. $40.', 'D. $43.']
     },
     {
         id: 65,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'An ILP invests $50,000. Maturity value is 100% principal + Guaranteed 0.5%. Upside pays a 2% bonus annually for 5 years if the market rises 10%. In the WORST case scenario, the client receives:',
         options: ['A. $50,000.', 'B. $50,250.', 'C. $55,000.', 'D. $56,000.']
     },
     {
         id: 66,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A client switches S$40,000 between sub-funds. The published switching fee is 0.5%. Calculate the fee.',
         options: ['A. S$40.', 'B. S$100.', 'C. S$150.', 'D. S$200.']
     },
     {
         id: 67,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A client redeems 200 units at a Bid NAV of S$85. The Redemption Charge (Exit Fee) is 3%. What is the Net Redemption Amount?',
         options: ['A. S$17,000.', 'B. S$510.', 'C. S$16,490.', 'D. S$16,970.']
     },
     {
         id: 68,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'An ILP invests $100,000. Maturity value is 100% principal + Guaranteed 1%. Bonus pays 2% annually for 3 years if the underlying outperforms 10% annually. In the BEST case, the client receives:',
         options: ['A. $100,000.', 'B. $101,000.', 'C. $102,000.', 'D. $107,000.']
     },
     {
         id: 69,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Call option has an initial IV of $4. The underlying stock price rises by 10% (12 to 13.20). The option\'s IV increases to $5.20. What is the percentage increase in the option\'s Intrinsic Value?',
         options: ['A. 10%.', 'B. 20%.', 'C. 30%.', 'D. 40%.']
     },
     {
         id: 70,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A CFD is opened at $70,000 and closed at $75,000. Brokerage is 0.1% on each side. Finance charge is $100. Calculate the total cost (fees and charges).',
         options: ['A. $5,000.', 'B. $245.', 'C. $250.', 'D. $4,755.']
     },
     {
         id: 71,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'An insurer must provide a policy owner with a statement on the policy\'s performance and status:',
         options: [
             'A. Within 6 months of the financial year-end.',
@@ -713,7 +713,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 72,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The Semi-Annual Report and relevant accounts for an ILP sub-fund must be made available to holders within:',
         options: [
             'A. 1 month of the half-year end.',
@@ -724,7 +724,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 73,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Under MAS Notice 307 (governance for ILP funds), a retail structured ILP sub-fund is strictly prohibited from investing in:',
         options: [
             'A. Listed corporate bonds.',
@@ -735,7 +735,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 74,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The primary cause of Reinvestment Risk for a bond investor is:',
         options: [
             'A. The issuer defaulting on coupon payments.',
@@ -746,7 +746,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 75,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which of the following client profiles is generally considered UNSUITABLE for a complex Structured ILP?',
         options: [
             'A. Long time horizon, high risk appetite, Good investment knowledge.',
@@ -757,7 +757,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 76,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'If the fair value of the material portion of a structured ILP sub-fund\'s assets cannot be determined:',
         options: [
             'A. The fund should immediately switch all assets to cash.',
@@ -768,7 +768,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 77,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The purpose of Portfolio Rebalancing in a Portfolio Bond is to:',
         options: [
             'A. Increase exposure to high-performing assets.',
@@ -779,7 +779,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 78,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'To mitigate Credit Risk in a Securities Lending transaction, the borrower must provide:',
         options: [
             'A. An unconditional guarantee from the MAS.',
@@ -790,13 +790,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 79,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Fluctuation in which of the following is most likely to affect the final S$ return of an ILP sub-fund invested primarily in US$ assets?',
         options: ['A. The domestic inflation rate.', 'B. The US$/S$ exchange rate.', 'C. The local interest rate (e.g., SIBOR).', 'D. The price of a Non-Callable Bond.']
     },
     {
         id: 80,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Financial derivatives used within a retail Structured ILP fund must meet which crucial MAS guideline?',
         options: [
             'A. Must be priced using a Black-Scholes model.',
@@ -807,7 +807,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 81,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A Zero Coupon Bond (ZCB) provides capital protection because it is purchased:',
         options: [
             'A. At par and pays a high coupon rate.',
@@ -818,7 +818,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 82,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Yield Enhancement products provide higher-than-average returns in exchange for accepting:',
         options: [
             'A. Increased counterparty risk.',
@@ -829,25 +829,25 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 83,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which charge is NOT included in the calculation of a fund\'s Expense Ratio?',
         options: ['A. Trustee\'s fees.', 'B. Auditing fees.', 'C. Management fees.', 'D. Initial Sales Charges (ISC).']
     },
     {
         id: 84,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Subordinated Bondholders rank in repayment priority after which party in a corporate liquidation?',
         options: ['A. Preference Shares.', 'B. Senior Bondholders.', 'C. Ordinary Shareholders.', 'D. Secured Creditors.']
     },
     {
         id: 85,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Structured Notes are legally classified as unsecured debentures. This means the investor is exposed to:',
         options: ['A. Market Volatility only.', 'B. The credit risk of the issuer.', 'C. Liquidity risk only.', 'D. Only the risk of the underlying assets.']
     },
     {
         id: 86,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'If a Call Option is Out-of-The-Money (OTM) one week before expiry, its premium is primarily determined by its:',
         options: [
             'A. Volatility component.',
@@ -858,7 +858,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 87,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The main function of a Credit Default Swap (CDS) is to:',
         options: [
             'A. Hedge market volatility.',
@@ -869,13 +869,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 88,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'When a margin call is triggered on a futures account, the investor must deposit funds to bring the account equity back up to the:',
         options: ['A. Initial Margin (IM) level.', 'B. Maintenance Margin (MM) level.', 'C. Notional Principal amount.', 'D. Current market price.']
     },
     {
         id: 89,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Which of the following is a key external driver of General Market Risk (Systematic Risk)?',
         options: [
             'A. Company management failure.',
@@ -886,7 +886,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 90,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A client with high risk tolerance but no investment knowledge should generally NOT invest in a Structured ILP because:',
         options: [
             'A. The death benefit is too low.',
@@ -897,7 +897,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 91,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The annual policy statement must be provided to the policy owner within 30 days of which event?',
         options: [
             'A. The financial year-end.',
@@ -908,7 +908,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 92,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The annual audit report for an ILP sub-fund must be available to holders within:',
         options: [
             'A. 30 days of the year-end.',
@@ -919,7 +919,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 93,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The feature that makes a Structured ILP an investment product rather than a traditional life policy is:',
         options: [
             'A. It provides a minimal death benefit.',
@@ -930,7 +930,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 94,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The risk profile of a Tracker Certificate is identical to:',
         options: [
             'A. A Capital Protected Note.',
@@ -941,7 +941,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 95,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'The basic trade-off in options trading is that the seller accepts limited gain in exchange for accepting:',
         options: [
             'A. Limited loss.',
@@ -952,7 +952,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 96,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Structured ILPs are typically purchased as single-premium policies because:',
         options: [
             'A. They have a guaranteed high annuity income.',
@@ -963,7 +963,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 97,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'An investor holding S$ assets is negatively affected if:',
         options: [
             'A. The S$ weakens against foreign currencies.',
@@ -974,7 +974,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 98,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'Portfolio Bonds are primarily suited for HNW investors due to:',
         options: [
             'A. Low overall fees and charges.',
@@ -985,7 +985,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 99,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'A futures market is said to be in Contango when:',
         options: [
             'A. The Spot Price is greater than the Futures Price (Positive Basis).',
@@ -996,7 +996,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     },
     {
         id: 100,
-        part: 'Part I',
+        part: 'M9A Exam Mastery',
         questionText: 'In the event of an insurer\'s liquidation, the policy owners\' claims rank higher than which party?',
         options: [
             'A. Secured Creditors.',
@@ -1017,10 +1017,14 @@ export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q =
 
     const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo.correct}.`));
 
+    // A special hack for M9A questions, where the part is always the same
+    const questionPart = 'M9A Exam Mastery' as 'Part I' | 'Part II';
+
     if (!correctOption) {
         // Fallback if the letter doesn't match any option
         return {
             ...q,
+            part: questionPart,
             correctAnswer: q.options[0],
             explanation: answerInfo.explanation
         };
@@ -1028,7 +1032,10 @@ export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q =
 
     return {
         ...q,
+        part: questionPart,
         correctAnswer: correctOption,
         explanation: answerInfo.explanation
     };
 });
+
+    

@@ -96,6 +96,10 @@ const res5RoteLearning = [
   { topic: 'Free-Look Period', requirement: 'Client\'s time to review and cancel a policy after delivery.', figure: '14 days', context: 'Statutory cooling-off period.' },
   { topic: 'Non-Forfeiture', requirement: 'Minimum period a life policy must be in force to acquire surrender values/non-forfeiture options.', figure: '3 years', context: 'Standard industry practice for policies to build cash value.' },
   { topic: 'Whole Life Maturity', requirement: 'The age at which a traditional Whole Life policy is designed to mature (cash value equals death benefit).', figure: 'Age 100', context: 'Actuarial basis for most traditional whole life contracts.' },
+  { topic: 'ILP Management Fee', requirement: 'Typical annual percentage range for the Sub-Fund Management Fee (calculated on AUM).', figure: '0.5% to 2%', context: 'Standard fee charged by the fund manager for portfolio supervision.' },
+  { topic: 'Policy Owner Age', requirement: 'Minimum age a person must be to be the policy owner and make a Revocable Nomination.', figure: '18 years old', context: 'Aligns with the age of contractual capacity under the Civil Law Act.' },
+  { topic: 'Trustee Age', requirement: 'Minimum age for a person to be named as a Trustee in a Trust Nomination.', figure: '18 years old', context: 'They must be capable of managing the benefit on behalf of minor nominees.' },
+  { topic: 'Witness Age', requirement: 'Minimum age for the two witnesses required for making an insurance nomination.', figure: '21 years old', context: 'Ensures the witnesses have full legal capacity.' }
 ];
 
 const bscfAuditCategories = [
@@ -728,3 +732,5 @@ export default function ExamPage() {
     </main>
   );
 }
+
+    
