@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { BookOpen, FileText } from 'lucide-react';
+import { BookOpen, FileText, Percent } from 'lucide-react';
 import Link from 'next/link';
 
 const examLinks = [
@@ -13,6 +13,7 @@ const examLinks = [
 
 const referenceLinks = [
   { href: '/cpf', name: 'CPF Reference', description: 'Key facts for CPF & related schemes.', icon: FileText },
+  { href: '/ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
 ]
 
 export default function Home() {
