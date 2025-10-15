@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowLeft, BookMarked } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { useParams } from 'next/navigation';
 
 const ratios = [
   { category: 'I. Liquidity (Immediate Cash)', name: 'Liquidity Ratio', formula: 'Liquid Assets / Monthly Expenses', principle: 'Assesses the number of months a client can cover expenses if income stops (the emergency fund buffer).', goal: '3 to 6 months' },
@@ -22,9 +21,6 @@ const ratios = [
 ];
 
 export default function RatiosPage() {
-  const params = useParams();
-  const examId = params.examId as string;
-
   const groupedRatios = ratios.reduce((acc, ratio) => {
     const category = ratio.category;
     if (!acc[category]) {
@@ -46,10 +42,10 @@ export default function RatiosPage() {
                 </CardTitle>
                 <CardDescription>A coherent breakdown of key financial ratios for RES5.</CardDescription>
             </div>
-            <Link href={`/exam/${examId}`} passHref>
+            <Link href={`/exam/res5`} passHref>
                 <Button variant="outline">
                     <ArrowLeft className="mr-2 h-4 w-4" />
-                    Back to Exam Selection
+                    Back to RES5 Exam
                 </Button>
             </Link>
           </div>

@@ -3,14 +3,14 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookCopy } from 'lucide-react';
+import { ArrowRight, BookCopy, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 
-const exams = [
-  { name: 'RES5: Rules, Ethics and Skills for Financial Advisory Services', id: 'res5', description: 'Mock exams and study tools for RES5.' },
-  { name: 'M9: Life Insurance and Investment-Linked Policies', id: 'm9', description: 'Life Insurance and Investment-Linked Policies.' },
-  { name: 'M9A: Life Insurance and Investment-Linked Policies II', id: 'm9a', description: 'Life Insurance and Investment-Linked Policies II.' },
-  { name: 'HI: Health Insurance', id: 'hi', description: 'Health Insurance.' },
+const menuItems = [
+  { name: 'RES5: Rules, Ethics and Skills for Financial Advisory Services', id: 'res5', description: 'Mock exams and study tools for RES5.', href: '/exam/res5' },
+  { name: 'M9: Life Insurance and Investment-Linked Policies', id: 'm9', description: 'Life Insurance and Investment-Linked Policies.', href: '/exam/m9' },
+  { name: 'M9A: Life Insurance and Investment-Linked Policies II', id: 'm9a', description: 'Life Insurance and Investment-Linked Policies II.', href: '/exam/m9a' },
+  { name: 'HI: Health Insurance', id: 'hi', description: 'Health Insurance.', href: '/exam/hi' },
 ];
 
 export default function Home() {
@@ -28,24 +28,36 @@ export default function Home() {
       
       <div className="max-w-4xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {exams.map((exam) => {
-            return (
-              <Card key={exam.name} className={'hover:border-primary/50 hover:shadow-md transition-all flex flex-col'}>
-                <CardHeader>
-                  <CardTitle className="font-headline">{exam.name}</CardTitle>
-                  <CardDescription>{exam.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow flex items-end">
-                  <Link href={`/exam/${exam.id}`} passHref className="w-full">
-                    <Button className="w-full">
-                      Go to Exam
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            )
-          })}
+          {menuItems.map((item) => (
+            <Card key={item.name} className={'hover:border-primary/50 hover:shadow-md transition-all flex flex-col'}>
+              <CardHeader>
+                <CardTitle className="font-headline">{item.name}</CardTitle>
+                <CardDescription>{item.description}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow flex items-end">
+                <Link href={item.href} passHref className="w-full">
+                  <Button className="w-full">
+                    Go to Exam
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          ))}
+           <Card className={'md:col-span-2 hover:border-primary/50 hover:shadow-md transition-all flex flex-col'}>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center"><DollarSign className="mr-3 h-6 w-6 text-green-600"/>CPF & SRS Reference</CardTitle>
+                <CardDescription>A master guide to all Central Provident Fund (CPF) and Supplementary Retirement Scheme (SRS) rules, thresholds, and acronyms.</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow flex items-end">
+                <Link href="/cpf" passHref className="w-full">
+                  <Button className="w-full" variant="secondary">
+                    View CPF Guide
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
         </div>
       </div>
     </main>
