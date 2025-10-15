@@ -4,7 +4,7 @@ import { allQuestions_Set1 } from './m9a-questions-set1';
 
 // A single export for all question sets.
 export const questionSets: { [key: string]: QuestionWithAnswer[] } = {
-  'Set 1': allQuestions_Set1,
+  'M9A Exam Mastery': allQuestions_Set1,
 };
 
 export const matchingQuestionSets: { [key: string]: MatchingQuestion[] } = {};
