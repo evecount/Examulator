@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -95,6 +95,17 @@ const res5RoteLearning = [
   { topic: 'MAS Claim Advance', requirement: 'Max amount insurer may advance to a proper claimant without probate (under Section 150(2) of Insurance Act 1966).', figure: 'S$150,000', context: 'Prescribed amount under Insurance (General Provisions) Regulations 2004.' }
 ];
 
+const bscfAuditCategories = [
+    { id: 1, category: 'Fact-Finding & Needs Analysis', kpi: 'KPI 1 (Understanding Needs)', focus: 'Completeness and accuracy of client data, risk profile, and financial objectives.' },
+    { id: 2, category: 'Product Suitability', kpi: 'KPI 2 (Suitability)', focus: 'The product recommended is appropriate for the client\'s needs, risk profile, and investment time horizon.' },
+    { id: 3, category: 'Disclosure & Transparency', kpi: 'KPI 3 (Adequacy of Disclosure)', focus: 'All material facts, risks, costs, and policy features were fully explained and documented (e.g., non-guaranteed benefits).' },
+    { id: 4, category: 'Documentation Standards', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'All forms are signed, dated, and complete; the basis of recommendation is clearly recorded.' },
+    { id: 5, category: 'Anti-Money Laundering (AML) / KYC', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Verification of identity, source of funds/wealth, and screening against watchlists.' },
+    { id: 6, category: 'Complaint Handling', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Complaints were properly recorded, investigated, and handled according to firm and regulatory timelines.' },
+    { id: 7, category: 'Ethical Breaches / Misconduct', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'General ethical failures, misrepresentation, or unauthorized transactions (these often lead to Category 1 infractions).' },
+    { id: 8, category: 'General Regulatory Compliance', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Compliance with other technical statutory requirements (e.g., proper representative licensing status).' },
+];
+
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -158,6 +169,37 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <ClipboardCheck className="mr-3 h-7 w-7 text-primary"/>
+                                Balanced Scorecard Framework (BSCF): 8 Audit Categories
+                            </CardTitle>
+                            <CardDescription>The 8 specific audit categories used by the Independent Sales Audit (ISA) unit to check for infractions against the 4 core non-sales KPIs.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[5%]">#</TableHead>
+                                        <TableHead className="w-[20%]">Audit Category / Risk Area</TableHead>
+                                        <TableHead className="w-[25%]">Alignment with Core 4 KPIs</TableHead>
+                                        <TableHead className="w-[50%]">Focus of Audit Check</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {bscfAuditCategories.map(item => (
+                                        <TableRow key={item.id}>
+                                            <TableCell className="font-bold text-center">{item.id}</TableCell>
+                                            <TableCell className="font-medium">{item.category}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.kpi}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
