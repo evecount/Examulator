@@ -16,7 +16,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 
 type ExamState = {
   questions: QuestionWithAnswer[];
-  part: 'Part I' | 'Part II' | 'Speed Quiz' | 'M9A Exam Mastery';
+  part: 'Part I' | 'Part II' | 'M9A Exam Mastery';
   questionSet: string;
   type: 'quiz';
 } | {
@@ -274,6 +274,29 @@ const misalignedInterestConcept = {
   rationale: '<b>Violating customer privacy</b> is a direct manifestation of an adviser prioritizing their own interest (e.g., selling client data or using it for personal gain) over the client’s fundamental right to confidentiality. This is a clear example of misaligned interest.'
 };
 
+const lifeInsuranceFormConcept = {
+    title: 'Concept: Applicability of the Life Insurance Form',
+    description: 'Understanding which insurance products require the full, regulated "Life Insurance Form" and which are exempt.',
+    definition: 'The official "Life Insurance Form" (related to the Proposal Form and Product Summary) is mandatory for policies where the core benefit is based on mortality or long-term morbidity risk, requiring comprehensive medical and financial underwriting.',
+    sections: [
+        {
+            title: 'Products COVERED by the Life Insurance Form',
+            points: [
+                '**Life Insurance (Term, Whole Life, Endowment):** These are the primary products, directly tied to mortality risk and financial planning.',
+                '**Health Insurance (Medical, Critical Illness):** These products involve significant medical underwriting and are issued by life insurers.',
+                '**Accident Insurance (Riders/Standalone):** When issued by life insurers, these often fall under the same regulatory forms due to their connection with mortality/morbidity risk assessment.'
+            ],
+        },
+        {
+            title: 'Products Generally EXCLUDED (Inapplicable)',
+            points: [
+                '**Personal Insurance / Personal Accident (PA) Policies:** These are often the key exception. PA policies focus solely on accidental injury/death and typically have much simpler underwriting. They are often issued by General Insurers or under non-life forms, making the full "Life Insurance Form" inapplicable.'
+            ]
+        }
+    ],
+    rationale: 'The core takeaway is that the "Life Insurance Form" is generally required for products involving **medical underwriting** and **financial planning** based on mortality and long-term health risk, but often excludes simpler, purely **accidental** covers.'
+};
+
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -338,6 +361,35 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <FileCheck className="mr-3 h-7 w-7 text-primary"/>
+                                {lifeInsuranceFormConcept.title}
+                            </CardTitle>
+                            <CardDescription>{lifeInsuranceFormConcept.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">Defining the Scope</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{lifeInsuranceFormConcept.definition}</p>
+                            </div>
+                            {lifeInsuranceFormConcept.sections.map((section, index) => (
+                                <div key={index}>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
+                                    <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+                                        {section.points.map((point, pIndex) => (
+                                            <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Rote Learning Point</h4>
+                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: lifeInsuranceFormConcept.rationale }} />
+                            </div>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
