@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -71,6 +71,13 @@ const res5Reminders = [
     { topic: 'Reinstatement', requirement: 'Max period to reinstate a lapsed policy', timeframe: 'Usually 2 or 3 years', context: 'Varies by insurer, but typically 2-3 years from lapse date.' },
 ];
 
+const res5Hierarchy = [
+    { level: '1. Primary Legislation (The Acts)', type: 'Example: Financial Advisers Act (FAA), Insurance Act.', status: 'Statutory Law', compliance: 'Mandatory. The foundational laws passed by Parliament that grant power to MAS.' },
+    { level: '2. Secondary Legislation (Regulations)', type: 'Example: Financial Advisers Regulations (FAR).', status: 'Statutory Instruments', compliance: 'Mandatory. Rules created by the Minister or MAS with the full force of law.' },
+    { level: '3A. Tertiary (Notices)', type: 'Example: FAA-N20 (Balanced Scorecard), FAA-N17 (Suspicious Incidents).', status: 'Mandatory Requirements', compliance: 'Mandatory. Direct instructions from MAS. Failure to comply is a breach of the Act.' },
+    { level: '3B. Tertiary (Guidelines & Circulars)', type: 'Example: Circulars on disclosure standards, risk management guides.', status: 'Best Practice/Advisory', compliance: 'Expected. Not legally binding, but MAS may cite non-adherence as evidence of a breach of a higher-level statutory duty.' }
+];
+
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -134,37 +141,70 @@ export default function ExamPage() {
       return (
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
-                <Card className="w-full max-w-6xl">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center">
-                            <Clock className="mr-3 h-7 w-7 text-primary"/>
-                            RES5 Rote Learning: Key Regulatory Timeframes
-                        </CardTitle>
-                        <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-[15%]">Topic/Regulation</TableHead>
-                                    <TableHead className="w-[25%]">Requirement</TableHead>
-                                    <TableHead className="w-[20%]">Timeframe (Value to Memorize)</TableHead>
-                                    <TableHead className="w-[40%]">Source/Context</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {res5Reminders.map(reminder => (
-                                    <TableRow key={reminder.topic}>
-                                        <TableCell className="font-bold">{reminder.topic}</TableCell>
-                                        <TableCell className="font-sans text-sm">{reminder.requirement}</TableCell>
-                                        <TableCell className="font-sans text-sm font-bold">{reminder.timeframe}</TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">{reminder.context}</TableCell>
+                <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Clock className="mr-3 h-7 w-7 text-primary"/>
+                                RES5 Rote Learning: Key Regulatory Timeframes
+                            </CardTitle>
+                            <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Topic/Regulation</TableHead>
+                                        <TableHead className="w-[25%]">Requirement</TableHead>
+                                        <TableHead className="w-[20%]">Timeframe (Value to Memorize)</TableHead>
+                                        <TableHead className="w-[40%]">Source/Context</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
+                                </TableHeader>
+                                <TableBody>
+                                    {res5Reminders.map(reminder => (
+                                        <TableRow key={reminder.topic}>
+                                            <TableCell className="font-bold">{reminder.topic}</TableCell>
+                                            <TableCell className="font-sans text-sm">{reminder.requirement}</TableCell>
+                                            <TableCell className="font-sans text-sm font-bold">{reminder.timeframe}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{reminder.context}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Scale className="mr-3 h-7 w-7 text-primary"/>
+                                Hierarchy of Financial Regulation
+                            </CardTitle>
+                            <CardDescription>Understanding the structure of financial laws in Singapore.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[20%]">Level</TableHead>
+                                        <TableHead className="w-[25%]">Type / Example</TableHead>
+                                        <TableHead className="w-[15%]">Status</TableHead>
+                                        <TableHead className="w-[40%]">Compliance Standard</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {res5Hierarchy.map(item => (
+                                        <TableRow key={item.level}>
+                                            <TableCell className="font-bold">{item.level}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.type}</TableCell>
+                                            <TableCell className="font-sans text-sm font-bold">{item.status}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.compliance}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </div>
             )}
             {examId === 'm9a' && (
                 <Card className="w-full max-w-6xl">
