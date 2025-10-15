@@ -86,7 +86,7 @@ const res5RoteLearning = [
   { topic: 'CPD Hours (Q29)', requirement: 'Minimum Supplementary CPD hours for a new life insurance representative.', figure: '24 hours', context: 'Specific requirement for new entrants under MAS Notice FAA-N13/related guidelines.' },
   { topic: 'CPD Hours (Experienced)', requirement: 'Standard Minimum Annual CPD hours for an experienced FAR.', figure: '15 hours', context: 'Standard requirement (after the initial period).' },
   { topic: 'BSCF Infractions (Q17)', requirement: 'Total number of categories of infractions (non-sales KPIs) under the Balanced Scorecard Framework (FAA-N20).', figure: '8', context: 'The comprehensive set of audit categories used for assessing compliance.' },
-  { topic: 'Supervisor BSCF Grade (Q21)', requirement: 'SVI Entitlement range for a supervisor to receive an "Average" grade (or "Needs Improvement").', figure: '50% to < 75%', context: 'Specific grading threshold for supervisors under MAS Notice FAA-N20.' },
+  { topic: 'Supervisor BSCF Grade (Q21)', requirement: 'SVI Entitlement range for a supervisor to receive an "Average" grade (or "Needs Improvement").', figure: '50% to &lt; 75%', context: 'Specific grading threshold for supervisors under MAS Notice FAA-N20.' },
   { topic: 'BSCF Infractions (Q26)', requirement: 'Infraction that "impinges on the fitness and propriety" of the representative.', figure: 'Category 1', context: 'Definition of the most severe breach of conduct under MAS Notice FAA-N20.' },
   { topic: 'MAS Disclosure', requirement: 'Mandatory review frequency for Direct Purchase Insurance (DPI) documents (Q41).', figure: 'Annually', context: 'Requirement for regular review of product documents (Guideline No: ID01/17).' },
   { topic: 'Incontestability Clause', requirement: 'Period after which the insurer cannot contest the policy\'s validity (except for fraud/non-payment of premiums).', figure: '2 years', context: 'Standard contract provision.' },
@@ -120,6 +120,14 @@ const standardOfConduct = [
     { duty: 'Core Client Focus', term: "Act in the Client's Best Interest", requirement: "The adviser's actions and recommendations must prioritize the client's financial well-being.", guideline: 'Financial Advisers Act (FAA)' },
     { duty: 'Risk Mitigation', term: 'Know Your Client (KYC)', requirement: "A comprehensive understanding of the client's financial situation, risk appetite, knowledge, and investment objectives.", guideline: 'FAA-N06 (AML/CFT)' },
     { duty: 'Process Integrity', term: 'Suitability', requirement: 'The recommendation must be appropriate for the client, based on the information gathered during KYC/Fact-Finding.', guideline: 'FAA-N16' },
+];
+
+const fairDealingOutcomes = [
+  { outcome: 'Outcome 1', focus: 'Culture', definition: 'Clients are dealing with financial institutions where fair dealing is their core culture.' },
+  { outcome: 'Outcome 2', focus: 'Products & Services', definition: 'Financial institutions offer products and services that are suitable for their target segments.' },
+  { outcome: 'Outcome 3', focus: 'Competency', definition: 'Financial institutions have competent representatives to provide appropriate recommendations.' },
+  { outcome: 'Outcome 4', focus: 'Disclosure', definition: 'Customers receive clear, relevant, and timely information to make informed financial decisions.' },
+  { outcome: 'Outcome 5', focus: 'Complaints', definition: 'Financial institutions handle customer complaints in an independent, effective, and prompt manner.' },
 ];
 
 export default function ExamPage() {
@@ -185,6 +193,35 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                The Five Fair Dealing Outcomes (MAS)
+                            </CardTitle>
+                            <CardDescription>The standards of conduct FIs are expected to meet at every stage of engagement with customers.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Outcome</TableHead>
+                                        <TableHead className="w-[20%]">Focus / Principle</TableHead>
+                                        <TableHead className="w-[65%]">Definition (The Requirement)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {fairDealingOutcomes.map(item => (
+                                        <TableRow key={item.outcome}>
+                                            <TableCell className="font-bold">{item.outcome}</TableCell>
+                                            <TableCell className="font-sans text-sm font-semibold">{item.focus}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.definition}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -310,7 +347,7 @@ export default function ExamPage() {
                             </Table>
                              <h3 className="font-headline text-lg font-semibold mt-8 mb-2">ILP Redemption Deadlines (T+X Days)</h3>
                              <Table>
-                                 <TableHeader>
+                                  <TableHeader>
                                      <TableRow>
                                          <TableHead className="w-[20%]">Fund Type</TableHead>
                                          <TableHead className="w-[20%]">Redemption Deadline</TableHead>
@@ -476,3 +513,5 @@ export default function ExamPage() {
     </main>
   );
 }
+
+    
