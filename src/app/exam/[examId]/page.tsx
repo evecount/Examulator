@@ -401,6 +401,31 @@ export default function ExamPage() {
                <>
                 <Card>
                     <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <Library className="mr-3 h-7 w-7 text-primary"/>
+                            {cisConcepts.title}
+                        </CardTitle>
+                        <CardDescription>{cisConcepts.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div>
+                            <h3 className="font-headline text-lg font-semibold mb-2">What is a CIS?</h3>
+                            <p className="text-sm text-muted-foreground">{cisConcepts.definition}</p>
+                        </div>
+                        {cisConcepts.sections.map((section, index) => (
+                            <div key={index}>
+                                <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
+                                <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+                                    {section.points.map((point, pIndex) => (
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
                          <CardTitle className="font-headline text-2xl flex items-center">
                             <FileText className="mr-3 h-7 w-7 text-primary"/>
                             {auditMethodsConcept.title}
@@ -585,31 +610,7 @@ export default function ExamPage() {
                             </div>
                         </CardContent>
                     </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Library className="mr-3 h-7 w-7 text-primary"/>
-                                {cisConcepts.title}
-                            </CardTitle>
-                            <CardDescription>{cisConcepts.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">What is a CIS?</h3>
-                                <p className="text-sm text-muted-foreground">{cisConcepts.definition}</p>
-                            </div>
-                            {cisConcepts.sections.map((section, index) => (
-                                <div key={index}>
-                                    <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
-                                    <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
-                                        {section.points.map((point, pIndex) => (
-                                            <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </CardContent>
-                    </Card>
+                    
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -1238,3 +1239,4 @@ export default function ExamPage() {
     
 
     
+
