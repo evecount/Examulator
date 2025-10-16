@@ -44,6 +44,7 @@ const masterRoteLearning = [
   { figure: '30', requirement: 'Maximum number of days for the policy grace period.', source: 'Insurance Contract Provision' },
   { figure: '30', requirement: 'Maximum number of days for an insurer to provide an Audit Certificate upon request.', source: 'MAS Notice 307' },
   { figure: '35%', requirement: 'Maximum limit (of Investible Savings) for Shares, Corporate Bonds, and Property Funds in CPFIS-OA.', source: 'CPFIS Rules (OA)' },
+  { figure: '70', requirement: 'Maximum age for CPF LIFE deferment.', source: 'CPF LIFE Scheme' },
   { figure: 'S$20,000', requirement: 'Minimum balance to KEEP in CPF Ordinary Account (OA) before investing.', source: 'CPFIS Rules' },
   { figure: 'S$40,000', requirement: 'Minimum balance to KEEP in CPF Special Account (SA) before investing.', source: 'CPFIS Rules' },
   { figure: 'S$100,000', requirement: 'Maximum adjudication award limit for FIDReC.', source: 'Financial Industry Disputes Resolution Centre' },
