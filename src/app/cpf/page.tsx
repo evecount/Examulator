@@ -27,9 +27,9 @@ const ilpCaveats = [
 ];
 
 const awlTiers = [
-    { age: '40 years and below', limit: 'S$300' },
-    { age: '41 to 70 years', limit: 'S$600' },
-    { age: '71 years and above', limit: 'S$900' },
+    { age: '40 years and below', limit: 'S$300', rationale: 'Premiums are lowest for younger individuals; minimal MediSave withdrawal is needed.' },
+    { age: '41 to 70 years', limit: 'S$600', rationale: 'Standard working age tier; premiums are higher, requiring an increased MediSave cap.' },
+    { age: '71 years and above', limit: 'S$900', rationale: 'Premiums are highest at older ages, necessitating the highest withdrawal limit to assist with payment.' },
 ];
 
 const schemeComparison = [
@@ -187,6 +187,7 @@ export default function CpfPage() {
                                 <TableRow>
                                     <TableHead>Age Next Birthday (ANB)</TableHead>
                                     <TableHead>Additional Withdrawal Limit (AWL)</TableHead>
+                                    <TableHead>Rationale</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -194,6 +195,7 @@ export default function CpfPage() {
                                     <TableRow key={tier.age}>
                                         <TableCell className="font-bold">{tier.age}</TableCell>
                                         <TableCell>{tier.limit}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{tier.rationale}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
