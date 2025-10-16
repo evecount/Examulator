@@ -297,6 +297,27 @@ const lifeInsuranceFormConcept = {
     rationale: 'The core takeaway is that the "Life Insurance Form" is generally required for products involving **medical underwriting** and **financial planning** based on mortality and long-term health risk, but often excludes simpler, purely **accidental** covers.'
 };
 
+const storCkaCarConcept = {
+  title: 'STOR, CKA & CAR Explained',
+  stor: {
+    title: '1. Suspicious Transaction Reporting (STOR)',
+    description: 'STOR is a core component of the Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT) framework.',
+    table: [
+      { acronym: 'STOR', name: 'Suspicious Transaction Report', purpose: 'This is the statutory obligation under the Corruption, Drug Trafficking and other Serious Crimes (Confiscation of Benefits) Act (CDSA) for financial institutions to report any transaction that they know, suspect, or have reasonable grounds to suspect is related to money laundering or terrorism financing.', figure: 'The report must be lodged using Form F1 and filed within 5 working days of the suspicion being raised.' }
+    ]
+  },
+  ckaCar: {
+    title: '2. Investment Knowledge Requirements (CKA vs. CAR)',
+    description: 'The acronyms CKA and CAR refer to the two different ways a client can prove they have sufficient investment knowledge to purchase specific, complex investment products without receiving advice.',
+    cka: 'CKA stands for Client Knowledge Assessment. This is a mandated test that must be administered by the financial adviser (FA) or firm. If a client wishes to purchase a specific complex investment product (like certain derivatives or structured funds) without receiving advice, they must pass the CKA to demonstrate they understand the product\'s features, risks, and structure. If they fail, they cannot purchase it without receiving advice.',
+    car: 'CAR stands for Customer Account Review. This is an alternative method of demonstrating investment knowledge that avoids the CKA test. The client can skip the CKA if they have executed at least 6 transactions involving the same category of investment product in the three years leading up to the transaction.',
+    summaryTable: [
+        { acronym: 'CKA', type: 'Direct Test of knowledge.', action: 'FA must administer the test and the client must pass.' },
+        { acronym: 'CAR', type: 'Indirect Proof via experience.', action: 'FA must review the client\'s account history (6 trades in 3 years) to validate the client\'s expertise.' }
+    ]
+  }
+};
+
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -361,6 +382,75 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                <>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <AlertTriangle className="mr-3 h-7 w-7 text-primary"/>
+                            {storCkaCarConcept.title}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-8">
+                        {/* STOR Section */}
+                        <div>
+                            <h3 className="font-headline text-xl font-semibold mb-2">{storCkaCarConcept.stor.title}</h3>
+                            <p className="text-sm text-muted-foreground mb-4">{storCkaCarConcept.stor.description}</p>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[10%]">Acronym</TableHead>
+                                        <TableHead className="w-[15%]">Full Name</TableHead>
+                                        <TableHead className="w-[50%]">Purpose & Context</TableHead>
+                                        <TableHead className="w-[25%]">Key Rote-Learning Figure</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {storCkaCarConcept.stor.table.map(item => (
+                                        <TableRow key={item.acronym}>
+                                            <TableCell className="font-bold">{item.acronym}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.name}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                            <TableCell className="text-sm font-semibold">{item.figure}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                        {/* CKA vs CAR Section */}
+                        <div>
+                            <h3 className="font-headline text-xl font-semibold mb-2">{storCkaCarConcept.ckaCar.title}</h3>
+                            <p className="text-sm text-muted-foreground mb-4">{storCkaCarConcept.ckaCar.description}</p>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div className="p-4 bg-secondary/30 rounded-lg">
+                                    <h4 className="font-bold text-base flex items-center">Client Knowledge Assessment (CKA)</h4>
+                                    <p className="text-sm text-muted-foreground mt-2">{storCkaCarConcept.ckaCar.cka}</p>
+                                </div>
+                                <div className="p-4 bg-secondary/30 rounded-lg">
+                                    <h4 className="font-bold text-base flex items-center">Customer Account Review (CAR)</h4>
+                                    <p className="text-sm text-muted-foreground mt-2">{storCkaCarConcept.ckaCar.car}</p>
+                                </div>
+                            </div>
+                            <h4 className="font-headline text-lg font-semibold mb-2">Summary of Subtlety</h4>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Acronym</TableHead>
+                                        <TableHead className="w-[40%]">Type of Proof</TableHead>
+                                        <TableHead className="w-[45%]">Required Action by FA</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {storCkaCarConcept.ckaCar.summaryTable.map(item => (
+                                        <TableRow key={item.acronym}>
+                                            <TableCell className="font-bold">{item.acronym}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.type}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.action}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    </CardContent>
+                </Card>
                 <div className="w-full max-w-6xl space-y-8">
                     <Card>
                         <CardHeader>
