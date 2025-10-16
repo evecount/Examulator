@@ -45,7 +45,7 @@ const masterRoteLearning = [
   { figure: '15', requirement: 'Standard minimum annual CPD hours for an experienced FA representative.', source: 'MAS FAA-N13' },
   { figure: '21 Days', requirement: "Minimum period of advance notice that must be given to participants before a fundamental change to the fund or its management takes effect.", source: 'MAS Code on CIS' },
   { figure: '24', requirement: 'Minimum supplementary CPD hours required for a new FA representative.', source: 'MAS FAA-N13' },
-  { figure: '30', requirement: 'Maximum number of days for the policy grace period.', source: 'Insurance Contract Provision' },
+  { figure: '30', requirement: 'Maximum number of days (or 31) for the policy grace period.', source: 'Insurance Contract Provision' },
   { figure: '30', requirement: 'Maximum number of days for an insurer to provide an Audit Certificate upon request.', source: 'MAS Notice 307' },
   { figure: '35%', requirement: 'Maximum limit (of Investible Savings) for Shares, Corporate Bonds, and Property Funds in CPFIS-OA.', source: 'CPFIS Rules (OA)' },
   { figure: '60 Days', requirement: 'Maximum number of days an overseas FA can operate in Singapore when advising eligible customers.', source: 'FAA Exemption Order' },
@@ -56,6 +56,9 @@ const masterRoteLearning = [
   { figure: 'S$150,000', requirement: 'Maximum claim advance amount without probate (Insurance Act).', source: 'Insurance Act' },
   { figure: 'S$500 million', requirement: 'Minimum AUM for a manager engaging in complex cross-border sub-management.', source: 'MAS CIS Code / Licensing' },
   { figure: 'S$900', requirement: 'Maximum MediSave AWL for Integrated Shield Plans (ages 71 and above).', source: 'MOH / CPF Board Rules' },
+  { figure: 'T+7', requirement: 'Maximum business days for redemption settlement of complex/fund-of-funds ILPs.', source: 'MAS Notice 307 / CIS Code' },
+  { figure: 'T+4', requirement: 'Maximum business days for redemption settlement of simple/liquid ILPs.', source: 'MAS Notice 307 / CIS Code' },
+  { figure: 'T+3 Months', requirement: 'Maximum period to notify participants of a significant change in the fund\'s management (Post-event notification).', source: 'MAS Code on CIS / Notice 307' },
 ];
 
 export default function Home() {
