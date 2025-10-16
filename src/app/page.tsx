@@ -38,6 +38,7 @@ const masterRoteLearning = [
   { figure: '7%', requirement: 'Approximate annual payout increase rate for each year CPF LIFE deferment (Percentage).', source: 'CPF LIFE Scheme' },
   { figure: '8', requirement: 'Total number of infraction categories (non-sales KPIs) in the BSCF audit scope.', source: 'MAS BSCF (FAA-N20)' },
   { figure: '10%', requirement: 'Maximum aggregate borrowing limit (of NAV) for a CIS/ILP sub-fund.', source: 'MAS Code on CIS' },
+  { figure: '10%', requirement: 'Maximum limit (of Investible Savings) for Gold investment in CPFIS-OA.', source: 'CPFIS Rules (OA)' },
   { figure: '10', requirement: 'Minimum number of years look-back for financial soundness (bankruptcy/default).', source: 'MAS Fit and Proper Test' },
   { figure: '12', requirement: 'Number of Market Conduct Safeguards required by FSG-G02.', source: 'MAS Market Conduct Guideline' },
   { figure: '14', requirement: 'Number of days for the policy\'s Free-Look Period.', source: 'Insurance Act / Contract Provision' },
