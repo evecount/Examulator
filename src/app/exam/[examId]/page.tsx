@@ -181,7 +181,7 @@ const acmfCriteria = [
     { focus: 'Recognised Representative (Age)', criteria: 'Minimum Age', rationale: 'The individual who is a Recognised Representative (RR) must meet the fundamental age requirement.', timeframe: 'At least 21 years old' },
     { focus: 'Recognised Representative (Fit & Proper)', criteria: 'Fit & Proper Criteria', rationale: 'The individual RR must satisfy the Fit and Proper criteria set out under MAS guidelines (FSG-G01), covering integrity, competence, and financial soundness.', timeframe: '5 & 10 years (Declaration Look-back)' },
     { focus: 'Permitted Activity Scope', criteria: 'Limited Advice Scope', rationale: 'The RR is restricted. They are permitted to: 1. Issue research analysis/reports 2. Give general advice to investors. PROHIBITED from giving personalized advice.', timeframe: 'No personalized advice' },
-    { focus: 'Singapore Entity (Oversight)', criteria: 'Local Supervision', rationale: 'The Singapore Entity (licensed or exempt FA) that partners with the foreign firm must ensure the RR is attached to them and fully supervised.', timeframe: 'N/A' },
+    { focus: 'Singapore Entity (Oversight)', criteria: 'Local Supervision', rationale: 'The Singapore Entity (licensed or exempt FA) that partners with the foreign firm must ensure the RR is attached to them and a full supervision.', timeframe: 'N/A' },
     { focus: 'Retail Client Requirement', criteria: 'Accompanying Employee', rationale: 'If the RR is meeting any retail client (i.e., not an Accredited or Expert Investor), the Singapore Entity must ensure the RR is accompanied at all times by an authorized employee or representative of the Singapore Entity.', timeframe: '"At all times" with retail clients' },
 ];
 
@@ -360,6 +360,7 @@ export default function ExamPage() {
       return (
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
+               <>
                 <div className="w-full max-w-6xl space-y-8">
                     <Card>
                         <CardHeader>
@@ -972,6 +973,7 @@ export default function ExamPage() {
                         </CardContent>
                     </Card>
                 </div>
+               </>
             )}
             {examId === 'm9a' && (
                  <div className="w-full max-w-6xl space-y-8">
