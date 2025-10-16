@@ -19,16 +19,35 @@ const referenceLinks = [
 ]
 
 const masterRoteLearning = [
-  {
-    figure: '30',
-    requirement: 'Maximum number of days for an insurer to provide an Audit Certificate upon request.',
-    source: 'MAS Notice 307'
-  },
-  {
-    figure: '10%',
-    requirement: 'Maximum aggregate borrowing limit (of NAV) for a CIS/ILP sub-fund for temporary liquidity.',
-    source: 'MAS Code on CIS'
-  }
+  { figure: '1', requirement: 'Suicide Clause duration (Years).', source: 'Insurance Contract Provision' },
+  { figure: '2', requirement: 'Incontestability Clause duration (Years).', source: 'Insurance Contract Provision' },
+  { figure: '2%', requirement: 'Annual payout increase rate for the CPF LIFE Escalating Plan (Percentage).', source: 'CPF LIFE Scheme' },
+  { figure: '3', requirement: 'Number of main criteria in the Fit and Proper Test (Honesty, Competence, Financial Soundness).', source: 'MAS Fit and Proper Test' },
+  { figure: '3', requirement: 'Minimum number of years a policy must be in force to acquire non-forfeiture options.', source: 'Insurance Contract Provision' },
+  { figure: '3', requirement: 'Typical minimum years of managerial experience required for FA leaders/CEOs.', source: 'MAS Fit and Proper / Licensing' },
+  { figure: '5', requirement: 'Minimum number of working days to report a suspicious incident or fraud (FAA-N17).', source: 'MAS AML/CFT Notice' },
+  { figure: '5', requirement: 'Minimum number of closed sales a supervisor must accompany a Grade E rep on.', source: 'MAS BSCF (FAA-N20) Remediation' },
+  { figure: '5', requirement: 'Minimum number of years for AML/CFT record retention after termination.', source: 'MAS AML/CFT Notice' },
+  { figure: '5', requirement: 'Standard years look-back for regulatory/criminal actions (Fit & Proper).', source: 'MAS Fit and Proper Test' },
+  { figure: '7', requirement: 'Days to register a personal interest in a listed specified product.', source: 'FAA Code of Conduct' },
+  { figure: '7', requirement: 'Total number of prohibited Market Misconduct types under the SFA.', source: 'Securities and Futures Act' },
+  { figure: '7%', requirement: 'Approximate annual payout increase rate for each year CPF LIFE deferment (Percentage).', source: 'CPF LIFE Scheme' },
+  { figure: '8', requirement: 'Total number of infraction categories (non-sales KPIs) in the BSCF audit scope.', source: 'MAS BSCF (FAA-N20)' },
+  { figure: '10%', requirement: 'Maximum aggregate borrowing limit (of NAV) for a CIS/ILP sub-fund.', source: 'MAS Code on CIS' },
+  { figure: '10', requirement: 'Minimum number of years look-back for financial soundness (bankruptcy/default).', source: 'MAS Fit and Proper Test' },
+  { figure: '12', requirement: 'Number of Market Conduct Safeguards required by FSG-G02.', source: 'MAS Market Conduct Guideline' },
+  { figure: '14', requirement: 'Number of days for the policy\'s Free-Look Period.', source: 'Insurance Act / Contract Provision' },
+  { figure: '15', requirement: 'Standard minimum annual CPD hours for an experienced FA representative.', source: 'MAS FAA-N13' },
+  { figure: '24', requirement: 'Minimum supplementary CPD hours required for a new FA representative.', source: 'MAS FAA-N13' },
+  { figure: '30', requirement: 'Maximum number of days for the policy grace period.', source: 'Insurance Contract Provision' },
+  { figure: '30', requirement: 'Maximum number of days for an insurer to provide an Audit Certificate upon request.', source: 'MAS Notice 307' },
+  { figure: '35%', requirement: 'Maximum limit (of Investible Savings) for Shares, Corporate Bonds, and Property Funds in CPFIS-OA.', source: 'CPFIS Rules (OA)' },
+  { figure: 'S$20,000', requirement: 'Minimum balance to KEEP in CPF Ordinary Account (OA) before investing.', source: 'CPFIS Rules' },
+  { figure: 'S$40,000', requirement: 'Minimum balance to KEEP in CPF Special Account (SA) before investing.', source: 'CPFIS Rules' },
+  { figure: 'S$100,000', requirement: 'Maximum adjudication award limit for FIDReC.', source: 'Financial Industry Disputes Resolution Centre' },
+  { figure: 'S$150,000', requirement: 'Maximum claim advance amount without probate (Insurance Act).', source: 'Insurance Act' },
+  { figure: 'S$500 million', requirement: 'Minimum AUM for a manager engaging in complex cross-border sub-management.', source: 'MAS CIS Code / Licensing' },
+  { figure: 'S$900', requirement: 'Maximum MediSave AWL for Integrated Shield Plans (ages 71 and above).', source: 'MOH / CPF Board Rules' },
 ];
 
 export default function Home() {
@@ -99,7 +118,7 @@ export default function Home() {
                     </TableHeader>
                     <TableBody>
                         {masterRoteLearning.map(item => (
-                            <TableRow key={item.figure}>
+                            <TableRow key={item.requirement}>
                                 <TableCell className="font-bold font-mono text-lg">{item.figure}</TableCell>
                                 <TableCell className="text-sm">{item.requirement}</TableCell>
                                 <TableCell className="text-sm font-semibold text-muted-foreground">{item.source}</TableCell>
