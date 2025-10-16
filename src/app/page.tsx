@@ -31,6 +31,7 @@ const masterRoteLearning = [
   { figure: '5', requirement: 'Minimum number of closed sales a supervisor must accompany a Grade E rep on.', source: 'MAS BSCF (FAA-N20) Remediation' },
   { figure: '5', requirement: 'Minimum number of years for AML/CFT record retention after termination.', source: 'MAS AML/CFT Notice' },
   { figure: '5', requirement: 'Standard years look-back for regulatory/criminal actions (Fit & Proper).', source: 'MAS Fit and Proper Test' },
+  { figure: '5', requirement: 'Minimum years of corporate track record for ACMF Professional Mobility Framework (high bar).', source: 'MAS ACMF Framework' },
   { figure: '7', requirement: 'Days to register a personal interest in a listed specified product.', source: 'FAA Code of Conduct' },
   { figure: '7', requirement: 'Total number of prohibited Market Misconduct types under the SFA.', source: 'Securities and Futures Act' },
   { figure: '7%', requirement: 'Approximate annual payout increase rate for each year CPF LIFE deferment (Percentage).', source: 'CPF LIFE Scheme' },
