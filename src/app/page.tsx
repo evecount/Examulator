@@ -26,7 +26,7 @@ const masterRoteLearning = [
   { figure: '3', requirement: 'Minimum number of years a policy must be in force to acquire non-forfeiture options.', source: 'Insurance Contract Provision' },
   { figure: '3', requirement: 'Typical minimum years of managerial experience required for FA leaders/CEOs.', source: 'MAS Fit and Proper / Licensing' },
   { figure: '3 Months', requirement: "Maximum provisional term for a foreign representative under the ACMF Professional Mobility Framework.", source: 'MAS ACMF Framework' },
-  { figure: '3 Months', requirement: "Maximum period before which a fund manager must notify participants of a significant change in the fund's investment objective or management.", source: 'MAS Code on CIS / Notice 307' },
+  { figure: '3 Months', requirement: "Maximum period to notify participants of a significant change in the fund's management (Post-event notification).", source: 'MAS Code on CIS / Notice 307' },
   { figure: '5', requirement: 'Minimum number of working days to report a suspicious incident or fraud (FAA-N17).', source: 'MAS AML/CFT Notice' },
   { figure: '5', requirement: 'Minimum number of closed sales a supervisor must accompany a Grade E rep on.', source: 'MAS BSCF (FAA-N20) Remediation' },
   { figure: '5', requirement: 'Minimum number of years for AML/CFT record retention after termination.', source: 'MAS AML/CFT Notice' },
@@ -37,11 +37,12 @@ const masterRoteLearning = [
   { figure: '7', requirement: 'Total number of prohibited Market Misconduct types under the SFA.', source: 'Securities and Futures Act' },
   { figure: '7%', requirement: 'Approximate annual payout increase rate for each year CPF LIFE deferment (Percentage).', source: 'CPF LIFE Scheme' },
   { figure: '8', requirement: 'Total number of infraction categories (non-sales KPIs) in the BSCF audit scope.', source: 'MAS BSCF (FAA-N20)' },
+  { figure: '10', requirement: 'Minimum number of years look-back for financial soundness (bankruptcy/default).', source: 'MAS Fit and Proper Test' },
   { figure: '10%', requirement: 'Maximum aggregate borrowing limit (of NAV) for a CIS/ILP sub-fund.', source: 'MAS Code on CIS' },
   { figure: '10%', requirement: 'Maximum limit (of Investible Savings) for Gold investment in CPFIS-OA.', source: 'CPFIS Rules (OA)' },
-  { figure: '10', requirement: 'Minimum number of years look-back for financial soundness (bankruptcy/default).', source: 'MAS Fit and Proper Test' },
   { figure: '12', requirement: 'Number of Market Conduct Safeguards required by FSG-G02.', source: 'MAS Market Conduct Guideline' },
   { figure: '14', requirement: 'Number of days for the policy\'s Free-Look Period.', source: 'Insurance Act / Contract Provision' },
+  { figure: '14', requirement: 'Days for FA firm to report representative misconduct to MAS (FAA-N14).', source: 'MAS Misconduct Reporting' },
   { figure: '15', requirement: 'Standard minimum annual CPD hours for an experienced FA representative.', source: 'MAS FAA-N13' },
   { figure: '21 Days', requirement: "Minimum period of advance notice that must be given to participants before a fundamental change to the fund or its management takes effect.", source: 'MAS Code on CIS' },
   { figure: '24', requirement: 'Minimum supplementary CPD hours required for a new FA representative.', source: 'MAS FAA-N13' },
@@ -58,7 +59,6 @@ const masterRoteLearning = [
   { figure: 'S$900', requirement: 'Maximum MediSave AWL for Integrated Shield Plans (ages 71 and above).', source: 'MOH / CPF Board Rules' },
   { figure: 'T+7', requirement: 'Maximum business days for redemption settlement of complex/fund-of-funds ILPs.', source: 'MAS Notice 307 / CIS Code' },
   { figure: 'T+4', requirement: 'Maximum business days for redemption settlement of simple/liquid ILPs.', source: 'MAS Notice 307 / CIS Code' },
-  { figure: 'T+3 Months', requirement: 'Maximum period to notify participants of a significant change in the fund\'s management (Post-event notification).', source: 'MAS Code on CIS / Notice 307' },
 ];
 
 export default function Home() {
