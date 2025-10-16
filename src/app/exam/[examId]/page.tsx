@@ -318,6 +318,23 @@ const storCkaCarConcept = {
   }
 };
 
+const auditMethodsConcept = {
+    title: 'ILP Sub-Fund Audit Methods (SOC Reports)',
+    description: 'Understanding the two methods external auditors use to assess the internal controls of ILP sub-funds, as required for governance and compliance.',
+    methods: [
+        {
+            method: 'First Method (Type 1 Report)',
+            focus: 'Reviews the **design** of internal controls and their suitability **at a specific point in time** (a snapshot).',
+            purpose: 'Confirms that the described controls, if operated as specified, are suitably designed to achieve their objectives. It is a "point-in-time" assessment and does **not** test effectiveness over a period.'
+        },
+        {
+            method: 'Second Method (Type 2 Report)',
+            focus: 'Reviews the controls\' design **AND** their **operating effectiveness** over a **specified period** (e.g., one year).',
+            purpose: 'This is the comprehensive annual audit standard. It provides assurance that the controls were not only designed well but also operated effectively throughout the entire year.'
+        }
+    ]
+};
+
 
 export default function ExamPage() {
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -382,6 +399,41 @@ export default function ExamPage() {
         <div className="flex flex-col gap-8 items-center">
              {examId === 'res5' && (
                <>
+                <Card>
+                    <CardHeader>
+                         <CardTitle className="font-headline text-2xl flex items-center">
+                            <FileText className="mr-3 h-7 w-7 text-primary"/>
+                            {auditMethodsConcept.title}
+                        </CardTitle>
+                        <CardDescription>{auditMethodsConcept.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[30%]">Audit Method</TableHead>
+                                    <TableHead className="w-[35%]">Focus of Audit</TableHead>
+                                    <TableHead className="w-[35%]">Purpose & Why It Matters</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {auditMethodsConcept.methods.map(item => (
+                                    <TableRow key={item.method}>
+                                        <TableCell className="font-bold">{item.method}</TableCell>
+                                        <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.focus.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                         <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                            <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Takeaway</h4>
+                            <p className="text-sm text-muted-foreground mt-2">
+                                If an exam question asks about an **annual audit** of **internal controls and processes**, the correct answer is always the **Second Method** because it is the only one that tests for **operating effectiveness over a period**.
+                            </p>
+                         </div>
+                    </CardContent>
+                </Card>
                 <Card>
                     <CardHeader>
                         <CardTitle className="font-headline text-2xl flex items-center">
