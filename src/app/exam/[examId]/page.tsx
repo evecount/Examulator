@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -63,6 +63,12 @@ const m9aWrappers = [
     { wrapper: '2. Structured Notes', issuer: 'Banks / Financial Institutions', legal: 'Unsecured Debentures (Debt) of the issuer. Regulated by MAS and SGX (if listed).', feature: 'Provides the **Fullest Flexibility** in product design, but exposes the investor to high **Credit Risk** (Mock Q14).' },
     { wrapper: '3. Structured Funds', issuer: 'Fund Management Companies', legal: 'Collective Investment Schemes (CIS). Regulated by MAS Code on CIS.', feature: 'Must comply with **Liquidity/Diversification Rules** (MAS Notice 307), and assets are held in trust (high transparency).' },
     { wrapper: '4. Structured ILPs', issuer: 'Life Insurers Only', legal: 'Life Insurance Policy. Regulated by the Insurance Act and MAS Notice 307.', feature: 'Provides a **minimal death benefit** and policy owners receive **priority claims** over general creditors in liquidation.' },
+];
+
+const structuredIlpComparison = [
+    { feature: 'Fund Selection', standard: '**YES, Policy Owner Chooses.** The owner selects from a list of multiple available Unit Trusts.', structured: '**NO, Limited or NO Choice.** The owner chooses the ILP itself, which contains a single, fixed investment sub-fund.', rationale: 'The **Structure** (ZCB + Option) is highly complex and designed to achieve one specific payoff, so it cannot be diluted across external funds.' },
+    { feature: 'Investment Risk', standard: 'Market risk of the chosen Unit Trusts.', structured: '**Counterparty Risk** and **Liquidity Risk** of the embedded derivatives.', rationale: 'The focus shifts from general **Market Risk** to specific **Structural Risk**.' },
+    { feature: 'Complexity', standard: 'Low to Medium.', structured: '**High.** Requires specialized knowledge (M9A).', rationale: 'The high complexity dictates the strict suitability rules for these products.' },
 ];
 
 const res5Reminders = [
@@ -1111,6 +1117,46 @@ export default function ExamPage() {
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <ListTree className="mr-3 h-7 w-7 text-primary"/>
+                                Standard vs. Structured ILP: The Fund Choice Distinction
+                            </CardTitle>
+                            <CardDescription>Understanding why Structured ILPs fundamentally limit investor choice.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Feature</TableHead>
+                                        <TableHead className="w-[30%]">Standard ILP (The Choice Model)</TableHead>
+                                        <TableHead className="w-[30%]">Structured ILP (The Pre-Built Model)</TableHead>
+                                        <TableHead className="w-[25%]">Rationale</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {structuredIlpComparison.map(item => (
+                                        <TableRow key={item.feature}>
+                                            <TableCell className="font-bold">{item.feature}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.standard.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.structured.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div className="mt-6 space-y-4">
+                                <h3 className="font-headline text-lg font-semibold">What Choice Does the Policy Owner Have?</h3>
+                                <p className="text-sm text-muted-foreground">The policy owner doesn't choose the *fund*; they choose the **payoff profile** (the product itself). For example, an insurer might offer:</p>
+                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                    <li>**Series A (Capital Protected):** By choosing this, the client is choosing the pre-built fund containing the ZCB.</li>
+                                    <li>**Series B (Yield Enhancement):** By choosing this, the client is accepting the higher risk profile of that specific structure.</li>
+                                </ul>
+                                <p className="text-sm text-muted-foreground">This choice is the final commitment—the policy owner chooses the level of risk they are willing to bear upfront.</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
                                 <Package className="mr-3 h-7 w-7 text-primary"/>
                                 M9A Wrapper Comparison: Core Distinctions
                             </CardTitle>
@@ -1238,3 +1284,6 @@ export default function ExamPage() {
 
     
 
+
+
+    
