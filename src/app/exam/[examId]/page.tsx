@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -70,6 +70,19 @@ const structuredIlpComparison = [
     { feature: 'Investment Risk', standard: 'Market risk of the chosen Unit Trusts.', structured: '**Counterparty Risk** and **Liquidity Risk** of the embedded derivatives.', rationale: 'The focus shifts from general **Market Risk** to specific **Structural Risk**.' },
     { feature: 'Complexity', standard: 'Low to Medium.', structured: '**High.** Requires specialized knowledge (M9A).', rationale: 'The high complexity dictates the strict suitability rules for these products.' },
 ];
+
+const counterpartyRiskConcept = {
+  title: 'Counterparty Risk: The Zero-Risk Scenario',
+  description: 'Understanding how and when counterparty risk can be completely eliminated for derivatives.',
+  definition: 'Counterparty Risk (CR) is the risk that the party on the other side of a transaction will default before the contract is settled. This risk is a primary structural concern in all structured products that use derivatives (options, swaps, forwards).',
+  zeroRiskMechanism: 'CR is reduced to zero ONLY when a central entity guarantees the trade. For exchange-traded products like Futures, this role is performed by a Central Clearing House (CCH), which becomes the buyer to every seller and the seller to every buyer. Since the CCH is backed by strict collateral rules (margins), the risk of its default is considered negligible or zero.',
+  comparison: [
+    { type: 'Futures (Exchange-Traded)', cr: 'Zero (Guaranteed by Clearing House)' },
+    { type: 'Forwards, Swaps, OTC Options', cr: 'High (Bilateral agreement, requires collateral to mitigate)' },
+  ],
+  examTrap: 'For Over-The-Counter (OTC) products, collateral only **reduces** CR but **does not eliminate** it, and introduces its own Collateral Risk. Only trading through a central exchange reduces CR to zero.'
+};
+
 
 const res5Reminders = [
     { topic: 'FAR', requirement: 'Registering personal interest in a listed specified product', timeframe: 'Within 7 days', context: 'MAS regulation to manage conflicts of interest.' },
@@ -1190,6 +1203,45 @@ export default function ExamPage() {
                                     <li><strong>Is the Principal Protected?</strong> If the product is not covered by deposit insurance, it is likely a **Structured Deposit** (testing the legal trap).</li>
                                     <li><strong>Does it have Policyholder Priority?</strong> If yes, it is an **ILP** (Insurance Act benefit).</li>
                                 </ul>
+                            </div>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                {counterpartyRiskConcept.title}
+                            </CardTitle>
+                            <CardDescription>{counterpartyRiskConcept.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">Defining Counterparty Risk (CR)</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.definition}</p>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">The Zero-Risk Mechanism: Central Clearing House (CCH)</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.zeroRiskMechanism}</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Product Type</TableHead>
+                                            <TableHead>Counterparty Risk Level</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {counterpartyRiskConcept.comparison.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className={`font-sans text-sm font-semibold ${item.cr.startsWith('Zero') ? 'text-green-600' : 'text-destructive'}`}>{item.cr}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><Zap className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Trap</h4>
+                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: counterpartyRiskConcept.examTrap }} />
                             </div>
                         </CardContent>
                     </Card>
