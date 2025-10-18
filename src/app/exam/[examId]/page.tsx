@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -88,6 +88,14 @@ const m9aFeeComparison = [
         { name: 'Early Withdrawal/Surrender Charge', applies: 'ILPs / Portfolio Bonds', rationale: 'Penalty fee for terminating the insurance contract before the full tenure is completed.' },
         { name: 'Valuation/Dealing Account Charges', applies: 'Portfolio Bonds (HNW Wrapper)', rationale: 'Fees levied for processing the high volume of custom transactions and rebalancing decisions.' }
     ]}
+];
+
+const relationshipDerivatives = [
+    { strategy: 'Long Call', components: 'BUY Call (Standalone)', view: 'Bullish: Price/Value will rise significantly.', analogy: 'Paying upfront time to secure the Right to Commit later at a fixed, favorable initial price.', profile: 'Unlimited Gain / Limited Loss (Max Loss = Premium Paid).' },
+    { strategy: 'Long Put', components: 'BUY Put (Standalone)', view: 'Bearish: Price/Value will fall (The relationship won\'t work out).', analogy: 'Paying upfront time for the Right to Exit at a fixed, clean price point (Strike Price).', profile: 'Substantial Gain / Limited Loss (Max Loss = Premium Paid).' },
+    { strategy: 'Long Straddle', components: 'BUY Call + BUY Put', view: 'Neutral/High Volatility: Expecting a BIG move in either direction (high potential for surprise).', analogy: 'Investing significant time/premium to cover all possible outcomes, betting on the relationship being highly unpredictable but high-stakes.', profile: 'Unlimited Gain / Limited Loss (Max Loss = 2x Premium Paid).' },
+    { strategy: 'Short Straddle', components: 'SELL Call + SELL Put', view: 'Neutral/Low Volatility: Expecting LITTLE movement (predictable, stable status quo).', analogy: 'Receiving a Premium (attention/benefit) for accepting the Obligation to deal with them, provided they remain stable.', profile: 'Limited Gain / Unlimited Loss.' },
+    { strategy: 'Protective Put', components: 'Long Stock + BUY Put', view: 'Bullish, but Defensive: You are committed (Long Stock) but want downside insurance.', analogy: 'You are in a committed relationship, but you pay a premium to secure a guaranteed, non-catastrophic breakup floor.', profile: 'Unlimited Gain / Limited Loss.' },
 ];
 
 
@@ -1162,6 +1170,37 @@ export default function ExamPage() {
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <Heart className="mr-3 h-7 w-7 text-primary"/>
+                                The Relationship Derivative Portfolio
+                            </CardTitle>
+                            <CardDescription>A dating analogy for understanding complex derivative strategies.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Strategy</TableHead>
+                                        <TableHead className="w-[20%]">Market View</TableHead>
+                                        <TableHead className="w-[40%]">Relationship Analogy</TableHead>
+                                        <TableHead className="w-[25%]">Risk Profile</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {relationshipDerivatives.map(item => (
+                                        <TableRow key={item.strategy}>
+                                            <TableCell className="font-bold">{item.strategy}</TableCell>
+                                            <TableCell className="text-sm font-semibold">{item.view}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.analogy}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.profile}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
                                 <BarChart className="mr-3 h-7 w-7 text-primary"/>
                                 Participation Certificates: Investor Risk Profile
                             </CardTitle>
@@ -1534,6 +1573,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 
