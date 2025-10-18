@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -64,6 +64,26 @@ const m9aWrappers = [
     { wrapper: '3. Structured Funds', issuer: 'Fund Management Companies', legal: 'Collective Investment Schemes (CIS). Regulated by MAS Code on CIS.', feature: 'Must comply with **Liquidity/Diversification Rules** (MAS Notice 307), and assets are held in trust (high transparency).' },
     { wrapper: '4. Structured ILPs', issuer: 'Life Insurers Only', legal: 'Life Insurance Policy. Regulated by the Insurance Act and MAS Notice 307.', feature: 'Provides a **minimal death benefit** and policy owners receive **priority claims** over general creditors in liquidation.' },
 ];
+
+const m9aFeeComparison = [
+    { category: 'I. Core Investment Management Charges (Internal)', charges: [
+        { name: 'Management Fee', applies: 'ALL Funds (UT, Structured Funds, ILPs)', rationale: 'Paid to the investment manager for making trading decisions and managing the portfolio.' },
+        { name: 'Trustee/Custodian Fee', applies: 'ALL Funds (UT, Structured Funds, ILPs)', rationale: 'Paid to the third party that legally holds the assets (the trust company) for safekeeping.' },
+        { name: 'Investment Transaction Costs', applies: 'ALL Funds', rationale: 'Brokerage commissions and transaction taxes incurred when buying/selling assets within the fund.' }
+    ]},
+    { category: 'II. Acquisition and Exit Charges (External to Fund)', charges: [
+        { name: 'Initial Sales Charge (ISC)', applies: 'Unit Trusts, Standard ILPs', rationale: 'Fee paid upfront by the investor to the distributor/adviser for buying the product.' },
+        { name: 'Redemption / Exit Charge', applies: 'Unit Trusts, Standard ILPs', rationale: 'Fee paid by the investor for withdrawing capital, especially if redeemed before a specified period.' },
+        { name: 'Switching Fee', applies: 'ALL Multi-Fund Products (ILPs, Portfolio Bonds)', rationale: 'Fee paid by the investor for moving capital between one sub-fund and another.' }
+    ]},
+    { category: 'III. Wrapper-Specific Charges (ILP & Portfolio Bonds)', charges: [
+        { name: 'Product Charge', applies: 'Portfolio Bonds / Structured ILPs', rationale: 'Administrative fee for setting up the legal insurance wrapper and maintaining the policy\'s structure.' },
+        { name: 'Mortality Charge', applies: 'ALL ILPs (Structured & Traditional)', rationale: 'The cost of the insurance element (the minimal death benefit).' },
+        { name: 'Early Withdrawal/Surrender Charge', applies: 'ILPs / Portfolio Bonds', rationale: 'Penalty fee for terminating the insurance contract before the full tenure is completed.' },
+        { name: 'Valuation/Dealing Account Charges', applies: 'Portfolio Bonds (HNW Wrapper)', rationale: 'Fees levied for processing the high volume of custom transactions and rebalancing decisions.' }
+    ]}
+];
+
 
 const structuredIlpComparison = [
     { feature: 'Fund Selection', standard: '**YES, Policy Owner Chooses.** The owner selects from a list of multiple available Unit Trusts.', structured: '**NO, Limited or NO Choice.** The owner chooses the ILP itself, which contains a single, fixed investment sub-fund.', rationale: 'The **Structure** (ZCB + Option) is highly complex and designed to achieve one specific payoff, so it cannot be diluted across external funds.' },
@@ -1133,6 +1153,49 @@ export default function ExamPage() {
             )}
             {examId === 'm9a' && (
                  <div className="w-full max-w-6xl space-y-8">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <DollarSign className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Fee Comparison: All Investment Products
+                            </CardTitle>
+                            <CardDescription>Common charges across Unit Trusts, Structured Products, and ILPs.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[25%]">Charge Category / Name</TableHead>
+                                        <TableHead className="w-[25%]">Product Where It Applies</TableHead>
+                                        <TableHead className="w-[50%]">M9A Rationale (Why it Exists)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {m9aFeeComparison.map((section, sectionIndex) => (
+                                        <React.Fragment key={sectionIndex}>
+                                            <TableRow className="bg-secondary">
+                                                <TableCell colSpan={3} className="font-bold text-secondary-foreground">{section.category}</TableCell>
+                                            </TableRow>
+                                            {section.charges.map(charge => (
+                                                <TableRow key={charge.name}>
+                                                    <TableCell className="font-semibold">{charge.name}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground">{charge.applies}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground">{charge.rationale}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </React.Fragment>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-4">
+                                <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Exam Traps</h4>
+                                <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-1">
+                                    <li>**Expense Ratio:** This metric measures the Fund's internal costs (Management, Admin) relative to its NAV, but **EXCLUDES** external costs like the ISC and Redemption Fees.</li>
+                                    <li>**Portfolio Bonds:** This HNW wrapper includes **ALL** categories of fees (Product, Fund, Mortality, and Dealing) due to its specialized, high-service nature.</li>
+                                </ol>
+                            </div>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -1428,5 +1491,6 @@ export default function ExamPage() {
 
 
     
+
 
 
