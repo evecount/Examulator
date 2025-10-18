@@ -110,6 +110,14 @@ const ilpGovernancePillars = [
     }
 ];
 
+const ilpGovernanceRisks = [
+  { category: '1. Liquidity Risk', definition: 'The risk that assets cannot be sold quickly enough at their fair value to meet policyholder redemptions.', mandate: '**Assets must be liquid** and subject to **reliable, verifiable valuation on a daily basis**. Funds are **prohibited from investing in hedge funds** (due to their illiquid nature).' },
+  { category: '2. Concentration Risk', definition: 'The risk of excessive loss due to a large exposure to a single security, issuer, or market segment.', mandate: '**Capped at a certain percentage** of the fund’s Net Asset Value (NAV). This enforces diversification.' },
+  { category: '3. Credit Risk on Securities Lending', definition: 'The risk that the borrower in a securities lending agreement defaults, leading to loss of the loaned security.', mandate: '**Borrower must meet a minimum credit rating.** Collateral (usually cash/liquid bonds) **must be greater than 100%** of the loaned securities\' value.' },
+  { category: '4. Counterparty Risk on OTC Transactions', definition: 'The risk that the derivative counterparty (e.g., the bank providing the options/swaps) defaults.', mandate: '**Capped at a certain percentage** of the fund’s NAV. Derivatives used must be able to be **sold, liquidated, or closed by an offsetting transaction at any time at their fair value**.' },
+  { category: '5. Financial Derivatives Risk', definition: 'The risk that the complex derivatives used cannot be fairly priced or easily exited.', mandate: 'Derivatives must be **liquid** and subject to **reliable and verifiable valuation on a daily basis**.' },
+];
+
 
 const res5Reminders = [
     { topic: 'FAR', requirement: 'Registering personal interest in a listed specified product', timeframe: 'Within 7 days', context: 'MAS regulation to manage conflicts of interest.' },
@@ -1291,6 +1299,41 @@ export default function ExamPage() {
                             ))}
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <ShieldCheckIcon className="mr-3 h-7 w-7 text-primary"/>
+                                ILP Sub-Fund Risk Governance (MAS Notice 307)
+                            </CardTitle>
+                            <CardDescription>Key risks and the corresponding regulatory mandates for ILP sub-funds.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[20%]">Risk Category</TableHead>
+                                        <TableHead className="w-[40%]">Definition & Impact</TableHead>
+                                        <TableHead className="w-[40%]">Regulatory Requirement (The Mandate)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {ilpGovernanceRisks.map(risk => (
+                                        <TableRow key={risk.category}>
+                                            <TableCell className="font-bold">{risk.category}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{risk.definition}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: risk.mandate.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                               <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Conclusion</h4>
+                               <p className="text-sm text-muted-foreground mt-2">
+                                   The underlying reason for all these restrictions is the **quasi-trust status** of ILP assets. Because the policy owner is directly exposed to these investment risks, the regulator (MAS) mandates these strict guidelines to prevent catastrophic failure in the fund structure.
+                               </p>
+                            </div>
+                        </CardContent>
+                    </Card>
                  </div>
             )}
             {examId === 'm9' && (
@@ -1385,4 +1428,5 @@ export default function ExamPage() {
 
 
     
+
 
