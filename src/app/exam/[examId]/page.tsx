@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -56,6 +56,13 @@ const m9aReminders = [
     { concept: '8. Hedge Fund Restriction', rule: 'Structured ILP retail sub-funds are strictly prohibited from investing in Hedge Funds or Funds of Hedge Funds.', rationale: 'This is due to the MAS requirement for daily valuation and liquidity.' },
     { concept: '9. Reinvestment Risk Cause', rule: 'This risk occurs when the issuer calls the bond (redeems it early) because interest rates have fallen.', rationale: 'The investor must then reinvest the principal at a lower, less favorable rate.' },
     { concept: '10. Contango', rule: 'The market condition where the Futures Price is GREATER than the Spot Price (resulting in a Negative Basis).', rationale: 'This reflects the Cost of Carry (storage, financing) included in the futures price (Mock Q21).' }
+];
+
+const m9aWrappers = [
+    { wrapper: '1. Structured Deposits', issuer: 'Banks', legal: 'Classified as an Investment Product. Regulated by MAS.', feature: '**CRITICAL:** Explicitly **Excluded from the Deposit Insurance Scheme** (Mock Q5). The guarantee is bank-dependent.' },
+    { wrapper: '2. Structured Notes', issuer: 'Banks / Financial Institutions', legal: 'Unsecured Debentures (Debt) of the issuer. Regulated by MAS and SGX (if listed).', feature: 'Provides the **Fullest Flexibility** in product design, but exposes the investor to high **Credit Risk** (Mock Q14).' },
+    { wrapper: '3. Structured Funds', issuer: 'Fund Management Companies', legal: 'Collective Investment Schemes (CIS). Regulated by MAS Code on CIS.', feature: 'Must comply with **Liquidity/Diversification Rules** (MAS Notice 307), and assets are held in trust (high transparency).' },
+    { wrapper: '4. Structured ILPs', issuer: 'Life Insurers Only', legal: 'Life Insurance Policy. Regulated by the Insurance Act and MAS Notice 307.', feature: 'Provides a **minimal death benefit** and policy owners receive **priority claims** over general creditors in liquidation.' },
 ];
 
 const res5Reminders = [
@@ -1101,6 +1108,45 @@ export default function ExamPage() {
                             </Table>
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Package className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Wrapper Comparison: Core Distinctions
+                            </CardTitle>
+                            <CardDescription>The legal structure, regulator, and key features of the four primary product wrappers.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Wrapper</TableHead>
+                                        <TableHead className="w-[15%]">Primary Issuer</TableHead>
+                                        <TableHead className="w-[25%]">Legal Status & Regulator</TableHead>
+                                        <TableHead className="w-[45%]">Key Differentiating Feature</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {m9aWrappers.map(item => (
+                                        <TableRow key={item.wrapper}>
+                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.issuer}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.legal}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div className="mt-6 space-y-4">
+                                <h3 className="font-headline text-lg font-semibold">The Three Critical Indicators</h3>
+                                <ul className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
+                                    <li><strong>Who Issued It?</strong> If the issuer is a **Life Insurer**, it **MUST** be an **ILP**.</li>
+                                    <li><strong>Is the Principal Protected?</strong> If the product is not covered by deposit insurance, it is likely a **Structured Deposit** (testing the legal trap).</li>
+                                    <li><strong>Does it have Policyholder Priority?</strong> If yes, it is an **ILP** (Insurance Act benefit).</li>
+                                </ul>
+                            </div>
+                        </CardContent>
+                    </Card>
                  </div>
             )}
             {examId === 'm9' && (
@@ -1191,5 +1237,4 @@ export default function ExamPage() {
     
 
     
-
 
