@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -151,6 +151,24 @@ const ilpGovernanceRisks = [
   { category: '4. Counterparty Risk on OTC Transactions', definition: 'The risk that the derivative counterparty (e.g., the bank providing the options/swaps) defaults.', mandate: '**Capped at a certain percentage** of the fund’s NAV. Derivatives used must be able to be **sold, liquidated, or closed by an offsetting transaction at any time at their fair value**.' },
   { category: '5. Financial Derivatives Risk', definition: 'The risk that the complex derivatives used cannot be fairly priced or easily exited.', mandate: 'Derivatives must be **liquid** and subject to **reliable and verifiable valuation on a daily basis**.' },
 ];
+
+const disclosureMandates = {
+    title: "ILP Disclosure Mandates (MAS Requirements)",
+    description: "The two phases of disclosure: Point-of-Sale (before signing) and After-Sales (ongoing reporting).",
+    pos: [
+        { type: "Product Summary / PHS", purpose: "A concise, standardized summary of the product's objective, key features, and primary risks (Credit, Liquidity, Counterparty).", focus: "Provides a simplified, comparative tool for the client." },
+        { type: "Benefit Illustration", purpose: "Projection of the potential policy cash values based on two different assumed investment rates (e.g., 4% and 8% returns).", focus: "Sets realistic expectations for long-term costs and non-guaranteed growth." },
+        { type: "Policy Document", purpose: "The complete legal contract detailing all terms, conditions, and exclusions, including the legal obligations of the policy owner.", focus: "Defines the legal relationship and cancellation terms." },
+        { type: "Fees and Charges", purpose: "Full itemization of all payable charges: Mortality, Surrender, Fund Management, Product Charges, and Dealing Fees.", focus: "Ensures full transparency regarding the high cost structure of the ILP." },
+        { type: "Subscription, Redemption, Switching", purpose: "Details the pricing rules (Bid/Offer), procedures, and fees associated with moving money in, out, and between sub-funds.", focus: "Clarifies the costs associated with Liquidity and Investment Control." },
+        { type: "Conditions for Suspension of Dealings", purpose: "Explains the specific scenarios (e.g., asset illiquidity, extreme market volatility) under which the insurer may temporarily stop valuing or trading units.", focus: "Discloses the risk of being unable to redeem during a crisis." }
+    ],
+    afterSales: [
+        { type: "Policy Statements", purpose: "Statement on the policy's performance and current value.", focus: "Must be sent at least once a year, within 30 days after each policy anniversary." },
+        { type: "Semi-Annual Fund Report", purpose: "Report on the fund's investment performance for the first half of the financial year.", focus: "Sent within 2 months of the financial half-year end." },
+        { type: "Annual Audit Report / Fund Reports", purpose: "Reports audited financials, fund performance, and compliance status for the full year.", focus: "Sent within 3 months of the financial year-end." }
+    ]
+};
 
 
 const res5Reminders = [
@@ -1170,6 +1188,59 @@ export default function ExamPage() {
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <ScrollText className="mr-3 h-7 w-7 text-primary"/>
+                                {disclosureMandates.title}
+                            </CardTitle>
+                            <CardDescription>{disclosureMandates.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-4">I. Point-of-Sale Disclosure (Before Signing)</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Disclosure Type</TableHead>
+                                            <TableHead>Content and Purpose</TableHead>
+                                            <TableHead>Exam Focus</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {disclosureMandates.pos.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-4">II. After-Sales Disclosure (Ongoing Reporting)</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Report Type</TableHead>
+                                            <TableHead>Purpose and Timeline</TableHead>
+                                            <TableHead>Exam Focus (Rote Timelines)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {disclosureMandates.afterSales.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                                <TableCell className="text-sm font-bold text-primary">{item.focus}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
                                 <Heart className="mr-3 h-7 w-7 text-primary"/>
                                 The Relationship Derivative Portfolio
                             </CardTitle>
@@ -1573,6 +1644,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 
