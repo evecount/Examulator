@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
@@ -82,6 +82,33 @@ const counterpartyRiskConcept = {
   ],
   examTrap: 'For Over-The-Counter (OTC) products, collateral only **reduces** CR but **does not eliminate** it, and introduces its own Collateral Risk. Only trading through a central exchange reduces CR to zero.'
 };
+
+const ilpGovernancePillars = [
+    { 
+        title: '1. Legal Structure & Policyholder Protection', 
+        governingAct: 'Insurance Act 1966', 
+        keyFact: 'Assets under ILP sub-funds are held under a **quasi-trust status**.', 
+        implication: 'This legal status gives **Policy Owners priority claims** over the general creditors of the insurer in the event of liquidation. This is a major regulatory benefit that Structured Notes lack.' 
+    },
+    { 
+        title: '2. Liquidity Risk Management', 
+        governingAct: 'MAS Notice 307', 
+        keyFact: 'The fund must invest **only in liquid investments** and those subject to **reliable and verifiable valuation on a daily basis**.', 
+        implication: 'The fund is **prohibited** from investing in assets like **hedge funds** because they violate this liquidity mandate.' 
+    },
+    { 
+        title: '3. Concentration & Counterparty Risk Management', 
+        governingAct: 'MAS Notice 307', 
+        keyFact: 'Exposure to any single security, market segment, or OTC derivative counterparty is **capped at a certain percentage** of the fund’s NAV.', 
+        implication: 'Financial derivatives must be able to be **sold, liquidated, or closed by an offsetting transaction at any time at their fair value**.' 
+    },
+    { 
+        title: '4. Product Suitability', 
+        governingAct: 'Financial Advisers Act (FAA)', 
+        keyFact: 'Advisers must adhere to **Know Your Client (KYC)** and **Know Your Product (KYP)** principles.', 
+        implication: 'This ensures complex products are **unsuitable** for clients with low investment knowledge, regardless of their risk tolerance.' 
+    }
+];
 
 
 const res5Reminders = [
@@ -1245,6 +1272,25 @@ export default function ExamPage() {
                             </div>
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <ShieldCheckIcon className="mr-3 h-7 w-7 text-primary"/>
+                                Four Pillars of Structured ILP Governance
+                            </CardTitle>
+                            <CardDescription>Understanding the regulatory framework policing Structured ILPs.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            {ilpGovernancePillars.map((pillar, index) => (
+                                <div key={index} className="p-4 border rounded-lg">
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{pillar.title}</h3>
+                                    <p className="text-sm text-muted-foreground"><strong className="text-foreground">Governing Act/Notice:</strong> {pillar.governingAct}</p>
+                                    <p className="text-sm text-muted-foreground mt-2"><strong className="text-foreground">Key Fact:</strong> <span dangerouslySetInnerHTML={{ __html: pillar.keyFact }} /></p>
+                                    <p className="text-sm text-muted-foreground mt-2"><strong className="text-foreground">Exam Implication:</strong> <span dangerouslySetInnerHTML={{ __html: pillar.implication }} /></p>
+                                </div>
+                            ))}
+                        </CardContent>
+                    </Card>
                  </div>
             )}
             {examId === 'm9' && (
@@ -1339,3 +1385,4 @@ export default function ExamPage() {
 
 
     
+
