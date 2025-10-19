@@ -1,11 +1,11 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -124,6 +124,13 @@ const optionsStrategyNotecard = [
     { strategy: 'Short Put (Naked)', action: 'Sell Put', outlook: 'Bullish/Neutral (Expect rise/flat)', maxProfit: 'Premium Received', maxLoss: 'Strike Price minus Premium Received' },
     { strategy: 'Long Straddle (Bull Straddle)', action: 'Buy Call & Put @ Same Strike', outlook: 'High Volatility (Expect big move)', maxProfit: 'Unlimited', maxLoss: 'Total Premium Paid' },
     { strategy: 'Short Straddle (Bear Straddle)', action: 'Sell Call & Put @ Same Strike', outlook: 'Low Volatility (Expect little/no move)', maxProfit: 'Total Premium Received', maxLoss: '**Unlimited**' },
+];
+
+const derivativesSummary = [
+    { type: 'Futures and Forwards', explanation: 'Contracts giving the **obligation** to buy (a "call" contract) or sell (a "put" contract) an underlying asset at a specified price on a specified future date.', feature: '**Obligation** for both the buyer and the seller.' },
+    { type: 'Options and Warrants', explanation: 'Contracts giving the **right**, but not the obligation, to buy (a "call" contract) or sell (a "put" contract) an underlying security at a specified price (strike price) on or before a specified date.', feature: '**Right, but not the obligation**, for the holder/buyer.' },
+    { type: 'Swaps', explanation: 'An agreement where two parties agree to **exchange cash flows** at future dates based on a notional principal amount. Nothing is bought or sold.', feature: '**Mutual Obligation** to exchange cash flows.' },
+    { type: 'Contract for Differences (CFD)', explanation: 'A contract between an investor and a provider (broker) allowing the investor to **speculate on the price movements** of an underlying security, typically on margin.', feature: '**No expiry dates**; renewed daily as long as margin is sufficient.' }
 ];
 
 const structuredIlpComparison = [
@@ -477,8 +484,9 @@ export default function ExamPage() {
 
   const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
     if (matchingQuestionSets && matchingQuestionSets[questionSet] && part === 'Part II') {
+      const shuffledQuestions = shuffleArray(matchingQuestionSets[questionSet]);
       setExamState({
-        questions: matchingQuestionSets[questionSet],
+        questions: shuffledQuestions,
         part: part,
         questionSet: questionSet,
         type: 'matching',
@@ -486,8 +494,9 @@ export default function ExamPage() {
     } else {
       const questionsForSet = questionSets[questionSet] || [];
       const questionsForPart = part === 'M9A Exam Mastery' ? questionsForSet : questionsForSet.filter(q => q.part === part);
+      const shuffledQuestions = shuffleArray(questionsForPart);
       setExamState({
-        questions: questionsForPart,
+        questions: shuffledQuestions,
         part,
         questionSet,
         type: 'quiz'
@@ -1352,6 +1361,35 @@ export default function ExamPage() {
                             </Table>
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Key className="mr-3 h-7 w-7 text-primary" />
+                                M9A Core Derivatives Summary
+                            </CardTitle>
+                            <CardDescription>A summary of the four core derivative types and their key features.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Derivative Type</TableHead>
+                                        <TableHead>Basic Explanation</TableHead>
+                                        <TableHead>Key Feature (Obligation vs. Right)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {derivativesSummary.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.type}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.explanation }} />
+                                            <TableCell className="text-sm font-semibold" dangerouslySetInnerHTML={{ __html: item.feature }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -1716,7 +1754,7 @@ export default function ExamPage() {
         <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
           {examName} Mock Exam
         </h1>
-        <p className="text-indigo-600 mt-2 text-lg flex items-center justify-center">
+        <p className="text-primary mt-2 text-lg flex items-center justify-center">
           <BrainCircuit className="w-5 h-5 mr-2" />
           A digital version of your mock exam.
         </p>
@@ -1751,3 +1789,6 @@ export default function ExamPage() {
 
 
 
+
+
+    
