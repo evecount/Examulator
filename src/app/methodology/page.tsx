@@ -83,7 +83,7 @@ export default function MethodologyPage() {
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <Link href="#" passHref>
+                <Link href="https://www.linkedin.com/company/examulator/" passHref target="_blank" rel="noopener noreferrer">
                     <Button size="lg">
                         <Mail className="mr-2 h-4 w-4" />
                         Contact Us on LinkedIn to Get Started
@@ -99,7 +99,7 @@ export default function MethodologyPage() {
               The EXAMULATOR system is dynamic and can be adapted to grow with you, creating a custom ML dataset of how YOU learn. We build bespoke systems for both academic and professional contexts.
           </p>
           <p className="mt-4">
-              <Link href="#" className="text-primary hover:underline font-semibold">
+              <Link href="https://www.linkedin.com/company/examulator/" className="text-primary hover:underline font-semibold" target="_blank" rel="noopener noreferrer">
                   Contact Us to Build Your Custom Solution
               </Link>
           </p>
