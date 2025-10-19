@@ -5,7 +5,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -132,6 +132,15 @@ const derivativesSummary = [
     { type: 'Swaps', explanation: 'An agreement where two parties agree to **exchange cash flows** at future dates based on a notional principal amount. Nothing is bought or sold.', feature: '**Mutual Obligation** to exchange cash flows.' },
     { type: 'Contract for Differences (CFD)', explanation: 'A contract between an investor and a provider (broker) allowing the investor to **speculate on the price movements** of an underlying security, typically on margin.', feature: '**No expiry dates**; renewed daily as long as margin is sufficient.' }
 ];
+
+const derivativeLossProfiles = [
+    { instrument: 'Option/Warrant', party: 'Buyer / Holder', position: 'Long Call or Long Put', maxLoss: 'Limited to Cost of Premium', detail: 'The investor loses the entire premium paid to the option, but no more.' },
+    { instrument: 'Option/Warrant', party: 'Seller / Writer', position: 'Short Call (Naked)', maxLoss: 'Unlimited', detail: 'Exposed to downside risk when the stock price goes up; downside is unlimited.' },
+    { instrument: 'Option/Warrant', party: 'Seller / Writer', position: 'Short Put', maxLoss: 'Limited (Strike Price minus Premium)', detail: "Loss is limited to the underlying asset's price falling to zero." },
+    { instrument: 'Futures Contract', party: 'Buyer (Long) or Seller (Short)', position: 'Long or Short', maxLoss: 'Unlimited', detail: 'The downside is unlimited, neither is your upside. The contracts are leveraged, and losses can be huge.' },
+    { instrument: 'Contract for Differences (CFD)', party: 'Investor', position: 'Long or Short', maxLoss: 'Greater than Initial Margin', detail: 'CFD is leveraged, and the loss can be greater than the original margin amount.' }
+];
+
 
 const structuredIlpComparison = [
     { feature: 'Fund Selection', standard: '**YES, Policy Owner Chooses.** The owner selects from a list of multiple available Unit Trusts.', structured: '**NO, Limited or NO Choice.** The owner chooses the ILP itself, which contains a single, fixed investment sub-fund.', rationale: 'The **Structure** (ZCB + Option) is highly complex and designed to achieve one specific payoff, so it cannot be diluted across external funds.' },
@@ -1388,6 +1397,52 @@ export default function ExamPage() {
                                     ))}
                                 </TableBody>
                             </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <MinusCircle className="mr-3 h-7 w-7 text-destructive" />
+                                Derivative Maximum Loss Profiles
+                            </CardTitle>
+                            <CardDescription>A summary table detailing the maximum loss for both the buyer/holder (Long) and the seller/writer (Short) of key derivatives.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Instrument</TableHead>
+                                        <TableHead>Party</TableHead>
+                                        <TableHead>Position</TableHead>
+                                        <TableHead>Maximum Potential Loss</TableHead>
+                                        <TableHead>Supporting Detail</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {derivativeLossProfiles.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-semibold">{item.instrument}</TableCell>
+                                            <TableCell>{item.party}</TableCell>
+                                            <TableCell>{item.position}</TableCell>
+                                            <TableCell className="font-bold text-destructive">{item.maxLoss}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.detail}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-2">
+                                <h4 className="font-bold text-base">Additional Context on Leverage and Loss:</h4>
+                                <p className="text-sm text-muted-foreground">The reason Futures and Naked Short Options/CFDs carry unlimited or greater-than-initial-cost losses is primarily due to:</p>
+                                <ul className="list-decimal pl-5 space-y-1 text-sm text-muted-foreground">
+                                    <li><strong>Leverage/Margin:</strong> These instruments only require an initial margin (a fraction of the full contract value). While this magnifies gains, it also magnifies losses.</li>
+                                    <li><strong>Obligation vs. Right:</strong>
+                                        <ul className="list-disc pl-5">
+                                            <li>Buyers of Options have the <em>right</em> to walk away, limiting their loss to the premium paid.</li>
+                                            <li>Futures participants and Option Sellers have an <em>obligation</em> that must be fulfilled, even if the loss is catastrophic.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
                         </CardContent>
                     </Card>
                      <Card>
