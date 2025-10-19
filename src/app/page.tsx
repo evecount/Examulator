@@ -43,7 +43,7 @@ export default function MethodologyPage() {
           The EXAMULATOR Method
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            A dynamic learning system that designs education for the individual.
+            A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
         </p>
       </header>
 
