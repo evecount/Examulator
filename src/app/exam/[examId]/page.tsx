@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo } from 'react';
@@ -174,6 +175,30 @@ const swapComparisons = [
     { type: 'Credit Default Swap (CDS)', exchange: '**Fees** (premium) in exchange for a **contingent payment** upon a credit event.', goal: 'To **transfer the credit risk** (default risk) of a credit instrument (bond, note, or loan) to another party.', netting: 'Does not involve netting of periodic interest cash flows, only fee payments and a contingent lump-sum payment upon default.' },
 ];
 
+const betaConcept = {
+    title: 'Beta (β) and Hedge Ratio Calculation',
+    description: 'Beta (β) measures the sensitivity of a portfolio\'s price movement to the market\'s price movement. It tells you how volatile an investment is compared to the overall market.',
+    betaTable: [
+        { beta: 'β > 1', interpretation: 'The asset is **more volatile** than the market.', impact: 'If the market goes up 1%, the asset is expected to go up >1%.' },
+        { beta: 'β = 1', interpretation: 'The asset\'s volatility is **the same** as the market.', impact: 'If the market moves 1%, the asset is expected to move 1%.' },
+        { beta: '0 < β < 1', interpretation: 'The asset is **less volatile** than the market.', impact: 'If the market goes up 1%, the asset is expected to go up <1%.' },
+        { beta: 'β < 0', interpretation: 'The asset moves **opposite** to the market.', impact: 'If the market goes up 1%, the asset is expected to fall.' }
+    ],
+    hedgeRatio: {
+        title: 'Hedge Ratio Calculation (Short Hedging)',
+        formula: 'Hedge Ratio = (Value of Portfolio / Price Coverage per Contract) × Portfolio Beta',
+        example: {
+            question: 'Jimmy, a fund manager, manages a $10,000,000 portfolio with a beta of 1.07. He wants to hedge against a market decline using STI Futures priced at 3000 points, with a $10 multiplier. What should he do?',
+            steps: [
+                '**Determine Position:** To hedge against a decline, **Sell** futures.',
+                '**Calculate Price Coverage per Contract:** 3,000 points × $10/point = $30,000',
+                '**Calculate Hedge Ratio:** ($10,000,000 / $30,000) × 1.07 = 333.333 × 1.07 = 356.666',
+                '**Round and Conclude:** Round up to the nearest whole number. Jimmy must **Sell 357 STI Futures Contracts**.'
+            ]
+        }
+    }
+};
+
 
 const structuredIlpComparison = [
     { feature: 'Fund Selection', standard: '**YES, Policy Owner Chooses.** The owner selects from a list of multiple available Unit Trusts.', structured: '**NO, Limited or NO Choice.** The owner chooses the ILP itself, which contains a single, fixed investment sub-fund.', rationale: 'The **Structure** (ZCB + Option) is highly complex and designed to achieve one specific payoff, so it cannot be diluted across external funds.' },
@@ -215,8 +240,7 @@ const ilpGovernancePillars = [
     { 
         title: '4. Product Suitability', 
         governingAct: 'Financial Advisers Act (FAA)', 
-        keyFact: 'Advisers must adhere to **Know Your Client (KYC)** and **Know Your Product (KYP)** principles.', 
-        implication: 'This ensures complex products are **unsuitable** for clients with low investment knowledge, regardless of their risk tolerance.' 
+        keyFact: 'Advisers must adhere to **Know Your Client (KYC)** and **Know Your Product (KYP)** principles.', implication: 'This ensures complex products are **unsuitable** for clients with low investment knowledge, regardless of their risk tolerance.' 
     }
 ];
 
@@ -1256,59 +1280,6 @@ export default function ExamPage() {
             )}
             {examId === 'm9a' && (
                  <div className="w-full max-w-6xl space-y-8">
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <ScrollText className="mr-3 h-7 w-7 text-primary"/>
-                                {disclosureMandates.title}
-                            </CardTitle>
-                            <CardDescription>{disclosureMandates.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-4">I. Point-of-Sale Disclosure (Before Signing)</h3>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Disclosure Type</TableHead>
-                                            <TableHead>Content and Purpose</TableHead>
-                                            <TableHead>Exam Focus</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {disclosureMandates.pos.map(item => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-bold">{item.type}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-4">II. After-Sales Disclosure (Ongoing Reporting)</h3>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Report Type</TableHead>
-                                            <TableHead>Purpose and Timeline</TableHead>
-                                            <TableHead>Exam Focus (Rote Timelines)</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {disclosureMandates.afterSales.map(item => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-bold">{item.type}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                                <TableCell className="text-sm font-bold text-primary">{item.focus}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </CardContent>
-                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -1576,6 +1547,50 @@ export default function ExamPage() {
                                     ))}
                                 </TableBody>
                             </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <TrendingUp className="mr-3 h-7 w-7 text-primary" />
+                                {betaConcept.title}
+                            </CardTitle>
+                            <CardDescription>{betaConcept.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Beta Value</TableHead>
+                                        <TableHead>Interpretation</TableHead>
+                                        <TableHead>Investor Impact</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {betaConcept.betaTable.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-mono font-bold">{item.beta}</TableCell>
+                                            <TableCell dangerouslySetInnerHTML={{ __html: item.interpretation }} />
+                                            <TableCell className="text-sm text-muted-foreground">{item.impact}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">{betaConcept.hedgeRatio.title}</h3>
+                                <div className="p-4 bg-muted rounded-md text-center font-mono text-sm sm:text-base mb-4">
+                                    {betaConcept.hedgeRatio.formula}
+                                </div>
+                                <div className="p-4 border rounded-lg">
+                                    <h4 className="font-semibold">Example: Question 20 of 50</h4>
+                                    <p className="text-sm text-muted-foreground mt-2 mb-4">{betaConcept.hedgeRatio.example.question}</p>
+                                    <ul className="list-decimal pl-5 space-y-2 text-sm">
+                                        {betaConcept.hedgeRatio.example.steps.map((step, i) => (
+                                            <li key={i} dangerouslySetInnerHTML={{ __html: step}} />
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
                         </CardContent>
                     </Card>
                      <Card>
@@ -1980,5 +1995,7 @@ export default function ExamPage() {
 
 
     
+
+
 
 
