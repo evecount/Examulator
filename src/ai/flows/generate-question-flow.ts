@@ -12,14 +12,14 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import type { AIGeneratedQuestion } from '@/lib/types';
 
-export const GenerateQuestionInputSchema = z.object({
+const GenerateQuestionInputSchema = z.object({
   topic: z.string().describe('The specific topic for the question (e.g., "Fit and Proper Test", "CPF LIFE Escalating Plan").'),
   textbookContent: z.string().describe('A large excerpt from the relevant textbook to use as the source of truth.'),
   examId: z.string().describe('The ID of the exam (e.g., "res5", "m9a") to tailor the question style.'),
 });
 export type GenerateQuestionInput = z.infer<typeof GenerateQuestionInputSchema>;
 
-export const AIGeneratedQuestionSchema = z.object({
+const AIGeneratedQuestionSchema = z.object({
   questionText: z.string().describe('The main text of the multiple-choice question.'),
   options: z.array(z.object({
     text: z.string().describe('The text for a single multiple-choice option.'),
