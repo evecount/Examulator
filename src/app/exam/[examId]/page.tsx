@@ -117,6 +117,14 @@ const interconnectedRiskFramework = {
     }
 };
 
+const optionsStrategyNotecard = [
+    { strategy: 'Long Call', action: 'Buy Call', outlook: 'Bullish (Expect stock to rise)', maxProfit: 'Unlimited', maxLoss: 'Premium Paid' },
+    { strategy: 'Long Put', action: 'Buy Put', outlook: 'Bearish (Expect stock to fall)', maxProfit: 'Strike Price minus Premium', maxLoss: 'Premium Paid' },
+    { strategy: 'Short Call (Naked)', action: 'Sell Call', outlook: 'Bearish/Neutral (Expect fall/flat)', maxProfit: 'Premium Received', maxLoss: '**Unlimited**' },
+    { strategy: 'Short Put (Naked)', action: 'Sell Put', outlook: 'Bullish/Neutral (Expect rise/flat)', maxProfit: 'Premium Received', maxLoss: 'Strike Price minus Premium Received' },
+    { strategy: 'Long Straddle (Bull Straddle)', action: 'Buy Call & Put @ Same Strike', outlook: 'High Volatility (Expect big move)', maxProfit: 'Unlimited', maxLoss: 'Total Premium Paid' },
+    { strategy: 'Short Straddle (Bear Straddle)', action: 'Sell Call & Put @ Same Strike', outlook: 'Low Volatility (Expect little/no move)', maxProfit: 'Total Premium Received', maxLoss: '**Unlimited**' },
+];
 
 const structuredIlpComparison = [
     { feature: 'Fund Selection', standard: '**YES, Policy Owner Chooses.** The owner selects from a list of multiple available Unit Trusts.', structured: '**NO, Limited or NO Choice.** The owner chooses the ILP itself, which contains a single, fixed investment sub-fund.', rationale: 'The **Structure** (ZCB + Option) is highly complex and designed to achieve one specific payoff, so it cannot be diluted across external funds.' },
@@ -1311,6 +1319,39 @@ export default function ExamPage() {
                             </div>
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Star className="mr-3 h-7 w-7 text-yellow-500" />
+                                M9A Options Strategy Notecard
+                            </CardTitle>
+                            <CardDescription>A quick-reference table for the core option strategies, their outlook, and risk profiles.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Strategy</TableHead>
+                                        <TableHead>Action</TableHead>
+                                        <TableHead>Market Outlook</TableHead>
+                                        <TableHead>Max Profit</TableHead>
+                                        <TableHead>Max Loss</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {optionsStrategyNotecard.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.strategy}</TableCell>
+                                            <TableCell>{item.action}</TableCell>
+                                            <TableCell>{item.outlook}</TableCell>
+                                            <TableCell>{item.maxProfit}</TableCell>
+                                            <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.maxLoss }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -1698,6 +1739,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 
