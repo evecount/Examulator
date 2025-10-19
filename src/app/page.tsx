@@ -48,7 +48,10 @@ export default function Home() {
           The Examplify Method
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-          A proven, accelerated learning system that helped me pass the RES5, M5, and M9A exams in just two weeks.
+            A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
+        </p>
+        <p className="text-muted-foreground mt-2 text-base md:text-lg">
+            Pass the CFMAS RES5, M9, M9A and HI in one month.
         </p>
       </header>
 
