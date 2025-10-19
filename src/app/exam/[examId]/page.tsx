@@ -1635,7 +1635,7 @@ export default function ExamPage() {
           <BrainCircuit className="w-5 h-5 mr-2" />
           A digital version of your mock exam.
         </p>
-        <Link href="/" passHref className="absolute top-0 left-0">
+        <Link href="/cfmas" passHref className="absolute top-0 left-0">
           <Button variant="outline">
             <Home className="mr-2 h-4 w-4" />
             Hub
@@ -1654,6 +1654,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 

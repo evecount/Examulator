@@ -33,10 +33,10 @@ export default function MethodologyPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-12 md:mb-16 relative">
-         <Link href="/" passHref className="absolute top-0 left-0">
+         <Link href="/cfmas" passHref className="absolute top-0 left-0">
           <Button variant="outline">
             <Home className="mr-2 h-4 w-4" />
-            Home
+            CFMAS Hub
           </Button>
         </Link>
         <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">

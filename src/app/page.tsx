@@ -2,20 +2,9 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { BookOpen, FileText, Percent, Zap, BrainCircuit, Target, CheckCircle, AlertTriangle, Lightbulb } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Home, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail } from 'lucide-react';
 import Link from 'next/link';
-
-const examLinks = [
-  { id: 'res5', name: 'RES5 Exam', icon: BookOpen },
-  { id: 'm9a', name: 'M9A Exam', icon: BookOpen },
-  { id: 'm9', name: 'M9 Exam', icon: BookOpen },
-  { id: 'hi', name: 'HI Exam', icon: BookOpen },
-];
-
-const referenceLinks = [
-  { href: '/cpf', name: 'CPF Reference', description: 'Key facts for CPF & related schemes.', icon: FileText },
-  { href: '/ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
-]
 
 const learningPillars = [
     {
@@ -40,15 +29,21 @@ const learningPillars = [
     }
 ]
 
-export default function Home() {
+export default function MethodologyPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
-      <header className="text-center mb-12 md:mb-16">
+      <header className="text-center mb-12 md:mb-16 relative">
+         <Link href="/cfmas" passHref className="absolute top-0 left-0">
+          <Button variant="outline">
+            <Home className="mr-2 h-4 w-4" />
+            CFMAS Hub
+          </Button>
+        </Link>
         <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
-          Pass the CFMAS RES5, M9, M9A and HI in one month.
+          The EXAMULATOR Method
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            The EXAMULATOR Method: A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
+            An accelerated learning system to achieve subject matter mastery in compressed timeframes.
         </p>
       </header>
 
@@ -57,11 +52,11 @@ export default function Home() {
         <Card className="mb-12 bg-primary/5 border-primary/20">
             <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center">
-                    <CheckCircle className="mr-3 h-7 w-7 text-green-500"/>
-                    A Sophisticated Learning System
+                    <GraduationCap className="mr-3 h-7 w-7 text-green-500"/>
+                    A System for Deeper Learning
                 </CardTitle>
                 <CardDescription>
-                    This app isn't just a collection of questions. It's a tool built around identifying and overcoming the key failure points of traditional studying. Here's how it works:
+                    The EXAMULATOR Method is not just for passing exams; it's a repeatable system designed to build deep, lasting knowledge in any subject. Here are the four pillars of our methodology:
                 </CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -75,71 +70,36 @@ export default function Home() {
             </CardContent>
         </Card>
 
-        <div className="mb-12">
-            <Card className="border-amber-500/50 bg-amber-500/5">
-                 <CardHeader>
-                    <CardTitle className="font-headline text-xl flex items-center">
-                        <AlertTriangle className="mr-3 h-6 w-6 text-amber-600"/>
-                        Important Disclaimer
-                    </CardTitle>
-                 </CardHeader>
-                 <CardContent>
-                    <p className="text-amber-800 dark:text-amber-300">
-                        EXAMULATOR is a powerful supplementary study guide, but it is not a replacement for official course materials. To succeed, you **must** read your textbooks and complete the mock exams provided by your learning institution. Our app works by helping you ratify and deepen the knowledge you gain from those primary sources.
-                    </p>
-                 </CardContent>
-            </Card>
-        </div>
-
-
         <div className="text-center mb-12">
-             <h2 className="font-headline text-3xl font-bold">Get Started</h2>
-             <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
+             <h2 className="font-headline text-3xl font-bold">Bespoke Learning Systems</h2>
+             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">We partner with parents, educators, and professionals to design and build custom, AI-powered learning systems based on the EXAMULATOR method for any academic or professional curriculum.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          {examLinks.map((exam) => (
-            <Link key={exam.id} href={`/exam/${exam.id}`} passHref>
-              <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <exam.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                    {exam.name}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription>Practice questions and materials for the {exam.name}.</CardDescription>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
+        <Card className="text-center p-8">
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl">Ready to Build a Custom Solution?</CardTitle>
+                <CardDescription className="mt-2">
+                    Whether it's for your child's school subjects, corporate training, or professional certifications, we can adapt our methodology to fit your needs.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Link href="https://www.linkedin.com/company/examulator/" passHref target="_blank" rel="noopener noreferrer">
+                    <Button size="lg">
+                        <Mail className="mr-2 h-4 w-4" />
+                        Contact Us on LinkedIn to Get Started
+                    </Button>
+                </Link>
+            </CardContent>
+        </Card>
 
-          {referenceLinks.map((ref) => (
-            <Link key={ref.href} href={ref.href} passHref>
-              <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <ref.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                    {ref.name}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription>{ref.description}</CardDescription>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
       </div>
-      
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
           <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Study System?</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
               The EXAMULATOR system is dynamic and can be adapted to grow with you, creating a custom ML dataset of how YOU learn. We build bespoke systems for both academic and professional contexts.
           </p>
           <p className="mt-4">
-              <Link href="/methodology" className="text-primary hover:underline font-semibold">
+              <Link href="https://www.linkedin.com/company/examulator/" className="text-primary hover:underline font-semibold" target="_blank" rel="noopener noreferrer">
                   Contact Us to Build Your Custom Solution
               </Link>
           </p>
