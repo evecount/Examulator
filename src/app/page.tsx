@@ -48,7 +48,7 @@ export default function Home() {
           Pass the CFMAS RES5, M9, M9A and HI in one month.
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            The Examplify Method: A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
+            The PassExams Method: A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
         </p>
       </header>
 
@@ -85,7 +85,7 @@ export default function Home() {
                  </CardHeader>
                  <CardContent>
                     <p className="text-amber-800 dark:text-amber-300">
-                        Examplify is a powerful supplementary study guide, but it is not a replacement for official course materials. To succeed, you **must** read your textbooks and complete the mock exams provided by your learning institution. Our app works by helping you ratify and deepen the knowledge you gain from those primary sources.
+                        PassExams is a powerful supplementary study guide, but it is not a replacement for official course materials. To succeed, you **must** read your textbooks and complete the mock exams provided by your learning institution. Our app works by helping you ratify and deepen the knowledge you gain from those primary sources.
                     </p>
                  </CardContent>
             </Card>

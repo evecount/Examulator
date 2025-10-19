@@ -1,8 +1,8 @@
-# The Examplify Method: A Manifesto for Accelerated Learning
+# The PassExams Method: A Manifesto for Accelerated Learning
 
 ## I. Core Philosophy
 
-The Examplify Method is an accelerated learning system designed to achieve subject matter mastery in compressed timeframes. It is built on a single core philosophy: **"Learn by Building, Teach by Testing."**
+The PassExams Method is an accelerated learning system designed to achieve subject matter mastery in compressed timeframes. It is built on a single core philosophy: **"Learn by Building, Teach by Testing."**
 
 Instead of passive memorization, the user actively constructs their knowledge by building the very tool they use to study. The system then reinforces this knowledge by continuously testing for deep conceptual understanding, not just recall. This creates a powerful feedback loop where learning, application, and assessment are a single, unified process.
 
@@ -60,4 +60,4 @@ This document outlines the four pillars of the method, which serve as the bluepr
 
 ## III. Conclusion
 
-The Examplify Method is a repeatable system for any academic or professional curriculum. By combining structured content (Pillars 1 & 2) with dynamic, intelligent reinforcement (Pillars 3 & 4), it creates a learning environment that is more efficient, engaging, and effective than traditional study methods.
+The PassExams Method is a repeatable system for any academic or professional curriculum. By combining structured content (Pillars 1 & 2) with dynamic, intelligent reinforcement (Pillars 3 & 4), it creates a learning environment that is more efficient, engaging, and effective than traditional study methods.
