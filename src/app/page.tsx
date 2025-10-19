@@ -136,11 +136,11 @@ export default function Home() {
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
           <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Study System?</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
-              We can create custom, AI-powered study systems for both academic and professional contexts. If you have a curriculum that needs mastering, let's talk.
+              The EXAMULATOR system is dynamic and can be adapted to grow with you, creating a custom ML dataset of how YOU learn. We build bespoke systems for both academic and professional contexts.
           </p>
           <p className="mt-4">
               <Link href="/methodology" className="text-primary hover:underline font-semibold">
-                  Learn More & Contact Us
+                  Contact Us to Build Your Custom Solution
               </Link>
           </p>
       </footer>
