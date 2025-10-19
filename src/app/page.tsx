@@ -139,8 +139,8 @@ export default function Home() {
               We can create custom, AI-powered study systems for both academic and professional contexts. If you have a curriculum that needs mastering, let's talk.
           </p>
           <p className="mt-4">
-              <Link href="#" className="text-primary hover:underline font-semibold">
-                  Contact us on LinkedIn
+              <Link href="/methodology" className="text-primary hover:underline font-semibold">
+                  Learn More & Contact Us
               </Link>
           </p>
       </footer>
