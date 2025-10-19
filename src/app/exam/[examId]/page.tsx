@@ -5,7 +5,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -124,6 +124,25 @@ const optionsStrategyNotecard = [
     { strategy: 'Short Put (Naked)', action: 'Sell Put', outlook: 'Bullish/Neutral (Expect rise/flat)', maxProfit: 'Premium Received', maxLoss: 'Strike Price minus Premium Received' },
     { strategy: 'Long Straddle (Bull Straddle)', action: 'Buy Call & Put @ Same Strike', outlook: 'High Volatility (Expect big move)', maxProfit: 'Unlimited', maxLoss: 'Total Premium Paid' },
     { strategy: 'Short Straddle (Bear Straddle)', action: 'Sell Call & Put @ Same Strike', outlook: 'Low Volatility (Expect little/no move)', maxProfit: 'Total Premium Received', maxLoss: '**Unlimited**' },
+];
+
+const basicOptionStrategies = [
+    {
+        category: 'Bullish Strategies',
+        strategies: [
+            { name: '1. Long Calls', action: 'Buy a call option', outlook: 'Bullish (Expect stock to move higher)', reason: 'Attractive due to the combination of **leverage**, **limited downside**, and **unlimited upside** potential.' },
+            { name: '2. Covered Calls', action: 'Write (sell) call options on stock **already owned**.', outlook: 'Bullish/Conservative', reason: 'Used by investors who are bullish for the long term but feel the upside is not promising in the near term, generating **additional income**.' },
+            { name: '3. Protective Puts', action: 'Buy a put on stock that is **already owned**.', outlook: 'Bullish (But risk-averse)', reason: 'Benefits investors who are mainly bullish about the stock but nevertheless want **downside protection**.' },
+            { name: '4. Selling Naked Puts', action: 'Sell a put option **without holding** an offsetting position.', outlook: 'Bullish (Willing to buy stock lower)', reason: 'Used by investors who **wish to own a stock at a discount** relative to its current price.' }
+        ]
+    },
+    {
+        category: 'Bearish Strategies',
+        strategies: [
+            { name: '1. Long Puts', action: 'Buy a put option.', outlook: 'Bearish (Expect stock to move lower)', reason: 'A safer strategy compared to short selling a stock naked, offering **limited downside** and potential for profit from a falling market.' },
+            { name: '2. Naked Calls', action: 'Sell a call option **without owning** the underlying stock.', outlook: 'Bearish/Highly Risky (Expect stock to fall/flat)', reason: 'One of the riskiest strategies of all; downside is unlimited, the upside is limited to the premium received.' }
+        ]
+    }
 ];
 
 const derivativesSummary = [
@@ -1443,6 +1462,44 @@ export default function ExamPage() {
                                     </li>
                                 </ul>
                             </div>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Waypoints className="mr-3 h-7 w-7 text-primary" />
+                                M9A Basic Option Trading Strategies 🐂🐻
+                            </CardTitle>
+                            <CardDescription>A summary of bullish and bearish option strategies and why they are used.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Strategy</TableHead>
+                                        <TableHead>Action (Position)</TableHead>
+                                        <TableHead>Market Outlook</TableHead>
+                                        <TableHead>Why It's Used</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {basicOptionStrategies.map((section, sectionIndex) => (
+                                        <React.Fragment key={sectionIndex}>
+                                            <TableRow className="bg-secondary">
+                                                <TableCell colSpan={4} className="font-bold text-secondary-foreground">{section.category}</TableCell>
+                                            </TableRow>
+                                            {section.strategies.map(strategy => (
+                                                <TableRow key={strategy.name}>
+                                                    <TableCell className="font-semibold">{strategy.name}</TableCell>
+                                                    <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: strategy.action }} />
+                                                    <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: strategy.outlook }} />
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: strategy.reason }} />
+                                                </TableRow>
+                                            ))}
+                                        </React.Fragment>
+                                    ))}
+                                </TableBody>
+                            </Table>
                         </CardContent>
                     </Card>
                      <Card>
