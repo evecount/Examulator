@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -95,13 +95,27 @@ const m9aFeeComparison = [
     ]}
 ];
 
-const relationshipDerivatives = [
-    { strategy: 'Long Call', components: 'BUY Call (Standalone)', view: 'Bullish: Price/Value will rise significantly.', analogy: 'Paying upfront time to secure the Right to Commit later at a fixed, favorable initial price.', profile: 'Unlimited Gain / Limited Loss (Max Loss = Premium Paid).' },
-    { strategy: 'Long Put', components: 'BUY Put (Standalone)', view: 'Bearish: Price/Value will fall (The relationship won\'t work out).', analogy: 'Paying upfront time for the Right to Exit at a fixed, clean price point (Strike Price).', profile: 'Substantial Gain / Limited Loss (Max Loss = Premium Paid).' },
-    { strategy: 'Long Straddle', components: 'BUY Call + BUY Put', view: 'Neutral/High Volatility: Expecting a BIG move in either direction (high potential for surprise).', analogy: 'Investing significant time/premium to cover all possible outcomes, betting on the relationship being highly unpredictable but high-stakes.', profile: 'Unlimited Gain / Limited Loss (Max Loss = 2x Premium Paid).' },
-    { strategy: 'Short Straddle', components: 'SELL Call + SELL Put', view: 'Neutral/Low Volatility: Expecting LITTLE movement (predictable, stable status quo).', analogy: 'Receiving a Premium (attention/benefit) for accepting the Obligation to deal with them, provided they remain stable.', profile: 'Limited Gain / Unlimited Loss.' },
-    { strategy: 'Protective Put', components: 'Long Stock + BUY Put', view: 'Bullish, but Defensive: You are committed (Long Stock) but want downside insurance.', analogy: 'You are in a committed relationship, but you pay a premium to secure a guaranteed, non-catastrophic breakup floor.', profile: 'Unlimited Gain / Limited Loss.' },
-];
+const interconnectedRiskFramework = {
+    chainOfReasoning: {
+        title: 'I. The Chain of Reasoning',
+        description: 'The professional method links Market Drivers → Option Price → Risk Profile.',
+        table: [
+            { stage: 'Input (Pricing Factors)', component: 'Interest Rate, Share Price, Dividend, Exercise Price, Time, Volatility', application: 'The **Time Value** of an option is most sensitive to **Volatility** and **Time Remaining**. Increased volatility **increases** the premium for both Call and Put options.' },
+            { stage: 'Product Structure', component: 'Intrinsic Value (IV) and Time Value (TV)', application: '**Option Premium = IV + TV**. IV is the immediate profit (always ≥ 0). TV is the cost of flexibility, which decays to zero at expiration.' },
+            { stage: 'Output (Risk Profile)', component: 'P/L Payoff Diagram', application: 'The final price, relative to the strike, determines which party has gained or lost. This is where **Max Loss/Gain** is defined.' }
+        ]
+    },
+    riskProfileSummary: {
+        title: 'II. Top Four Option Positions: Risk Profile Summary',
+        description: 'The ultimate goal is to instantly identify the risk/reward profile of the four fundamental strategies.',
+        table: [
+            { strategy: 'Long Call (Buy Right to Buy)', view: 'Bullish (Price ↑)', gain: 'Unlimited', loss: 'Limited (Premium Paid)', principle: 'Leverage/Gearing. You pay for the Right to exit if the price falls.' },
+            { strategy: 'Long Put (Buy Right to Sell)', view: 'Bearish (Price ↓)', gain: 'Substantial (to zero)', loss: 'Limited (Premium Paid)', principle: 'Portfolio Insurance. Used to protect the value of a physical asset.' },
+            { strategy: 'Short Call (Sell Obligation to Sell)', view: 'Bearish/Neutral', gain: 'Limited (Premium Received)', loss: 'UNLIMITED', principle: 'Maximum Risk. You sell the Obligation, exposing you to infinite loss if the price skyrockets.' },
+            { strategy: 'Short Put (Sell Obligation to Buy)', view: 'Bullish/Neutral', gain: 'Limited (Premium Received)', loss: 'Substantial (to zero)', principle: 'Acquisition at Discount. You take the risk of acquiring the asset at the fixed strike price if the market crashes.' }
+        ]
+    }
+};
 
 
 const structuredIlpComparison = [
@@ -1236,35 +1250,65 @@ export default function ExamPage() {
                             </div>
                         </CardContent>
                     </Card>
-                     <Card>
+                    <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
-                                <Heart className="mr-3 h-7 w-7 text-primary"/>
-                                The Relationship Derivative Portfolio
+                                <LinkIcon className="mr-3 h-7 w-7 text-primary"/>
+                                Chapter 3 Mastery: Interconnected Risk Framework
                             </CardTitle>
-                            <CardDescription>A dating analogy for understanding complex derivative strategies.</CardDescription>
+                            <CardDescription>
+                                A professional framework linking market drivers, option pricing, and risk profiles to replace simplistic analogies.
+                            </CardDescription>
                         </CardHeader>
-                        <CardContent>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Strategy</TableHead>
-                                        <TableHead className="w-[20%]">Market View</TableHead>
-                                        <TableHead className="w-[40%]">Relationship Analogy</TableHead>
-                                        <TableHead className="w-[25%]">Risk Profile</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {relationshipDerivatives.map(item => (
-                                        <TableRow key={item.strategy}>
-                                            <TableCell className="font-bold">{item.strategy}</TableCell>
-                                            <TableCell className="text-sm font-semibold">{item.view}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.analogy}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.profile}</TableCell>
+                        <CardContent className="space-y-6">
+                             <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">{interconnectedRiskFramework.chainOfReasoning.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{interconnectedRiskFramework.chainOfReasoning.description}</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Stage</TableHead>
+                                            <TableHead>Financial Component</TableHead>
+                                            <TableHead>Key M9A Application</TableHead>
                                         </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {interconnectedRiskFramework.chainOfReasoning.table.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.stage}</TableCell>
+                                                <TableCell className="text-sm">{item.component}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.application.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                             <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">{interconnectedRiskFramework.riskProfileSummary.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{interconnectedRiskFramework.riskProfileSummary.description}</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Strategy (Action)</TableHead>
+                                            <TableHead>Market View</TableHead>
+                                            <TableHead>Max Potential Gain</TableHead>
+                                            <TableHead>Max Potential Loss</TableHead>
+                                            <TableHead>Core Principle/Risk Source</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {interconnectedRiskFramework.riskProfileSummary.table.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.strategy}</TableCell>
+                                                <TableCell className="text-sm">{item.view}</TableCell>
+                                                <TableCell className="text-sm">{item.gain}</TableCell>
+                                                <TableCell className="text-sm font-semibold">{item.loss}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.principle}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
                         </CardContent>
                     </Card>
                      <Card>
@@ -1654,6 +1698,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 
