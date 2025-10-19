@@ -157,6 +157,21 @@ const optionsStrategyNotecard = [
     { strategy: 'Short Straddle (Bear Straddle)', action: 'Sell Call & Put @ Same Strike', outlook: 'Low Volatility (Expect little/no move)', maxProfit: 'Total Premium Received', maxLoss: '**Unlimited**' },
 ];
 
+const exoticOptionsNotecard = [
+    { option: 'Asian option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Payoff is determined by the **average price** of the underlying assets over a preset period of time.' },
+    { option: 'Forward-start option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'The option **only comes into effect at a future date**.' },
+    { option: 'Compound option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'An **option on an option**; the holder receives another option as settlement at expiry.' },
+    { option: 'Chooser option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'The investor **chooses whether the option will become a call or a put** by a specified choice date.' },
+    { option: 'Barrier option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Activation or termination **depends on the underlying assets crossing or reaching a given barrier level** (e.g., Up-and-out, Down-and-in).' },
+    { option: 'Binary option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Pays off either **nothing** or a **predetermined amount**.' },
+    { option: 'Rainbow option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Payoff depends on the **best or the worst of two or more risky underlying assets**.' },
+    { option: 'Swaption', payoff: 'Max Loss: Limited to Premium Paid', feature: 'An option giving the right to enter into an underlying **swap agreement**.' },
+    { option: 'Bermuda option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Can be exercised on **pre-set dates**, including the expiration date.' },
+    { option: 'Lookback option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'The holder can choose the **most favourable price** of the underlying assets over the duration of the contract.' },
+    { option: 'Extendible option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Enables either the buyer or seller to **extend the maturity date**.' },
+    { option: 'Shout option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Holder can **lock in a profit** while still participating in future upside potential.' },
+];
+
 const basicOptionStrategies = [
     {
         category: 'Bullish Strategies',
@@ -363,7 +378,7 @@ const bscfAuditCategories = [
 
 const bscfInfractionCategories = [
     { category: 'Category 1 (Cat 1)', severity: 'Most Severe Breaches. Conduct that has a material adverse impact on the client\'s interests OR impinges on the fitness and propriety (integrity) of the representative.', consequence: 'Automatic Grade \'E\' (Lowest Score). Results in maximum financial penalty (near 0% SVI entitlement) and mandatory severe remediation.', examples: 'Churning (unsuitable switching), falsification of client signatures, misrepresentation (e.g., calling an ILP a guaranteed savings plan).' },
-    { category: 'Category 2 (Cat 2)', severity: "Less Severe Breaches. Failures that do not fall under Category 1 (i.e., technical or less material breaches that do not question the representative's basic honesty).", consequence: 'Graded based on volume. The final BSC Grade (e.g., B, C, or D) depends on the number or percentage of cases found with Category 2 infractions.', examples: 'Minor omission of product feature disclosure, incomplete documentation (e.g., missing a date), failure to fully record basis of recommendation (but recommendation was suitable).' },
+    { category: 'Category 2 (Cat 2)', severity: 'Less Severe Breaches. Failures that do not fall under Category 1 (i.e., technical or less material breaches that do not question the representative\'s basic honesty).', consequence: 'Graded based on volume. The final BSC Grade (e.g., B, C, or D) depends on the number or percentage of cases found with Category 2 infractions.', examples: 'Minor omission of product feature disclosure, incomplete documentation (e.g., missing a date), failure to fully record basis of recommendation (but recommendation was suitable).' },
 ];
 
 const redemptionDeadlines = [
@@ -1493,6 +1508,35 @@ export default function ExamPage() {
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <Star className="mr-3 h-7 w-7 text-yellow-500" />
+                                M9A Exotic Options Study Card
+                            </CardTitle>
+                            <CardDescription>A quick-reference table for exotic options and their distinguishing features.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Exotic Option</TableHead>
+                                        <TableHead>Payoff/Loss Profile (Buyer/Long Position)</TableHead>
+                                        <TableHead>Key Distinguishing Feature</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {exoticOptionsNotecard.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.option}</TableCell>
+                                            <TableCell>{item.payoff}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
                                 <Key className="mr-3 h-7 w-7 text-primary" />
                                 M9A Core Derivatives Summary
                             </CardTitle>
@@ -2111,6 +2155,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 
