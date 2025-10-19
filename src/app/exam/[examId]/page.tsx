@@ -4,9 +4,10 @@
 import React, { useState } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
-import type { QuestionWithAnswer, MatchingQuestion } from '@/lib/types';
+import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
 import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
+import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -25,6 +26,10 @@ type ExamState = {
   questionSet: string;
 
   type: 'matching';
+} | {
+    type: 'ai-quiz';
+    part: 'AI Speed Quiz';
+    questionSet: 'Randomized AI';
 };
 
 // Helper function to shuffle an array
@@ -468,18 +473,11 @@ export default function ExamPage() {
     }
   };
   
-  const handleStartSpeedQuiz = () => {
-    // Consolidate all available questions from all sets into a single array
-    const allQuestions = Object.values(questionSets).flat();
-    
-    // Shuffle the array and take the first 15 questions
-    const randomQuestions = shuffleArray(allQuestions).slice(0, 15);
-
+  const handleStartAiQuiz = () => {
     setExamState({
-      questions: randomQuestions,
-      part: 'Speed Quiz',
-      questionSet: 'Randomized',
-      type: 'quiz'
+        type: 'ai-quiz',
+        part: 'AI Speed Quiz',
+        questionSet: 'Randomized AI',
     });
   };
 
@@ -1586,8 +1584,8 @@ export default function ExamPage() {
               examId={examId}
               questionSets={questionSets}
               matchingQuestionSets={matchingQuestionSets}
-              onStartAiQuiz={handleStartSpeedQuiz}
-              hasAiQuiz={examId === 'res5'}
+              onStartAiQuiz={handleStartAiQuiz}
+              hasAiQuiz={examId !== 'm9'}
             />
         </div>
       );
@@ -1601,6 +1599,18 @@ export default function ExamPage() {
           onGoBack={handleGoBack}
         />
       );
+    }
+    
+    if (examState.type === 'ai-quiz') {
+        return (
+            <AIQuizView
+                partName={examState.part}
+                onGoBack={handleGoBack}
+                textbookContent={textbookContent}
+                examId={examId}
+                allQuestions={Object.values(questionSets).flat()}
+            />
+        );
     }
 
     return (
@@ -1644,6 +1654,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 

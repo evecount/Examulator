@@ -8,6 +8,15 @@ export type QuestionWithAnswer = {
     part: 'Part I' | 'Part II' | 'M9A Exam Mastery';
 };
 
+export type AIGeneratedQuestion = {
+    questionText: string;
+    options: {
+        text: string;
+        isCorrect: boolean;
+        explanation: string;
+    }[];
+}
+
 export type MatchingQuestion = {
     id: string;
     notice: string;

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -99,7 +100,7 @@ export default function ExamSelection({ onStartExam, examId, questionSets, match
               <Brain className="mr-4 h-8 w-8" />
               <div>
                 <p className="font-bold text-lg">AI Speed Quiz</p>
-                <p className="text-sm text-purple-200">15 random questions from all sets to test your speed.</p>
+                <p className="text-sm text-purple-200">Generates questions on-the-fly to test your mastery.</p>
               </div>
             </Button>
           )}
