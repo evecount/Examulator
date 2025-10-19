@@ -5,7 +5,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -158,6 +158,14 @@ const derivativeLossProfiles = [
     { instrument: 'Option/Warrant', party: 'Seller / Writer', position: 'Short Put', maxLoss: 'Limited (Strike Price minus Premium)', detail: "Loss is limited to the underlying asset's price falling to zero." },
     { instrument: 'Futures Contract', party: 'Buyer (Long) or Seller (Short)', position: 'Long or Short', maxLoss: 'Unlimited', detail: 'The downside is unlimited, neither is your upside. The contracts are leveraged, and losses can be huge.' },
     { instrument: 'Contract for Differences (CFD)', party: 'Investor', position: 'Long or Short', maxLoss: 'Greater than Initial Margin', detail: 'CFD is leveraged, and the loss can be greater than the original margin amount.' }
+];
+
+const riskProtectionStrategies = [
+    { strategy: 'Protective Put', instruments: '**Long Stock + Long Put**', goal: 'Protect the value of a stock already owned from falling prices.', mechanism: '**Caps the maximum loss** on the combined position to the net cost of the premium paid. Provides unlimited upside participation.' },
+    { strategy: 'Covered Call', instruments: '**Long Stock + Short Call**', goal: 'Generate income and provide **partial downside protection** from the premium received.', mechanism: 'The **premium received** lowers the break-even price and offsets small market losses. Forgoes unlimited upside potential.' },
+    { strategy: 'Short Hedging with Futures', instruments: '**Owns Portfolio + Sells Futures**', goal: 'Protect an existing portfolio of stocks from a market decline.', mechanism: 'Gains on the short futures position **offset losses** on the portfolio holdings. Eliminates the possibility of a gain from a price increase.' },
+    { strategy: 'Products Designed to Protect Capital', instruments: '**Fixed Income Instrument + Call Option**', goal: 'Preserve all or a majority of the principal component at maturity.', mechanism: 'The **fixed income instrument** is structured to provide the return of principal. Downside protection is counterbalanced by possible loss of some upside potential.' },
+    { strategy: 'Credit Default Swap (CDS)', instruments: '**Swap Agreement**', goal: 'Transfers the **credit risk** of a loan, bond, or note to another party.', mechanism: 'The protection seller pays the buyer the par value of the loan if a defined "credit event" (like default) occurs.' }
 ];
 
 
@@ -1502,6 +1510,37 @@ export default function ExamPage() {
                             </Table>
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <ShieldAlert className="mr-3 h-7 w-7 text-primary" />
+                                M9A Risk Protection Strategies Table 🛡️
+                            </CardTitle>
+                             <CardDescription>A consolidated table of strategies designed specifically for risk protection.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Strategy / Product</TableHead>
+                                        <TableHead>Instrument(s) Used</TableHead>
+                                        <TableHead>Primary Goal</TableHead>
+                                        <TableHead>Protection Mechanism & Key Feature</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {riskProtectionStrategies.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-semibold">{item.strategy}</TableCell>
+                                            <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.instruments }} />
+                                            <TableCell className="text-sm text-muted-foreground">{item.goal}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.mechanism }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -1904,3 +1943,4 @@ export default function ExamPage() {
 
 
     
+
