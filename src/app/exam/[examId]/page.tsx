@@ -6,7 +6,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -116,6 +116,17 @@ const interconnectedRiskFramework = {
             { strategy: 'Short Put (Sell Obligation to Buy)', view: 'Bullish/Neutral', gain: 'Limited (Premium Received)', loss: 'Substantial (to zero)', principle: 'Acquisition at Discount. You take the risk of acquiring the asset at the fixed strike price if the market crashes.' }
         ]
     }
+};
+
+const historicalTerminology = {
+    longShort: [
+        { term: 'Long', origin: 'Believed to have originated from an ancient accounting system where a \'stock\' (the long end of a tally stick) represented ownership or an asset. It represents a **natural** position where you buy first.', meaning: 'A position where you **own** the security, expecting its price to **rise**. You profit when the price moves up.' },
+        { term: 'Short', origin: 'Relates to the position\'s duration or the idea of being "short" of an asset (i.e., owing it). Historically pioneered by those who wanted to profit from a down market.', meaning: 'A position where you have **sold an asset you do not own** (borrowed it), expecting its price to **fall**. You profit when the price moves down, allowing you to buy it back cheaper to return to the lender.' },
+    ],
+    callPut: [
+        { term: 'Call', origin: 'The buyer has the right to **"call the stock away"** from the seller/writer.', meaning: 'The **Right to Buy** the underlying asset at the strike price. The buyer is *bullish* and expects the stock price to rise.' },
+        { term: 'Put', origin: 'The buyer has the right to **"put"** (or sell) the stock to the seller/writer.', meaning: 'The **Right to Sell** the underlying asset at the strike price. The buyer is *bearish* and expects the stock price to decline.' }
+    ]
 };
 
 const optionsStrategyNotecard = [
@@ -1280,6 +1291,61 @@ export default function ExamPage() {
             )}
             {examId === 'm9a' && (
                  <div className="w-full max-w-6xl space-y-8">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Landmark className="mr-3 h-7 w-7 text-primary"/>
+                                Historical Context: Trading Floor Terminology
+                            </CardTitle>
+                            <CardDescription>Understanding the historical and functional origins of core trading terms.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                             <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">1. Long and Short Positions</h3>
+                                <p className="text-sm text-muted-foreground mb-4">The terms relate to whether the trader **owns** an asset or **owes** an asset.</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[20%]">Term</TableHead>
+                                            <TableHead className="w-[40%]">Historical/Etymological Origin</TableHead>
+                                            <TableHead className="w-[40%]">Functional Meaning (Today)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {historicalTerminology.longShort.map(item => (
+                                            <TableRow key={item.term}>
+                                                <TableCell className="font-bold">{item.term}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.origin }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">2. Call and Put Options</h3>
+                                <p className="text-sm text-muted-foreground mb-4">The names define the action the **buyer/holder** has the *right* to initiate against the seller/writer.</p>
+                                <Table>
+                                     <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[20%]">Term</TableHead>
+                                            <TableHead className="w-[40%]">Etymological Origin</TableHead>
+                                            <TableHead className="w-[40%]">Functional Right (Option Holder)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {historicalTerminology.callPut.map(item => (
+                                            <TableRow key={item.term}>
+                                                <TableCell className="font-bold">{item.term}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.origin }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -1995,6 +2061,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 
