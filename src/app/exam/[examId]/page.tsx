@@ -86,7 +86,7 @@ const m9aFeeComparison = [
     { category: 'II. Acquisition and Exit Charges (External to Fund)', charges: [
         { name: 'Initial Sales Charge (ISC)', applies: 'Unit Trusts, Standard ILPs', rationale: 'Fee paid upfront by the investor to the distributor/adviser for buying the product.' },
         { name: 'Redemption / Exit Charge', applies: 'Unit Trusts, Standard ILPs', rationale: 'Fee paid by the investor for withdrawing capital, especially if redeemed before a specified period.' },
-        { name: 'Switching Fee', applies: 'ALL Multi-Fund Products (ILPs, Portfolio Bonds)', rationale: 'Fee paid by the investor for moving capital between one sub-fund and another.' }
+        { name: 'Switching Fee', applies: 'ALL Multi-Fund Products (ILPs, Portfolio Bonds)', rationale: 'Fee paid by the investor for moving money between one sub-fund and another.' }
     ]},
     { category: 'III. Wrapper-Specific Charges (ILP & Portfolio Bonds)', charges: [
         { name: 'Product Charge', applies: 'Portfolio Bonds / Structured ILPs', rationale: 'Administrative fee for setting up the legal insurance wrapper and maintaining the policy\'s structure.' },
@@ -95,6 +95,25 @@ const m9aFeeComparison = [
         { name: 'Valuation/Dealing Account Charges', applies: 'Portfolio Bonds (HNW Wrapper)', rationale: 'Fees levied for processing the high volume of custom transactions and rebalancing decisions.' }
     ]}
 ];
+
+const trickyDistinction = {
+    title: 'The "Tricky" Distinction: Sell Put vs. Covered Call',
+    description: 'Many beginners mix these strategies. The difference lies in the timing of the purchase and the client\'s intent to own the stock at the start.',
+    strategies: [
+        {
+            name: 'Covered Call',
+            intent: 'Already Owns the stock.',
+            acquisition: 'It\'s owned **before** the trade.',
+            discount: 'The premium received only **lowers the break-even price** of the stock already held.'
+        },
+        {
+            name: 'Sell a Naked Put',
+            intent: 'Wants to Own (later/deferred purchase).',
+            acquisition: 'It is acquired **in the future** if the put is exercised against them.',
+            discount: 'The premium received acts as a **direct reduction of the purchase price**.'
+        }
+    ]
+};
 
 const interconnectedRiskFramework = {
     chainOfReasoning: {
@@ -344,7 +363,7 @@ const bscfAuditCategories = [
 
 const bscfInfractionCategories = [
     { category: 'Category 1 (Cat 1)', severity: 'Most Severe Breaches. Conduct that has a material adverse impact on the client\'s interests OR impinges on the fitness and propriety (integrity) of the representative.', consequence: 'Automatic Grade \'E\' (Lowest Score). Results in maximum financial penalty (near 0% SVI entitlement) and mandatory severe remediation.', examples: 'Churning (unsuitable switching), falsification of client signatures, misrepresentation (e.g., calling an ILP a guaranteed savings plan).' },
-    { category: 'Category 2 (Cat 2)', severity: 'Less Severe Breaches. Failures that do not fall under Category 1 (i.e., technical or less material breaches that do not question the representative\'s basic honesty).', consequence: 'Graded based on volume. The final BSC Grade (e.g., B, C, or D) depends on the number or percentage of cases found with Category 2 infractions.', examples: 'Minor omission of product feature disclosure, incomplete documentation (e.g., missing a date), failure to fully record basis of recommendation (but recommendation was suitable).' },
+    { category: 'Category 2 (Cat 2)', severity: "Less Severe Breaches. Failures that do not fall under Category 1 (i.e., technical or less material breaches that do not question the representative's basic honesty).", consequence: 'Graded based on volume. The final BSC Grade (e.g., B, C, or D) depends on the number or percentage of cases found with Category 2 infractions.', examples: 'Minor omission of product feature disclosure, incomplete documentation (e.g., missing a date), failure to fully record basis of recommendation (but recommendation was suitable).' },
 ];
 
 const redemptionDeadlines = [
@@ -1349,6 +1368,37 @@ export default function ExamPage() {
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <Key className="mr-3 h-7 w-7 text-primary" />
+                                {trickyDistinction.title}
+                            </CardTitle>
+                            <CardDescription>{trickyDistinction.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Strategy</TableHead>
+                                        <TableHead>Client's Intent to Own</TableHead>
+                                        <TableHead>When is Stock Acquired?</TableHead>
+                                        <TableHead>What is the "Discount"?</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {trickyDistinction.strategies.map((s, i) => (
+                                        <TableRow key={i}>
+                                            <TableCell className="font-bold">{s.name}</TableCell>
+                                            <TableCell dangerouslySetInnerHTML={{ __html: s.intent }} />
+                                            <TableCell dangerouslySetInnerHTML={{ __html: s.acquisition }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: s.discount }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
                                 <LinkIcon className="mr-3 h-7 w-7 text-primary"/>
                                 Chapter 3 Mastery: Interconnected Risk Framework
                             </CardTitle>
@@ -2061,6 +2111,7 @@ export default function ExamPage() {
 
 
     
+
 
 
 
