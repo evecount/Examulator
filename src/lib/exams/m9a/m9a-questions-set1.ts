@@ -1,88 +1,33 @@
 
 import type { QuestionWithAnswer } from '../../types';
 
-// Placeholder Answer Key - This needs to be updated with the correct answers.
-const answerKeyPart1_Set1: { [key: number]: { correct: string, explanation: string, chapter: string } } = {
-    1: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Structured Products' },
-    2: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Structured Products' },
-    3: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'ILP Governance' },
-    4: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Structured Products' },
-    5: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Structured Products' },
-    6: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Structured Products' },
-    7: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    8: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    9: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    10: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Suitability' },
-    11: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Structured ILPs' },
-    12: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    13: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    14: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    15: { correct: 'D', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    16: { correct: 'D', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    17: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    18: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    19: { correct: 'D', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    20: { correct: 'C', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    21: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    22: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    23: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Derivatives' },
-    24: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    25: { correct: 'B', explanation: 'Placeholder explanation.', chapter: 'Risk Management' },
-    26: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    27: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    28: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    29: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    30: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    31: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    32: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    33: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    34: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    35: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    36: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    37: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    38: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    39: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    40: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    41: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    42: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    43: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    44: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    45: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    46: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    47: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    48: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    49: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    50: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    51: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    52: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    53: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    54: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    55: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    56: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    57: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    58: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    59: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    60: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    61: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    62: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    63: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    64: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    65: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    66: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    67: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    68: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    69: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    70: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    71: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    72: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    73: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    74: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    75: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    76: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    77: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    78: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    79: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
-    80: { correct: 'A', explanation: 'Placeholder explanation.', chapter: 'Placeholder' },
+// Answer Key for M9A Advanced Mock Exam - Section A
+const answerKey: { [key: number]: { correct: string, explanation: string, chapter: string } } = {
+    1: { correct: 'B', explanation: 'A capital-protected product is typically constructed by combining a zero-coupon bond (to guarantee the principal return at maturity) with a call option (to provide upside participation). A written put option would create an obligation, not protect capital.', chapter: 'Structured Products' },
+    2: { correct: 'C', explanation: 'The main trade-off for the capital guarantee in a structured deposit is that the potential returns are generally lower compared to more flexible instruments like structured notes, which do not have the same level of principal protection.', chapter: 'Structured Products' },
+    3: { correct: 'C', explanation: 'Under the Insurance Act 1966, assets in an ILP sub-fund are segregated, giving policy owners priority claims over general creditors if the insurer is liquidated. This provides a "quasi-trust" status and is a key regulatory protection.', chapter: 'ILP Governance' },
+    4: { correct: 'C', explanation: 'A Reverse Convertible Bond is a yield enhancement product. It pays a high coupon, but if the underlying asset\'s price falls below a certain "kick-in" level, the investor receives the depreciated shares instead of their cash principal at maturity.', chapter: 'Structured Products' },
+    5: { correct: 'C', explanation: 'A Bonus Certificate provides conditional downside protection. It pays a bonus if the underlying asset stays above a pre-set barrier. If the barrier is touched even once (knocked-out), the protection is lost, and the investor is exposed to downside risk.', chapter: 'Structured Products' },
+    6: { correct: 'C', explanation: 'Illiquid structured products are meant to be held to maturity. Cashing out early exposes the investor to Early Redemption Risk, where the market value may be less than the face value, leading to a loss (Market Value Adjustment).', chapter: 'Risk Management' },
+    7: { correct: 'B', explanation: 'Issuer-specific risk relates directly to the creditworthiness and financial health of the entity that issued the product. A credit rating downgrade is a direct reflection of this risk.', chapter: 'Risk Management' },
+    8: { correct: 'B', explanation: 'The principal component in a capital-protected product is typically a bond. The greatest risk to this component is the Credit Risk of the bond issuer defaulting, which would make the principal guarantee worthless.', chapter: 'Risk Management' },
+    9: { correct: 'C', explanation: 'Backwardation is the market condition where the futures price is lower than the spot price. This typically happens when there is a high current demand for the asset. Contango is the opposite (futures price > spot price).', chapter: 'Derivatives' },
+    10: { correct: 'C', explanation: 'The statement is FALSE. Suitability rules (FAA) dictate that clients must understand the products they are buying. If a client has little financial knowledge, a complex product is generally unsuitable, regardless of whether they claim to understand the details.', chapter: 'Suitability' },
+    11: { correct: 'B', explanation: 'A key disadvantage of ILPs (including Structured ILPs) is that a portion of the premium is used to pay for insurance charges (mortality costs for the death benefit), which is an added cost layer not present in a direct Unit Trust investment.', chapter: 'Structured ILPs' },
+    12: { correct: 'C', explanation: 'A Rainbow Option is an exotic option whose payoff depends on the performance of two or more underlying assets, often paying out based on the best or worst performer in the "basket".', chapter: 'Derivatives' },
+    13: { correct: 'B', explanation: 'Collateral Risk is the specific risk that the value of the collateral posted by a counterparty in a derivative transaction might fall, becoming insufficient to cover the exposure if the counterparty defaults.', chapter: 'Risk Management' },
+    14: { correct: 'C', explanation: 'This is the core distinction. A Futures contract creates a binding OBLIGATION for both parties to transact at a future date. An Option contract grants the buyer the RIGHT, but not the obligation, to transact.', chapter: 'Derivatives' },
+    15: { correct: 'D', explanation: 'A Credit Default Swap (CDS) is a derivative specifically designed to transfer the credit risk (risk of default) of a debt instrument from one party (the protection buyer) to another (the protection seller) in exchange for a fee.', chapter: 'Derivatives' },
+    16: { correct: 'D', explanation: 'Selling a Naked Call is a bearish-to-neutral strategy. If the stock price rises unexpectedly and sharply, the seller\'s potential loss is theoretically unlimited, making it one of the riskiest option strategies.', chapter: 'Derivatives' },
+    17: { correct: 'C', explanation: 'Beta measures a portfolio\'s volatility relative to the market. A beta of 0.80 means the portfolio is 20% less volatile (or less sensitive) to market movements than the benchmark index.', chapter: 'Risk Management' },
+    18: { correct: 'B', explanation: 'This is the fundamental trade-off in product structuring. To fund the downside protection (e.g., buying a bond), the product must give up some of the potential upside participation (e.g., by using only part of the capital for options).', chapter: 'Risk Management' },
+    19: { correct: 'D', explanation: 'A Lookback Option is an exotic option that gives the holder the valuable right to "look back" over the contract\'s life and choose the most favorable underlying asset price to use as the strike price, maximizing their profit.', chapter: 'Derivatives' },
+    20: { correct: 'C', explanation: 'Fund Liquidity Risk is the specific risk that a fund manager faces when they cannot easily sell the fund\'s assets (illiquid holdings) at a fair price to meet redemption requests from investors.', chapter: 'Risk Management' },
+    21: { correct: 'B', explanation: 'A Short Straddle (selling a call and a put at the same strike) is a bet on low volatility. The seller profits from the premium received if the underlying stock price stays within a narrow range and does not move significantly.', chapter: 'Derivatives' },
+    22: { correct: 'B', explanation: 'In a Cross-Currency Swap, both principal and interest payments are exchanged because the cash flows are in different currencies, which makes netting them against each other impossible.', chapter: 'Derivatives' },
+    23: { correct: 'A', explanation: 'A hedger who needs to buy a commodity in the future is exposed to the risk of a price increase. To protect against this, they would take a Long Futures position, which locks in a future purchase price and profits if the market price rises.', chapter: 'Derivatives' },
+    24: { correct: 'B', explanation: 'Subordinated bonds have a lower priority claim on the issuer\'s assets in case of liquidation. To compensate investors for taking on this higher risk, these bonds must offer a higher interest rate (yield) than senior debt.', chapter: 'Derivatives' },
+    25: { correct: 'B', explanation: 'CFDs are traded on margin, which is a form of leverage (gearing). This leverage magnifies both gains and losses, making it possible for losses to exceed the initial margin amount deposited by the investor.', chapter: 'Risk Management' },
 };
 
 const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
@@ -235,313 +180,30 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
         part: 'M9A Exam Mastery',
         questionText: 'The risk that the loss suffered by a naked CFD position can be greater than the original margin amount invested is primarily due to:',
         options: ['A. Liquidity risk.', 'B. Gearing (Leverage).', 'C. Structural risk (Kick-in/Knock-out).', 'D. Investment concentration.']
-    },
-    {
-        id: 26, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 26.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 27, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 27.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 28, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 28.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 29, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 29.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 30, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 30.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 31, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 31.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 32, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 32.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 33, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 33.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 34, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 34.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 35, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 35.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 36, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 36.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 37, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 37.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 38, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 38.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 39, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 39.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 40, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 40.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 41, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 41.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 42, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 42.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 43, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 43.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 44, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 44.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 45, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 45.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 46, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 46.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 47, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 47.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 48, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 48.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 49, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 49.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 50, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 50.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 51, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 51.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 52, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 52.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 53, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 53.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 54, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 54.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 55, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 55.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 56, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 56.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 57, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 57.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 58, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 58.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 59, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 59.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 60, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 60.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 61, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 61.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 62, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 62.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 63, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 63.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 64, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 64.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 65, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 65.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 66, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 66.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 67, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 67.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 68, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 68.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 69, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 69.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 70, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 70.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 71, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 71.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 72, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 72.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 73, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 73.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 74, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 74.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 75, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 75.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 76, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 76.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 77, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 77.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 78, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 78.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 79, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 79.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
-    {
-        id: 80, part: 'M9A Exam Mastery',
-        questionText: 'Placeholder question 80.',
-        options: ['A. Option A', 'B. Option B', 'C. Option C', 'D. Option D']
-    },
+    }
 ];
 
 export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q => {
-    let answerInfo = answerKeyPart1_Set1[q.id];
+    const answerInfo = answerKey[q.id];
 
     if (!answerInfo) {
         // Fallback for missing answer key entry
-        answerInfo = { correct: 'A', explanation: 'No explanation available.', chapter: 'Unknown' };
+        return {
+            ...q,
+            part: 'M9A Exam Mastery',
+            chapter: 'Unknown',
+            correctAnswer: q.options[0],
+            explanation: 'No explanation available.'
+        };
     }
 
     const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo.correct}.`));
 
-    // A special hack for M9A questions, where the part is always the same
-    const questionPart = 'M9A Exam Mastery' as 'Part I' | 'Part II';
-
-    if (!correctOption) {
-        // Fallback if the letter doesn't match any option
-        return {
-            ...q,
-            part: questionPart,
-            chapter: answerInfo.chapter,
-            correctAnswer: q.options[0],
-            explanation: answerInfo.explanation
-        };
-    }
-
     return {
         ...q,
-        part: questionPart,
+        part: 'M9A Exam Mastery',
         chapter: answerInfo.chapter,
-        correctAnswer: correctOption,
+        correctAnswer: correctOption || q.options[0],
         explanation: answerInfo.explanation
     };
 });
