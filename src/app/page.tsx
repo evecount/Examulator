@@ -2,7 +2,7 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { BookOpen, FileText, Percent, Zap, BrainCircuit, Target, CheckCircle, AlertTriangle } from 'lucide-react';
+import { BookOpen, FileText, Percent, Zap, BrainCircuit, Target, CheckCircle, AlertTriangle, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 
 const examLinks = [
@@ -32,6 +32,11 @@ const learningPillars = [
         title: '3. AI-Powered Dynamic Questions',
         description: 'Our Genkit-powered workflow dynamically regenerates questions, with multiple-choice options that explain not just why an answer is right, but also why the others are wrong, solidifying your knowledge.',
         icon: Zap
+    },
+    {
+        title: '4. Adaptive Knowledge Gap Training',
+        description: 'Failed an exam? Our AI Speed Quiz adapts to you. Tell it which chapters you were weak in, and it will generate a targeted quiz to turn your specific knowledge gaps into strengths.',
+        icon: Lightbulb
     }
 ]
 
@@ -59,7 +64,7 @@ export default function Home() {
                     This app isn't just a collection of questions. It's a tool built around identifying and overcoming the key failure points of traditional studying. Here's how it works:
                 </CardDescription>
             </CardHeader>
-            <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {learningPillars.map((pillar) => (
                     <div key={pillar.title} className="p-4 rounded-lg">
                         <pillar.icon className="w-10 h-10 text-primary mb-3"/>
@@ -127,6 +132,18 @@ export default function Home() {
           ))}
         </div>
       </div>
+      
+      <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
+          <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Study System?</h3>
+          <p className="mt-2 max-w-2xl mx-auto text-sm">
+              We can create custom, AI-powered study systems for both academic and professional contexts. If you have a curriculum that needs mastering, let's talk.
+          </p>
+          <p className="mt-4">
+              <Link href="#" className="text-primary hover:underline font-semibold">
+                  Contact us on LinkedIn
+              </Link>
+          </p>
+      </footer>
     </main>
   );
 }
