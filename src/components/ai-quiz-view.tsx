@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Loader2, ShieldCheck, Timer } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import ChapterSelection from './chapter-selection';
 
 interface AIQuizViewProps {
   partName: string;
@@ -27,11 +28,27 @@ export default function AIQuizView({ partName, onGoBack, textbookContent, examId
   const { toast } = useToast();
   const [currentQuestion, setCurrentQuestion] = useState<AIGeneratedQuestion | null>(null);
   const [questionCount, setQuestionCount] = useState(0);
-  const [isGenerating, setIsGenerating] = useState(true);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [score, setScore] = useState(0);
   const [startTime, setStartTime] = useState<number | null>(null);
   const [completionTime, setCompletionTime] = useState<number | null>(null);
+  
+  const [selectedChapters, setSelectedChapters] = useState<string[]>([]);
+  const [quizStarted, setQuizStarted] = useState(false);
+
+  const availableChapters = useMemo(() => {
+    const chapters = new Set(allQuestions.map(q => q.chapter).filter(Boolean));
+    return Array.from(chapters) as string[];
+  }, [allQuestions]);
+
+  const questionsForSelectedChapters = useMemo(() => {
+    if (selectedChapters.length === 0) {
+      return allQuestions;
+    }
+    return allQuestions.filter(q => q.chapter && selectedChapters.includes(q.chapter));
+  }, [allQuestions, selectedChapters]);
+
 
   const fetchQuestion = useCallback(async () => {
     if (questionCount >= TOTAL_AI_QUESTIONS) {
@@ -45,11 +62,16 @@ export default function AIQuizView({ partName, onGoBack, textbookContent, examId
     setCurrentQuestion(null);
     try {
       // Pick a random question from the static list to get a topic
-      const randomStaticQuestion = getRandomItem(allQuestions);
+      const randomStaticQuestion = getRandomItem(questionsForSelectedChapters);
       const topic = randomStaticQuestion.questionText; // Use question as topic
+      
+      const chapterContext = selectedChapters.length > 0
+        ? `The user is weak in the following chapters: ${selectedChapters.join(', ')}. Please focus the question on these topics.`
+        : 'The user has not specified any weak chapters, so you can generate a question from any topic.';
+
 
       const question = await generateQuestion({
-        topic,
+        topic: `${topic} within the context of ${chapterContext}`,
         textbookContent,
         examId,
       });
@@ -66,12 +88,19 @@ export default function AIQuizView({ partName, onGoBack, textbookContent, examId
     } finally {
       setIsGenerating(false);
     }
-  }, [questionCount, allQuestions, textbookContent, examId, toast, startTime]);
+  }, [questionCount, questionsForSelectedChapters, textbookContent, examId, toast, startTime, selectedChapters]);
 
-  useEffect(() => {
+  const startQuiz = () => {
+    setQuizStarted(true);
     setStartTime(Date.now());
     fetchQuestion();
-  }, [fetchQuestion]);
+  };
+
+  useEffect(() => {
+    if (quizStarted) {
+      fetchQuestion();
+    }
+  }, [quizStarted]);
 
 
   const handleQuestionAnswered = (isCorrect: boolean) => {
@@ -84,6 +113,18 @@ export default function AIQuizView({ partName, onGoBack, textbookContent, examId
     }, 2000); // 2-second delay
   };
 
+  if (!quizStarted) {
+    return (
+      <ChapterSelection
+        availableChapters={availableChapters}
+        selectedChapters={selectedChapters}
+        onSelectionChange={setSelectedChapters}
+        onStartQuiz={startQuiz}
+        onGoBack={onGoBack}
+      />
+    );
+  }
+  
   if (isFinished) {
     const finalScore = (score / TOTAL_AI_QUESTIONS) * 100;
     const targetScore = 70;

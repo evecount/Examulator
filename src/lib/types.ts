@@ -6,6 +6,7 @@ export type QuestionWithAnswer = {
     correctAnswer: string;
     explanation: string;
     part: 'Part I' | 'Part II' | 'M9A Exam Mastery';
+    chapter: string;
 };
 
 export type AIGeneratedQuestion = {

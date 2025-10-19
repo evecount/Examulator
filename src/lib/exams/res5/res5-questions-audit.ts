@@ -1,7 +1,7 @@
 
 import type { QuestionWithAnswer } from '../../types';
 
-const rawQuestions_Audit: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation'>[] = [
+const rawQuestions_Audit: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
     {
         id: 1,
         part: 'Part I',
@@ -220,43 +220,43 @@ const rawQuestions_Audit: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanatio
     }
 ];
 
-const answerKey: { [key: number]: { correct: string, explanation: string } } = {
-    1: { correct: 'C', explanation: 'The FAA consolidated the FTA, SIA, and IIA. The SFA is a separate legislative framework. [Ch 1, Consolidation]' },
-    2: { correct: 'A', explanation: 'Mission is the \'why\' (growth). B, C, and D are Functions (the \'how\'). [Ch 1, MAS Mission]' },
-    3: { correct: 'A', explanation: 'Stocks and bonds are Designated Investment Products (DIPs). General Insurance is excluded. [Ch 1, DIP Definition]' },
-    4: { correct: 'C', explanation: 'The legal requirement (FAA S. 36(1)) is a reasonable basis. [Ch 2, Reasonable Basis Rule]' },
-    5: { correct: 'D', explanation: 'General insurance policies are protection, not investment. [Ch 2, DIP Definition]' },
-    6: { correct: 'B', explanation: 'Client funds must be segregated in a separate account maintained by a Bank (FAA Reg. 20(1)). [Ch 2, Segregation]' },
-    7: { correct: 'B', explanation: 'Minimum academic requirement is 3 GCE \'O\' Level passes (FAA-N13). [Ch 3, Competency]' },
-    8: { correct: 'C', explanation: 'Must have transacted at least 6 times in the preceding 3 years (FAA-N16). [Ch 3, CKA/CAR]' },
-    9: { correct: 'B', explanation: 'Recovery must be completed by the end of two calendar quarters (FAA-N20). [Ch 4, BSC Recovery]' },
-    10: { correct: 'C', explanation: 'Validity ceases after 3 years (FAA-N26). [Ch 4, Exam Validity]' },
-    11: { correct: 'B', explanation: '60% of variable income must be linked to non-sales KPIs. [Ch 4, BSC Linkage]' },
-    12: { correct: 'A', explanation: 'FAA-N14 (Reporting of Misconduct) mandates police report submission for fraud. [Ch 4, Misconduct]' },
-    13: { correct: 'D', explanation: 'FA licenses are continuous and do not require renewal. [Ch 7, Licensing]' },
-    14: { correct: 'D', explanation: 'The extended exemption is 60 days for advising eligible customers (Exemption Order). [Ch 7, Exemption]' },
-    15: { correct: 'A', explanation: 'Deductible must be <= 20% of the FA\'s net asset value (FAA-G01). [Ch 8, PII Limits]' },
-    16: { correct: 'C', explanation: 'Minimum PII coverage is S$500,000 (FAA-G01). [Ch 8, PII Limits]' },
-    17: { correct: 'D', explanation: 'The non-independent presumption is for less than four product providers (FAA-G05). [Ch 8, Independence]' },
-    18: { correct: 'C', explanation: 'The use of "deposit" is prohibited due to the risk of misleading the client (FAA-N11). [Ch 9, DCI Rules]' },
-    19: { correct: 'B', explanation: 'The generally acceptable maximum ratio is 1:10 (FAA-G08). [Ch 10, Supervision]' },
-    20: { correct: 'B', explanation: 'Breach of SFA 289(3) must be reported within 3 business days (CIS Code). [Ch 11, CIS Governance]' },
-    21: { correct: 'C', explanation: 'Minimum subscription for a single hedge fund is S$100,000 (CIS Code App 3). [Ch 11, Hedge Fund]' },
-    22: { correct: 'B', explanation: 'The guaranteed minimum interest rate for the OA is 2.5% per annum. [Ch 13, CPF Rates]' },
-    23: { correct: 'C', explanation: 'This is the Basic Retirement Sum (BRS), applicable when property is pledged. [Ch 13, Retirement Sums]' },
-    24: { correct: 'C', explanation: 'The highest sum available is the Enhanced Retirement Sum (ERS). [Ch 13, Retirement Sums]' },
-    25: { correct: 'A', explanation: 'Penalty is Fine <= $25,000 or Jail <= 12 months, or both (FAA S. 27). [Ch 1, Penalties]' },
-    26: { correct: 'A', explanation: 'The RNF applies to licensed financial advisers to track their appointed representatives. [Ch 1, RNF]' },
-    27: { correct: 'A', explanation: 'Minimum capital for general services is S$150,000 (FAA-G01). [Ch 8, Capital]' },
-    28: { correct: 'A', explanation: 'Minimum Core CPD (Ethics/Rules) is 6 hours (FAA-N26). [Ch 4, CPD]' },
-    29: { correct: 'C', explanation: 'Supplementary hours for investment products is 24 hours (Total 30 hours) (FAA-N26). [Ch 4, CPD]' },
-    30: { correct: 'B', explanation: 'The submission deadline is 5 months (FAR). [Ch 7, Reporting]' },
-    31: { correct: 'C', explanation: '"Deposit" is prohibited due to the risk of misleading (FAA-N11). [Ch 9, DCI Rules]' },
-    32: { correct: 'C', explanation: 'The Quick Ratio excludes inventory, providing a more immediate test of liquidity. [Ch 23, Ratios]' },
-    33: { correct: 'B', explanation: 'Primary violation is Objectivity (conflict of interest). [Ch 17, Ethical Pillars]' },
-    34: { correct: 'C', explanation: 'The sequence is Debt -> Emergency Funds -> Protection -> Savings. [Ch 22, Planning Guide]' },
-    35: { correct: 'B', explanation: 'The PHS fulfills FDO 2 (providing clear, accurate, and timely information). [Ch 20, FDOs]' },
-    36: { correct: 'D', explanation: 'Failure to maintain knowledge and training violates Competence (FAA-N26). [Ch 18, Ethical Pillars]' }
+const answerKey: { [key: number]: { correct: string, explanation: string, chapter: string } } = {
+    1: { correct: 'C', explanation: 'The FAA consolidated the FTA, SIA, and IIA. The SFA is a separate legislative framework. [Ch 1, Consolidation]', chapter: 'FAA & Regulations' },
+    2: { correct: 'A', explanation: 'Mission is the \'why\' (growth). B, C, and D are Functions (the \'how\'). [Ch 1, MAS Mission]', chapter: 'FAA & Regulations' },
+    3: { correct: 'A', explanation: 'Stocks and bonds are Designated Investment Products (DIPs). General Insurance is excluded. [Ch 1, DIP Definition]', chapter: 'FAA & Regulations' },
+    4: { correct: 'C', explanation: 'The legal requirement (FAA S. 36(1)) is a reasonable basis. [Ch 2, Reasonable Basis Rule]', chapter: 'Needs Analysis & Recommendations' },
+    5: { correct: 'D', explanation: 'General insurance policies are protection, not investment. [Ch 2, DIP Definition]', chapter: 'Needs Analysis & Recommendations' },
+    6: { correct: 'B', explanation: 'Client funds must be segregated in a separate account maintained by a Bank (FAA Reg. 20(1)). [Ch 2, Segregation]', chapter: 'FAA & Regulations' },
+    7: { correct: 'B', explanation: 'Minimum academic requirement is 3 GCE \'O\' Level passes (FAA-N13). [Ch 3, Competency]', chapter: 'Licensing & Representatives' },
+    8: { correct: 'C', explanation: 'Must have transacted at least 6 times in the preceding 3 years (FAA-N16). [Ch 3, CKA/CAR]', chapter: 'Licensing & Representatives' },
+    9: { correct: 'B', explanation: 'Recovery must be completed by the end of two calendar quarters (FAA-N20). [Ch 4, BSC Recovery]', chapter: 'Conduct & Ethics' },
+    10: { correct: 'C', explanation: 'Validity ceases after 3 years (FAA-N26). [Ch 4, Exam Validity]', chapter: 'Conduct & Ethics' },
+    11: { correct: 'B', explanation: '60% of variable income must be linked to non-sales KPIs. [Ch 4, BSC Linkage]', chapter: 'Conduct & Ethics' },
+    12: { correct: 'A', explanation: 'FAA-N14 (Reporting of Misconduct) mandates police report submission for fraud. [Ch 4, Misconduct]', chapter: 'Conduct & Ethics' },
+    13: { correct: 'D', explanation: 'FA licenses are continuous and do not require renewal. [Ch 7, Licensing]', chapter: 'Licensing & Representatives' },
+    14: { correct: 'D', explanation: 'The extended exemption is 60 days for advising eligible customers (Exemption Order). [Ch 7, Exemption]', chapter: 'Licensing & Representatives' },
+    15: { correct: 'A', explanation: 'Deductible must be <= 20% of the FA\'s net asset value (FAA-G01). [Ch 8, PII Limits]', chapter: 'CIS & ILPs' },
+    16: { correct: 'C', explanation: 'Minimum PII coverage is S$500,000 (FAA-G01). [Ch 8, PII Limits]', chapter: 'CIS & ILPs' },
+    17: { correct: 'D', explanation: 'The non-independent presumption is for less than four product providers (FAA-G05). [Ch 8, Independence]', chapter: 'CIS & ILPs' },
+    18: { correct: 'C', explanation: 'The use of "deposit" is prohibited due to the risk of misleading the client (FAA-N11). [Ch 9, DCI Rules]', chapter: 'Market Conduct' },
+    19: { correct: 'B', explanation: 'The generally acceptable maximum ratio is 1:10 (FAA-G08). [Ch 10, Supervision]', chapter: 'Supervision' },
+    20: { correct: 'B', explanation: 'Breach of SFA 289(3) must be reported within 3 business days (CIS Code). [Ch 11, CIS Governance]', chapter: 'CIS & ILPs' },
+    21: { correct: 'C', explanation: 'Minimum subscription for a single hedge fund is S$100,000 (CIS Code App 3). [Ch 11, Hedge Fund]', chapter: 'CIS & ILPs' },
+    22: { correct: 'B', explanation: 'The guaranteed minimum interest rate for the OA is 2.5% per annum. [Ch 13, CPF Rates]', chapter: 'CPF & Schemes' },
+    23: { correct: 'C', explanation: 'This is the Basic Retirement Sum (BRS), applicable when property is pledged. [Ch 13, Retirement Sums]', chapter: 'CPF & Schemes' },
+    24: { correct: 'C', explanation: 'The highest sum available is the Enhanced Retirement Sum (ERS). [Ch 13, Retirement Sums]', chapter: 'CPF & Schemes' },
+    25: { correct: 'A', explanation: 'Penalty is Fine <= $25,000 or Jail <= 12 months, or both (FAA S. 27). [Ch 1, Penalties]', chapter: 'FAA & Regulations' },
+    26: { correct: 'A', explanation: 'The RNF applies to licensed financial advisers to track their appointed representatives. [Ch 1, RNF]', chapter: 'FAA & Regulations' },
+    27: { correct: 'A', explanation: 'Minimum capital for general services is S$150,000 (FAA-G01). [Ch 8, Capital]', chapter: 'CIS & ILPs' },
+    28: { correct: 'A', explanation: 'Minimum Core CPD (Ethics/Rules) is 6 hours (FAA-N26). [Ch 4, CPD]', chapter: 'Conduct & Ethics' },
+    29: { correct: 'C', explanation: 'Supplementary hours for investment products is 24 hours (Total 30 hours) (FAA-N26). [Ch 4, CPD]', chapter: 'Conduct & Ethics' },
+    30: { correct: 'B', explanation: 'The submission deadline is 5 months (FAR). [Ch 7, Reporting]', chapter: 'Licensing & Representatives' },
+    31: { correct: 'C', explanation: '"Deposit" is prohibited due to the risk of misleading (FAA-N11). [Ch 9, DCI Rules]', chapter: 'Market Conduct' },
+    32: { correct: 'C', explanation: 'The Quick Ratio excludes inventory, providing a more immediate test of liquidity. [Ch 23, Ratios]', chapter: 'Financial Planning' },
+    33: { correct: 'B', explanation: 'Primary violation is Objectivity (conflict of interest). [Ch 17, Ethical Pillars]', chapter: 'Conduct & Ethics' },
+    34: { correct: 'C', explanation: 'The sequence is Debt -> Emergency Funds -> Protection -> Savings. [Ch 22, Planning Guide]', chapter: 'Financial Planning' },
+    35: { correct: 'B', explanation: 'The PHS fulfills FDO 2 (providing clear, accurate, and timely information). [Ch 20, FDOs]', chapter: 'Conduct & Ethics' },
+    36: { correct: 'D', explanation: 'Failure to maintain knowledge and training violates Competence (FAA-N26). [Ch 18, Ethical Pillars]', chapter: 'Conduct & Ethics' }
 };
 
 export const allQuestions_Audit: QuestionWithAnswer[] = rawQuestions_Audit.map(q => {
@@ -266,6 +266,7 @@ export const allQuestions_Audit: QuestionWithAnswer[] = rawQuestions_Audit.map(q
         // Fallback for missing answer
         return {
             ...q,
+            chapter: 'Unknown',
             correctAnswer: q.options[0],
             explanation: "No explanation available."
         };
@@ -275,6 +276,7 @@ export const allQuestions_Audit: QuestionWithAnswer[] = rawQuestions_Audit.map(q
 
     return {
         ...q,
+        chapter: answerInfo.chapter,
         correctAnswer: correctOption || q.options[0],
         explanation: answerInfo.explanation
     };
