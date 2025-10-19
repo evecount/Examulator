@@ -5,7 +5,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -166,6 +166,12 @@ const riskProtectionStrategies = [
     { strategy: 'Short Hedging with Futures', instruments: '**Owns Portfolio + Sells Futures**', goal: 'Protect an existing portfolio of stocks from a market decline.', mechanism: 'Gains on the short futures position **offset losses** on the portfolio holdings. Eliminates the possibility of a gain from a price increase.' },
     { strategy: 'Products Designed to Protect Capital', instruments: '**Fixed Income Instrument + Call Option**', goal: 'Preserve all or a majority of the principal component at maturity.', mechanism: 'The **fixed income instrument** is structured to provide the return of principal. Downside protection is counterbalanced by possible loss of some upside potential.' },
     { strategy: 'Credit Default Swap (CDS)', instruments: '**Swap Agreement**', goal: 'Transfers the **credit risk** of a loan, bond, or note to another party.', mechanism: 'The protection seller pays the buyer the par value of the loan if a defined "credit event" (like default) occurs.' }
+];
+
+const swapComparisons = [
+    { type: 'Interest Rate Swap', exchange: 'Interest payments on a loan (typically fixed-rate for floating-rate).', goal: "To exploit a party's **comparative advantage** in borrowing/lending markets.", netting: 'Cash flows on the same date **can be and are netted** (same currency).' },
+    { type: 'Cross-Currency Swap', exchange: '**Both the principal and interest payments** (in different currencies).', goal: 'To manage **Foreign Exchange (FX) risk** for companies with loans in one currency and revenue in another.', netting: '**No netting**; both principal and interest payments are exchanged (different currencies).' },
+    { type: 'Credit Default Swap (CDS)', exchange: '**Fees** (premium) in exchange for a **contingent payment** upon a credit event.', goal: 'To **transfer the credit risk** (default risk) of a credit instrument (bond, note, or loan) to another party.', netting: 'Does not involve netting of periodic interest cash flows, only fee payments and a contingent lump-sum payment upon default.' },
 ];
 
 
@@ -1543,6 +1549,37 @@ export default function ExamPage() {
                     </Card>
                      <Card>
                         <CardHeader>
+                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <GitCompare className="mr-3 h-7 w-7 text-primary"/>
+                                Swap Comparisons for Beginners 🔄
+                            </CardTitle>
+                            <CardDescription>A comparison of the three main types of Swaps for the M9A exam.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Swap Type</TableHead>
+                                        <TableHead>What is Exchanged?</TableHead>
+                                        <TableHead>Key Goal / Use</TableHead>
+                                        <TableHead>Netting Feature</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {swapComparisons.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.type}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.exchange }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.goal }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.netting }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                                 <BarChart className="mr-3 h-7 w-7 text-primary"/>
                                 Participation Certificates: Investor Risk Profile
@@ -1943,4 +1980,5 @@ export default function ExamPage() {
 
 
     
+
 
