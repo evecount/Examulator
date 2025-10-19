@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'RES5 Mock Exam',
-  description: 'Practice for your RES5 exam.',
+  title: 'EXAMULATOR | Pass Your CFMAS Exams in One Month',
+  description: 'The EXAMULATOR Method is an accelerated learning system combining mock exams and AI-powered question generation to help you pass the RES5, M9, M9A, and HI exams.',
 };
 
 export default function RootLayout({
