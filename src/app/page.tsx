@@ -45,13 +45,10 @@ export default function Home() {
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-12 md:mb-16">
         <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
-          The Examplify Method
+          Pass the CFMAS RES5, M9, M9A and HI in one month.
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
-        </p>
-        <p className="text-muted-foreground mt-2 text-base md:text-lg">
-            Pass the CFMAS RES5, M9, M9A and HI in one month.
+            The Examplify Method: A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
         </p>
       </header>
 
