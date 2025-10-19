@@ -99,7 +99,7 @@ export default function MethodologyPage() {
               The EXAMULATOR system is dynamic and can be adapted to grow with you, creating a custom ML dataset of how YOU learn. We build bespoke systems for both academic and professional contexts.
           </p>
           <p className="mt-4">
-              <Link href="/methodology" className="text-primary hover:underline font-semibold">
+              <Link href="#" className="text-primary hover:underline font-semibold">
                   Contact Us to Build Your Custom Solution
               </Link>
           </p>
