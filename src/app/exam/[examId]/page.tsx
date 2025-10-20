@@ -401,10 +401,10 @@ const res5RoteLearning = [
   { topic: 'CPD Hours (Experienced)', requirement: 'Standard Minimum Annual CPD hours for an experienced FAR.', figure: '15 hours', context: 'Standard requirement (after the initial period).' },
   { topic: 'BSCF Infractions', requirement: 'Total number of categories of infractions (non-sales KPIs) under the Balanced Scorecard Framework (FAA-N20).', figure: '8', context: 'The comprehensive set of audit categories used for assessing compliance.' },
   { topic: 'Market Conduct', requirement: 'Number of market conduct safeguards in FSG-G02.', figure: '12', context: 'MAS Guideline FSG-G02 sets out 12 specific safeguards for marketing activities at retailers and public places.' },
-  { topic: 'Supervisor BSCF Grade', requirement: 'SVI Entitlement range for a supervisor to receive an "Average" grade (or "Needs Improvement").', figure: '50% to &lt; 75%', context: 'Specific grading threshold for supervisors under MAS Notice FAA-N20.' },
+  { topic: 'Supervisor BSCF Grade', requirement: 'SVI Entitlement range for a supervisor to receive an "Average" grade (or "Needs Improvement").', figure: '50% to < 75%', context: 'Specific grading threshold for supervisors under MAS Notice FAA-N20.' },
   { topic: 'BSCF Infractions (Severity)', requirement: 'Infraction that "impinges on the fitness and propriety" of the representative.', figure: 'Category 1', context: 'Definition of the most severe breach of conduct under MAS Notice FAA-N20.' },
   { topic: 'MAS Disclosure', requirement: 'Mandatory review frequency for Direct Purchase Insurance (DPI) documents.', figure: 'Annually', context: 'Requirement for regular review of product documents (Guideline No: ID01/17).' },
-  { topic: 'Discretionary Fund AUM', requirement: 'Minimum AUM a manager must already be managing in Singapore when &gt; 10% of a scheme is sub-managed abroad.', figure: 'S$500 million', context: 'CIS Code requirement for retaining local oversight on outsourced management (Q86).' },
+  { topic: 'Discretionary Fund AUM', requirement: 'Minimum AUM a manager must already be managing in Singapore when > 10% of a scheme is sub-managed abroad.', figure: 'S$500 million', context: 'CIS Code requirement for retaining local oversight on outsourced management (Q86).' },
   { topic: 'CIS Borrowing Limit', requirement: 'Maximum aggregate borrowing limit for a collective investment scheme (for temporary liquidity purposes).', figure: 'At maximum 10% of NAV', context: 'Strict limit to prevent leveraging for investment purposes (CIS Code, Q79).' },
   { topic: 'Trustee Reporting', requirement: "Deadline for Trustee to notify MAS of a CIS's maturity.", figure: 'Within 2 weeks (14 days)', context: 'CIS Code requirement for timely notification of scheme maturity (Q87).' },
   { topic: 'MAS Claim Advance', requirement: 'Max amount insurer may advance to a proper claimant without probate (under Section 150(2) of Insurance Act 1966).', figure: 'S$150,000', context: 'Prescribed amount under Insurance (General Provisions) Regulations 2004.' },
@@ -476,7 +476,7 @@ const indemnityVsBenefit = [
 
 const bscfGrading = [
     { range: '75% and above', grade: 'Satisfactory', mockTerm: 'Good, Excellent', meaning: 'Standard Compliance. The supervisor has met the required standards of oversight. They receive their full (or near-full) specified variable income.' },
-    { range: '50% to &lt; 75%', grade: 'Needs Improvement', mockTerm: 'Average', meaning: 'Warning/Remediation Required. The supervisor\'s oversight is deficient. They receive a reduced specified variable income and must undergo mandatory review and take remedial action on their team.' },
+    { range: '50% to < 75%', grade: 'Needs Improvement', mockTerm: 'Average', meaning: 'Warning/Remediation Required. The supervisor\'s oversight is deficient. They receive a reduced specified variable income and must undergo mandatory review and take remedial action on their team.' },
     { range: 'Less than 50%', grade: 'Unsatisfactory', mockTerm: 'Acceptable, Poor', meaning: 'Severe Breach. The supervisor has consistently failed to oversee their team\'s compliance. They receive the lowest possible variable income and face stringent remediation, potentially including demotion or removal from a supervisory role.' }
 ];
 
@@ -493,7 +493,7 @@ const acmfCriteria = [
     { focus: 'Foreign Firm (ACMF Participant)', criteria: 'Financial Soundness', rationale: 'The foreign firm must demonstrate it is financially sound and has conducted business in an efficient, honest, and fair manner.', timeframe: '5 years (Corporate Track Record)' },
     { focus: 'Foreign Firm (Regulatory Status)', criteria: 'Licensed Status', rationale: 'The firm must be licensed or otherwise authorised to conduct relevant financial advisory services in a participating ASEAN country and be subject to supervision.', timeframe: 'N/A' },
     { focus: 'Recognised Representative (Age)', criteria: 'Minimum Age', rationale: 'The individual who is a Recognised Representative (RR) must meet the fundamental age requirement.', timeframe: 'At least 21 years old' },
-    { focus: 'Recognised Representative (Fit & Proper)', criteria: 'Fit & Proper Criteria', rationale: 'The individual RR must satisfy the Fit and Proper criteria set out under MAS guidelines (FSG-G01), covering integrity, competence, and financial soundness.', timeframe: '5 &amp; 10 years (Declaration Look-back)' },
+    { focus: 'Recognised Representative (Fit & Proper)', criteria: 'Fit & Proper Criteria', rationale: 'The individual RR must satisfy the Fit and Proper criteria set out under MAS guidelines (FSG-G01), covering integrity, competence, and financial soundness.', timeframe: '5 & 10 years (Declaration Look-back)' },
     { focus: 'Permitted Activity Scope', criteria: 'Limited Advice Scope', rationale: 'The RR is restricted. They are permitted to: 1. Issue research analysis/reports 2. Give general advice to investors. PROHIBITED from giving personalized advice.', timeframe: 'No personalized advice' },
     { focus: 'Singapore Entity (Oversight)', criteria: 'Local Supervision', rationale: 'The Singapore Entity (licensed or exempt FA) that partners with the foreign firm must ensure the RR is attached to them and a full supervision.', timeframe: 'N/A' },
     { focus: 'Retail Client Requirement', criteria: 'Accompanying Employee', rationale: 'If the RR is meeting any retail client (i.e., not an Accredited or Expert Investor), the Singapore Entity must ensure the RR is accompanied at all times by an authorized employee or representative of the Singapore Entity.', timeframe: '"At all times" with retail clients' },
@@ -525,7 +525,7 @@ const marketMisconductTypes = [
 ];
 
 const cisConcepts = {
-    title: 'Collective Investment Schemes (CIS) &amp; ILP Sub-Funds',
+    title: 'Collective Investment Schemes (CIS) & ILP Sub-Funds',
     description: 'Rules governing Unit Trusts, ILP sub-funds, and their management under the MAS Code on CIS.',
     definition: 'A CIS pools money from multiple investors to invest in a portfolio of assets. Unit Trusts and ILP sub-funds are common examples. They are regulated to ensure investor protection.',
     sections: [
@@ -546,11 +546,11 @@ const cisConcepts = {
             ],
         },
         {
-            title: 'Risk Management: Global Exposure Calculation (NAV &amp; VaR)',
+            title: 'Risk Management: Global Exposure Calculation (NAV & VaR)',
             points: [
                 '**Commitment Approach (Default):** This simpler method converts all derivative positions into an equivalent position in the underlying asset. It imposes a hard leverage limit of **100% of the scheme\'s Net Asset Value (NAV)**, meaning the fund\'s total exposure cannot exceed its NAV.',
                 '**Value-at-Risk (VaR) Approach (Advanced):** This sophisticated method uses advanced statistical models to estimate the potential loss to the fund at a given probability over a specific time. Funds using complex derivative strategies **must** use the VaR approach.',
-                '**Back-Testing &amp; Color Zones:** To ensure VaR models are accurate, managers must perform back-testing. When actual losses exceed the VaR estimate, it\'s an "exception". The number of exceptions over 250 days determines the zone: &lt;ul&gt;&lt;li class="ml-4"&gt;&lt;span role="img" aria-label="Green circle"&gt;🟢&lt;/span&gt; **Green Zone (0-4 exceptions):** Acceptable.&lt;/li&gt;&lt;li class="ml-4"&gt;&lt;span role="img" aria-label="Yellow circle"&gt;🟡&lt;/span&gt; **Yellow Zone (5-9 exceptions):** Warning. Requires explanation.&lt;/li&gt;&lt;li class="ml-4"&gt;&lt;span role="img" aria-label="Red circle"&gt;🔴&lt;/span&gt; **Red Zone (10+ exceptions):** Model failure, leading to penalties.&lt;/li&gt;&lt;/ul&gt;'
+                '**Back-Testing & Color Zones:** To ensure VaR models are accurate, managers must perform back-testing. When actual losses exceed the VaR estimate, it\'s an "exception". The number of exceptions over 250 days determines the zone: <ul><li class="ml-4"><span role="img" aria-label="Green circle">🟢</span> **Green Zone (0-4 exceptions):** Acceptable.</li><li class="ml-4"><span role="img" aria-label="Yellow circle">🟡</span> **Yellow Zone (5-9 exceptions):** Warning. Requires explanation.</li><li class="ml-4"><span role="img" aria-label="Red circle">🔴</span> **Red Zone (10+ exceptions):** Model failure, leading to penalties.</li></ul>'
             ]
         },
         {
@@ -572,11 +572,11 @@ const misalignedInterestConcept = {
     { term: 'Misaligned Interest (The Failure)', definition: "Occurs when the adviser prioritizes their own, or their firm's, commercial gain over the client's interests. This misalignment is the root cause of misconduct like churning and misrepresentation." },
   ],
   alternatives: [
-    { term: 'Confuse customer with jargon', classification: 'Failure of Disclosure &amp; Fair Dealing Outcome 4 (Clear, relevant, and timely information).', rationale: 'This is a failure of communication/competency, not necessarily a personal gain/privacy violation.' },
-    { term: 'Deny valid claims of customer', classification: 'Failure of Claims Process &amp; Fair Dealing Outcome 5 (Prompt and effective complaint/claim handling).', rationale: 'This is a failure of administration/claims processing, usually after the sale.' },
+    { term: 'Confuse customer with jargon', classification: 'Failure of Disclosure & Fair Dealing Outcome 4 (Clear, relevant, and timely information).', rationale: 'This is a failure of communication/competency, not necessarily a personal gain/privacy violation.' },
+    { term: 'Deny valid claims of customer', classification: 'Failure of Claims Process & Fair Dealing Outcome 5 (Prompt and effective complaint/claim handling).', rationale: 'This is a failure of administration/claims processing, usually after the sale.' },
     { term: 'Mishandle customer complaints', classification: 'Failure of Complaints Procedure (Covered under BSCF Infraction Category 6).', rationale: 'This is an operational/procedural failure, not the misuse of private information for personal gain.' },
   ],
-  rationale: '&lt;b&gt;Violating customer privacy&lt;/b&gt; is a direct manifestation of an adviser prioritizing their own interest (e.g., selling client data or using it for personal gain) over the client’s fundamental right to confidentiality. This is a clear example of misaligned interest.'
+  rationale: '<b>Violating customer privacy</b> is a direct manifestation of an adviser prioritizing their own interest (e.g., selling client data or using it for personal gain) over the client’s fundamental right to confidentiality. This is a clear example of misaligned interest.'
 };
 
 const lifeInsuranceFormConcept = {
@@ -599,11 +599,11 @@ const lifeInsuranceFormConcept = {
             ]
         }
     ],
-    rationale: 'The core takeaway is that the "Life Insurance Form" is generally required for products involving &lt;b&gt;medical underwriting&lt;/b&gt; and &lt;b&gt;financial planning&lt;/b&gt; based on mortality and long-term health risk, but often excludes simpler, purely &lt;b&gt;accidental&lt;/b&gt; covers.'
+    rationale: 'The core takeaway is that the "Life Insurance Form" is generally required for products involving <b>medical underwriting</b> and <b>financial planning</b> based on mortality and long-term health risk, but often excludes simpler, purely <b>accidental</b> covers.'
 };
 
 const storCkaCarConcept = {
-  title: 'STOR, CKA &amp; CAR Explained',
+  title: 'STOR, CKA & CAR Explained',
   stor: {
     title: '1. Suspicious Transaction Reporting (STOR)',
     description: 'STOR is a core component of the Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT) framework.',
@@ -629,12 +629,12 @@ const auditMethodsConcept = {
     methods: [
         {
             method: 'First Method (Type 1 Report)',
-            focus: 'Reviews the &lt;b&gt;design&lt;/b&gt; of internal controls and their suitability &lt;b&gt;at a specific point in time&lt;/b&gt; (a snapshot).',
-            purpose: 'Confirms that the described controls, if operated as specified, are suitably designed to achieve their objectives. It is a "point-in-time" assessment and does &lt;b&gt;not&lt;/b&gt; test effectiveness over a period.'
+            focus: 'Reviews the <b>design</b> of internal controls and their suitability <b>at a specific point in time</b> (a snapshot).',
+            purpose: 'Confirms that the described controls, if operated as specified, are suitably designed to achieve their objectives. It is a "point-in-time" assessment and does <b>not</b> test effectiveness over a period.'
         },
         {
             method: 'Second Method (Type 2 Report)',
-            focus: 'Reviews the controls\' design &lt;b&gt;AND&lt;/b&gt; their &lt;b&gt;operating effectiveness&lt;/b&gt; over a &lt;b&gt;specified period&lt;/b&gt; (e.g., one year).',
+            focus: 'Reviews the controls\' design <b>AND</b> their <b>operating effectiveness</b> over a <b>specified period</b> (e.g., one year).',
             purpose: 'This is the comprehensive annual audit standard. It provides assurance that the controls were not only designed well but also operated effectively throughout the entire year.'
         }
     ]
@@ -717,7 +717,7 @@ export default function ExamPage() {
                                 <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
                                 <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                                     {section.points.map((point, pIndex) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                     ))}
                                 </ul>
                             </div>
@@ -738,14 +738,14 @@ export default function ExamPage() {
                                 <TableRow>
                                     <TableHead className="w-[30%]">Audit Method</TableHead>
                                     <TableHead className="w-[35%]">Focus of Audit</TableHead>
-                                    <TableHead className="w-[35%]">Purpose &amp; Why It Matters</TableHead>
+                                    <TableHead className="w-[35%]">Purpose & Why It Matters</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {auditMethodsConcept.methods.map(item => (
                                     <TableRow key={item.method}>
                                         <TableCell className="font-bold">{item.method}</TableCell>
-                                        <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.focus.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                        <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.focus.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                         <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
                                     </TableRow>
                                 ))}
@@ -754,7 +754,7 @@ export default function ExamPage() {
                          <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
                             <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Takeaway</h4>
                             <p className="text-sm text-muted-foreground mt-2">
-                                If an exam question asks about an &lt;b&gt;annual audit&lt;/b&gt; of &lt;b&gt;internal controls and processes&lt;/b&gt;, the correct answer is always the &lt;b&gt;Second Method&lt;/b&gt; because it is the only one that tests for &lt;b&gt;operating effectiveness over a period&lt;/b&gt;.
+                                If an exam question asks about an <b>annual audit</b> of <b>internal controls and processes</b>, the correct answer is always the <b>Second Method</b> because it is the only one that tests for <b>operating effectiveness over a period</b>.
                             </p>
                          </div>
                     </CardContent>
@@ -776,7 +776,7 @@ export default function ExamPage() {
                                     <TableRow>
                                         <TableHead className="w-[10%]">Acronym</TableHead>
                                         <TableHead className="w-[15%]">Full Name</TableHead>
-                                        <TableHead className="w-[50%]">Purpose &amp; Context</TableHead>
+                                        <TableHead className="w-[50%]">Purpose & Context</TableHead>
                                         <TableHead className="w-[25%]">Key Rote-Learning Figure</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -847,7 +847,7 @@ export default function ExamPage() {
                                     <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
                                     <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                                         {section.points.map((point, pIndex) => (
-                                            <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                            <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                         ))}
                                     </ul>
                                 </div>
@@ -1048,7 +1048,7 @@ export default function ExamPage() {
                                         <TableHead className="w-[15%]">SVI Entitlement Range</TableHead>
                                         <TableHead className="w-[15%]">Official MAS Grade</TableHead>
                                         <TableHead className="w-[15%]">Common Mock Exam Term</TableHead>
-                                        <TableHead className="w-[55%]">Meaning &amp; Consequence</TableHead>
+                                        <TableHead className="w-[55%]">Meaning & Consequence</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -1126,17 +1126,17 @@ export default function ExamPage() {
                                 <div>
                                     <h4 className="font-bold text-base">Why Switching is So Closely Monitored</h4>
                                     <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
-                                        <li>&lt;b&gt;Loss of Guarantees/Benefits:&lt;/b&gt; Old policies may have valuable guarantees or lower premium rates that are lost upon cancellation.</li>
-                                        <li>&lt;b&gt;New Fees/Charges:&lt;/b&gt; The client typically incurs new initial charges, transaction costs, and sometimes new waiting periods.</li>
-                                        <li>&lt;b&gt;Reset of Clauses:&lt;/b&gt; The 2-year incontestability and 1-year suicide clauses are reset, creating new risk periods for the client.</li>
+                                        <li><b>Loss of Guarantees/Benefits:</b> Old policies may have valuable guarantees or lower premium rates that are lost upon cancellation.</li>
+                                        <li><b>New Fees/Charges:</b> The client typically incurs new initial charges, transaction costs, and sometimes new waiting periods.</li>
+                                        <li><b>Reset of Clauses:</b> The 2-year incontestability and 1-year suicide clauses are reset, creating new risk periods for the client.</li>
                                     </ul>
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-base">Regulatory Requirements for Switching</h4>
                                      <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
-                                        <li>&lt;b&gt;Demonstrate Benefit:&lt;/b&gt; The representative must prove the client will be better off after the switch.</li>
-                                        <li>&lt;b&gt;Full Written Disclosure:&lt;/b&gt; A clear written statement of all implications (lost benefits, new charges, reset clauses) is mandatory.</li>
-                                        <li>&lt;b&gt;Supervisory Review:&lt;/b&gt; Recommendations must be reviewed and signed off by a supervisor as a front-end monitoring procedure to prevent churning.</li>
+                                        <li><b>Demonstrate Benefit:</b> The representative must prove the client will be better off after the switch.</li>
+                                        <li><b>Full Written Disclosure:</b> A clear written statement of all implications (lost benefits, new charges, reset clauses) is mandatory.</li>
+                                        <li><b>Supervisory Review:</b> Recommendations must be reviewed and signed off by a supervisor as a front-end monitoring procedure to prevent churning.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1239,8 +1239,8 @@ export default function ExamPage() {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="w-[15%]">Infraction Category</TableHead>
-                                        <TableHead className="w-[35%]">Severity &amp; Definition</TableHead>
-                                        <TableHead className="w-[25%]">Consequence &amp; Impact</TableHead>
+                                        <TableHead className="w-[35%]">Severity & Definition</TableHead>
+                                        <TableHead className="w-[25%]">Consequence & Impact</TableHead>
                                         <TableHead className="w-[25%]">Testable Examples</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -1258,7 +1258,7 @@ export default function ExamPage() {
                              <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
                                 <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Rote Learning Point</h4>
                                 <p className="text-sm text-muted-foreground mt-2">
-                                    For the exam, if the question uses the words: "Impinges on the fitness and propriety", "Fraud" or "Dishonesty", "Churning", or "Material adverse impact" — the answer is &lt;b&gt;Category 1&lt;/b&gt;.
+                                    For the exam, if the question uses the words: "Impinges on the fitness and propriety", "Fraud" or "Dishonesty", "Churning", or "Material adverse impact" — the answer is <b>Category 1</b>.
                                 </p>
                              </div>
                         </CardContent>
@@ -1267,7 +1267,7 @@ export default function ExamPage() {
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                                 <BookText className="mr-3 h-7 w-7 text-primary"/>
-                                RES5 Rote Learning: Key Facts &amp; Figures
+                                RES5 Rote Learning: Key Facts & Figures
                             </CardTitle>
                             <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
                         </CardHeader>
@@ -1298,7 +1298,7 @@ export default function ExamPage() {
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                                 <Clock className="mr-3 h-7 w-7 text-primary"/>
-                                RES5 Timeframes: General &amp; ILP Redemption
+                                RES5 Timeframes: General & ILP Redemption
                             </CardTitle>
                             <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers, including ILP T+X deadlines.</CardDescription>
                         </CardHeader>
@@ -1395,7 +1395,7 @@ export default function ExamPage() {
                                     <TableRow>
                                         <TableHead>Regulation / Instrument</TableHead>
                                         <TableHead>Primary Purpose</TableHead>
-                                        <TableHead>Scope &amp; Impact</TableHead>
+                                        <TableHead>Scope & Impact</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -1421,7 +1421,7 @@ export default function ExamPage() {
                         <CardContent className="space-y-6">
                              <div>
                                 <h3 className="font-headline text-lg font-semibold mb-2">1. Long and Short Positions</h3>
-                                <p className="text-sm text-muted-foreground mb-4">The terms relate to whether the trader &lt;b&gt;owns&lt;/b&gt; an asset or &lt;b&gt;owes&lt;/b&gt; an asset.</p>
+                                <p className="text-sm text-muted-foreground mb-4">The terms relate to whether the trader <b>owns</b> an asset or <b>owes</b> an asset.</p>
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
@@ -1443,7 +1443,7 @@ export default function ExamPage() {
                             </div>
                             <div>
                                 <h3 className="font-headline text-lg font-semibold mb-2">2. Call and Put Options</h3>
-                                <p className="text-sm text-muted-foreground mb-4">The names define the action the &lt;b&gt;buyer/holder&lt;/b&gt; has the &lt;em&gt;right&lt;/em&gt; to initiate against the seller/writer.</p>
+                                <p className="text-sm text-muted-foreground mb-4">The names define the action the <b>buyer/holder</b> has the <em>right</em> to initiate against the seller/writer.</p>
                                 <Table>
                                      <TableHeader>
                                         <TableRow>
@@ -1523,7 +1523,7 @@ export default function ExamPage() {
                                             <TableRow key={index}>
                                                 <TableCell className="font-bold">{item.stage}</TableCell>
                                                 <TableCell className="text-sm">{item.component}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.application.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.application.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -1712,11 +1712,11 @@ export default function ExamPage() {
                                 <h4 className="font-bold text-base">Additional Context on Leverage and Loss:</h4>
                                 <p className="text-sm text-muted-foreground">The reason Futures and Naked Short Options/CFDs carry unlimited or greater-than-initial-cost losses is primarily due to:</p>
                                 <ul className="list-decimal pl-5 space-y-1 text-sm text-muted-foreground">
-                                    <li>&lt;b&gt;Leverage/Margin:&lt;/b&gt; These instruments only require an initial margin (a fraction of the full contract value). While this magnifies gains, it also magnifies losses.</li>
-                                    <li>&lt;b&gt;Obligation vs. Right:&lt;/b&gt;
+                                    <li><b>Leverage/Margin:</b> These instruments only require an initial margin (a fraction of the full contract value). While this magnifies gains, it also magnifies losses.</li>
+                                    <li><b>Obligation vs. Right:</b>
                                         <ul className="list-disc pl-5">
-                                            <li>Buyers of Options have the &lt;em&gt;right&lt;/em&gt; to walk away, limiting their loss to the premium paid.</li>
-                                            <li>Futures participants and Option Sellers have an &lt;em&gt;obligation&lt;/em&gt; that must be fulfilled, even if the loss is catastrophic.</li>
+                                            <li>Buyers of Options have the <em>right</em> to walk away, limiting their loss to the premium paid.</li>
+                                            <li>Futures participants and Option Sellers have an <em>obligation</em> that must be fulfilled, even if the loss is catastrophic.</li>
                                         </ul>
                                     </li>
                                 </ul>
@@ -1776,7 +1776,7 @@ export default function ExamPage() {
                                         <TableHead>Strategy / Product</TableHead>
                                         <TableHead>Instrument(s) Used</TableHead>
                                         <TableHead>Primary Goal</TableHead>
-                                        <TableHead>Protection Mechanism &amp; Key Feature</TableHead>
+                                        <TableHead>Protection Mechanism & Key Feature</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -1914,7 +1914,7 @@ export default function ExamPage() {
                                     );
                                 }
                                 return (
-                                    <p key={index} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: paragraph.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                    <p key={index} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: paragraph.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                 );
                             })}
                         </CardContent>
@@ -1981,9 +1981,9 @@ export default function ExamPage() {
                                     {participationCertificates.map(item => (
                                         <TableRow key={item.type}>
                                             <TableCell className="font-bold">{item.type}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.downside.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.profile.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
-                                            <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.risk.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.downside.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.profile.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.risk.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                         </TableRow>
                                     ))}
                                 </TableBody>
@@ -1991,7 +1991,7 @@ export default function ExamPage() {
                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
                                 <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Exam Conclusion</h4>
                                 <p className="text-sm text-muted-foreground mt-2">
-                                    When asked about an investor who is aggressive but wants the &lt;b&gt;lowest risk&lt;/b&gt; within this category, the &lt;b&gt;Airbag Certificate&lt;/b&gt; is correct because it offers a "soft landing" by reducing the rate of loss, unlike the all-or-nothing protection of the other types.
+                                    When asked about an investor who is aggressive but wants the <b>lowest risk</b> within this category, the <b>Airbag Certificate</b> is correct because it offers a "soft landing" by reducing the rate of loss, unlike the all-or-nothing protection of the other types.
                                 </p>
                             </div>
                         </CardContent>
@@ -2033,8 +2033,8 @@ export default function ExamPage() {
                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-4">
                                 <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Exam Traps</h4>
                                 <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-1">
-                                    <li>&lt;b&gt;Expense Ratio:&lt;/b&gt; This metric measures the Fund's internal costs (Management, Admin) relative to its NAV, but &lt;b&gt;EXCLUDES&lt;/b&gt; external costs like the ISC and Redemption Fees.</li>
-                                    <li>&lt;b&gt;Portfolio Bonds:&lt;/b&gt; This HNW wrapper includes &lt;b&gt;ALL&lt;/b&gt; categories of fees (Product, Fund, Mortality, and Dealing) due to its specialized, high-service nature.</li>
+                                    <li><b>Expense Ratio:</b> This metric measures the Fund's internal costs (Management, Admin) relative to its NAV, but <b>EXCLUDES</b> external costs like the ISC and Redemption Fees.</li>
+                                    <li><b>Portfolio Bonds:</b> This HNW wrapper includes <b>ALL</b> categories of fees (Product, Fund, Mortality, and Dealing) due to its specialized, high-service nature.</li>
                                 </ol>
                             </div>
                         </CardContent>
@@ -2060,7 +2060,7 @@ export default function ExamPage() {
                                     {m9aReminders.map(reminder => (
                                         <TableRow key={reminder.concept}>
                                             <TableCell className="font-bold">{reminder.concept}</TableCell>
-                                            <TableCell className="font-sans text-sm" dangerouslySetInnerHTML={{ __html: reminder.rule.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                            <TableCell className="font-sans text-sm" dangerouslySetInnerHTML={{ __html: reminder.rule.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             <TableCell className="text-sm text-muted-foreground">{reminder.rationale}</TableCell>
                                         </TableRow>
                                     ))}
@@ -2090,8 +2090,8 @@ export default function ExamPage() {
                                     {structuredIlpComparison.map(item => (
                                         <TableRow key={item.feature}>
                                             <TableCell className="font-bold">{item.feature}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.standard.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.structured.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.standard.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.structured.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
                                         </TableRow>
                                     ))}
@@ -2099,10 +2099,10 @@ export default function ExamPage() {
                             </Table>
                             <div className="mt-6 space-y-4">
                                 <h3 className="font-headline text-lg font-semibold">What Choice Does the Policy Owner Have?</h3>
-                                <p className="text-sm text-muted-foreground">The policy owner doesn't choose the &lt;em&gt;fund&lt;/em&gt;; they choose the &lt;b&gt;payoff profile&lt;/b&gt; (the product itself). For example, an insurer might offer:</p>
+                                <p className="text-sm text-muted-foreground">The policy owner doesn't choose the <em>fund</em>; they choose the <b>payoff profile</b> (the product itself). For example, an insurer might offer:</p>
                                 <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
-                                    <li>&lt;b&gt;Series A (Capital Protected):&lt;/b&gt; By choosing this, the client is choosing the pre-built fund containing the ZCB.</li>
-                                    <li>&lt;b&gt;Series B (Yield Enhancement):&lt;/b&gt; By choosing this, the client is accepting the higher risk profile of that specific structure.</li>
+                                    <li><b>Series A (Capital Protected):</b> By choosing this, the client is choosing the pre-built fund containing the ZCB.</li>
+                                    <li><b>Series B (Yield Enhancement):</b> By choosing this, the client is accepting the higher risk profile of that specific structure.</li>
                                 </ul>
                                 <p className="text-sm text-muted-foreground">This choice is the final commitment—the policy owner chooses the level of risk they are willing to bear upfront.</p>
                             </div>
@@ -2122,7 +2122,7 @@ export default function ExamPage() {
                                         <TableRow>
                                             <TableHead className="w-[15%]">Wrapper</TableHead>
                                             <TableHead className="w-[15%]">Primary Issuer</TableHead>
-                                            <TableHead className="w-[25%]">Legal Status &amp; Regulator</TableHead>
+                                            <TableHead className="w-[25%]">Legal Status & Regulator</TableHead>
                                             <TableHead className="w-[45%]">Key Differentiating Feature</TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -2132,7 +2132,7 @@ export default function ExamPage() {
                                                 <TableCell className="font-bold">{item.wrapper}</TableCell>
                                                 <TableCell className="font-sans text-sm">{item.issuer}</TableCell>
                                                 <TableCell className="font-sans text-sm">{item.legal}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -2140,9 +2140,9 @@ export default function ExamPage() {
                                 <div className="mt-6 space-y-4">
                                     <h3 className="font-headline text-lg font-semibold">The Three Critical Indicators</h3>
                                     <ul className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
-                                        <li>&lt;b&gt;Who Issued It?&lt;/b&gt; If the issuer is a &lt;b&gt;Life Insurer&lt;/b&gt;, it &lt;b&gt;MUST&lt;/b&gt; be an &lt;b&gt;ILP&lt;/b&gt;.</li>
-                                        <li>&lt;b&gt;Is the Principal Protected?&lt;/b&gt; If the product is not covered by deposit insurance, it is likely a &lt;b&gt;Structured Deposit&lt;/b&gt; (testing the legal trap).</li>
-                                        <li>&lt;b&gt;Does it have Policyholder Priority?&lt;/b&gt; If yes, it is an &lt;b&gt;ILP&lt;/b&gt; (Insurance Act benefit).</li>
+                                        <li><b>Who Issued It?</b> If the issuer is a <b>Life Insurer</b>, it <b>MUST</b> be an <b>ILP</b>.</li>
+                                        <li><b>Is the Principal Protected?</b> If the product is not covered by deposit insurance, it is likely a <b>Structured Deposit</b> (testing the legal trap).</li>
+                                        <li><b>Does it have Policyholder Priority?</b> If yes, it is an <b>ILP</b> (Insurance Act benefit).</li>
                                     </ul>
                                 </div>
                             </CardContent>
@@ -2261,7 +2261,7 @@ export default function ExamPage() {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="w-[20%]">Risk Category</TableHead>
-                                        <TableHead className="w-[40%]">Definition &amp; Impact</TableHead>
+                                        <TableHead className="w-[40%]">Definition & Impact</TableHead>
                                         <TableHead className="w-[40%]">Regulatory Requirement (The Mandate)</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -2270,7 +2270,7 @@ export default function ExamPage() {
                                         <TableRow key={risk.category}>
                                             <TableCell className="font-bold">{risk.category}</TableCell>
                                             <TableCell className="text-sm text-muted-foreground">{risk.definition}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: risk.mandate.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: risk.mandate.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                         </TableRow>
                                     ))}
                                 </TableBody>
@@ -2278,7 +2278,7 @@ export default function ExamPage() {
                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
                                <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Conclusion</h4>
                                <p className="text-sm text-muted-foreground mt-2">
-                                   The underlying reason for all these restrictions is the &lt;b&gt;quasi-trust status&lt;/b&gt; of ILP assets. Because the policy owner is directly exposed to these investment risks, the regulator (MAS) mandates these strict guidelines to prevent catastrophic failure in the fund structure.
+                                   The underlying reason for all these restrictions is the <b>quasi-trust status</b> of ILP assets. Because the policy owner is directly exposed to these investment risks, the regulator (MAS) mandates these strict guidelines to prevent catastrophic failure in the fund structure.
                                </p>
                             </div>
                         </CardContent>
@@ -2435,5 +2435,6 @@ export default function ExamPage() {
     </main>
   );
 }
+
 
 
