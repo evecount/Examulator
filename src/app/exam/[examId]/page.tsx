@@ -1,10 +1,11 @@
+
 'use client';
 
 import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2 } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -278,6 +279,16 @@ const betaConcept = {
             ]
         }
     }
+};
+
+const derivativesForLeverage = {
+    title: 'Derivatives for Leverage: Efficient Gearing',
+    description: "A fund manager wants to achieve 1.3x leverage (S$13,000 exposure on a S$10,000 cash basis). While they could borrow cash directly from a bank, using derivatives is often cheaper, faster, and more efficient. The derivatives best suited to creating a high level of exposure (leverage/gearing) are those that require a small initial cash outlay (premium or margin) to control a large notional value.",
+    leverageTable: [
+        { derivative: '1. Futures Contracts', why: 'High Gearing, Low Cost. Futures require only a small Initial Margin to control a large contract value.', mechanism: 'A fund manager can buy a few futures contracts to immediately increase market exposure by S$3,000, paying only a fraction of that amount as margin.' },
+        { derivative: '2. Options Contracts', why: 'Max Gearing, Defined Cost. Buying options (Long Calls) gives the buyer control over the asset for only the cost of the Premium.', mechanism: 'The manager pays a small premium to gain the upside exposure of a S$3,000 asset, providing huge leverage. *This is often preferred as the loss is capped at the premium.*' },
+        { derivative: '3. Equity Swaps', why: 'Total Return Exposure. Swaps allow the exchange of asset performance without ever owning the underlying assets.', mechanism: 'The manager can gain the total return exposure of S$3,000 worth of stock by simply paying the financing charges on that notional value. This is highly efficient capital use.' }
+    ]
 };
 
 
@@ -1829,6 +1840,35 @@ export default function ExamPage() {
                             </div>
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <TrendingDown className="mr-3 h-7 w-7 text-primary" />
+                                {derivativesForLeverage.title}
+                            </CardTitle>
+                            <CardDescription>{derivativesForLeverage.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Derivative</TableHead>
+                                        <TableHead>Why it's Used for Leverage</TableHead>
+                                        <TableHead>Leverage Mechanism</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {derivativesForLeverage.leverageTable.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.derivative}</TableCell>
+                                            <TableCell className="text-sm">{item.why}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.mechanism.replace(/\*(.*?)\*/g, '<em>$1</em>') }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -2274,3 +2314,4 @@ export default function ExamPage() {
     </main>
   );
 }
+
