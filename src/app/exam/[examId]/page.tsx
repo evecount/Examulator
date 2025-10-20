@@ -798,7 +798,7 @@ export default function ExamPage() {
                                 <ShieldBan className="mr-3 h-7 w-7 text-primary"/>
                                 {misalignedInterestConcept.title}
                             </CardTitle>
-                            <CardDescription>{misalignedInterestConcept.description}</CardHeader>
+                            <CardDescription>{misalignedInterestConcept.description}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div>
@@ -2216,4 +2216,3 @@ export default function ExamPage() {
     </main>
   );
 }
-
