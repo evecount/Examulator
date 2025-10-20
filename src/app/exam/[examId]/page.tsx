@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo } from 'react';
@@ -362,6 +363,13 @@ const disclosureMandates = {
         { type: "Annual Audit Report / Fund Reports", purpose: "Reports audited financials, fund performance, and compliance status for the full year.", focus: "Sent within 3 months of the financial year-end." }
     ]
 };
+
+const wrapperDisadvantages = [
+    { wrapper: '1. Structured Deposit', issuer: 'Banks', disadvantage: 'Returns are lower (in general) owing to the cost of providing return of capital.', rationale: 'The fixed-income component required to guarantee the principal costs money, which reduces the potential upside return available to the investor.'},
+    { wrapper: '2. Structured Note', issuer: 'Issuers', disadvantage: 'Investors are unsecured creditors of the issuer in the event of liquidation.', rationale: 'Notes are typically unsecured debentures. If the issuer defaults, the noteholder has no collateral backing their claim.'},
+    { wrapper: '3. Structured Fund', issuer: 'Fund Managers (CIS)', disadvantage: 'Administrative cost is higher due to operating cost of the fund.', rationale: 'Funds require a prospectus and involve operating costs for the fund structure itself (trustee, administration), leading to higher overall fees.'},
+    { wrapper: '4. Structured ILP', issuer: 'Life Insurers', disadvantage: 'Insurers typically outsource the structuring, which adds an additional layer of cost.', rationale: 'The life insurer often relies on a third-party investment bank for the complex derivative structuring, adding an extra layer of cost compared to a simpler Unit Trust.'}
+];
 
 
 const res5Reminders = [
@@ -2142,6 +2150,37 @@ export default function ExamPage() {
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Chill Review: Wrapper Disadvantages 🛡️
+                            </CardTitle>
+                            <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Wrapper Type</TableHead>
+                                        <TableHead>Who Issues It</TableHead>
+                                        <TableHead>Most Critical Disadvantage</TableHead>
+                                        <TableHead>Rationale / Key Takeaway</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {wrapperDisadvantages.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
+                                            <TableCell>{item.issuer}</TableCell>
+                                            <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
                             <GitCompare className="mr-3 h-7 w-7 text-primary"/>
                             Conventional Bond vs. Portfolio Bond: Core Differences
                             </CardTitle>
@@ -2396,4 +2435,5 @@ export default function ExamPage() {
     </main>
   );
 }
+
 
