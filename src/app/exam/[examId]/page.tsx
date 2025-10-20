@@ -2026,6 +2026,59 @@ export default function ExamPage() {
                             </div>
                         </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <ScrollText className="mr-3 h-7 w-7 text-primary"/>
+                                {disclosureMandates.title}
+                            </CardTitle>
+                            <CardDescription>{disclosureMandates.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-8">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">Point-of-Sale Disclosure (Before Signing)</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Document</TableHead>
+                                            <TableHead>Purpose</TableHead>
+                                            <TableHead>Focus Area</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {disclosureMandates.pos.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-semibold">{item.type}</TableCell>
+                                                <TableCell className="text-sm">{item.purpose}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                             <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">After-Sales Disclosure (Ongoing Reporting)</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Document</TableHead>
+                                            <TableHead>Purpose</TableHead>
+                                            <TableHead>Focus Area / Timing</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {disclosureMandates.afterSales.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-semibold">{item.type}</TableCell>
+                                                <TableCell className="text-sm">{item.purpose}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </CardContent>
+                    </Card>
                  </div>
             )}
             {examId === 'm9' && (
@@ -2156,3 +2209,6 @@ export default function ExamPage() {
 
 
 
+
+
+    
