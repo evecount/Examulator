@@ -69,6 +69,34 @@ const m9aWrappers = [
     { wrapper: '4. Structured ILPs', issuer: 'Life Insurers Only', legal: 'Life Insurance Policy. Regulated by the Insurance Act and MAS Notice 307.', feature: 'Provides a **minimal death benefit** and policy owners receive **priority claims** over general creditors in liquidation.' },
 ];
 
+const bondComparison = [
+  {
+    feature: 'Legal Status',
+    conventional: 'A Debt Instrument. The investor is a creditor.',
+    portfolio: 'An Insurance Policy that holds fund units.'
+  },
+  {
+    feature: 'Primary Goal',
+    conventional: 'Fixed Income & Capital Preservation.',
+    portfolio: 'Long-Term Growth & Tax Planning/Asset Protection.'
+  },
+  {
+    feature: 'Asset Type',
+    conventional: "Issuer's direct debt obligation (the bond itself).",
+    portfolio: 'Units in underlying, fluctuating investment funds (equities, property funds, or bond funds).'
+  },
+  {
+    feature: 'Payout',
+    conventional: 'Coupon Payments (Fixed Income) and Principal returned at maturity.',
+    portfolio: 'Unit Redemption (selling off parts of the investment for cash) and a Death Benefit.'
+  },
+  {
+    feature: 'Risk',
+    conventional: 'Primarily Credit Risk (Issuer default) and Interest Rate Risk.',
+    portfolio: 'Primarily Market Risk (NAV fluctuation) and Insurer Credit Risk.'
+  }
+];
+
 const participationCertificates = [
   { type: 'Tracker Certificate', downside: '**NO Protection.** Payoff is $1:1$ with the underlying asset.', profile: '**Purely Aggressive.** Tolerates **full, linear market loss** without conditional barriers.', risk: '**Highest** (Identical to stock)' },
   { type: 'Bonus Certificate', downside: '**Conditional Protection.** Pays a bonus unless a specific **Barrier** is touched (knock-out).', profile: '**Highly Aggressive/Experienced.** Accepts the risk that the protection can be **lost completely** if the market touches the barrier even once.', risk: '**Very High**' },
@@ -1958,36 +1986,66 @@ export default function ExamPage() {
                             </CardTitle>
                             <CardDescription>The legal structure, regulator, and key features of the four primary product wrappers.</CardDescription>
                         </CardHeader>
-                        </CardContent>
-                     <CardContent>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Wrapper</TableHead>
-                                        <TableHead className="w-[15%]">Primary Issuer</TableHead>
-                                        <TableHead className="w-[25%]">Legal Status &amp; Regulator</TableHead>
-                                        <TableHead className="w-[45%]">Key Differentiating Feature</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {m9aWrappers.map(item => (
-                                        <TableRow key={item.wrapper}>
-                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.issuer}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.legal}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                         <CardContent>
+                                 <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Wrapper</TableHead>
+                                            <TableHead className="w-[15%]">Primary Issuer</TableHead>
+                                            <TableHead className="w-[25%]">Legal Status &amp; Regulator</TableHead>
+                                            <TableHead className="w-[45%]">Key Differentiating Feature</TableHead>
                                         </TableRow>
-                                    ))}
-                                </TableBody>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {m9aWrappers.map(item => (
+                                            <TableRow key={item.wrapper}>
+                                                <TableCell className="font-bold">{item.wrapper}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.issuer}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.legal}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <div className="mt-6 space-y-4">
+                                    <h3 className="font-headline text-lg font-semibold">The Three Critical Indicators</h3>
+                                    <ul className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
+                                        <li>&lt;b&gt;Who Issued It?&lt;/b&gt; If the issuer is a &lt;b&gt;Life Insurer&lt;/b&gt;, it &lt;b&gt;MUST&lt;/b&gt; be an &lt;b&gt;ILP&lt;/b&gt;.</li>
+                                        <li>&lt;b&gt;Is the Principal Protected?&lt;/b&gt; If the product is not covered by deposit insurance, it is likely a &lt;b&gt;Structured Deposit&lt;/b&gt; (testing the legal trap).</li>
+                                        <li>&lt;b&gt;Does it have Policyholder Priority?&lt;/b&gt; If yes, it is an &lt;b&gt;ILP&lt;/b&gt; (Insurance Act benefit).</li>
+                                    </ul>
+                                </div>
+                            </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                            <GitCompare className="mr-3 h-7 w-7 text-primary"/>
+                            Conventional Bond vs. Portfolio Bond: Core Differences
+                            </CardTitle>
+                            <CardDescription>
+                            A Portfolio Bond is NOT a real bond; it's an insurance wrapper. This table clarifies the fundamental differences.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                            <TableHeader>
+                                <TableRow>
+                                <TableHead className="w-1/4">Feature</TableHead>
+                                <TableHead className="w-3/8">Conventional Bond (e.g., Corporate Bond)</TableHead>
+                                <TableHead className="w-3/8">Portfolio Bond (Insurance Wrapper/ILP)</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {bondComparison.map((item) => (
+                                <TableRow key={item.feature}>
+                                    <TableCell className="font-bold">{item.feature}</TableCell>
+                                    <TableCell>{item.conventional}</TableCell>
+                                    <TableCell>{item.portfolio}</TableCell>
+                                </TableRow>
+                                ))}
+                            </TableBody>
                             </Table>
-                            <div className="mt-6 space-y-4">
-                                <h3 className="font-headline text-lg font-semibold">The Three Critical Indicators</h3>
-                                <ul className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
-                                    <li>&lt;b&gt;Who Issued It?&lt;/b&gt; If the issuer is a &lt;b&gt;Life Insurer&lt;/b&gt;, it &lt;b&gt;MUST&lt;/b&gt; be an &lt;b&gt;ILP&lt;/b&gt;.</li>
-                                    <li>&lt;b&gt;Is the Principal Protected?&lt;/b&gt; If the product is not covered by deposit insurance, it is likely a &lt;b&gt;Structured Deposit&lt;/b&gt; (testing the legal trap).</li>
-                                    <li>&lt;b&gt;Does it have Policyholder Priority?&lt;/b&gt; If yes, it is an &lt;b&gt;ILP&lt;/b&gt; (Insurance Act benefit).</li>
-                                </ul>
-                            </div>
                         </CardContent>
                     </Card>
                      <Card>
