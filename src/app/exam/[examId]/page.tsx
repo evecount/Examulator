@@ -291,6 +291,18 @@ const derivativesForLeverage = {
     ]
 };
 
+const forwardPricingTVMRule = {
+    title: 'Forward Pricing: The Time Value of Money Rule',
+    description: "Explains why interest cost and storage cost in the Cost of Carry are calculated separately.",
+    content: [
+        "The reason we cannot simply add up interest rates and flat storage costs before applying the time period is because of the **Time Value of Money (TVM)**. Interest must be compounded on the principal (the Spot Price), while storage is a separate flat expense.",
+        "**Correct Formula:**",
+        "`Forward Price = Spot Price + (Interest Cost + Storage Cost)`",
+        "Where `Interest Cost = Spot Price × Rate × Time`",
+        "And `Storage Cost = Annual Storage Cost × Time`",
+        "The components must be calculated separately to correctly account for the fact that interest is a charge on the principal amount being financed."
+    ]
+};
 
 const structuredIlpComparison = [
     { feature: 'Fund Selection', standard: '**YES, Policy Owner Chooses.** The owner selects from a list of multiple available Unit Trusts.', structured: '**NO, Limited or NO Choice.** The owner chooses the ILP itself, which contains a single, fixed investment sub-fund.', rationale: 'The **Structure** (ZCB + Option) is highly complex and designed to achieve one specific payoff, so it cannot be diluted across external funds.' },
@@ -1867,6 +1879,29 @@ export default function ExamPage() {
                                     ))}
                                 </TableBody>
                             </Table>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Clock className="mr-3 h-7 w-7 text-primary" />
+                                {forwardPricingTVMRule.title}
+                            </CardTitle>
+                            <CardDescription>{forwardPricingTVMRule.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            {forwardPricingTVMRule.content.map((paragraph, index) => {
+                                if (paragraph.startsWith('`')) {
+                                    return (
+                                        <div key={index} className="p-4 bg-muted rounded-md font-mono text-sm">
+                                            {paragraph.replace(/`/g, '')}
+                                        </div>
+                                    );
+                                }
+                                return (
+                                    <p key={index} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: paragraph.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
+                                );
+                            })}
                         </CardContent>
                     </Card>
                      <Card>
