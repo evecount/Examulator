@@ -199,6 +199,13 @@ const exoticOptionsNotecard = [
     { option: 'Shout option', payoff: 'Max Loss: Limited to Premium Paid', feature: 'Holder can **lock in a profit** while still participating in future upside potential.' },
 ];
 
+const barrierOptionsTerminology = [
+    { type: 'Down-and-In', func: 'Activating Barrier', meaning: 'The option is **worthless** unless the asset price trades **DOWN** to the barrier level. Once hit, the option is **IN** (becomes active) .', application: 'Used in Yield Enhancement products to define the "kick-in" level where the downside risk (conversion to shares) begins.' },
+    { type: 'Up-and-In', func: 'Activating Barrier', meaning: 'The option is **worthless** unless the asset price trades **UP** to the barrier level. Once hit, the option is **IN** (becomes active).', application: 'Often used to define a scenario where a capital protection feature activates only if the market shows initial strength.' },
+    { type: 'Down-and-Out', func: 'Terminating Barrier', meaning: 'The option is **active** until the asset price trades **DOWN** to the barrier level. Once hit, the option is **OUT** (ceases to exist) .', application: 'Used in Participation Products where the option\'s downside protection is "knocked-out" if the market falls too far (e.g., a Bonus Certificate).' },
+    { type: 'Up-and-Out', func: 'Terminating Barrier', meaning: 'The option is **active** until the asset price trades **UP** to the barrier level. Once hit, the option is **OUT** (ceases to exist).', application: 'Used to define the maximum profitable level (the cap) where the product automatically terminates (or is "called away").' }
+];
+
 const basicOptionStrategies = [
     {
         category: 'Bullish Strategies',
@@ -1902,6 +1909,46 @@ export default function ExamPage() {
                                     <p key={index} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: paragraph.replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;') }} />
                                 );
                             })}
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Zap className="mr-3 h-7 w-7 text-yellow-500" />
+                                Barrier Options: The Full Terminology Study Card
+                            </CardTitle>
+                            <CardDescription>
+                                Barrier options are defined by the interaction between the underlying asset's price and a specific, pre-set price level (the barrier).
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Barrier Type</TableHead>
+                                        <TableHead>Function</TableHead>
+                                        <TableHead>Meaning</TableHead>
+                                        <TableHead>Application in Structured Products</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {barrierOptionsTerminology.map((item) => (
+                                        <TableRow key={item.type}>
+                                            <TableCell className="font-bold">{item.type}</TableCell>
+                                            <TableCell>{item.func}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
+                                            <TableCell className="text-sm text-muted-foreground">{item.application}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                               <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />The Critical Distinction for the Exam</h4>
+                               <ul className="list-decimal pl-5 mt-2 text-sm text-muted-foreground space-y-1">
+                                    <li>**"In"** means the option **comes alive** when the barrier is touched.</li>
+                                    <li>**"Out"** means the option **dies** when the barrier is touched.</li>
+                                </ul>
+                            </div>
                         </CardContent>
                     </Card>
                      <Card>
