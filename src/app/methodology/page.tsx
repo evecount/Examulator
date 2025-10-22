@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail } from 'lucide-react';
+import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail } from 'lucide-react';
 import Link from 'next/link';
 
 const learningPillars = [
@@ -32,13 +32,15 @@ const learningPillars = [
 export default function MethodologyPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
-      <header className="text-center mb-12 md:mb-16 relative">
-         <Link href="/cfmas" passHref className="absolute top-0 left-0">
-          <Button variant="outline">
-            <Home className="mr-2 h-4 w-4" />
-            CFMAS Hub
-          </Button>
-        </Link>
+      <header className="text-center mb-12 md:mb-16">
+         <div className="mb-8 flex justify-center md:justify-start">
+            <Link href="/cfmas" passHref>
+                <Button variant="outline">
+                    <BookOpen className="mr-2 h-4 w-4" />
+                    CFMAS Hub
+                </Button>
+            </Link>
+         </div>
         <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
           The EXAMULATOR Method
         </h1>
