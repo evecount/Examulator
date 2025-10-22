@@ -99,6 +99,37 @@ const bondComparison = [
   }
 ];
 
+const portfolioBondBreakdown = {
+    title: "Portfolio Bonds: An Illustrative Breakdown",
+    description: "A Portfolio Bond is formally defined as a Portfolio of Investments with an Insurance Element or an insurance wrapper. It is fundamentally a tax-efficient shell that holds a diverse portfolio of funds chosen by the client.",
+    structure: {
+        title: "1. The Structure: The Wrapper Concept",
+        description: "Unlike a Unit Trust (where you buy units directly), a Portfolio Bond puts a protective layer around your assets.",
+        table: [
+            { component: 'The Shell (The Policy)', func: 'The Insurance Wrapper. This is a single-premium ILP.', significance: 'Facilitates Tax Planning (in applicable jurisdictions) and Succession Planning (nominating beneficiaries).' },
+            { component: 'The Assets (The Interior)', func: 'A vast, flexible selection of funds (CIS, equities, bonds, cash).', significance: 'Provides the Wide Range of Investment Choices—the primary selling point.' },
+            { component: 'The "Death Benefit"', func: 'A minimal life insurance component (e.g., 101% of premiums paid).', significance: 'The bare minimum required to legally qualify as a life insurance policy, thus enabling the tax wrapper status.' },
+        ]
+    },
+    flexibility: {
+        title: "2. Functional Flexibility: The 'Lifestyle' Policy",
+        description: "The main appeal is its ability to adapt to a person's changing financial life without ever changing the policy itself.",
+        table: [
+            { stage: 'Early Career (Age 35)', goal: 'High Growth', action: 'You invest 100% into High-Risk Equity Funds within the wrapper.' },
+            { stage: 'Pre-Retirement (Age 55)', goal: 'High Safety', action: 'You use the Free Switching feature to move 70% of the units from Equity Funds into Fixed Income Funds.' },
+            { stage: 'Retirement (Age 65)', goal: 'Steady Income', action: 'You set up Regular Withdrawals by instructing the insurer to periodically redeem units (the source of regular income).' },
+        ]
+    },
+    traps: {
+        title: "3. The Unsuitability Traps (What the Exam Tests)",
+        items: [
+            { title: 'TRAP 1: Not a Bond', description: "The product is NOT a conventional bond, and there is no guarantee of principal." },
+            { title: 'TRAP 2: Not for Short-Term', description: "The high initial Product Charges and ongoing fees mean it is unsuitable for investors with a three to five-year time horizon." },
+            { title: 'TRAP 3: Income is Consumption', description: "The 'income' is sourced from redemption of units (selling your investment), not from a fixed coupon, meaning you are consuming your capital." }
+        ]
+    }
+};
+
 const participationCertificates = [
   { type: 'Tracker Certificate', downside: '**NO Protection.** Payoff is $1:1$ with the underlying asset.', profile: '**Purely Aggressive.** Tolerates **full, linear market loss** without conditional barriers.', risk: '**Highest** (Identical to stock)' },
   { type: 'Bonus Certificate', downside: '**Conditional Protection.** Pays a bonus unless a specific **Barrier** is touched (knock-out).', profile: '**Highly Aggressive/Experienced.** Accepts the risk that the protection can be **lost completely** if the market touches the barrier even once.', risk: '**Very High**' },
@@ -2147,38 +2178,7 @@ export default function ExamPage() {
                                 </div>
                             </CardContent>
                     </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                M9A Chill Review: Wrapper Disadvantages 🛡️
-                            </CardTitle>
-                            <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Wrapper Type</TableHead>
-                                        <TableHead>Who Issues It</TableHead>
-                                        <TableHead>Most Critical Disadvantage</TableHead>
-                                        <TableHead>Rationale / Key Takeaway</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {wrapperDisadvantages.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
-                                            <TableCell>{item.issuer}</TableCell>
-                                            <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
+                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                             <GitCompare className="mr-3 h-7 w-7 text-primary"/>
@@ -2212,40 +2212,98 @@ export default function ExamPage() {
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
-                                <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                {counterpartyRiskConcept.title}
+                                <BookOpen className="mr-3 h-7 w-7 text-primary"/>
+                                {portfolioBondBreakdown.title}
                             </CardTitle>
-                            <CardDescription>{counterpartyRiskConcept.description}</CardDescription>
+                            <CardDescription>{portfolioBondBreakdown.description}</CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-6">
+                        <CardContent className="space-y-8">
                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">Defining Counterparty Risk (CR)</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.definition}</p>
-                            </div>
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">The Zero-Risk Mechanism: Central Clearing House (CCH)</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.zeroRiskMechanism}</p>
+                                <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.structure.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.structure.description}</p>
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead>Product Type</TableHead>
-                                            <TableHead>Counterparty Risk Level</TableHead>
+                                            <TableHead>Component</TableHead>
+                                            <TableHead>Function</TableHead>
+                                            <TableHead>M9A Significance</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {counterpartyRiskConcept.comparison.map(item => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-bold">{item.type}</TableCell>
-                                                <TableCell className={`font-sans text-sm font-semibold ${item.cr.startsWith('Zero') ? 'text-green-600' : 'text-destructive'}`}>{item.cr}</TableCell>
+                                        {portfolioBondBreakdown.structure.table.map(item => (
+                                            <TableRow key={item.component}>
+                                                <TableCell className="font-bold">{item.component}</TableCell>
+                                                <TableCell className="text-sm">{item.func}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.significance.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             </TableRow>
                                         ))}
                                     </TableBody>
                                 </Table>
                             </div>
-                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                <h4 className="font-bold text-base flex items-center"><Zap className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Trap</h4>
-                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: counterpartyRiskConcept.examTrap }} />
+                             <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.flexibility.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.flexibility.description}</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Stage of Life</TableHead>
+                                            <TableHead>Investment Goal</TableHead>
+                                            <TableHead>Portfolio Bond Action</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {portfolioBondBreakdown.flexibility.table.map(item => (
+                                            <TableRow key={item.stage}>
+                                                <TableCell className="font-semibold">{item.stage}</TableCell>
+                                                <TableCell className="text-sm">{item.goal}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.action}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
                             </div>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold text-destructive mb-2">{portfolioBondBreakdown.traps.title}</h3>
+                                <ul className="space-y-4">
+                                {portfolioBondBreakdown.traps.items.map(trap => (
+                                    <li key={trap.title} className="p-4 bg-destructive/10 border-l-4 border-destructive rounded-r-md">
+                                        <h4 className="font-bold text-destructive">{trap.title}</h4>
+                                        <p className="text-sm text-destructive/90">{trap.description}</p>
+                                    </li>
+                                ))}
+                                </ul>
+                            </div>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Chill Review: Wrapper Disadvantages 🛡️
+                            </CardTitle>
+                            <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Wrapper Type</TableHead>
+                                        <TableHead>Who Issues It</TableHead>
+                                        <TableHead>Most Critical Disadvantage</TableHead>
+                                        <TableHead>Rationale / Key Takeaway</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {wrapperDisadvantages.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
+                                            <TableCell>{item.issuer}</TableCell>
+                                            <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
                         </CardContent>
                     </Card>
                     <Card>
@@ -2333,6 +2391,45 @@ export default function ExamPage() {
                                         ))}
                                     </TableBody>
                                 </Table>
+                            </div>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                {counterpartyRiskConcept.title}
+                            </CardTitle>
+                            <CardDescription>{counterpartyRiskConcept.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">Defining Counterparty Risk (CR)</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.definition}</p>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">The Zero-Risk Mechanism: Central Clearing House (CCH)</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.zeroRiskMechanism}</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Product Type</TableHead>
+                                            <TableHead>Counterparty Risk Level</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {counterpartyRiskConcept.comparison.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className={`font-sans text-sm font-semibold ${item.cr.startsWith('Zero') ? 'text-green-600' : 'text-destructive'}`}>{item.cr}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><Zap className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Trap</h4>
+                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: counterpartyRiskConcept.examTrap }} />
                             </div>
                         </CardContent>
                     </Card>
