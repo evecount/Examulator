@@ -35,9 +35,9 @@ export default function MethodologyPage() {
       <header className="text-center mb-12 md:mb-16">
          <div className="mb-8 flex justify-center md:justify-start">
             <Link href="/cfmas" passHref>
-                <Button variant="outline">
-                    <BookOpen className="mr-2 h-4 w-4" />
-                    CFMAS Hub
+                <Button variant="outline" size="icon">
+                    <BookOpen className="h-5 w-5" />
+                    <span className="sr-only">Exam Hub</span>
                 </Button>
             </Link>
          </div>
