@@ -6,7 +6,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2 } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -44,6 +44,26 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   }
   return array;
 }
+
+const m9aFramework = {
+    wrappers: [
+        { name: 'Deposit', detail: 'Bank, No Deposit Insurance' },
+        { name: 'Note', detail: 'Issuer Debt, Unsecured Creditor' },
+        { name: 'Fund', detail: 'CIS Code, High Admin Cost' },
+        { name: 'ILP', detail: 'Insurance Act, Tax Wrapper/Redemption Income' },
+    ],
+    productTypes: [
+        { name: 'Capital Protection', mechanism: 'Zero-Coupon Bond + Long Option', risk: 'Credit Risk of Guarantor', style: 'bg-green-100 dark:bg-green-900/30 border-green-500' },
+        { name: 'Yield Enhancement', mechanism: 'Short Put Option (Sell Protection)', risk: 'Principal Conversion (Loss of Cash)', style: 'bg-red-100 dark:bg-red-900/30 border-red-500' },
+        { name: 'Participation', mechanism: 'Long Option + Barrier (Knock-Out)', risk: 'Loss of Downside Protection', style: 'bg-blue-100 dark:bg-blue-900/30 border-blue-500' },
+    ],
+    derivatives: [
+        { name: 'Option', detail: 'Right (Buyer) / Obligation (Seller)' },
+        { name: 'Future', detail: 'Obligation / Daily Margin' },
+        { name: 'Forward', detail: 'Obligation / OTC Risk / No Margin' },
+        { name: 'Swap', detail: 'Exchange Cash Flows' },
+    ]
+};
 
 const m9Reminders = [
     { goal: 'Net Units Purchased', steps: '1. Calculate Allocated Premium (if RP). 2. Calculate Units Purchased (AP/OP). 3. Calculate Bid Price (OP×(1−BOS)). 4. Calculate Units Cancelled (Charges/BP). 5. Net Units = Step 2 - Step 4.' },
@@ -1412,6 +1432,52 @@ export default function ExamPage() {
             )}
             {examId === 'm9a' && (
                  <div className="w-full max-w-6xl space-y-8">
+                     <Card>
+                        <CardHeader>
+                             <CardTitle className="font-headline text-2xl flex items-center">
+                                <Share2 className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Exam Mastery: The Complete Framework
+                            </CardTitle>
+                             <CardDescription>A visual map connecting Wrappers, Product Types, and Derivative Mechanisms.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-bold text-lg mb-2">1. The 4 Wrappers (Governance & Issuer)</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                    {m9aFramework.wrappers.map(item => (
+                                        <div key={item.name} className="p-3 rounded-md border bg-secondary/50 text-center">
+                                            <p className="font-bold">{item.name}</p>
+                                            <p className="text-xs text-muted-foreground">{item.detail}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 className="font-bold text-lg mb-2">2. The 3 Product Types (Risk Goal & Mechanism)</h3>
+                                <div className="space-y-4">
+                                    {m9aFramework.productTypes.map(item => (
+                                        <div key={item.name} className={cn("p-4 rounded-lg border-2", item.style)}>
+                                            <p className="font-bold text-base">{item.name}</p>
+                                            <p className="text-sm"><span className="font-semibold">Mechanism:</span> {item.mechanism}</p>
+                                            <p className="text-sm text-destructive"><span className="font-semibold text-destructive/80">Primary Risk:</span> {item.risk}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                             <div>
+                                <h3 className="font-bold text-lg mb-2">3. The 4 Core Derivatives (Building Blocks)</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                     {m9aFramework.derivatives.map(item => (
+                                        <div key={item.name} className="p-3 rounded-md border bg-secondary/50">
+                                            <p className="font-bold text-center">{item.name}</p>
+                                            <p className="text-xs text-muted-foreground text-center">{item.detail}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -2538,3 +2604,4 @@ export default function ExamPage() {
 
 
       
+
