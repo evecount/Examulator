@@ -2245,6 +2245,37 @@ export default function ExamPage() {
                                 </div>
                             </CardContent>
                     </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Chill Review: Wrapper Disadvantages 🛡️
+                            </CardTitle>
+                            <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Wrapper Type</TableHead>
+                                        <TableHead>Who Issues It</TableHead>
+                                        <TableHead>Most Critical Disadvantage</TableHead>
+                                        <TableHead>Rationale / Key Takeaway</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {wrapperDisadvantages.map((item, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
+                                            <TableCell>{item.issuer}</TableCell>
+                                            <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                      <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -2346,31 +2377,39 @@ export default function ExamPage() {
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                                 <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                M9A Chill Review: Wrapper Disadvantages 🛡️
+                                {counterpartyRiskConcept.title}
                             </CardTitle>
-                            <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
+                            <CardDescription>{counterpartyRiskConcept.description}</CardDescription>
                         </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Wrapper Type</TableHead>
-                                        <TableHead>Who Issues It</TableHead>
-                                        <TableHead>Most Critical Disadvantage</TableHead>
-                                        <TableHead>Rationale / Key Takeaway</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {wrapperDisadvantages.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
-                                            <TableCell>{item.issuer}</TableCell>
-                                            <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">Defining Counterparty Risk (CR)</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.definition}</p>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold mb-2">The Zero-Risk Mechanism: Central Clearing House (CCH)</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.zeroRiskMechanism}</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Product Type</TableHead>
+                                            <TableHead>Counterparty Risk Level</TableHead>
                                         </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {counterpartyRiskConcept.comparison.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className={`font-sans text-sm font-semibold ${item.cr.startsWith('Zero') ? 'text-green-600' : 'text-destructive'}`}>{item.cr}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><Zap className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Trap</h4>
+                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: counterpartyRiskConcept.examTrap }} />
+                            </div>
                         </CardContent>
                     </Card>
                     <Card>
@@ -2458,45 +2497,6 @@ export default function ExamPage() {
                                         ))}
                                     </TableBody>
                                 </Table>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                {counterpartyRiskConcept.title}
-                            </CardTitle>
-                            <CardDescription>{counterpartyRiskConcept.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">Defining Counterparty Risk (CR)</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.definition}</p>
-                            </div>
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">The Zero-Risk Mechanism: Central Clearing House (CCH)</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.zeroRiskMechanism}</p>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Product Type</TableHead>
-                                            <TableHead>Counterparty Risk Level</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {counterpartyRiskConcept.comparison.map(item => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-bold">{item.type}</TableCell>
-                                                <TableCell className={`font-sans text-sm font-semibold ${item.cr.startsWith('Zero') ? 'text-green-600' : 'text-destructive'}`}>{item.cr}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                <h4 className="font-bold text-base flex items-center"><Zap className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Trap</h4>
-                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: counterpartyRiskConcept.examTrap }} />
                             </div>
                         </CardContent>
                     </Card>
@@ -2605,5 +2605,6 @@ export default function ExamPage() {
 
 
       
+
 
 
