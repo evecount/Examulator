@@ -16,6 +16,12 @@ import { useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 type ExamState = {
   questions: QuestionWithAnswer[];
@@ -45,6 +51,166 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   }
   return array;
 }
+
+const hiBossLevelConcepts = {
+    title: "HI Boss Level: Key Figures & Chapter Concepts",
+    description: "A final consolidation of high-friction concepts, rote memorization figures, and key chapter-based rules.",
+    sections: [
+        {
+            title: "Numerical Rote Memorization",
+            content: "Mandatory numerical figures, percentages, ages, and timelines.",
+            table: [
+                { figure: '2%', fact: 'Maximum tax deduction percentage for employers adopting the Portable Medical Benefits Scheme (PMBS).' },
+                { figure: '3', fact: 'Minimum number of Activities of Daily Living (ADLs) a person must be unable to perform to be considered severely disabled (CSHL, ESH, MediSave Care).' },
+                { figure: '3', fact: 'Number of consecutive years of documentation a self-employed person must submit for DII underwriting (NOA or Audited Accounts).' },
+                { figure: '4', fact: 'Minimum number of times annual income recommended for Critical Illness (CI) coverage (after debts).' },
+                { figure: '5%', fact: 'The minimum required co-payment percentage for new Integrated Shield Plan (IP) riders (Co-payment cap is S$3,000).' },
+                { figure: '6', fact: 'The total number of Activities of Daily Living (ADLs) used to define severe disability.' },
+                { figure: '10', fact: 'The required minimum font size (in Times New Roman) for mandatory disclosure documents (MAS Notice 120, Division 3).' },
+                { figure: '21 days', fact: 'The number of days within which the Transferable Medical Insurance Certificate (TMIC) must be submitted to the new insurer when switching employment.' },
+                { figure: '30 years old', fact: 'The minimum age at which Singaporeans/PRs are eligible for MediSave Care withdrawals (provided they are severely disabled).' },
+                { figure: '35%', fact: 'The maximum Pro-ration Factor (0.35) used when calculating MediShield Life claims for a Singapore Citizen staying in an A Ward.' },
+                { figure: '60 months', fact: 'The standard payout duration (in months) for the original ElderShield300 scheme.' },
+                { figure: '72 months', fact: 'The benefit duration (in months) for the Interim Disability Assistance Programme for the Elderly (IDAPE).' },
+                { figure: 'S$100', fact: 'The monthly cash assistance amount for the PioneerDAS (Pioneer Generation Disability Assistance Scheme).' },
+                { figure: 'S$2,800', fact: 'The maximum Per Capita Household Income (PCHI) threshold for families to receive premium subsidies for CSHL/MSL.' },
+                { figure: 'S$60,000', fact: 'The compulsory medical insurance coverage limit (in S$1,000s) for migrant workers.' },
+            ]
+        },
+        {
+            title: "Chapter 2: MEI Mechanics",
+            table: [
+                { concept: 'MEI Name', rule: 'Also known as Hospital and Surgical insurance.', focus: 'Often tested against Hospital Cash or Permanent Health Insurance.' },
+                { concept: 'Expense Participation', rule: 'MANDATORY ORDER of deduction: 1. Pro-ration Factor (if applicable) -> 2. Deductible -> 3. Co-insurance.', focus: 'Must apply in this sequence.' },
+                { concept: 'HDU Charges', rule: 'Expenses incurred in the High Dependency Unit (HDU) are classified under Daily Room and Board or Other Services, NOT Intensive Care Unit (ICU) charges.', focus: 'Memorize this specific exclusion/classification.' }
+            ]
+        },
+        {
+            title: "Chapter 4: DII Definitions",
+            table: [
+                 { concept: 'Total Disability', rule: 'Own Occupation is the easiest to claim under. It means you cannot perform the duties of your specific job.', focus: 'Differentiate between Own Occupation, Modified Own Occupation, and Any Occupation.' }
+            ]
+        },
+        {
+            title: "Chapter 5: LTC Details",
+             table: [
+                { concept: 'CSHL Optional Premiums', rule: 'Optional Cohorts (born 1979-): Pay premiums for a minimum of 10 years OR until Age 67, WHICHEVER IS LATER.', focus: 'This is the highest-dissonance rule—don\'t default to 10 years.' }
+            ]
+        },
+        {
+            title: "Chapter 8: Managed Healthcare",
+             table: [
+                { concept: 'Provider Choice vs. Cost', rule: 'Traditional MEI -> PPO -> POS -> HMO.', focus: 'Traditional MEI has the Highest Choice / Lowest Cost Control. HMO has the Lowest Choice / Highest Cost Control.' }
+            ]
+        }
+    ]
+};
+
+const philosophyTraps = {
+    title: 'Foundational Philosophy Traps',
+    description: 'This card focuses on the core ethical and strategic concepts—"Needs Selling," Affordability, and the fundamental principle governing multiple claims—areas often tested conceptually to ensure the representative understands their duty to the client.',
+    headers: ['Trap Concept', 'Precise Rule/Concept to Counter Confusion'],
+    rows: [
+        { trap: 'Needs Selling vs. Product Selling', rule: '**Needs selling** is the desired approach because it is **service-oriented**, **not pressure selling**, and **relationship-based**. The focus is on the client’s **situation**. **Product selling** focuses primarily on the features of the product itself.' },
+        { trap: 'Affordability Requirement', rule: 'Affordability must be assessed not just on the present capacity to pay, but the **ability to afford the premium in the long term**. This guards against the policy lapsing, which is harmful to the client.' },
+        { trap: 'Co-ordination of Benefits Clause (MEI Trap)', rule: 'The purpose of this clause is to ensure that the **total claims made by the policy owner cannot exceed the total actual medical expenses incurred**.' },
+        { trap: 'Hospital Cash vs. MEI (Claim Trap)', rule: '**Hospital Cash Insurance** pays a fixed daily benefit and **is not a reimbursement** for medical expenses. Therefore, a claim from Hospital Cash Insurance will **not affect** claims from a reimbursement policy (Medical Expense Insurance).' },
+        { trap: 'CI Adequacy Guide', rule: 'Adequate Critical Illness (CI) coverage should provide for a minimum of **four years of income**, after taking into account debt.' },
+    ]
+};
+
+const underwritingPrecisionTraps = {
+    title: 'Underwriting and Claims Document Precision',
+    description: 'Examiners frequently set traps around mandatory documentation and the specific underwriting requirements for different product types, testing precision in the advisory process.',
+    headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
+    rows: [
+        { trap: 'DII Proof for Self-Employed (The Documentation Trap)', rule: 'While a salaried employee can submit a CPF statement, a **self-employed** person must submit the **Notice of Assessment for the last three years** or **audited company\'s accounts for the last three years** to confirm stable income.' },
+        { trap: 'CI Underwriting Focus', rule: 'Key underwriting factors for Critical Illness Insurance include **Family History** and **Smoking habit**. The non-medical limit for CI covers is typically **lower** (more stringent) than for basic life policies.' },
+        { trap: 'Policy Renewability (The Risk Transfer Trap)', rule: 'Knowing the renewal type dictates the insurer\'s control over keeping the policy active: **Guaranteed Renewable** policies mean the insurer **must renew** but can increase premiums for the entire class of insureds. **Cancellable** policies allow the insurer to cancel at **any time** with prior notice.' },
+        { trap: 'Standard Claim Documents', rule: 'The insurer requires these four **standard documents** to assess an MEI claim: **Claim form, Physician’s statement, Discharge summary, and Original medical bills**.' },
+        { trap: 'Lien Acceptance Trap', rule: 'When coverage modification includes a **Lien**, the premium charged remains at the **standard risk premium rate**. The premium is **not** increased (loading).' },
+    ]
+};
+
+const mas120ComplianceTraps = {
+    title: 'MAS Notice 120 Strict Compliance',
+    description: 'MAS 120 is highly utilized by examiners to test rote recall on mandatory figures and specific regulatory wordings designed to protect the consumer from misleading marketing.',
+    headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
+    rows: [
+        { trap: 'Mandatory Document Format', rule: 'The required font size for documents like the Product Summary, Conditional Letter of Offer (CLO), or Termination Letter is **Times New Roman 10-point or larger**.' },
+        { trap: 'Policy Naming Trap', rule: 'The word **“Shield”** cannot be used when naming an Accident & Health (A&H) policy, **unless that policy is a Medisave-approved policy**.' },
+        { trap: 'Telemarketing Trap (MediSave Policies)', rule: 'For **MediSave-approved policies**, the A&H insurance intermediary **cannot close the sale** over the telephone; they must state the call is **only to provide information**.' },
+        { trap: 'DII Ineligibility Trap', rule: 'DII is an income-replacement product and is **not eligible** for individuals who cannot prove income. DII is generally **not eligible** for **students and housewives**.' },
+        { trap: 'MEI Exclusion Wording (The Specific Activity Trap)', rule: 'MEI excludes "Aerial activity other than air travel as a **fare-paying passenger in a licensed passenger-carrying aircraft**".' },
+    ]
+};
+
+
+const advisoryEthicalTraps = {
+  title: 'Advisory and Ethical Traps (MAS 120 and Suitability)',
+  description: 'This card focuses on the legal, ethical, and advisory obligations designed to prevent consumer harm. Examiners use this area to test precision in rules and understanding of the Needs Selling philosophy.',
+  headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
+  rows: [
+    { trap: 'Affordability and Lapse (The Consumer Harm Trap)', rule: '**Affordability** is key because clients must be able to **sustain regular payments**, not just afford the initial premium. Early policy lapses harm the prospective client (losing coverage), the representative (losing goodwill/commission), and the insurer (absorbing high initial costs of underwriting).' },
+    { trap: 'Switching Policies (The Detriment Trap)', rule: 'An A&H insurance intermediary **shall not** advise a client to switch policies in a manner that would be **detrimental to the insured**. Detrimental factors include: **suffering a penalty** for terminating the original policy, **incurring transaction costs** without gaining real benefit, or the replacement policy offering a **lower level of benefit at a higher cost** or the **same level of benefit at a higher cost**.' },
+    { trap: 'Waiver of Advice (The Responsibility Trap)', rule: 'If a client ticks **Application Type III** on the Fact-Find Document, they explicitly state that they **did not undergo any needs analysis** and that **it is their responsibility** to ensure the selected product is suitable. The representative must proceed but **must document this decision**.' },
+    { trap: 'Mandatory Disclosure Format (The Compliance Trap)', rule: 'The word **“Shield”** cannot be used in naming an A&H policy unless it is a **MediSave-approved policy**. Furthermore, documents like the Product Summary and Conditional Offer Letter must use a minimum font size of **Times New Roman 10-point or larger**.' },
+  ]
+};
+
+const policyStatusTraps = {
+  title: 'Policy Status and Risk Acceptance Traps',
+  description: 'This card focuses on the contractual power dynamics between the insurer and the insured, specifically regarding acceptance decisions and the five types of policy renewability, which determine whether an insured can lose coverage.',
+  headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
+  rows: [
+    { trap: 'Underwriting Risk Modification (Lien vs. Loading Trap)', rule: 'When accepting a **substandard risk**: A **Lien** means the insurer pays **less than 100% of the benefits** for a claim within a specified period. **The premium charged is still based on the standard risk rate**. Charging a **premium loading** means the insured pays a higher premium, but receives the full benefit if a claim occurs.' },
+    { trap: 'Underwriting Method Guarantees (GIO vs. SIO Trap)', rule: '**Guaranteed Issuance Offer (GIO):** Gives **immediate coverage** and asks **no medical questions** (used for simple products like hospital cash income). **Simplified Issuance Offer (SIO):** Requires **simple medical questions**, but **acceptance is not guaranteed**.' },
+    { trap: 'Policy Renewability (The Coverage Risk Trap)', rule: '**Cancellable:** Insurer can cancel the policy at **any time** with prior notice. **Optionally Renewable:** Insurer has the **option to renew** on the renewal date. **Conditionally Renewable:** Insurer **must renew** unless one of the stated reasons for non-renewal (e.g., ceasing a profession) occurs. **Guaranteed Renewable:** Insurer **must renew** (cannot cancel), but premiums can be increased for the **entire class of insureds**. **Non-renewable:** Used for short-term policies (e.g., Travel Insurance), typically expires and is not renewed.' },
+    { trap: 'Misstatement of Age Trap', rule: 'If the policyholder **overstates their age** (pays excess premium), the insurer only **refunds the excess premium without interest**. The insurer **will not increase the coverage** to match the higher premium paid, as this would encourage anti-selection.' },
+  ]
+};
+
+const healthStrategyTraps = {
+  title: 'Health Strategy and Needs Assessment Traps',
+  description: 'This card addresses the broader conceptual questions (often found in Chapter 1) and the critical steps required in the Financial Needs Analysis (Chapter 14) that link client profile to product recommendation.',
+  headers: ['Trap Concept', 'Precise Rule/Concept'],
+  rows: [
+    { trap: 'Singapore’s Healthcare Strategy (The Conceptual Trap)', rule: 'The shift in strategic focus often appears in contextual questions: **Healthcare 2020 Masterplan Strategies:** Improved Accessibility, Improved Quality, Enhanced Affordability. **MOH\'s “3 Beyonds” (2016):** Beyond Healthcare to Health, Beyond Hospital to Community, Beyond Quality to Value.' },
+    { trap: 'Needs Selling Rationale (The Philosophy Trap)', rule: '**Needs selling** is the desired approach because it is **service-oriented**, **not pressure selling**, and **relationship-based**. It focuses on the client’s situation and ensures the solution meets their budget and needs.' },
+    { trap: 'Disability Income Proof (Self-Employed Trap)', rule: 'DII underwriting requires evidence of stable income. For a **self-employed** person, the unique documents required for proving income are the **Notice of Assessment (last 3 years)** and **Audited company\'s accounts (last 3 years)**.' },
+    { trap: 'CI Adequacy Calculation (Income Replacement Trap)', rule: 'Factors for determining **adequacy of CI coverage** are a **"weak area"**. The general guideline for CI coverage (lump sum) is providing for a minimum of **four years of income** after debts. This must cover debts, recovery expenses, and dependent support.' },
+    { trap: 'MAS Notice 120 Structure (The Division Trap)', rule: 'Candidates must distinguish the function of the MAS Notice 120 Divisions: **Division 4** covers the **Requirements on Provision of Advice** (KYC, Needs Analysis, Switching). **Division 1A, 2, and 3** cover **Disclosure Requirements**.' },
+  ]
+};
+
+
+const pmbsTmisComparison = {
+  title: 'PMBS vs. TMIS: A Detailed Comparison',
+  description: 'The distinction between the Portable Medical Benefits Scheme (PMBS) and the Transferable Medical Insurance Scheme (TMIS) is highly important as they represent two fundamentally different approaches an employer can take to provide portable medical coverage. PMBS utilizes the national MediSave framework, while TMIS is a private, employer-sponsored group insurance product enhancement.',
+  headers: ['Feature', 'Portable Medical Benefits Scheme (PMBS)', 'Transferable Medical Insurance Scheme (TMIS)'],
+  rows: [
+    { feature: 'Framework/Mechanism', pmbs: 'Rides on the **MediSave/MediShield Life framework**. It involves cash contributions to a mandatory savings account.', tmis: 'An **enhancement of existing employer-sponsored Group Medical Expense Insurance (GHS)**. It is **outside of the CPF MediSave framework**.' },
+    { feature: 'Employer Action', pmbs: 'Makes **additional monthly contributions** to the employee\'s MediSave Account.', tmis: '**Purchases the policy** (GHS plan with enhanced benefits) and must pay **100% of the premium** for the Group MEI coverage.' },
+    { feature: 'Employee’s Insurance', pmbs: 'The employee uses the MediSave contributions to **purchase a MediSave-approved policy**, such as an **Integrated Shield Plan (IP)**.', tmis: 'The employee is covered under the employer\'s enhanced **Group H&S Insurance policy**. The plan is **not restricted** to MediSave-approved policies.' },
+    { feature: 'Duration of Coverage', pmbs: 'The coverage is **for life** for most Integrated Shield Plans (IPs), provided the premiums are paid. It reduces duplication of insurance plans and premium payments.', tmis: 'Coverage provides **continuation of coverage** up to **12 months** when the employee leaves employment, or until statutory retirement age.' },
+    { feature: 'Employee Choice/Control', pmbs: 'The employee **chooses which IP** to purchase from the approved private insurers. Any **surplus MediSave contribution will accumulate** in the employee\'s account and generate interest.', tmis: 'Employees are **not given the option** to choose whether they wish to be insured under the Group MEI plan.' },
+    { feature: 'Minimum Group Size', pmbs: 'No minimum size required for the employer to participate.', tmis: 'Employer must have a group size of **11 or more employees**. Must insure at least **50% of local employees**.' },
+    { feature: 'Tax Deduction for Employer', pmbs: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration for adopting the scheme.', tmis: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration. The additional premium is **partially offset** by this higher tax deduction.' },
+    { feature: 'Pre-Existing Conditions', pmbs: 'Handling of pre-existing conditions is at the **discretion of the private IP insurer**, who may exclude conditions or charge extra premiums.', tmis: 'Provides **waiver of exclusion** on pre-existing conditions if the employee has been continuously insured under TMIS plans for **12 months** before joining a new TMIS employer.' },
+    { feature: 'Policy Coverage Type', pmbs: 'Limited to MediSave-approved Medical Insurance policies (e.g., IPs).', tmis: 'Can purchase **any Group Hospital & Surgical (GHS) Insurance policy** offered in the market (other than those approved under the MediSave Scheme).' },
+    { feature: 'Special Features', pmbs: 'N/A (Coverage is through existing national schemes).', tmis: 'Has two main features: **Continuation benefit** and **Transferability benefit**. Requires the issuance of a **Transferable Medical Insurance Certificate (TMIC)** upon employment termination.' },
+    { feature: 'Claim Eligibility (TMIS only)', pmbs: 'N/A (Standard IP rules apply).', tmis: '**Excluded** from TMIS special benefits are: pre/post hospitalisation outpatient, emergency outpatient accident, and outpatient kidney dialysis/cancer treatment expenses.' },
+  ],
+  takeaway: {
+    title: 'Key Takeaway on Portability',
+    description: 'The underlying goal of both schemes is to prevent the employee from losing coverage during unemployment or when switching jobs.',
+    points: [
+      '**PMBS** achieves portability by turning the employer\'s contribution into the employee\'s personal asset (MediSave funds), which the employee uses for their own long-term, individual policy (IP).',
+      '**TMIS** achieves portability by extending the life of the **group policy coverage** for a limited time (12 months) and facilitating automatic transfer to a new TMIS employer\'s group policy.'
+    ]
+  }
+};
+
 
 const hiAcronyms = {
     title: "HI Exam: Key Acronyms & Schemes",
@@ -108,110 +274,6 @@ const hiAcronyms = {
         }
     ]
 };
-
-const pmbsTmisComparison = {
-  title: 'PMBS vs. TMIS: A Detailed Comparison',
-  description: 'The distinction between the Portable Medical Benefits Scheme (PMBS) and the Transferable Medical Insurance Scheme (TMIS) is highly important as they represent two fundamentally different approaches an employer can take to provide portable medical coverage. PMBS utilizes the national MediSave framework, while TMIS is a private, employer-sponsored group insurance product enhancement.',
-  headers: ['Feature', 'Portable Medical Benefits Scheme (PMBS)', 'Transferable Medical Insurance Scheme (TMIS)'],
-  rows: [
-    { feature: 'Framework/Mechanism', pmbs: 'Rides on the **MediSave/MediShield Life framework**. It involves cash contributions to a mandatory savings account.', tmis: 'An **enhancement of existing employer-sponsored Group Medical Expense Insurance (GHS)**. It is **outside of the CPF MediSave framework**.' },
-    { feature: 'Employer Action', pmbs: 'Makes **additional monthly contributions** to the employee\'s MediSave Account.', tmis: '**Purchases the policy** (GHS plan with enhanced benefits) and must pay **100% of the premium** for the Group MEI coverage.' },
-    { feature: 'Employee’s Insurance', pmbs: 'The employee uses the MediSave contributions to **purchase a MediSave-approved policy**, such as an **Integrated Shield Plan (IP)**.', tmis: 'The employee is covered under the employer\'s enhanced **Group H&S Insurance policy**. The plan is **not restricted** to MediSave-approved policies.' },
-    { feature: 'Duration of Coverage', pmbs: 'The coverage is **for life** for most Integrated Shield Plans (IPs), provided the premiums are paid. It reduces duplication of insurance plans and premium payments.', tmis: 'Coverage provides **continuation of coverage** up to **12 months** when the employee leaves employment, or until statutory retirement age.' },
-    { feature: 'Employee Choice/Control', pmbs: 'The employee **chooses which IP** to purchase from the approved private insurers. Any **surplus MediSave contribution will accumulate** in the employee\'s account and generate interest.', tmis: 'Employees are **not given the option** to choose whether they wish to be insured under the Group MEI plan.' },
-    { feature: 'Minimum Group Size', pmbs: 'No minimum size required for the employer to participate.', tmis: 'Employer must have a group size of **11 or more employees**. Must insure at least **50% of local employees**.' },
-    { feature: 'Tax Deduction for Employer', pmbs: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration for adopting the scheme.', tmis: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration. The additional premium is **partially offset** by this higher tax deduction.' },
-    { feature: 'Pre-Existing Conditions', pmbs: 'Handling of pre-existing conditions is at the **discretion of the private IP insurer**, who may exclude conditions or charge extra premiums.', tmis: 'Provides **waiver of exclusion** on pre-existing conditions if the employee has been continuously insured under TMIS plans for **12 months** before joining a new TMIS employer.' },
-    { feature: 'Policy Coverage Type', pmbs: 'Limited to MediSave-approved Medical Insurance policies (e.g., IPs).', tmis: 'Can purchase **any Group Hospital & Surgical (GHS) Insurance policy** offered in the market (other than those approved under the MediSave Scheme).' },
-    { feature: 'Special Features', pmbs: 'N/A (Coverage is through existing national schemes).', tmis: 'Has two main features: **Continuation benefit** and **Transferability benefit**. Requires the issuance of a **Transferable Medical Insurance Certificate (TMIC)** upon employment termination.' },
-    { feature: 'Claim Eligibility (TMIS only)', pmbs: 'N/A (Standard IP rules apply).', tmis: '**Excluded** from TMIS special benefits are: pre/post hospitalisation outpatient, emergency outpatient accident, and outpatient kidney dialysis/cancer treatment expenses.' },
-  ],
-  takeaway: {
-    title: 'Key Takeaway on Portability',
-    description: 'The underlying goal of both schemes is to prevent the employee from losing coverage during unemployment or when switching jobs.',
-    points: [
-      '**PMBS** achieves portability by turning the employer\'s contribution into the employee\'s personal asset (MediSave funds), which the employee uses for their own long-term, individual policy (IP).',
-      '**TMIS** achieves portability by extending the life of the **group policy coverage** for a limited time (12 months) and facilitating automatic transfer to a new TMIS employer\'s group policy.'
-    ]
-  }
-};
-
-const advisoryEthicalTraps = {
-  title: 'Advisory and Ethical Traps (MAS 120 and Suitability)',
-  description: 'This card focuses on the legal, ethical, and advisory obligations designed to prevent consumer harm. Examiners use this area to test precision in rules and understanding of the Needs Selling philosophy.',
-  headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
-  rows: [
-    { trap: 'Affordability and Lapse (The Consumer Harm Trap)', rule: '**Affordability** is key because clients must be able to **sustain regular payments**, not just afford the initial premium. Early policy lapses harm the prospective client (losing coverage), the representative (losing goodwill/commission), and the insurer (absorbing high initial costs of underwriting).' },
-    { trap: 'Switching Policies (The Detriment Trap)', rule: 'An A&H insurance intermediary **shall not** advise a client to switch policies in a manner that would be **detrimental to the insured**. Detrimental factors include: **suffering a penalty** for terminating the original policy, **incurring transaction costs** without gaining real benefit, or the replacement policy offering a **lower level of benefit at a higher cost** or the **same level of benefit at a higher cost**.' },
-    { trap: 'Waiver of Advice (The Responsibility Trap)', rule: 'If a client ticks **Application Type III** on the Fact-Find Document, they explicitly state that they **did not undergo any needs analysis** and that **it is their responsibility** to ensure the selected product is suitable. The representative must proceed but **must document this decision**.' },
-    { trap: 'Mandatory Disclosure Format (The Compliance Trap)', rule: 'The word **“Shield”** cannot be used in naming an A&H policy unless it is a **MediSave-approved policy**. Furthermore, documents like the Product Summary and Conditional Offer Letter must use a minimum font size of **Times New Roman 10-point or larger**.' },
-  ]
-};
-
-const policyStatusTraps = {
-  title: 'Policy Status and Risk Acceptance Traps',
-  description: 'This card focuses on the contractual power dynamics between the insurer and the insured, specifically regarding acceptance decisions and the five types of policy renewability, which determine whether an insured can lose coverage.',
-  headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
-  rows: [
-    { trap: 'Underwriting Risk Modification (Lien vs. Loading Trap)', rule: 'When accepting a **substandard risk**: A **Lien** means the insurer pays **less than 100% of the benefits** for a claim within a specified period. **The premium charged is still based on the standard risk rate**. Charging a **premium loading** means the insured pays a higher premium, but receives the full benefit if a claim occurs.' },
-    { trap: 'Underwriting Method Guarantees (GIO vs. SIO Trap)', rule: '**Guaranteed Issuance Offer (GIO):** Gives **immediate coverage** and asks **no medical questions** (used for simple products like hospital cash income). **Simplified Issuance Offer (SIO):** Requires **simple medical questions**, but **acceptance is not guaranteed**.' },
-    { trap: 'Policy Renewability (The Coverage Risk Trap)', rule: '**Cancellable:** Insurer can cancel the policy at **any time** with prior notice. **Optionally Renewable:** Insurer has the **option to renew** on the renewal date. **Conditionally Renewable:** Insurer **must renew** unless one of the stated reasons for non-renewal (e.g., ceasing a profession) occurs. **Guaranteed Renewable:** Insurer **must renew** (cannot cancel), but premiums can be increased for the **entire class of insureds**. **Non-renewable:** Used for short-term policies (e.g., Travel Insurance), typically expires and is not renewed.' },
-    { trap: 'Misstatement of Age Trap', rule: 'If the policyholder **overstates their age** (pays excess premium), the insurer only **refunds the excess premium without interest**. The insurer **will not increase the coverage** to match the higher premium paid, as this would encourage anti-selection.' },
-  ]
-};
-
-const healthStrategyTraps = {
-  title: 'Health Strategy and Needs Assessment Traps',
-  description: 'This card addresses the broader conceptual questions (often found in Chapter 1) and the critical steps required in the Financial Needs Analysis (Chapter 14) that link client profile to product recommendation.',
-  headers: ['Trap Concept', 'Precise Rule/Concept'],
-  rows: [
-    { trap: 'Singapore’s Healthcare Strategy (The Conceptual Trap)', rule: 'The shift in strategic focus often appears in contextual questions: **Healthcare 2020 Masterplan Strategies:** Improved Accessibility, Improved Quality, Enhanced Affordability. **MOH\'s “3 Beyonds” (2016):** Beyond Healthcare to Health, Beyond Hospital to Community, Beyond Quality to Value.' },
-    { trap: 'Needs Selling Rationale (The Philosophy Trap)', rule: '**Needs selling** is the desired approach because it is **service-oriented**, **not pressure selling**, and **relationship-based**. It focuses on the client’s situation and ensures the solution meets their budget and needs.' },
-    { trap: 'Disability Income Proof (Self-Employed Trap)', rule: 'DII underwriting requires evidence of stable income. For a **self-employed** person, the unique documents required for proving income are the **Notice of Assessment (last 3 years)** and **Audited company\'s accounts (last 3 years)**.' },
-    { trap: 'CI Adequacy Calculation (Income Replacement Trap)', rule: 'Factors for determining **adequacy of CI coverage** are a **"weak area"**. The general guideline for CI coverage (lump sum) is providing for a minimum of **four years of income** after debts. This must cover debts, recovery expenses, and dependent support.' },
-    { trap: 'MAS Notice 120 Structure (The Division Trap)', rule: 'Candidates must distinguish the function of the MAS Notice 120 Divisions: **Division 4** covers the **Requirements on Provision of Advice** (KYC, Needs Analysis, Switching). **Division 1A, 2, and 3** cover **Disclosure Requirements**.' },
-  ]
-};
-
-const philosophyTraps = {
-    title: 'Foundational Philosophy Traps',
-    description: 'This card focuses on the core ethical and strategic concepts—"Needs Selling," Affordability, and the fundamental principle governing multiple claims—areas often tested conceptually to ensure the representative understands their duty to the client.',
-    headers: ['Trap Concept', 'Precise Rule/Concept to Counter Confusion'],
-    rows: [
-        { trap: 'Needs Selling vs. Product Selling', rule: '**Needs selling** is the desired approach because it is **service-oriented**, **not pressure selling**, and **relationship-based**. The focus is on the client’s **situation**. **Product selling** focuses primarily on the features of the product itself.' },
-        { trap: 'Affordability Requirement', rule: 'Affordability must be assessed not just on the present capacity to pay, but the **ability to afford the premium in the long term**. This guards against the policy lapsing, which is harmful to the client.' },
-        { trap: 'Co-ordination of Benefits Clause (MEI Trap)', rule: 'The purpose of this clause is to ensure that the **total claims made by the policy owner cannot exceed the total actual medical expenses incurred**.' },
-        { trap: 'Hospital Cash vs. MEI (Claim Trap)', rule: '**Hospital Cash Insurance** pays a fixed daily benefit and **is not a reimbursement** for medical expenses. Therefore, a claim from Hospital Cash Insurance will **not affect** claims from a reimbursement policy (Medical Expense Insurance).' },
-        { trap: 'CI Adequacy Guide', rule: 'Adequate Critical Illness (CI) coverage should provide for a minimum of **four years of income**, after taking into account debt.' },
-    ]
-};
-
-const underwritingPrecisionTraps = {
-    title: 'Underwriting and Claims Document Precision',
-    description: 'Examiners frequently set traps around mandatory documentation and the specific underwriting requirements for different product types, testing precision in the advisory process.',
-    headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
-    rows: [
-        { trap: 'DII Proof for Self-Employed (The Documentation Trap)', rule: 'While a salaried employee can submit a CPF statement, a **self-employed** person must submit the **Notice of Assessment for the last three years** or **audited company\'s accounts for the last three years** to confirm stable income.' },
-        { trap: 'CI Underwriting Focus', rule: 'Key underwriting factors for Critical Illness Insurance include **Family History** and **Smoking habit**. The non-medical limit for CI covers is typically **lower** (more stringent) than for basic life policies.' },
-        { trap: 'Policy Renewability (The Risk Transfer Trap)', rule: 'Knowing the renewal type dictates the insurer\'s control over keeping the policy active: **Guaranteed Renewable** policies mean the insurer **must renew** but can increase premiums for the entire class of insureds. **Cancellable** policies allow the insurer to cancel at **any time** with prior notice.' },
-        { trap: 'Standard Claim Documents', rule: 'The insurer requires these four **standard documents** to assess an MEI claim: **Claim form, Physician’s statement, Discharge summary, and Original medical bills**.' },
-        { trap: 'Lien Acceptance Trap', rule: 'When coverage modification includes a **Lien**, the premium charged remains at the **standard risk premium rate**. The premium is **not** increased (loading).' },
-    ]
-};
-
-const mas120ComplianceTraps = {
-    title: 'MAS Notice 120 Strict Compliance',
-    description: 'MAS 120 is highly utilized by examiners to test rote recall on mandatory figures and specific regulatory wordings designed to protect the consumer from misleading marketing.',
-    headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
-    rows: [
-        { trap: 'Mandatory Document Format', rule: 'The required font size for documents like the Product Summary, Conditional Letter of Offer (CLO), or Termination Letter is **Times New Roman 10-point or larger**.' },
-        { trap: 'Policy Naming Trap', rule: 'The word **“Shield”** cannot be used when naming an Accident & Health (A&H) policy, **unless that policy is a Medisave-approved policy**.' },
-        { trap: 'Telemarketing Trap (MediSave Policies)', rule: 'For **MediSave-approved policies**, the A&H insurance intermediary **cannot close the sale** over the telephone; they must state the call is **only to provide information**.' },
-        { trap: 'DII Ineligibility Trap', rule: 'DII is an income-replacement product and is **not eligible** for individuals who cannot prove income. DII is generally **not eligible** for **students and housewives**.' },
-        { trap: 'MEI Exclusion Wording (The Specific Activity Trap)', rule: 'MEI excludes "Aerial activity other than air travel as a **fare-paying passenger in a licensed passenger-carrying aircraft**".' },
-    ]
-};
-
 
 const hiCalculationFormulas = {
     title: 'HI Exam: Core Calculation Concepts',
@@ -926,3 +988,390 @@ const auditMethodsConcept = {
         }
     ]
 };
+const studyCards = {
+  hi: [
+    hiCalculationFormulas,
+    hiAcronyms,
+    pmbsTmisComparison,
+    advisoryEthicalTraps,
+    policyStatusTraps,
+    healthStrategyTraps,
+    philosophyTraps,
+    underwritingPrecisionTraps,
+    mas120ComplianceTraps,
+    hiBossLevelConcepts
+  ],
+  m9a: [
+    m9aReminders,
+    m9aWrappers,
+    m9aFeeComparison,
+    interconnectedRiskFramework,
+    basicOptionStrategies,
+    derivativesSummary,
+    optionsStrategyNotecard,
+    exoticOptionsNotecard,
+    participationCertificates,
+    barrierOptionsTerminology,
+    trickyDistinction,
+    assetRiskAssociation,
+    derivativeLossProfiles,
+    riskProtectionStrategies,
+    swapComparisons,
+    betaConcept,
+    derivativesForLeverage,
+    forwardPricingTVMRule,
+    structuredIlpComparison,
+    counterpartyRiskConcept,
+    regulatoryInstruments,
+    ilpGovernanceRisks,
+    disclosureMandates,
+    wrapperDisadvantages,
+    historicalTerminology
+  ],
+  res5: [
+    res5Reminders,
+    res5RoteLearning,
+    res5Hierarchy,
+    bscfAuditCategories,
+    bscfInfractionCategories,
+    redemptionDeadlines,
+    standardOfConduct,
+    fairDealingOutcomes,
+    churningSwitching,
+    indemnityVsBenefit,
+    bscfGrading,
+    fitAndProperTimeframes,
+    acmfCriteria,
+    marketConductSafeguards,
+    marketMisconductTypes,
+    cisConcepts,
+    misalignedInterestConcept,
+    lifeInsuranceFormConcept,
+    storCkaCarConcept,
+    auditMethodsConcept
+  ],
+  m9: [
+    m9Reminders,
+    portfolioBondBreakdown,
+    bondComparison
+  ]
+};
+
+export default function ExamPage() {
+  const params = useParams();
+  const examId = Array.isArray(params.examId) ? params.examId[0] : params.examId;
+  const { questionSets, matchingQuestionSets, textbookContent, examName } = useMemo(() => getExamData(examId), [examId]);
+  const [examState, setExamState] = useState<ExamState | null>(null);
+
+  const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
+    const allQuestionsForSet = questionSets[questionSet] || [];
+    const partQuestions = allQuestionsForSet.filter(q => q.part === part);
+
+    const matchingItems = (matchingQuestionSets && matchingQuestionSets[questionSet]) || [];
+    const partIIMatchingItems = matchingItems.filter(item => part === 'Part II');
+
+    if (partIIMatchingItems.length > 0) {
+        setExamState({ type: 'matching', questions: partIIMatchingItems, part: 'Part II', questionSet });
+    } else {
+        const quizDuration = part === 'Part I' ? 75 : (part === 'Part II' ? 75 : 90);
+        setExamState({ type: 'quiz', questions: partQuestions, part, questionSet, duration: quizDuration });
+    }
+  };
+
+  const handleStartAiQuiz = () => {
+    setExamState({ type: 'ai-quiz', part: 'AI Speed Quiz', questionSet: 'Randomized AI' });
+  };
+
+  const handleGoBack = () => {
+    setExamState(null);
+  };
+
+  const allQuestions = useMemo(() => Object.values(questionSets).flat(), [questionSets]);
+
+  const currentStudyCards = studyCards[examId as keyof typeof studyCards] || [];
+
+  const renderContent = () => {
+    if (examState) {
+      switch (examState.type) {
+        case 'quiz':
+          return (
+            <ExamView
+              partName={`${examState.questionSet} - ${examState.part}`}
+              questions={examState.questions}
+              duration={examState.duration}
+              onGoBack={handleGoBack}
+              textbookContent={textbookContent}
+              examId={examId}
+            />
+          );
+        case 'matching':
+          return (
+            <MatchingGame
+              partName={`${examState.questionSet} - ${examState.part} Matching`}
+              items={examState.questions}
+              onGoBack={handleGoBack}
+            />
+          );
+        case 'ai-quiz':
+            return (
+                <AIQuizView 
+                    partName={examState.part}
+                    onGoBack={handleGoBack}
+                    textbookContent={textbookContent}
+                    examId={examId}
+                    allQuestions={allQuestions}
+                />
+            );
+        default:
+          return null;
+      }
+    }
+
+    return (
+      <div className="flex flex-col gap-8 items-center">
+        <ExamSelection 
+          onStartExam={handleStartExam} 
+          examId={examId}
+          questionSets={questionSets}
+          matchingQuestionSets={matchingQuestionSets}
+          onStartAiQuiz={handleStartAiQuiz}
+          hasAiQuiz={!!textbookContent}
+        />
+        
+        {currentStudyCards.map((cardData, index) => (
+            <Card key={index} className="w-full max-w-4xl shadow-lg">
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">{cardData.title}</CardTitle>
+                    {cardData.description && <CardDescription>{cardData.description}</CardDescription>}
+                </CardHeader>
+                <CardContent>
+                    {cardData.table && (
+                         <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    {cardData.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {cardData.rows.map((row: any, rIndex: number) => (
+                                    <TableRow key={rIndex}>
+                                        {Object.values(row).map((cell: any, cIndex: number) => <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: cell.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />)}
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    )}
+                    {cardData.sections && cardData.sections.map((section: any, sIndex: number) => (
+                        <div key={sIndex} className="mb-6">
+                            <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
+                            {section.description && <p className="text-sm text-muted-foreground mb-4">{section.description}</p>}
+                            {section.table && (
+                                <Table>
+                                    <TableBody>
+                                        {section.table.map((row: any, rIndex: number) => (
+                                            <TableRow key={rIndex}>
+                                                <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
+                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            )}
+                            {section.items && (
+                                <Table>
+                                    <TableBody>
+                                        {section.items.map((item: any, iIndex: number) => (
+                                            <TableRow key={iIndex}>
+                                                <TableCell className="font-bold w-1/4">{item.acronym}</TableCell>
+                                                <TableCell>
+                                                    <p className="font-semibold">{item.name}</p>
+                                                    <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: item.purpose.replace(/\*\*(.*?)\*\*/g, '<strong>$1!</strong>') }} />
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            )}
+                            {section.subSections && section.subSections.map((sub: any, subIndex: number) => (
+                                <div key={subIndex} className="mt-4">
+                                    <h4 className="font-headline text-md font-semibold mb-2">{sub.title}</h4>
+                                    {sub.description && <p className="text-xs text-muted-foreground mb-2">{sub.description}</p>}
+                                    <Table>
+                                        <TableBody>
+                                            {sub.table.map((row: any, rIndex: number) => (
+                                            <TableRow key={rIndex}>
+                                                <TableCell className="font-bold w-1/3">{row.concept}</TableCell>
+                                                <TableCell dangerouslySetInnerHTML={{ __html: row.calculation.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                                            </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            ))}
+                        </div>
+                    ))}
+                    {cardData.summary && (
+                        <div>
+                            <h3 className="font-headline text-lg font-semibold mt-6 mb-2">{cardData.summary.title}</h3>
+                            <p className="text-sm text-muted-foreground mb-4">{cardData.summary.description}</p>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Concept</TableHead>
+                                        <TableHead>Purpose</TableHead>
+                                        <TableHead>Formula Reference</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {cardData.summary.table.map((row: any, rIndex: number) => (
+                                        <TableRow key={rIndex}>
+                                            <TableCell className="font-bold">{row.concept}</TableCell>
+                                            <TableCell>{row.purpose}</TableCell>
+                                            <TableCell>{row.formula}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    )}
+                    {cardData.takeaway && (
+                        <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                             <h3 className="font-headline text-lg font-semibold mb-2">{cardData.takeaway.title}</h3>
+                             <p className="text-sm text-muted-foreground mb-3">{cardData.takeaway.description}</p>
+                             <ul className="list-disc pl-5 space-y-2 text-sm">
+                                {cardData.takeaway.points.map((point: string, pIndex: number) => (
+                                    <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                ))}
+                             </ul>
+                        </div>
+                    )}
+                     {cardData.methods && cardData.methods.map((method: any, mIndex: number) => (
+                        <div key={mIndex} className="mb-4">
+                            <h3 className="font-headline text-lg font-semibold mb-1" dangerouslySetInnerHTML={{ __html: method.method.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                            <p className="text-sm text-muted-foreground"><strong className="text-foreground">Focus:</strong> <span dangerouslySetInnerHTML={{ __html: method.focus.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
+                            <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Purpose:</strong> <span dangerouslySetInnerHTML={{ __html: method.purpose.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
+                        </div>
+                    ))}
+                     {cardData.definition && !Array.isArray(cardData.definition) && (
+                        <div className="space-y-4">
+                            <p className="text-sm text-muted-foreground">{cardData.definition}</p>
+                             {cardData.zeroRiskMechanism && <p className="text-sm text-muted-foreground">{cardData.zeroRiskMechanism}</p>}
+                             {cardData.comparison && (
+                                <Table>
+                                    <TableBody>
+                                        {cardData.comparison.map((row: any, rIndex: number) => (
+                                            <TableRow key={rIndex}>
+                                                <TableCell className="font-bold w-1/3">{row.type}</TableCell>
+                                                <TableCell>{row.cr}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                             )}
+                             {cardData.examTrap && <p className="text-sm p-3 bg-destructive/10 border border-destructive/50 rounded-md">{cardData.examTrap}</p>}
+
+                        </div>
+                    )}
+                    {cardData.definition && Array.isArray(cardData.definition) && (
+                         <div className="space-y-4">
+                            {cardData.definition.map((def: any, dIndex: number) => (
+                                <div key={dIndex}>
+                                    <h3 className="font-semibold" dangerouslySetInnerHTML={{ __html: def.term.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    <p className="text-sm text-muted-foreground">{def.definition}</p>
+                                </div>
+                            ))}
+                            {cardData.alternatives && (
+                                <>
+                                    <h4 className="font-headline text-md font-semibold pt-4">Common Incorrect Alternatives</h4>
+                                    <ul className="list-disc pl-5 space-y-2 text-sm">
+                                    {cardData.alternatives.map((alt: any, aIndex: number) => (
+                                        <li key={aIndex}>
+                                            <strong className="text-foreground">{alt.term}:</strong> <span className="text-muted-foreground">{alt.rationale}</span>
+                                        </li>
+                                    ))}
+                                    </ul>
+                                </>
+                            )}
+                            {cardData.rationale && <p className="text-sm mt-4 p-3 bg-secondary/50 rounded-lg" dangerouslySetInnerHTML={{ __html: cardData.rationale.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
+                        </div>
+                    )}
+                     {cardData.stor && (
+                        <div className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-semibold">{cardData.stor.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{cardData.stor.description}</p>
+                                <Table>
+                                    <TableBody>
+                                        {cardData.stor.table.map((row: any, rIndex: number) => (
+                                        <TableRow key={rIndex}>
+                                            <TableCell className="font-bold w-1/5">{row.acronym}</TableCell>
+                                            <TableCell>
+                                                <p className="font-semibold">{row.name}</p>
+                                                <p className="text-sm text-muted-foreground mt-1">{row.purpose}</p>
+                                                <p className="text-sm text-primary font-medium mt-2">{row.figure}</p>
+                                            </TableCell>
+                                        </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                             <div>
+                                <h3 className="font-headline text-lg font-semibold">{cardData.ckaCar.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-2">{cardData.ckaCar.description}</p>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                    <div className="p-4 bg-muted/50 rounded-lg">
+                                        <h4 className="font-bold">CKA (Client Knowledge Assessment)</h4>
+                                        <p className="text-sm text-muted-foreground mt-1">{cardData.ckaCar.cka}</p>
+                                    </div>
+                                    <div className="p-4 bg-muted/50 rounded-lg">
+                                        <h4 className="font-bold">CAR (Customer Account Review)</h4>
+                                        <p className="text-sm text-muted-foreground mt-1">{cardData.ckaCar.car}</p>
+                                    </div>
+                                </div>
+                                <Table className="mt-4">
+                                     <TableBody>
+                                        {cardData.ckaCar.summaryTable.map((row: any, rIndex: number) => (
+                                        <TableRow key={rIndex}>
+                                            <TableCell className="font-bold w-1/5">{row.acronym}</TableCell>
+                                            <TableCell className="w-2/5 font-semibold">{row.type}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{row.action}</TableCell>
+                                        </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </div>
+                     )}
+
+                </CardContent>
+            </Card>
+        ))}
+      </div>
+    );
+  };
+  
+    if (!examId || !examName) {
+    return <div>Loading...</div>;
+  }
+
+  return (
+    <main className="container mx-auto px-4 py-8">
+      <header className="flex items-center justify-between mb-8 md:mb-12">
+        <div className="flex items-center gap-4">
+            <Link href="/cfmas" passHref>
+                <Button variant="outline" size="icon">
+                    <Home className="h-5 w-5" />
+                </Button>
+            </Link>
+            <div>
+                 <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
+                    {examName} Exam
+                </h1>
+                <p className="text-muted-foreground">Practice exams and study materials.</p>
+            </div>
+        </div>
+      </header>
+      {renderContent()}
+    </main>
+  );
+}
