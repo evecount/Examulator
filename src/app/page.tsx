@@ -33,7 +33,7 @@ export default function MethodologyPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-12 md:mb-16">
-         <div className="mb-8 flex justify-center md:justify-start">
+         <div className="mb-8 flex justify-center">
             <Link href="/cfmas" passHref>
                 <Button variant="outline" size="icon">
                     <BookOpen className="h-5 w-5" />
@@ -109,5 +109,3 @@ export default function MethodologyPage() {
     </main>
   );
 }
-
-      
