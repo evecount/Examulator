@@ -109,6 +109,20 @@ const hiAcronyms = {
     ]
 };
 
+const pmbsTmisComparison = [
+  { feature: 'Framework/Mechanism', pmbs: 'Rides on the **MediSave/MediShield Life framework**. It involves cash contributions to a mandatory savings account.', tmis: 'An **enhancement of existing employer-sponsored Group Medical Expense Insurance (GHS)**. It is **outside of the CPF MediSave framework**.' },
+  { feature: 'Employer Action', pmbs: 'Makes **additional monthly contributions** to the employee\'s MediSave Account.', tmis: '**Purchases the policy** (GHS plan with enhanced benefits) and must pay **100% of the premium** for the Group MEI coverage.' },
+  { feature: 'Employee’s Insurance', pmbs: 'The employee uses the MediSave contributions to **purchase a MediSave-approved policy**, such as an **Integrated Shield Plan (IP)**.', tmis: 'The employee is covered under the employer\'s enhanced **Group H&S Insurance policy**. The plan is **not restricted** to MediSave-approved policies.' },
+  { feature: 'Duration of Coverage', pmbs: 'The coverage is **for life** for most Integrated Shield Plans (IPs), provided the premiums are paid. It reduces duplication of insurance plans and premium payments.', tmis: 'Coverage provides **continuation of coverage** up to **12 months** when the employee leaves employment, or until statutory retirement age.' },
+  { feature: 'Employee Choice/Control', pmbs: 'The employee **chooses which IP** to purchase from the approved private insurers. Any **surplus MediSave contribution will accumulate** in the employee\'s account and generate interest.', tmis: 'Employees are **not given the option** to choose whether they wish to be insured under the Group MEI plan.' },
+  { feature: 'Minimum Group Size', pmbs: 'No minimum size required for the employer to participate.', tmis: 'Employer must have a group size of **11 or more employees**. Must insure at least **50% of local employees**.' },
+  { feature: 'Tax Deduction for Employer', pmbs: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration for adopting the scheme.', tmis: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration. The additional premium is **partially offset** by this higher tax deduction.' },
+  { feature: 'Pre-Existing Conditions', pmbs: 'Handling of pre-existing conditions is at the **discretion of the private IP insurer**, who may exclude conditions or charge extra premiums.', tmis: 'Provides **waiver of exclusion** on pre-existing conditions if the employee has been continuously insured under TMIS plans for **12 months** before joining a new TMIS employer.' },
+  { feature: 'Policy Coverage Type', pmbs: 'Limited to MediSave-approved Medical Insurance policies (e.g., IPs).', tmis: 'Can purchase **any Group Hospital & Surgical (GHS) Insurance policy** offered in the market (other than those approved under the MediSave Scheme).' },
+  { feature: 'Special Features', pmbs: 'N/A (Coverage is through existing national schemes).', tmis: 'Has two main features: **Continuation benefit** and **Transferability benefit**. Requires the issuance of a **Transferable Medical Insurance Certificate (TMIC)** upon employment termination.' },
+];
+
+
 const hiCalculationFormulas = {
     title: 'HI Exam: Core Calculation Concepts',
     description: 'A compilation of the essential formulae and calculation sequences for the HI exam, covering MEI claims, needs analysis, and premium calculations.',
@@ -611,7 +625,7 @@ const bscfAuditCategories = [
     { id: 5, category: 'Anti-Money Laundering (AML) / KYC', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Verification of identity, source of funds/wealth, and screening against watchlists.' },
     { id: 6, category: 'Complaint Handling', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Complaints were properly recorded, investigated, and handled according to firm and regulatory timelines.' },
     { id: 7, category: 'Ethical Breaches / Misconduct', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'General ethical failures, misrepresentation, or unauthorized transactions (these often lead to Category 1 infractions).' },
-    { id: 8, category: 'General Regulatory Compliance', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Compliance with other technical statutory requirements (e.g., proper representative licensing status).' },
+    { id: 8, 'category': 'General Regulatory Compliance', kpi: 'KPI 4 (Professionalism/Conduct)', focus: 'Compliance with other technical statutory requirements (e.g., proper representative licensing status).' },
 ];
 
 const bscfInfractionCategories = [
@@ -878,17 +892,19 @@ export default function ExamPage() {
 
     if (!examState) {
       return (
-        <div className="flex flex-col gap-8 items-center">
-            <ExamSelection 
-              onStartExam={handleStartExam} 
-              examId={examId}
-              questionSets={questionSets}
-              matchingQuestionSets={matchingQuestionSets}
-              onStartAiQuiz={handleStartAiQuiz}
-              hasAiQuiz={examId !== 'm9'}
-            />
-            {examId === 'm9' && (
-                <div className="w-full max-w-4xl mx-auto">
+        <>
+            <div className="flex flex-col gap-8 items-center">
+                <ExamSelection 
+                onStartExam={handleStartExam} 
+                examId={examId}
+                questionSets={questionSets}
+                matchingQuestionSets={matchingQuestionSets}
+                onStartAiQuiz={handleStartAiQuiz}
+                hasAiQuiz={examId !== 'm9'}
+                />
+            </div>
+            <div className="mt-8 w-full max-w-6xl mx-auto space-y-8">
+                {examId === 'm9' && (
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -898,7 +914,7 @@ export default function ExamPage() {
                             <CardDescription>A quick reference for the core calculation sequences.</CardDescription>
                         </CardHeader>
                         <CardContent>
-                             <Table>
+                                <Table>
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead>Goal</TableHead>
@@ -916,10 +932,8 @@ export default function ExamPage() {
                             </Table>
                         </CardContent>
                     </Card>
-                </div>
-            )}
-             {examId === 'm9a' && (
-                 <div className="w-full max-w-6xl space-y-8">
+                )}
+                {examId === 'm9a' && (
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
@@ -949,47 +963,23 @@ export default function ExamPage() {
                             </Table>
                         </CardContent>
                     </Card>
-                 </div>
-            )}
-             {examId === 'hi' && (
-                <>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center">
-                            <Calculator className="mr-3 h-7 w-7 text-primary"/>
-                            {hiCalculationFormulas.title}
-                        </CardTitle>
-                        <CardDescription>{hiCalculationFormulas.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-8">
-                        {hiCalculationFormulas.sections.map((section, index) => (
-                            <div key={index}>
-                                <h3 className="font-headline text-xl font-semibold mb-2">{section.title}</h3>
-                                {section.description && <p className="text-sm text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: section.description.replace(/\*(.*?)\*/g, '<strong>$1</strong>') }} />}
-                                
-                                {section.table && (
-                                    <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                <TableHead className="w-[30%]">Concept</TableHead>
-                                                <TableHead>Calculation / Application</TableHead>
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            {section.table.map((item, itemIndex) => (
-                                                <TableRow key={itemIndex}>
-                                                    <TableCell className="font-semibold">{item.concept}</TableCell>
-                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.calculation.replace(/\*(.*?)\*/g, '<strong>$1</strong>') }} />
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                )}
-                                
-                                {section.subSections && section.subSections.map((subSection, subIndex) => (
-                                    <div key={subIndex} className="mt-6">
-                                        <h4 className="font-headline text-lg font-semibold mb-2">{subSection.title}</h4>
-                                        {subSection.description && <p className="text-sm text-muted-foreground mb-4">{subSection.description}</p>}
+                )}
+                {examId === 'hi' && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Calculator className="mr-3 h-7 w-7 text-primary"/>
+                                {hiCalculationFormulas.title}
+                            </CardTitle>
+                            <CardDescription>{hiCalculationFormulas.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-8">
+                            {hiCalculationFormulas.sections.map((section, index) => (
+                                <div key={index}>
+                                    <h3 className="font-headline text-xl font-semibold mb-2">{section.title}</h3>
+                                    {section.description && <p className="text-sm text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: section.description.replace(/\*(.*?)\*/g, '<strong>$1</strong>') }} />}
+                                    
+                                    {section.table && (
                                         <Table>
                                             <TableHeader>
                                                 <TableRow>
@@ -998,7 +988,7 @@ export default function ExamPage() {
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
-                                                {subSection.table.map((item, itemIndex) => (
+                                                {section.table.map((item, itemIndex) => (
                                                     <TableRow key={itemIndex}>
                                                         <TableCell className="font-semibold">{item.concept}</TableCell>
                                                         <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.calculation.replace(/\*(.*?)\*/g, '<strong>$1</strong>') }} />
@@ -1006,250 +996,182 @@ export default function ExamPage() {
                                                 ))}
                                             </TableBody>
                                         </Table>
-                                    </div>
-                                ))}
-                            </div>
-                        ))}
-                        <div className="mt-8">
-                            <h3 className="font-headline text-xl font-semibold mb-2">{hiCalculationFormulas.summary.title}</h3>
-                            <p className="text-sm text-muted-foreground mb-4">{hiCalculationFormulas.summary.description}</p>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[25%]">Concept</TableHead>
-                                        <TableHead className="w-[45%]">Purpose</TableHead>
-                                        <TableHead className="w-[30%]">Formula Reference</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {hiCalculationFormulas.summary.table.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-semibold">{item.concept}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                            <TableCell className="text-sm font-mono text-muted-foreground">{item.formula}</TableCell>
-                                        </TableRow>
+                                    )}
+                                    
+                                    {section.subSections && section.subSections.map((subSection, subIndex) => (
+                                        <div key={subIndex} className="mt-6">
+                                            <h4 className="font-headline text-lg font-semibold mb-2">{subSection.title}</h4>
+                                            {subSection.description && <p className="text-sm text-muted-foreground mb-4">{subSection.description}</p>}
+                                            <Table>
+                                                <TableHeader>
+                                                    <TableRow>
+                                                        <TableHead className="w-[30%]">Concept</TableHead>
+                                                        <TableHead>Calculation / Application</TableHead>
+                                                    </TableRow>
+                                                </TableHeader>
+                                                <TableBody>
+                                                    {subSection.table.map((item, itemIndex) => (
+                                                        <TableRow key={itemIndex}>
+                                                            <TableCell className="font-semibold">{item.concept}</TableCell>
+                                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.calculation.replace(/\*(.*?)\*/g, '<strong>$1</strong>') }} />
+                                                        </TableRow>
+                                                    ))}
+                                                </TableBody>
+                                            </Table>
+                                        </div>
                                     ))}
-                                </TableBody>
-                            </Table>
-                        </div>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center">
-                            <BookOpen className="mr-3 h-7 w-7 text-primary"/>
-                            {hiAcronyms.title}
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-8">
-                        {hiAcronyms.sections.map((section, index) => (
-                            <div key={index}>
-                                <h3 className="font-headline text-xl font-semibold mb-2">{section.title}</h3>
+                                </div>
+                            ))}
+                            <div className="mt-8">
+                                <h3 className="font-headline text-xl font-semibold mb-2">{hiCalculationFormulas.summary.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{hiCalculationFormulas.summary.description}</p>
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="w-[15%]">Acronym/Program</TableHead>
-                                            <TableHead className="w-[25%]">Full Name</TableHead>
-                                            <TableHead className="w-[60%]">Purpose & Key Features</TableHead>
+                                            <TableHead className="w-[25%]">Concept</TableHead>
+                                            <TableHead className="w-[45%]">Purpose</TableHead>
+                                            <TableHead className="w-[30%]">Formula Reference</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {section.items.map((item, itemIndex) => (
-                                            <TableRow key={itemIndex}>
-                                                <TableCell className="font-bold">{item.acronym}</TableCell>
-                                                <TableCell className="text-sm font-semibold">{item.name}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.purpose.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        {hiCalculationFormulas.summary.table.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-semibold">{item.concept}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                                <TableCell className="text-sm font-mono text-muted-foreground">{item.formula}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
                                 </Table>
                             </div>
-                        ))}
-                    </CardContent>
-                </Card>
-                </>
-             )}
-            {examId === 'res5' && (
-               <>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center">
-                            <BookText className="mr-3 h-7 w-7 text-primary"/>
-                            RES5 Rote Learning: Key Facts & Figures
-                        </CardTitle>
-                        <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-[15%]">Topic/Regulation</TableHead>
-                                    <TableHead className="w-[30%]">Specific Requirement</TableHead>
-                                    <TableHead className="w-[20%]">Exact Figure (Value to Memorize)</TableHead>
-                                    <TableHead className="w-[35%]">Source/Context</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {res5RoteLearning.map(item => (
-                                    <TableRow key={item.topic}>
-                                        <TableCell className="font-bold">{item.topic}</TableCell>
-                                        <TableCell className="font-sans text-sm">{item.requirement}</TableCell>
-                                        <TableCell className="font-sans text-sm font-bold">{item.figure}</TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">{item.context}</TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
-               </>
-            )}
-            {examId === 'res5' && (
-               <>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center">
-                            <Library className="mr-3 h-7 w-7 text-primary"/>
-                            {cisConcepts.title}
-                        </CardTitle>
-                        <CardDescription>{cisConcepts.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div>
-                            <h3 className="font-headline text-lg font-semibold mb-2">What is a CIS?</h3>
-                            <p className="text-sm text-muted-foreground">{cisConcepts.definition}</p>
-                        </div>
-                        {cisConcepts.sections.map((section, index) => (
-                            <div key={index}>
-                                <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
-                                <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
-                                    {section.points.map((point, pIndex) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader>
-                         <CardTitle className="font-headline text-2xl flex items-center">
-                            <FileText className="mr-3 h-7 w-7 text-primary"/>
-                            {auditMethodsConcept.title}
-                        </CardTitle>
-                        <CardDescription>{auditMethodsConcept.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-[30%]">Audit Method</TableHead>
-                                    <TableHead className="w-[35%]">Focus of Audit</TableHead>
-                                    <TableHead className="w-[35%]">Purpose & Why It Matters</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {auditMethodsConcept.methods.map(item => (
-                                    <TableRow key={item.method}>
-                                        <TableCell className="font-bold">{item.method}</TableCell>
-                                        <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.focus.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                         <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                            <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Takeaway</h4>
-                            <p className="text-sm text-muted-foreground mt-2">
-                                If an exam question asks about an <b>annual audit</b> of <b>internal controls and processes</b>, the correct answer is always the <b>Second Method</b> because it is the only one that tests for <b>operating effectiveness over a period</b>.
-                            </p>
-                         </div>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center">
-                            <AlertTriangle className="mr-3 h-7 w-7 text-primary"/>
-                            {storCkaCarConcept.title}
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-8">
-                        {/* STOR Section */}
-                        <div>
-                            <h3 className="font-headline text-xl font-semibold mb-2">{storCkaCarConcept.stor.title}</h3>
-                            <p className="text-sm text-muted-foreground mb-4">{storCkaCarConcept.stor.description}</p>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[10%]">Acronym</TableHead>
-                                        <TableHead className="w-[15%]">Full Name</TableHead>
-                                        <TableHead className="w-[50%]">Purpose & Context</TableHead>
-                                        <TableHead className="w-[25%]">Key Rote-Learning Figure</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {storCkaCarConcept.stor.table.map(item => (
-                                        <TableRow key={item.acronym}>
-                                            <TableCell className="font-bold">{item.acronym}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.name}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                            <TableCell className="text-sm font-semibold">{item.figure}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </div>
-                        {/* CKA vs CAR Section */}
-                        <div>
-                            <h3 className="font-headline text-xl font-semibold mb-2">{storCkaCarConcept.ckaCar.title}</h3>
-                            <p className="text-sm text-muted-foreground mb-4">{storCkaCarConcept.ckaCar.description}</p>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                                <div className="p-4 bg-secondary/30 rounded-lg">
-                                    <h4 className="font-bold text-base flex items-center">Client Knowledge Assessment (CKA)</h4>
-                                    <p className="text-sm text-muted-foreground mt-2">{storCkaCarConcept.ckaCar.cka}</p>
-                                </div>
-                                <div className="p-4 bg-secondary/30 rounded-lg">
-                                    <h4 className="font-bold text-base flex items-center">Customer Account Review (CAR)</h4>
-                                    <p className="text-sm text-muted-foreground mt-2">{storCkaCarConcept.ckaCar.car}</p>
-                                </div>
-                            </div>
-                            <h4 className="font-headline text-lg font-semibold mb-2">Summary of Subtlety</h4>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Acronym</TableHead>
-                                        <TableHead className="w-[40%]">Type of Proof</TableHead>
-                                        <TableHead className="w-[45%]">Required Action by FA</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {storCkaCarConcept.ckaCar.summaryTable.map(item => (
-                                        <TableRow key={item.acronym}>
-                                            <TableCell className="font-bold">{item.acronym}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.type}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.action}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </div>
-                    </CardContent>
-                </Card>
-                <div className="w-full max-w-6xl space-y-8">
+                        </CardContent>
+                    </Card>
+                )}
+                 {examId === 'hi' && (
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
-                                <FileCheck className="mr-3 h-7 w-7 text-primary"/>
-                                {lifeInsuranceFormConcept.title}
+                                <BookOpen className="mr-3 h-7 w-7 text-primary"/>
+                                {hiAcronyms.title}
                             </CardTitle>
-                            <CardDescription>{lifeInsuranceFormConcept.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-8">
+                            {hiAcronyms.sections.map((section, index) => (
+                                <div key={index}>
+                                    <h3 className="font-headline text-xl font-semibold mb-2">{section.title}</h3>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead className="w-[15%]">Acronym/Program</TableHead>
+                                                <TableHead className="w-[25%]">Full Name</TableHead>
+                                                <TableHead className="w-[60%]">Purpose & Key Features</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {section.items.map((item, itemIndex) => (
+                                                <TableRow key={itemIndex}>
+                                                    <TableCell className="font-bold">{item.acronym}</TableCell>
+                                                    <TableCell className="text-sm font-semibold">{item.name}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.purpose.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            ))}
+                        </CardContent>
+                    </Card>
+                 )}
+                 {examId === 'hi' && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Repeat className="mr-3 h-7 w-7 text-primary"/>
+                                PMBS vs. TMIS: A Detailed Comparison
+                            </CardTitle>
+                            <CardDescription>
+                                Understanding the two fundamentally different approaches an employer can take to provide portable medical coverage: PMBS (MediSave-based) and TMIS (private group insurance-based).
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Feature</TableHead>
+                                        <TableHead className="w-[42.5%]">Portable Medical Benefits Scheme (PMBS)</TableHead>
+                                        <TableHead className="w-[42.5%]">Transferable Medical Insurance Scheme (TMIS)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {pmbsTmisComparison.map(item => (
+                                        <TableRow key={item.feature}>
+                                            <TableCell className="font-bold">{item.feature}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.pmbs }} />
+                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.tmis }} />
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Takeaway on Portability</h4>
+                                <p className="text-sm text-muted-foreground mt-2">
+                                    **PMBS** achieves portability by turning the employer's contribution into the employee's personal asset (MediSave funds), which the employee uses for their own long-term, individual policy (IP).
+                                </p>
+                                <p className="text-sm text-muted-foreground mt-2">
+                                    **TMIS** achieves portability by extending the life of the **group policy coverage** for a limited time (12 months) and facilitating automatic transfer to a new TMIS employer's group policy.
+                                </p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                )}
+                {examId === 'res5' && (
+                    <div className="w-full max-w-6xl mx-auto space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <BookText className="mr-3 h-7 w-7 text-primary"/>
+                                RES5 Rote Learning: Key Facts & Figures
+                            </CardTitle>
+                            <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Topic/Regulation</TableHead>
+                                        <TableHead className="w-[30%]">Specific Requirement</TableHead>
+                                        <TableHead className="w-[20%]">Exact Figure (Value to Memorize)</TableHead>
+                                        <TableHead className="w-[35%]">Source/Context</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {res5RoteLearning.map(item => (
+                                        <TableRow key={item.topic}>
+                                            <TableCell className="font-bold">{item.topic}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.requirement}</TableCell>
+                                            <TableCell className="font-sans text-sm font-bold">{item.figure}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.context}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Library className="mr-3 h-7 w-7 text-primary"/>
+                                {cisConcepts.title}
+                            </CardTitle>
+                            <CardDescription>{cisConcepts.description}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">Defining the Scope</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{lifeInsuranceFormConcept.definition}</p>
+                                <h3 className="font-headline text-lg font-semibold mb-2">What is a CIS?</h3>
+                                <p className="text-sm text-muted-foreground">{cisConcepts.definition}</p>
                             </div>
-                            {lifeInsuranceFormConcept.sections.map((section, index) => (
+                            {cisConcepts.sections.map((section, index) => (
                                 <div key={index}>
                                     <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
                                     <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
@@ -1259,57 +1181,105 @@ export default function ExamPage() {
                                     </ul>
                                 </div>
                             ))}
-                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Rote Learning Point</h4>
-                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: lifeInsuranceFormConcept.rationale }} />
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <FileText className="mr-3 h-7 w-7 text-primary"/>
+                                {auditMethodsConcept.title}
+                            </CardTitle>
+                            <CardDescription>{auditMethodsConcept.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[30%]">Audit Method</TableHead>
+                                        <TableHead className="w-[35%]">Focus of Audit</TableHead>
+                                        <TableHead className="w-[35%]">Purpose & Why It Matters</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {auditMethodsConcept.methods.map(item => (
+                                        <TableRow key={item.method}>
+                                            <TableCell className="font-bold">{item.method}</TableCell>
+                                            <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.focus.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Takeaway</h4>
+                                <p className="text-sm text-muted-foreground mt-2">
+                                    If an exam question asks about an <b>annual audit</b> of <b>internal controls and processes</b>, the correct answer is always the <b>Second Method</b> because it is the only one that tests for <b>operating effectiveness over a period</b>.
+                                </p>
                             </div>
                         </CardContent>
                     </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
-                                <ShieldBan className="mr-3 h-7 w-7 text-primary"/>
-                                {misalignedInterestConcept.title}
+                                <AlertTriangle className="mr-3 h-7 w-7 text-primary"/>
+                                {storCkaCarConcept.title}
                             </CardTitle>
-                            <CardDescription>{misalignedInterestConcept.description}</CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-6">
+                        <CardContent className="space-y-8">
+                            {/* STOR Section */}
                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">Defining the Concept</h3>
+                                <h3 className="font-headline text-xl font-semibold mb-2">{storCkaCarConcept.stor.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{storCkaCarConcept.stor.description}</p>
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="w-[30%]">Term</TableHead>
-                                            <TableHead>Definition in Context</TableHead>
+                                            <TableHead className="w-[10%]">Acronym</TableHead>
+                                            <TableHead className="w-[15%]">Full Name</TableHead>
+                                            <TableHead className="w-[50%]">Purpose & Context</TableHead>
+                                            <TableHead className="w-[25%]">Key Rote-Learning Figure</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {misalignedInterestConcept.definition.map(item => (
-                                            <TableRow key={item.term}>
-                                                <TableCell className="font-bold">{item.term}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.definition}</TableCell>
+                                        {storCkaCarConcept.stor.table.map(item => (
+                                            <TableRow key={item.acronym}>
+                                                <TableCell className="font-bold">{item.acronym}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.name}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                                <TableCell className="text-sm font-semibold">{item.figure}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
                                 </Table>
                             </div>
+                            {/* CKA vs CAR Section */}
                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">How Primary Failures Differ</h3>
-                                <p className="text-sm text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: misalignedInterestConcept.rationale }} />
+                                <h3 className="font-headline text-xl font-semibold mb-2">{storCkaCarConcept.ckaCar.title}</h3>
+                                <p className="text-sm text-muted-foreground mb-4">{storCkaCarConcept.ckaCar.description}</p>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div className="p-4 bg-secondary/30 rounded-lg">
+                                        <h4 className="font-bold text-base flex items-center">Client Knowledge Assessment (CKA)</h4>
+                                        <p className="text-sm text-muted-foreground mt-2">{storCkaCarConcept.ckaCar.cka}</p>
+                                    </div>
+                                    <div className="p-4 bg-secondary/30 rounded-lg">
+                                        <h4 className="font-bold text-base flex items-center">Customer Account Review (CAR)</h4>
+                                        <p className="text-sm text-muted-foreground mt-2">{storCkaCarConcept.ckaCar.car}</p>
+                                    </div>
+                                </div>
+                                <h4 className="font-headline text-lg font-semibold mb-2">Summary of Subtlety</h4>
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead>Alternative Failure Type</TableHead>
-                                            <TableHead>Primary Classification</TableHead>
-                                            <TableHead>Why it is NOT a direct example</TableHead>
+                                            <TableHead className="w-[15%]">Acronym</TableHead>
+                                            <TableHead className="w-[40%]">Type of Proof</TableHead>
+                                            <TableHead className="w-[45%]">Required Action by FA</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {misalignedInterestConcept.alternatives.map(item => (
-                                            <TableRow key={item.term}>
-                                                <TableCell className="font-bold">{item.term}</TableCell>
-                                                <TableCell className="font-sans text-sm">{item.classification}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                        {storCkaCarConcept.ckaCar.summaryTable.map(item => (
+                                            <TableRow key={item.acronym}>
+                                                <TableCell className="font-bold">{item.acronym}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.type}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.action}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -1318,1398 +1288,1480 @@ export default function ExamPage() {
                         </CardContent>
                     </Card>
                     
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Ban className="mr-3 h-7 w-7 text-primary"/>
-                                The 7 Types of Prohibited Market Misconduct (SFA)
-                            </CardTitle>
-                            <CardDescription>The seven categories of civil market misconduct prohibited under the Securities and Futures Act.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[5%]">#</TableHead>
-                                        <TableHead className="w-[30%]">Type of Misconduct</TableHead>
-                                        <TableHead className="w-[65%]">Description</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {marketMisconductTypes.map(item => (
-                                        <TableRow key={item.id}>
-                                            <TableCell className="font-bold text-center">{item.id}</TableCell>
-                                            <TableCell className="font-sans text-sm font-semibold">{item.type}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.description}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <ShoppingCart className="mr-3 h-7 w-7 text-primary"/>
-                                The 12 Market Conduct Safeguards (FSG-G02)
-                            </CardTitle>
-                            <CardDescription>Rules for marketing financial products at retailers and public places.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[5%]">#</TableHead>
-                                        <TableHead className="w-[15%]">Focus Area</TableHead>
-                                        <TableHead className="w-[45%]">Requirement</TableHead>
-                                        <TableHead className="w-[35%]">Marketing Relevance</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {marketConductSafeguards.map(item => (
-                                        <TableRow key={item.id}>
-                                            <TableCell className="font-bold text-center">{item.id}</TableCell>
-                                            <TableCell className="font-sans text-sm font-semibold">{item.focus}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.relevance}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Globe className="mr-3 h-7 w-7 text-primary"/>
-                                ACMF Professional Mobility Framework
-                            </CardTitle>
-                            <CardDescription>Key criteria for cross-border financial advisory services within ASEAN.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Requirement Focus</TableHead>
-                                        <TableHead className="w-[20%]">Criteria</TableHead>
-                                        <TableHead className="w-[45%]">Rationale</TableHead>
-                                        <TableHead className="w-[20%]">Timeframe/Figure</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {acmfCriteria.map(item => (
-                                        <TableRow key={item.focus}>
-                                            <TableCell className="font-bold">{item.focus}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.criteria}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
-                                            <TableCell className="font-sans text-sm font-semibold">{item.timeframe}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <UserCheck className="mr-3 h-7 w-7 text-primary"/>
-                                Fit and Proper Declaration Timeframes
-                            </CardTitle>
-                            <CardDescription>Key "look-back" periods for assessing competence, integrity, and financial soundness under MAS Guidelines.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[20%]">Criterion</TableHead>
-                                        <TableHead className="w-[40%]">Requirement / Declaration</TableHead>
-                                        <TableHead className="w-[15%]">Look-back Period</TableHead>
-                                        <TableHead className="w-[25%]">Rationale</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {fitAndProperTimeframes.map(item => (
-                                        <TableRow key={item.criterion}>
-                                            <TableCell className="font-bold">{item.criterion}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
-                                            <TableCell className="font-sans text-sm font-bold">{item.timeframe}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Award className="mr-3 h-7 w-7 text-primary"/>
-                                BSCF Supervisor Grading (FAA-N20)
-                            </CardTitle>
-                            <CardDescription>Mapping SVI entitlement percentages to supervisor grades and their consequences.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">SVI Entitlement Range</TableHead>
-                                        <TableHead className="w-[15%]">Official MAS Grade</TableHead>
-                                        <TableHead className="w-[15%]">Common Mock Exam Term</TableHead>
-                                        <TableHead className="w-[55%]">Meaning & Consequence</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {bscfGrading.map(item => (
-                                        <TableRow key={item.grade}>
-                                            <TableCell className="font-bold">{item.range}</TableCell>
-                                            <TableCell className="font-sans text-sm font-semibold">{item.grade}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.mockTerm}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.meaning}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <FileText className="mr-3 h-7 w-7 text-primary"/>
-                                Indemnity vs. Benefit Policies
-                            </CardTitle>
-                            <CardDescription>Understanding the legal principles governing insurance payouts.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Feature</TableHead>
-                                        <TableHead className="w-[42.5%]">Indemnity Policies</TableHead>
-                                        <TableHead className="w-[42.5%]">Benefit Policies</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {indemnityVsBenefit.map(item => (
-                                        <TableRow key={item.feature}>
-                                            <TableCell className="font-bold">{item.feature}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.indemnity}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.benefit}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Repeat1 className="mr-3 h-7 w-7 text-primary"/>
-                                Churning vs. Switching: Regulatory Breakdown
-                            </CardTitle>
-                            <CardDescription>Understanding the critical difference between legitimate policy replacement and unethical sales practices.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Terminology</TableHead>
-                                        <TableHead className="w-[30%]">Definition</TableHead>
-                                        <TableHead className="w-[20%]">Regulatory Status</TableHead>
-                                        <TableHead className="w-[35%]">MAS Focus (Why it's monitored)</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {churningSwitching.map(item => (
-                                        <TableRow key={item.term}>
-                                            <TableCell className="font-bold">{item.term}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.definition}</TableCell>
-                                            <TableCell className="font-sans text-sm font-bold">{item.status}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                             <div className="mt-6 space-y-4 text-sm">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <FileCheck className="mr-3 h-7 w-7 text-primary"/>
+                                    {lifeInsuranceFormConcept.title}
+                                </CardTitle>
+                                <CardDescription>{lifeInsuranceFormConcept.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
                                 <div>
-                                    <h4 className="font-bold text-base">Why Switching is So Closely Monitored</h4>
-                                    <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
-                                        <li><b>Loss of Guarantees/Benefits:</b> Old policies may have valuable guarantees or lower premium rates that are lost upon cancellation.</li>
-                                        <li><b>New Fees/Charges:</b> The client typically incurs new initial charges, transaction costs, and sometimes new waiting periods.</li>
-                                        <li><b>Reset of Clauses:</b> The 2-year incontestability and 1-year suicide clauses are reset, creating new risk periods for the client.</li>
-                                    </ul>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">Defining the Scope</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">{lifeInsuranceFormConcept.definition}</p>
                                 </div>
-                                <div>
-                                    <h4 className="font-bold text-base">Regulatory Requirements for Switching</h4>
-                                     <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
-                                        <li><b>Demonstrate Benefit:</b> The representative must prove the client will be better off after the switch.</li>
-                                        <li><b>Full Written Disclosure:</b> A clear written statement of all implications (lost benefits, new charges, reset clauses) is mandatory.</li>
-                                        <li><b>Supervisory Review:</b> Recommendations must be reviewed and signed off by a supervisor as a front-end monitoring procedure to prevent churning.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                The Five Fair Dealing Outcomes (MAS)
-                            </CardTitle>
-                            <CardDescription>The standards of conduct FIs are expected to meet at every stage of engagement with customers.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Outcome</TableHead>
-                                        <TableHead className="w-[20%]">Focus / Principle</TableHead>
-                                        <TableHead className="w-[65%]">Definition (The Requirement)</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {fairDealingOutcomes.map(item => (
-                                        <TableRow key={item.outcome}>
-                                            <TableCell className="font-bold">{item.outcome}</TableCell>
-                                            <TableCell className="font-sans text-sm font-semibold">{item.focus}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.definition}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Handshake className="mr-3 h-7 w-7 text-primary"/>
-                                Standard of Conduct: Key Duties
-                            </CardTitle>
-                            <CardDescription>The core duties and terminology defining the conduct of a financial adviser.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Core Duty</TableHead>
-                                        <TableHead className="w-[20%]">Specific Terminology</TableHead>
-                                        <TableHead className="w-[45%]">Key Requirement/Principle</TableHead>
-                                        <TableHead className="w-[20%]">Relevant Notice/Guideline</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {standardOfConduct.map(item => (
-                                        <TableRow key={item.duty}>
-                                            <TableCell className="font-bold">{item.duty}</TableCell>
-                                            <TableCell className="font-sans text-sm font-semibold">{item.term}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
-                                            <TableCell className="font-mono text-xs">{item.guideline}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <ClipboardCheck className="mr-3 h-7 w-7 text-primary"/>
-                                Balanced Scorecard Framework (BSCF)
-                            </CardTitle>
-                            <CardDescription>The 8 audit categories used by ISA, and the two types of infractions.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <h3 className="font-headline text-lg font-semibold mb-2">8 Audit Categories (The "How")</h3>
-                            <p className="text-sm text-muted-foreground mb-4">The 8 specific audit categories used by the Independent Sales Audit (ISA) unit to check for infractions against the 4 core non-sales KPIs.</p>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[5%]">#</TableHead>
-                                        <TableHead className="w-[20%]">Audit Category / Risk Area</TableHead>
-                                        <TableHead className="w-[25%]">Alignment with Core 4 KPIs</TableHead>
-                                        <TableHead className="w-[50%]">Focus of Audit Check</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {bscfAuditCategories.map(item => (
-                                        <TableRow key={item.id}>
-                                            <TableCell className="font-bold text-center">{item.id}</TableCell>
-                                            <TableCell className="font-medium">{item.category}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.kpi}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            <h3 className="font-headline text-lg font-semibold mt-8 mb-2">BSCF Infractions: Category 1 vs. Category 2</h3>
-                            <p className="text-sm text-muted-foreground mb-4">The key difference is the impact on the client and the representative's integrity.</p>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Infraction Category</TableHead>
-                                        <TableHead className="w-[35%]">Severity & Definition</TableHead>
-                                        <TableHead className="w-[25%]">Consequence & Impact</TableHead>
-                                        <TableHead className="w-[25%]">Testable Examples</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {bscfInfractionCategories.map(item => (
-                                        <TableRow key={item.category}>
-                                            <TableCell className="font-bold">{item.category}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.severity}</TableCell>
-                                            <TableCell className="font-sans text-sm font-semibold">{item.consequence}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.examples}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Rote Learning Point</h4>
-                                <p className="text-sm text-muted-foreground mt-2">
-                                    For the exam, if the question uses the words: "Impinges on the fitness and propriety", "Fraud" or "Dishonesty", "Churning", or "Material adverse impact" — the answer is <b>Category 1</b>.
-                                </p>
-                             </div>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Clock className="mr-3 h-7 w-7 text-primary"/>
-                                RES5 Timeframes: General & ILP Redemption
-                            </CardTitle>
-                            <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers, including ILP T+X deadlines.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <h3 className="font-headline text-lg font-semibold mb-2">General Regulatory Timeframes</h3>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Topic/Regulation</TableHead>
-                                        <TableHead className="w-[25%]">Requirement</TableHead>
-                                        <TableHead className="w-[20%]">Timeframe (Value to Memorize)</TableHead>
-                                        <TableHead className="w-[40%]">Source/Context</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {res5Reminders.map(reminder => (
-                                        <TableRow key={reminder.topic}>
-                                            <TableCell className="font-bold">{reminder.topic}</TableCell>
-                                            <TableCell className="font-sans text-sm">{reminder.requirement}</TableCell>
-                                            <TableCell className="font-sans text-sm font-bold">{reminder.timeframe}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{reminder.context}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                             <h3 className="font-headline text-lg font-semibold mt-8 mb-2">ILP Redemption Deadlines (T+X Days)</h3>
-                             <Table>
-                                  <TableHeader>
-                                     <TableRow>
-                                         <TableHead className="w-[20%]">Fund Type</TableHead>
-                                         <TableHead className="w-[20%]">Redemption Deadline</TableHead>
-                                         <TableHead className="w-[60%]">Rationale (Why)</TableHead>
-                                     </TableRow>
-                                 </TableHeader>
-                                 <TableBody>
-                                     {redemptionDeadlines.map(item => (
-                                         <TableRow key={item.type}>
-                                             <TableCell className="font-bold">{item.type}</TableCell>
-                                             <TableCell className="font-sans text-sm font-bold">{item.deadline}</TableCell>
-                                             <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
-                                         </TableRow>
-                                     ))}
-                                 </TableBody>
-                             </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Scale className="mr-3 h-7 w-7 text-primary"/>
-                                Hierarchy of Financial Regulation
-                            </CardTitle>
-                            <CardDescription>Understanding the structure of financial laws in Singapore.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[20%]">Level</TableHead>
-                                        <TableHead className="w-[25%]">Type / Example</TableHead>
-                                        <TableHead className="w-[15%]">Status</TableHead>
-                                        <TableHead className="w-[40%]">Compliance Standard</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {res5Hierarchy.map(item => (
-                                        <TableRow key={item.level}>
-                                            <TableCell className="font-bold">{item.level}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.type}</TableCell>
-                                            <TableCell className="font-sans text-sm font-bold">{item.status}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.compliance}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                </div>
-               </>
-            )}
-            {examId === 'm9a' && (
-                 <div className="w-full max-w-6xl space-y-8">
-                     <Card>
-                        <CardHeader>
-                             <CardTitle className="font-headline text-2xl flex items-center">
-                                <Share2 className="mr-3 h-7 w-7 text-primary"/>
-                                M9A Exam Mastery: The Complete Framework
-                            </CardTitle>
-                             <CardDescription>A visual map connecting Wrappers, Product Types, and Derivative Mechanisms.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div>
-                                <h3 className="font-bold text-lg mb-2">1. The 4 Wrappers (Governance & Issuer)</h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                                    {m9aFramework.wrappers.map(item => (
-                                        <div key={item.name} className="p-3 rounded-md border bg-secondary/50 text-center">
-                                            <p className="font-bold">{item.name}</p>
-                                            <p className="text-xs text-muted-foreground">{item.detail}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div>
-                                <h3 className="font-bold text-lg mb-2">2. The 3 Product Types (Risk Goal & Mechanism)</h3>
-                                <div className="space-y-4">
-                                    {m9aFramework.productTypes.map(item => (
-                                        <div key={item.name} className={cn("p-4 rounded-lg border-2", item.style)}>
-                                            <p className="font-bold text-base">{item.name}</p>
-                                            <p className="text-sm"><span className="font-semibold">Mechanism:</span> {item.mechanism}</p>
-                                            <p className="text-sm text-destructive"><span className="font-semibold text-destructive/80">Primary Risk:</span> {item.risk}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                             <div>
-                                <h3 className="font-bold text-lg mb-2">3. The 4 Core Derivatives (Building Blocks)</h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                     {m9aFramework.derivatives.map(item => (
-                                        <div key={item.name} className="p-3 rounded-md border bg-secondary/50">
-                                            <p className="font-bold text-center">{item.name}</p>
-                                            <p className="text-xs text-muted-foreground text-center">{item.detail}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <BookLock className="mr-3 h-7 w-7 text-primary" />
-                                M9A Regulatory Instruments Summary
-                            </CardTitle>
-                             <CardDescription>Explaining the purpose of the key regulations for the M9A exam.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Regulation / Instrument</TableHead>
-                                        <TableHead>Primary Purpose</TableHead>
-                                        <TableHead>Scope & Impact</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {regulatoryInstruments.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.instrument}</TableCell>
-                                            <TableCell>{item.purpose}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.impact }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Landmark className="mr-3 h-7 w-7 text-primary"/>
-                                Historical Context: Trading Floor Terminology
-                            </CardTitle>
-                            <CardDescription>Understanding the historical and functional origins of core trading terms.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">1. Long and Short Positions</h3>
-                                <p className="text-sm text-muted-foreground mb-4">The terms relate to whether the trader <b>owns</b> an asset or <b>owes</b> an asset.</p>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead className="w-[20%]">Term</TableHead>
-                                            <TableHead className="w-[40%]">Historical/Etymological Origin</TableHead>
-                                            <TableHead className="w-[40%]">Functional Meaning (Today)</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {historicalTerminology.longShort.map(item => (
-                                            <TableRow key={item.term}>
-                                                <TableCell className="font-bold">{item.term}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.origin }} />
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">2. Call and Put Options</h3>
-                                <p className="text-sm text-muted-foreground mb-4">The names define the action the <b>buyer/holder</b> has the <em>right</em> to initiate against the seller/writer.</p>
-                                <Table>
-                                     <TableHeader>
-                                        <TableRow>
-                                            <TableHead className="w-[20%]">Term</TableHead>
-                                            <TableHead className="w-[40%]">Etymological Origin</TableHead>
-                                            <TableHead className="w-[40%]">Functional Right (Option Holder)</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {historicalTerminology.callPut.map(item => (
-                                            <TableRow key={item.term}>
-                                                <TableCell className="font-bold">{item.term}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.origin }} />
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Key className="mr-3 h-7 w-7 text-primary" />
-                                {trickyDistinction.title}
-                            </CardTitle>
-                            <CardDescription>{trickyDistinction.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Strategy</TableHead>
-                                        <TableHead>Client's Intent to Own</TableHead>
-                                        <TableHead>When is Stock Acquired?</TableHead>
-                                        <TableHead>What is the "Discount"?</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {trickyDistinction.strategies.map((s, i) => (
-                                        <TableRow key={i}>
-                                            <TableCell className="font-bold">{s.name}</TableCell>
-                                            <TableCell dangerouslySetInnerHTML={{ __html: s.intent }} />
-                                            <TableCell dangerouslySetInnerHTML={{ __html: s.acquisition }} />
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: s.discount }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <LinkIcon className="mr-3 h-7 w-7 text-primary"/>
-                                Chapter 3 Mastery: Interconnected Risk Framework
-                            </CardTitle>
-                            <CardDescription>
-                                A professional framework linking market drivers, option pricing, and risk profiles to replace simplistic analogies.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">{interconnectedRiskFramework.chainOfReasoning.title}</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{interconnectedRiskFramework.chainOfReasoning.description}</p>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Stage</TableHead>
-                                            <TableHead>Financial Component</TableHead>
-                                            <TableHead>Key M9A Application</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {interconnectedRiskFramework.chainOfReasoning.table.map((item, index) => (
-                                            <TableRow key={index}>
-                                                <TableCell className="font-bold">{item.stage}</TableCell>
-                                                <TableCell className="text-sm">{item.component}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.application.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">{interconnectedRiskFramework.riskProfileSummary.title}</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{interconnectedRiskFramework.riskProfileSummary.description}</p>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Strategy (Action)</TableHead>
-                                            <TableHead>Market View</TableHead>
-                                            <TableHead>Max Potential Gain</TableHead>
-                                            <TableHead>Max Potential Loss</TableHead>
-                                            <TableHead>Core Principle/Risk Source</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {interconnectedRiskFramework.riskProfileSummary.table.map((item, index) => (
-                                            <TableRow key={index}>
-                                                <TableCell className="font-bold">{item.strategy}</TableCell>
-                                                <TableCell className="text-sm">{item.view}</TableCell>
-                                                <TableCell className="text-sm">{item.gain}</TableCell>
-                                                <TableCell className="text-sm font-semibold">{item.loss}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.principle}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Star className="mr-3 h-7 w-7 text-yellow-500" />
-                                M9A Options Strategy Notecard
-                            </CardTitle>
-                            <CardDescription>A quick-reference table for the core option strategies, their outlook, and risk profiles.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Strategy</TableHead>
-                                        <TableHead>Action</TableHead>
-                                        <TableHead>Market Outlook</TableHead>
-                                        <TableHead>Max Profit</TableHead>
-                                        <TableHead>Max Loss</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {optionsStrategyNotecard.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.strategy}</TableCell>
-                                            <TableCell>{item.action}</TableCell>
-                                            <TableCell>{item.outlook}</TableCell>
-                                            <TableCell>{item.maxProfit}</TableCell>
-                                            <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.maxLoss }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Star className="mr-3 h-7 w-7 text-yellow-500" />
-                                M9A Exotic Options Study Card
-                            </CardTitle>
-                            <CardDescription>A quick-reference table for exotic options and their distinguishing features.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Exotic Option</TableHead>
-                                        <TableHead>Payoff/Loss Profile (Buyer/Long Position)</TableHead>
-                                        <TableHead>Key Distinguishing Feature</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {exoticOptionsNotecard.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.option}</TableCell>
-                                            <TableCell>{item.payoff}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Key className="mr-3 h-7 w-7 text-primary" />
-                                M9A Core Derivatives Summary
-                            </CardTitle>
-                            <CardDescription>A summary of the four core derivative types and their key features.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Derivative Type</TableHead>
-                                        <TableHead>Basic Explanation</TableHead>
-                                        <TableHead>Key Feature (Obligation vs. Right)</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {derivativesSummary.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.type}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.explanation }} />
-                                            <TableCell className="text-sm font-semibold" dangerouslySetInnerHTML={{ __html: item.feature }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Link2 className="mr-3 h-7 w-7 text-primary"/>
-                                Asset-Risk Association Study Card
-                            </CardTitle>
-                            <CardDescription>Connecting assets to their primary associated risks.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Source / Asset Type</TableHead>
-                                        <TableHead>Closely Related Risk Category</TableHead>
-                                        <TableHead>Primary Impact / Why the Risk Exists</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {assetRiskAssociation.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.source}</TableCell>
-                                            <TableCell>{item.risk}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.impact}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <MinusCircle className="mr-3 h-7 w-7 text-destructive" />
-                                Derivative Maximum Loss Profiles
-                            </CardTitle>
-                            <CardDescription>A summary table detailing the maximum loss for both the buyer/holder (Long) and the seller/writer (Short) of key derivatives.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Instrument</TableHead>
-                                        <TableHead>Party</TableHead>
-                                        <TableHead>Position</TableHead>
-                                        <TableHead>Maximum Potential Loss</TableHead>
-                                        <TableHead>Supporting Detail</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {derivativeLossProfiles.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-semibold">{item.instrument}</TableCell>
-                                            <TableCell>{item.party}</TableCell>
-                                            <TableCell>{item.position}</TableCell>
-                                            <TableCell className="font-bold text-destructive">{item.maxLoss}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.detail}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                             <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-2">
-                                <h4 className="font-bold text-base">Additional Context on Leverage and Loss:</h4>
-                                <p className="text-sm text-muted-foreground">The reason Futures and Naked Short Options/CFDs carry unlimited or greater-than-initial-cost losses is primarily due to:</p>
-                                <ul className="list-decimal pl-5 space-y-1 text-sm text-muted-foreground">
-                                    <li><b>Leverage/Margin:</b> These instruments only require an initial margin (a fraction of the full contract value). While this magnifies gains, it also magnifies losses.</li>
-                                    <li><b>Obligation vs. Right:</b>
-                                        <ul className="list-disc pl-5">
-                                            <li>Buyers of Options have the <em>right</em> to walk away, limiting their loss to the premium paid.</li>
-                                            <li>Futures participants and Option Sellers have an <em>obligation</em> that must be fulfilled, even if the loss is catastrophic.</li>
+                                {lifeInsuranceFormConcept.sections.map((section, index) => (
+                                    <div key={index}>
+                                        <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
+                                        <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+                                            {section.points.map((point, pIndex) => (
+                                                <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            ))}
                                         </ul>
-                                    </li>
-                                </ul>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Waypoints className="mr-3 h-7 w-7 text-primary" />
-                                M9A Basic Option Trading Strategies 🐂🐻
-                            </CardTitle>
-                            <CardDescription>A summary of bullish and bearish option strategies and why they are used.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Strategy</TableHead>
-                                        <TableHead>Action (Position)</TableHead>
-                                        <TableHead>Market Outlook</TableHead>
-                                        <TableHead>Why It's Used</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {basicOptionStrategies.map((section, sectionIndex) => (
-                                        <React.Fragment key={sectionIndex}>
-                                            <TableRow className="bg-secondary">
-                                                <TableCell colSpan={4} className="font-bold text-secondary-foreground">{section.category}</TableCell>
+                                    </div>
+                                ))}
+                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                    <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Rote Learning Point</h4>
+                                    <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: lifeInsuranceFormConcept.rationale }} />
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <ShieldBan className="mr-3 h-7 w-7 text-primary"/>
+                                    {misalignedInterestConcept.title}
+                                </CardTitle>
+                                <CardDescription>{misalignedInterestConcept.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">Defining the Concept</h3>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead className="w-[30%]">Term</TableHead>
+                                                <TableHead>Definition in Context</TableHead>
                                             </TableRow>
-                                            {section.strategies.map(strategy => (
-                                                <TableRow key={strategy.name}>
-                                                    <TableCell className="font-semibold">{strategy.name}</TableCell>
-                                                    <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: strategy.action }} />
-                                                    <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: strategy.outlook }} />
-                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: strategy.reason }} />
+                                        </TableHeader>
+                                        <TableBody>
+                                            {misalignedInterestConcept.definition.map(item => (
+                                                <TableRow key={item.term}>
+                                                    <TableCell className="font-bold">{item.term}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground">{item.definition}</TableCell>
                                                 </TableRow>
                                             ))}
-                                        </React.Fragment>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <ShieldAlert className="mr-3 h-7 w-7 text-primary" />
-                                M9A Risk Protection Strategies Table 🛡️
-                            </CardTitle>
-                             <CardDescription>A consolidated table of strategies designed specifically for risk protection.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Strategy / Product</TableHead>
-                                        <TableHead>Instrument(s) Used</TableHead>
-                                        <TableHead>Primary Goal</TableHead>
-                                        <TableHead>Protection Mechanism & Key Feature</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {riskProtectionStrategies.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-semibold">{item.strategy}</TableCell>
-                                            <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.instruments }} />
-                                            <TableCell className="text-sm text-muted-foreground">{item.goal}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.mechanism }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                             <CardTitle className="font-headline text-2xl flex items-center">
-                                <GitCompare className="mr-3 h-7 w-7 text-primary"/>
-                                Swap Comparisons for Beginners 🔄
-                            </CardTitle>
-                            <CardDescription>A comparison of the three main types of Swaps for the M9A exam.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Swap Type</TableHead>
-                                        <TableHead>What is Exchanged?</TableHead>
-                                        <TableHead>Key Goal / Use</TableHead>
-                                        <TableHead>Netting Feature</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {swapComparisons.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.type}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.exchange }} />
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.goal }} />
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.netting }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <TrendingUp className="mr-3 h-7 w-7 text-primary" />
-                                {betaConcept.title}
-                            </CardTitle>
-                            <CardDescription>{betaConcept.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Beta Value</TableHead>
-                                        <TableHead>Interpretation</TableHead>
-                                        <TableHead>Investor Impact</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {betaConcept.betaTable.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-mono font-bold">{item.beta}</TableCell>
-                                            <TableCell dangerouslySetInnerHTML={{ __html: item.interpretation }} />
-                                            <TableCell className="text-sm text-muted-foreground">{item.impact}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">{betaConcept.hedgeRatio.title}</h3>
-                                <div className="p-4 bg-muted rounded-md text-center font-mono text-sm sm:text-base mb-4">
-                                    {betaConcept.hedgeRatio.formula}
+                                        </TableBody>
+                                    </Table>
                                 </div>
-                                <div className="p-4 border rounded-lg">
-                                    <h4 className="font-semibold">Example: Question 20 of 50</h4>
-                                    <p className="text-sm text-muted-foreground mt-2 mb-4">{betaConcept.hedgeRatio.example.question}</p>
-                                    <ul className="list-decimal pl-5 space-y-2 text-sm">
-                                        {betaConcept.hedgeRatio.example.steps.map((step, i) => (
-                                            <li key={i} dangerouslySetInnerHTML={{ __html: step}} />
-                                        ))}
-                                    </ul>
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">How Primary Failures Differ</h3>
+                                    <p className="text-sm text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: misalignedInterestConcept.rationale }} />
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Alternative Failure Type</TableHead>
+                                                <TableHead>Primary Classification</TableHead>
+                                                <TableHead>Why it is NOT a direct example</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {misalignedInterestConcept.alternatives.map(item => (
+                                                <TableRow key={item.term}>
+                                                    <TableCell className="font-bold">{item.term}</TableCell>
+                                                    <TableCell className="font-sans text-sm">{item.classification}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
                                 </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <TrendingDown className="mr-3 h-7 w-7 text-primary" />
-                                {derivativesForLeverage.title}
-                            </CardTitle>
-                            <CardDescription>{derivativesForLeverage.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Derivative</TableHead>
-                                        <TableHead>Why it's Used for Leverage</TableHead>
-                                        <TableHead>Leverage Mechanism</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {derivativesForLeverage.leverageTable.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.derivative}</TableCell>
-                                            <TableCell className="text-sm">{item.why}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.mechanism.replace(/\*(.*?)\*/g, '<em>$1</em>') }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Clock className="mr-3 h-7 w-7 text-primary" />
-                                {forwardPricingTVMRule.title}
-                            </CardTitle>
-                            <CardDescription>{forwardPricingTVMRule.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            {forwardPricingTVMRule.content.map((paragraph, index) => {
-                                if (paragraph.startsWith('`')) {
-                                    return (
-                                        <div key={index} className="p-4 bg-muted rounded-md font-mono text-sm">
-                                            {paragraph.replace(/`/g, '')}
-                                        </div>
-                                    );
-                                }
-                                return (
-                                    <p key={index} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: paragraph.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                );
-                            })}
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <ListTree className="mr-3 h-7 w-7 text-primary"/>
-                                Standard vs. Structured ILP: The Fund Choice Distinction
-                            </CardTitle>
-                            <CardDescription>Understanding why Structured ILPs fundamentally limit investor choice.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Feature</TableHead>
-                                        <TableHead className="w-[30%]">Standard ILP (The Choice Model)</TableHead>
-                                        <TableHead className="w-[30%]">Structured ILP (The Pre-Built Model)</TableHead>
-                                        <TableHead className="w-[25%]">Rationale</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {structuredIlpComparison.map(item => (
-                                        <TableRow key={item.feature}>
-                                            <TableCell className="font-bold">{item.feature}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.standard.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.structured.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            <div className="mt-6 space-y-4">
-                                <h3 className="font-headline text-lg font-semibold">What Choice Does the Policy Owner Have?</h3>
-                                <p className="text-sm text-muted-foreground">The policy owner doesn't choose the <em>fund</em>; they choose the <b>payoff profile</b> (the product itself). For example, an insurer might offer:</p>
-                                <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
-                                    <li><b>Series A (Capital Protected):</b> By choosing this, the client is choosing the pre-built fund containing the ZCB.</li>
-                                    <li><b>Series B (Yield Enhancement):</b> By choosing this, the client is accepting the higher risk profile of that specific structure.</li>
-                                </ul>
-                                <p className="text-sm text-muted-foreground">This choice is the final commitment—the policy owner chooses the level of risk they are willing to bear upfront.</p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Package className="mr-3 h-7 w-7 text-primary"/>
-                                M9A Wrapper Comparison: Core Distinctions
-                            </CardTitle>
-                            <CardDescription>The legal structure, regulator, and key features of the four primary product wrappers.</CardDescription>
-                        </CardHeader>
-                         <CardContent>
-                                 <Table>
+                            </CardContent>
+                        </Card>
+                        
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Ban className="mr-3 h-7 w-7 text-primary"/>
+                                    The 7 Types of Prohibited Market Misconduct (SFA)
+                                </CardTitle>
+                                <CardDescription>The seven categories of civil market misconduct prohibited under the Securities and Futures Act.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="w-[15%]">Wrapper</TableHead>
-                                            <TableHead className="w-[15%]">Primary Issuer</TableHead>
-                                            <TableHead className="w-[25%]">Legal Status & Regulator</TableHead>
-                                            <TableHead className="w-[45%]">Key Differentiating Feature</TableHead>
+                                            <TableHead className="w-[5%]">#</TableHead>
+                                            <TableHead className="w-[30%]">Type of Misconduct</TableHead>
+                                            <TableHead className="w-[65%]">Description</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {m9aWrappers.map(item => (
-                                            <TableRow key={item.wrapper}>
-                                                <TableCell className="font-bold">{item.wrapper}</TableCell>
-                                                <TableCell className="font-sans text-sm">{item.issuer}</TableCell>
-                                                <TableCell className="font-sans text-sm">{item.legal}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        {marketMisconductTypes.map(item => (
+                                            <TableRow key={item.id}>
+                                                <TableCell className="font-bold text-center">{item.id}</TableCell>
+                                                <TableCell className="font-sans text-sm font-semibold">{item.type}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.description}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <ShoppingCart className="mr-3 h-7 w-7 text-primary"/>
+                                    The 12 Market Conduct Safeguards (FSG-G02)
+                                </CardTitle>
+                                <CardDescription>Rules for marketing financial products at retailers and public places.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[5%]">#</TableHead>
+                                            <TableHead className="w-[15%]">Focus Area</TableHead>
+                                            <TableHead className="w-[45%]">Requirement</TableHead>
+                                            <TableHead className="w-[35%]">Marketing Relevance</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {marketConductSafeguards.map(item => (
+                                            <TableRow key={item.id}>
+                                                <TableCell className="font-bold text-center">{item.id}</TableCell>
+                                                <TableCell className="font-sans text-sm font-semibold">{item.focus}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.relevance}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Globe className="mr-3 h-7 w-7 text-primary"/>
+                                    ACMF Professional Mobility Framework
+                                </CardTitle>
+                                <CardDescription>Key criteria for cross-border financial advisory services within ASEAN.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Requirement Focus</TableHead>
+                                            <TableHead className="w-[20%]">Criteria</TableHead>
+                                            <TableHead className="w-[45%]">Rationale</TableHead>
+                                            <TableHead className="w-[20%]">Timeframe/Figure</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {acmfCriteria.map(item => (
+                                            <TableRow key={item.focus}>
+                                                <TableCell className="font-bold">{item.focus}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.criteria}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                                <TableCell className="font-sans text-sm font-semibold">{item.timeframe}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <UserCheck className="mr-3 h-7 w-7 text-primary"/>
+                                    Fit and Proper Declaration Timeframes
+                                </CardTitle>
+                                <CardDescription>Key "look-back" periods for assessing competence, integrity, and financial soundness under MAS Guidelines.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[20%]">Criterion</TableHead>
+                                            <TableHead className="w-[40%]">Requirement / Declaration</TableHead>
+                                            <TableHead className="w-[15%]">Look-back Period</TableHead>
+                                            <TableHead className="w-[25%]">Rationale</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {fitAndProperTimeframes.map(item => (
+                                            <TableRow key={item.criterion}>
+                                                <TableCell className="font-bold">{item.criterion}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
+                                                <TableCell className="font-sans text-sm font-bold">{item.timeframe}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Award className="mr-3 h-7 w-7 text-primary"/>
+                                    BSCF Supervisor Grading (FAA-N20)
+                                </CardTitle>
+                                <CardDescription>Mapping SVI entitlement percentages to supervisor grades and their consequences.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">SVI Entitlement Range</TableHead>
+                                            <TableHead className="w-[15%]">Official MAS Grade</TableHead>
+                                            <TableHead className="w-[15%]">Common Mock Exam Term</TableHead>
+                                            <TableHead className="w-[55%]">Meaning & Consequence</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {bscfGrading.map(item => (
+                                            <TableRow key={item.grade}>
+                                                <TableCell className="font-bold">{item.range}</TableCell>
+                                                <TableCell className="font-sans text-sm font-semibold">{item.grade}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.mockTerm}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.meaning}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <FileText className="mr-3 h-7 w-7 text-primary"/>
+                                    Indemnity vs. Benefit Policies
+                                </CardTitle>
+                                <CardDescription>Understanding the legal principles governing insurance payouts.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Feature</TableHead>
+                                            <TableHead className="w-[42.5%]">Indemnity Policies</TableHead>
+                                            <TableHead className="w-[42.5%]">Benefit Policies</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {indemnityVsBenefit.map(item => (
+                                            <TableRow key={item.feature}>
+                                                <TableCell className="font-bold">{item.feature}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.indemnity}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.benefit}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Repeat1 className="mr-3 h-7 w-7 text-primary"/>
+                                    Churning vs. Switching: Regulatory Breakdown
+                                </CardTitle>
+                                <CardDescription>Understanding the critical difference between legitimate policy replacement and unethical sales practices.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Terminology</TableHead>
+                                            <TableHead className="w-[30%]">Definition</TableHead>
+                                            <TableHead className="w-[20%]">Regulatory Status</TableHead>
+                                            <TableHead className="w-[35%]">MAS Focus (Why it's monitored)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {churningSwitching.map(item => (
+                                            <TableRow key={item.term}>
+                                                <TableCell className="font-bold">{item.term}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.definition}</TableCell>
+                                                <TableCell className="font-sans text-sm font-bold">{item.status}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <div className="mt-6 space-y-4 text-sm">
+                                    <div>
+                                        <h4 className="font-bold text-base">Why Switching is So Closely Monitored</h4>
+                                        <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
+                                            <li><b>Loss of Guarantees/Benefits:</b> Old policies may have valuable guarantees or lower premium rates that are lost upon cancellation.</li>
+                                            <li><b>New Fees/Charges:</b> The client typically incurs new initial charges, transaction costs, and sometimes new waiting periods.</li>
+                                            <li><b>Reset of Clauses:</b> The 2-year incontestability and 1-year suicide clauses are reset, creating new risk periods for the client.</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-base">Regulatory Requirements for Switching</h4>
+                                        <ul className="list-disc pl-5 mt-2 text-muted-foreground space-y-1">
+                                            <li><b>Demonstrate Benefit:</b> The representative must prove the client will be better off after the switch.</li>
+                                            <li><b>Full Written Disclosure:</b> A clear written statement of all implications (lost benefits, new charges, reset clauses) is mandatory.</li>
+                                            <li><b>Supervisory Review:</b> Recommendations must be reviewed and signed off by a supervisor as a front-end monitoring procedure to prevent churning.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                    The Five Fair Dealing Outcomes (MAS)
+                                </CardTitle>
+                                <CardDescription>The standards of conduct FIs are expected to meet at every stage of engagement with customers.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Outcome</TableHead>
+                                            <TableHead className="w-[20%]">Focus / Principle</TableHead>
+                                            <TableHead className="w-[65%]">Definition (The Requirement)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {fairDealingOutcomes.map(item => (
+                                            <TableRow key={item.outcome}>
+                                                <TableCell className="font-bold">{item.outcome}</TableCell>
+                                                <TableCell className="font-sans text-sm font-semibold">{item.focus}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.definition}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Handshake className="mr-3 h-7 w-7 text-primary"/>
+                                    Standard of Conduct: Key Duties
+                                </CardTitle>
+                                <CardDescription>The core duties and terminology defining the conduct of a financial adviser.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Core Duty</TableHead>
+                                            <TableHead className="w-[20%]">Specific Terminology</TableHead>
+                                            <TableHead className="w-[45%]">Key Requirement/Principle</TableHead>
+                                            <TableHead className="w-[20%]">Relevant Notice/Guideline</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {standardOfConduct.map(item => (
+                                            <TableRow key={item.duty}>
+                                                <TableCell className="font-bold">{item.duty}</TableCell>
+                                                <TableCell className="font-sans text-sm font-semibold">{item.term}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.requirement}</TableCell>
+                                                <TableCell className="font-mono text-xs">{item.guideline}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <ClipboardCheck className="mr-3 h-7 w-7 text-primary"/>
+                                    Balanced Scorecard Framework (BSCF)
+                                </CardTitle>
+                                <CardDescription>The 8 audit categories used by ISA, and the two types of infractions.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <h3 className="font-headline text-lg font-semibold mb-2">8 Audit Categories (The "How")</h3>
+                                <p className="text-sm text-muted-foreground mb-4">The 8 specific audit categories used by the Independent Sales Audit (ISA) unit to check for infractions against the 4 core non-sales KPIs.</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[5%]">#</TableHead>
+                                            <TableHead className="w-[20%]">Audit Category / Risk Area</TableHead>
+                                            <TableHead className="w-[25%]">Alignment with Core 4 KPIs</TableHead>
+                                            <TableHead className="w-[50%]">Focus of Audit Check</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {bscfAuditCategories.map(item => (
+                                            <TableRow key={item.id}>
+                                                <TableCell className="font-bold text-center">{item.id}</TableCell>
+                                                <TableCell className="font-medium">{item.category}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.kpi}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <h3 className="font-headline text-lg font-semibold mt-8 mb-2">BSCF Infractions: Category 1 vs. Category 2</h3>
+                                <p className="text-sm text-muted-foreground mb-4">The key difference is the impact on the client and the representative's integrity.</p>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Infraction Category</TableHead>
+                                            <TableHead className="w-[35%]">Severity & Definition</TableHead>
+                                            <TableHead className="w-[25%]">Consequence & Impact</TableHead>
+                                            <TableHead className="w-[25%]">Testable Examples</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {bscfInfractionCategories.map(item => (
+                                            <TableRow key={item.category}>
+                                                <TableCell className="font-bold">{item.category}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.severity}</TableCell>
+                                                <TableCell className="font-sans text-sm font-semibold">{item.consequence}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.examples}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                    <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Rote Learning Point</h4>
+                                    <p className="text-sm text-muted-foreground mt-2">
+                                        For the exam, if the question uses the words: "Impinges on the fitness and propriety", "Fraud" or "Dishonesty", "Churning", or "Material adverse impact" — the answer is <b>Category 1</b>.
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Clock className="mr-3 h-7 w-7 text-primary"/>
+                                    RES5 Timeframes: General & ILP Redemption
+                                </CardTitle>
+                                <CardDescription>Crucial "days," "years," and "hours" mandates for financial advisers, including ILP T+X deadlines.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <h3 className="font-headline text-lg font-semibold mb-2">General Regulatory Timeframes</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Topic/Regulation</TableHead>
+                                            <TableHead className="w-[25%]">Requirement</TableHead>
+                                            <TableHead className="w-[20%]">Timeframe (Value to Memorize)</TableHead>
+                                            <TableHead className="w-[40%]">Source/Context</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {res5Reminders.map(reminder => (
+                                            <TableRow key={reminder.topic}>
+                                                <TableCell className="font-bold">{reminder.topic}</TableCell>
+                                                <TableCell className="font-sans text-sm">{reminder.requirement}</TableCell>
+                                                <TableCell className="font-sans text-sm font-bold">{reminder.timeframe}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{reminder.context}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <h3 className="font-headline text-lg font-semibold mt-8 mb-2">ILP Redemption Deadlines (T+X Days)</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[20%]">Fund Type</TableHead>
+                                            <TableHead className="w-[20%]">Redemption Deadline</TableHead>
+                                            <TableHead className="w-[60%]">Rationale (Why)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {redemptionDeadlines.map(item => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className="font-sans text-sm font-bold">{item.deadline}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Scale className="mr-3 h-7 w-7 text-primary"/>
+                                    Hierarchy of Financial Regulation
+                                </CardTitle>
+                                <CardDescription>Understanding the structure of financial laws in Singapore.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[20%]">Level</TableHead>
+                                            <TableHead className="w-[25%]">Type / Example</TableHead>
+                                            <TableHead className="w-[15%]">Status</TableHead>
+                                            <TableHead className="w-[40%]">Compliance Standard</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {res5Hierarchy.map(item => (
+                                            <TableRow key={item.level}>
+                                                <TableCell className="font-bold">{item.level}</TableCell>
+                                                <TableCell className="font-sans text-sm">{item.type}</TableCell>
+                                                <TableCell className="font-sans text-sm font-bold">{item.status}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.compliance}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
+                {examId === 'm9a' && (
+                    <div className="w-full max-w-6xl space-y-8">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Share2 className="mr-3 h-7 w-7 text-primary"/>
+                                    M9A Exam Mastery: The Complete Framework
+                                </CardTitle>
+                                <CardDescription>A visual map connecting Wrappers, Product Types, and Derivative Mechanisms.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <div>
+                                    <h3 className="font-bold text-lg mb-2">1. The 4 Wrappers (Governance & Issuer)</h3>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        {m9aFramework.wrappers.map(item => (
+                                            <div key={item.name} className="p-3 rounded-md border bg-secondary/50 text-center">
+                                                <p className="font-bold">{item.name}</p>
+                                                <p className="text-xs text-muted-foreground">{item.detail}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 className="font-bold text-lg mb-2">2. The 3 Product Types (Risk Goal & Mechanism)</h3>
+                                    <div className="space-y-4">
+                                        {m9aFramework.productTypes.map(item => (
+                                            <div key={item.name} className={cn("p-4 rounded-lg border-2", item.style)}>
+                                                <p className="font-bold text-base">{item.name}</p>
+                                                <p className="text-sm"><span className="font-semibold">Mechanism:</span> {item.mechanism}</p>
+                                                <p className="text-sm text-destructive"><span className="font-semibold text-destructive/80">Primary Risk:</span> {item.risk}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-lg mb-2">3. The 4 Core Derivatives (Building Blocks)</h3>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        {m9aFramework.derivatives.map(item => (
+                                            <div key={item.name} className="p-3 rounded-md border bg-secondary/50">
+                                                <p className="font-bold text-center">{item.name}</p>
+                                                <p className="text-xs text-muted-foreground text-center">{item.detail}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <BookLock className="mr-3 h-7 w-7 text-primary" />
+                                    M9A Regulatory Instruments Summary
+                                </CardTitle>
+                                <CardDescription>Explaining the purpose of the key regulations for the M9A exam.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Regulation / Instrument</TableHead>
+                                            <TableHead>Primary Purpose</TableHead>
+                                            <TableHead>Scope & Impact</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {regulatoryInstruments.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.instrument}</TableCell>
+                                                <TableCell>{item.purpose}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.impact }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Landmark className="mr-3 h-7 w-7 text-primary"/>
+                                    Historical Context: Trading Floor Terminology
+                                </CardTitle>
+                                <CardDescription>Understanding the historical and functional origins of core trading terms.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">1. Long and Short Positions</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">The terms relate to whether the trader <b>owns</b> an asset or <b>owes</b> an asset.</p>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead className="w-[20%]">Term</TableHead>
+                                                <TableHead className="w-[40%]">Historical/Etymological Origin</TableHead>
+                                                <TableHead className="w-[40%]">Functional Meaning (Today)</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {historicalTerminology.longShort.map(item => (
+                                                <TableRow key={item.term}>
+                                                    <TableCell className="font-bold">{item.term}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.origin }} />
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">2. Call and Put Options</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">The names define the action the <b>buyer/holder</b> has the <em>right</em> to initiate against the seller/writer.</p>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead className="w-[20%]">Term</TableHead>
+                                                <TableHead className="w-[40%]">Etymological Origin</TableHead>
+                                                <TableHead className="w-[40%]">Functional Right (Option Holder)</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {historicalTerminology.callPut.map(item => (
+                                                <TableRow key={item.term}>
+                                                    <TableCell className="font-bold">{item.term}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.origin }} />
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Key className="mr-3 h-7 w-7 text-primary" />
+                                    {trickyDistinction.title}
+                                </CardTitle>
+                                <CardDescription>{trickyDistinction.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Strategy</TableHead>
+                                            <TableHead>Client's Intent to Own</TableHead>
+                                            <TableHead>When is Stock Acquired?</TableHead>
+                                            <TableHead>What is the "Discount"?</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {trickyDistinction.strategies.map((s, i) => (
+                                            <TableRow key={i}>
+                                                <TableCell className="font-bold">{s.name}</TableCell>
+                                                <TableCell dangerouslySetInnerHTML={{ __html: s.intent }} />
+                                                <TableCell dangerouslySetInnerHTML={{ __html: s.acquisition }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: s.discount }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <LinkIcon className="mr-3 h-7 w-7 text-primary"/>
+                                    Chapter 3 Mastery: Interconnected Risk Framework
+                                </CardTitle>
+                                <CardDescription>
+                                    A professional framework linking market drivers, option pricing, and risk profiles to replace simplistic analogies.
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{interconnectedRiskFramework.chainOfReasoning.title}</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">{interconnectedRiskFramework.chainOfReasoning.description}</p>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Stage</TableHead>
+                                                <TableHead>Financial Component</TableHead>
+                                                <TableHead>Key M9A Application</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {interconnectedRiskFramework.chainOfReasoning.table.map((item, index) => (
+                                                <TableRow key={index}>
+                                                    <TableCell className="font-bold">{item.stage}</TableCell>
+                                                    <TableCell className="text-sm">{item.component}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.application.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{interconnectedRiskFramework.riskProfileSummary.title}</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">{interconnectedRiskFramework.riskProfileSummary.description}</p>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Strategy (Action)</TableHead>
+                                                <TableHead>Market View</TableHead>
+                                                <TableHead>Max Potential Gain</TableHead>
+                                                <TableHead>Max Potential Loss</TableHead>
+                                                <TableHead>Core Principle/Risk Source</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {interconnectedRiskFramework.riskProfileSummary.table.map((item, index) => (
+                                                <TableRow key={index}>
+                                                    <TableCell className="font-bold">{item.strategy}</TableCell>
+                                                    <TableCell className="text-sm">{item.view}</TableCell>
+                                                    <TableCell className="text-sm">{item.gain}</TableCell>
+                                                    <TableCell className="text-sm font-semibold">{item.loss}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground">{item.principle}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Star className="mr-3 h-7 w-7 text-yellow-500" />
+                                    M9A Options Strategy Notecard
+                                </CardTitle>
+                                <CardDescription>A quick-reference table for the core option strategies, their outlook, and risk profiles.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Strategy</TableHead>
+                                            <TableHead>Action</TableHead>
+                                            <TableHead>Market Outlook</TableHead>
+                                            <TableHead>Max Profit</TableHead>
+                                            <TableHead>Max Loss</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {optionsStrategyNotecard.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.strategy}</TableCell>
+                                                <TableCell>{item.action}</TableCell>
+                                                <TableCell>{item.outlook}</TableCell>
+                                                <TableCell>{item.maxProfit}</TableCell>
+                                                <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.maxLoss }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Star className="mr-3 h-7 w-7 text-yellow-500" />
+                                    M9A Exotic Options Study Card
+                                </CardTitle>
+                                <CardDescription>A quick-reference table for exotic options and their distinguishing features.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Exotic Option</TableHead>
+                                            <TableHead>Payoff/Loss Profile (Buyer/Long Position)</TableHead>
+                                            <TableHead>Key Distinguishing Feature</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {exoticOptionsNotecard.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.option}</TableCell>
+                                                <TableCell>{item.payoff}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Key className="mr-3 h-7 w-7 text-primary" />
+                                    M9A Core Derivatives Summary
+                                </CardTitle>
+                                <CardDescription>A summary of the four core derivative types and their key features.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Derivative Type</TableHead>
+                                            <TableHead>Basic Explanation</TableHead>
+                                            <TableHead>Key Feature (Obligation vs. Right)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {derivativesSummary.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.explanation }} />
+                                                <TableCell className="text-sm font-semibold" dangerouslySetInnerHTML={{ __html: item.feature }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Link2 className="mr-3 h-7 w-7 text-primary"/>
+                                    Asset-Risk Association Study Card
+                                </CardTitle>
+                                <CardDescription>Connecting assets to their primary associated risks.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Source / Asset Type</TableHead>
+                                            <TableHead>Closely Related Risk Category</TableHead>
+                                            <TableHead>Primary Impact / Why the Risk Exists</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {assetRiskAssociation.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.source}</TableCell>
+                                                <TableCell>{item.risk}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.impact}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <MinusCircle className="mr-3 h-7 w-7 text-destructive" />
+                                    Derivative Maximum Loss Profiles
+                                </CardTitle>
+                                <CardDescription>A summary table detailing the maximum loss for both the buyer/holder (Long) and the seller/writer (Short) of key derivatives.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Instrument</TableHead>
+                                            <TableHead>Party</TableHead>
+                                            <TableHead>Position</TableHead>
+                                            <TableHead>Maximum Potential Loss</TableHead>
+                                            <TableHead>Supporting Detail</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {derivativeLossProfiles.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-semibold">{item.instrument}</TableCell>
+                                                <TableCell>{item.party}</TableCell>
+                                                <TableCell>{item.position}</TableCell>
+                                                <TableCell className="font-bold text-destructive">{item.maxLoss}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.detail}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-2">
+                                    <h4 className="font-bold text-base">Additional Context on Leverage and Loss:</h4>
+                                    <p className="text-sm text-muted-foreground">The reason Futures and Naked Short Options/CFDs carry unlimited or greater-than-initial-cost losses is primarily due to:</p>
+                                    <ul className="list-decimal pl-5 space-y-1 text-sm text-muted-foreground">
+                                        <li><b>Leverage/Margin:</b> These instruments only require an initial margin (a fraction of the full contract value). While this magnifies gains, it also magnifies losses.</li>
+                                        <li><b>Obligation vs. Right:</b>
+                                            <ul className="list-disc pl-5">
+                                                <li>Buyers of Options have the <em>right</em> to walk away, limiting their loss to the premium paid.</li>
+                                                <li>Futures participants and Option Sellers have an <em>obligation</em> that must be fulfilled, even if the loss is catastrophic.</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Waypoints className="mr-3 h-7 w-7 text-primary" />
+                                    M9A Basic Option Trading Strategies 🐂🐻
+                                </CardTitle>
+                                <CardDescription>A summary of bullish and bearish option strategies and why they are used.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Strategy</TableHead>
+                                            <TableHead>Action (Position)</TableHead>
+                                            <TableHead>Market Outlook</TableHead>
+                                            <TableHead>Why It's Used</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {basicOptionStrategies.map((section, sectionIndex) => (
+                                            <React.Fragment key={sectionIndex}>
+                                                <TableRow className="bg-secondary">
+                                                    <TableCell colSpan={4} className="font-bold text-secondary-foreground">{section.category}</TableCell>
+                                                </TableRow>
+                                                {section.strategies.map(strategy => (
+                                                    <TableRow key={strategy.name}>
+                                                        <TableCell className="font-semibold">{strategy.name}</TableCell>
+                                                        <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: strategy.action }} />
+                                                        <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: strategy.outlook }} />
+                                                        <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: strategy.reason }} />
+                                                    </TableRow>
+                                                ))}
+                                            </React.Fragment>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <ShieldAlert className="mr-3 h-7 w-7 text-primary" />
+                                    M9A Risk Protection Strategies Table 🛡️
+                                </CardTitle>
+                                <CardDescription>A consolidated table of strategies designed specifically for risk protection.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Strategy / Product</TableHead>
+                                            <TableHead>Instrument(s) Used</TableHead>
+                                            <TableHead>Primary Goal</TableHead>
+                                            <TableHead>Protection Mechanism & Key Feature</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {riskProtectionStrategies.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-semibold">{item.strategy}</TableCell>
+                                                <TableCell className="text-sm" dangerouslySetInnerHTML={{ __html: item.instruments }} />
+                                                <TableCell className="text-sm text-muted-foreground">{item.goal}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.mechanism }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <GitCompare className="mr-3 h-7 w-7 text-primary"/>
+                                    Swap Comparisons for Beginners 🔄
+                                </CardTitle>
+                                <CardDescription>A comparison of the three main types of Swaps for the M9A exam.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Swap Type</TableHead>
+                                            <TableHead>What is Exchanged?</TableHead>
+                                            <TableHead>Key Goal / Use</TableHead>
+                                            <TableHead>Netting Feature</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {swapComparisons.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.exchange }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.goal }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.netting }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <TrendingUp className="mr-3 h-7 w-7 text-primary" />
+                                    {betaConcept.title}
+                                </CardTitle>
+                                <CardDescription>{betaConcept.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Beta Value</TableHead>
+                                            <TableHead>Interpretation</TableHead>
+                                            <TableHead>Investor Impact</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {betaConcept.betaTable.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-mono font-bold">{item.beta}</TableCell>
+                                                <TableCell dangerouslySetInnerHTML={{ __html: item.interpretation }} />
+                                                <TableCell className="text-sm text-muted-foreground">{item.impact}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{betaConcept.hedgeRatio.title}</h3>
+                                    <div className="p-4 bg-muted rounded-md text-center font-mono text-sm sm:text-base mb-4">
+                                        {betaConcept.hedgeRatio.formula}
+                                    </div>
+                                    <div className="p-4 border rounded-lg">
+                                        <h4 className="font-semibold">Example: Question 20 of 50</h4>
+                                        <p className="text-sm text-muted-foreground mt-2 mb-4">{betaConcept.hedgeRatio.example.question}</p>
+                                        <ul className="list-decimal pl-5 space-y-2 text-sm">
+                                            {betaConcept.hedgeRatio.example.steps.map((step, i) => (
+                                                <li key={i} dangerouslySetInnerHTML={{ __html: step}} />
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <TrendingDown className="mr-3 h-7 w-7 text-primary" />
+                                    {derivativesForLeverage.title}
+                                </CardTitle>
+                                <CardDescription>{derivativesForLeverage.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Derivative</TableHead>
+                                            <TableHead>Why it's Used for Leverage</TableHead>
+                                            <TableHead>Leverage Mechanism</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {derivativesForLeverage.leverageTable.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.derivative}</TableCell>
+                                                <TableCell className="text-sm">{item.why}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.mechanism.replace(/\*(.*?)\*/g, '<em>$1</em>') }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Clock className="mr-3 h-7 w-7 text-primary" />
+                                    {forwardPricingTVMRule.title}
+                                </CardTitle>
+                                <CardDescription>{forwardPricingTVMRule.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                {forwardPricingTVMRule.content.map((paragraph, index) => {
+                                    if (paragraph.startsWith('`')) {
+                                        return (
+                                            <div key={index} className="p-4 bg-muted rounded-md font-mono text-sm">
+                                                {paragraph.replace(/`/g, '')}
+                                            </div>
+                                        );
+                                    }
+                                    return (
+                                        <p key={index} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: paragraph.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    );
+                                })}
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <ListTree className="mr-3 h-7 w-7 text-primary"/>
+                                    Standard vs. Structured ILP: The Fund Choice Distinction
+                                </CardTitle>
+                                <CardDescription>Understanding why Structured ILPs fundamentally limit investor choice.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Feature</TableHead>
+                                            <TableHead className="w-[30%]">Standard ILP (The Choice Model)</TableHead>
+                                            <TableHead className="w-[30%]">Structured ILP (The Pre-Built Model)</TableHead>
+                                            <TableHead className="w-[25%]">Rationale</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {structuredIlpComparison.map(item => (
+                                            <TableRow key={item.feature}>
+                                                <TableCell className="font-bold">{item.feature}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.standard.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.structured.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
                                 </Table>
                                 <div className="mt-6 space-y-4">
-                                    <h3 className="font-headline text-lg font-semibold">The Three Critical Indicators</h3>
-                                    <ul className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
-                                        <li><b>Who Issued It?</b> If the issuer is a <b>Life Insurer</b>, it <b>MUST</b> be an <b>ILP</b>.</li>
-                                        <li><b>Is the Principal Protected?</b> If the product is not covered by deposit insurance, it is likely a <b>Structured Deposit</b> (testing the legal trap).</li>
-                                        <li><b>Does it have Policyholder Priority?</b> If yes, it is an <b>ILP</b> (Insurance Act benefit).</li>
+                                    <h3 className="font-headline text-lg font-semibold">What Choice Does the Policy Owner Have?</h3>
+                                    <p className="text-sm text-muted-foreground">The policy owner doesn't choose the <em>fund</em>; they choose the <b>payoff profile</b> (the product itself). For example, an insurer might offer:</p>
+                                    <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                                        <li><b>Series A (Capital Protected):</b> By choosing this, the client is choosing the pre-built fund containing the ZCB.</li>
+                                        <li><b>Series B (Yield Enhancement):</b> By choosing this, the client is accepting the higher risk profile of that specific structure.</li>
+                                    </ul>
+                                    <p className="text-sm text-muted-foreground">This choice is the final commitment—the policy owner chooses the level of risk they are willing to bear upfront.</p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Package className="mr-3 h-7 w-7 text-primary"/>
+                                    M9A Wrapper Comparison: Core Distinctions
+                                </CardTitle>
+                                <CardDescription>The legal structure, regulator, and key features of the four primary product wrappers.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead className="w-[15%]">Wrapper</TableHead>
+                                                <TableHead className="w-[15%]">Primary Issuer</TableHead>
+                                                <TableHead className="w-[25%]">Legal Status & Regulator</TableHead>
+                                                <TableHead className="w-[45%]">Key Differentiating Feature</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {m9aWrappers.map(item => (
+                                                <TableRow key={item.wrapper}>
+                                                    <TableCell className="font-bold">{item.wrapper}</TableCell>
+                                                    <TableCell className="font-sans text-sm">{item.issuer}</TableCell>
+                                                    <TableCell className="font-sans text-sm">{item.legal}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                    <div className="mt-6 space-y-4">
+                                        <h3 className="font-headline text-lg font-semibold">The Three Critical Indicators</h3>
+                                        <ul className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
+                                            <li><b>Who Issued It?</b> If the issuer is a <b>Life Insurer</b>, it <b>MUST</b> be an <b>ILP</b>.</li>
+                                            <li><b>Is the Principal Protected?</b> If the product is not covered by deposit insurance, it is likely a <b>Structured Deposit</b> (testing the legal trap).</li>
+                                            <li><b>Does it have Policyholder Priority?</b> If yes, it is an <b>ILP</b> (Insurance Act benefit).</li>
+                                        </ul>
+                                    </div>
+                                </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                    M9A Chill Review: Wrapper Disadvantages 🛡️
+                                </CardTitle>
+                                <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Wrapper Type</TableHead>
+                                            <TableHead>Who Issues It</TableHead>
+                                            <TableHead>Most Critical Disadvantage</TableHead>
+                                            <TableHead>Rationale / Key Takeaway</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {wrapperDisadvantages.map((item, index) => (
+                                            <TableRow key={index}>
+                                                <TableCell className="font-bold">{item.wrapper}</TableCell>
+                                                <TableCell>{item.issuer}</TableCell>
+                                                <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                <GitCompare className="mr-3 h-7 w-7 text-primary"/>
+                                Conventional Bond vs. Portfolio Bond: Core Differences
+                                </CardTitle>
+                                <CardDescription>
+                                A Portfolio Bond is NOT a real bond; it's an insurance wrapper. This table clarifies the fundamental differences.
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                    <TableHead className="w-1/4">Feature</TableHead>
+                                    <TableHead className="w-3/8">Conventional Bond (e.g., Corporate Bond)</TableHead>
+                                    <TableHead className="w-3/8">Portfolio Bond (Insurance Wrapper/ILP)</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {bondComparison.map((item) => (
+                                    <TableRow key={item.feature}>
+                                        <TableCell className="font-bold">{item.feature}</TableCell>
+                                        <TableCell>{item.conventional}</TableCell>
+                                        <TableCell>{item.portfolio}</TableCell>
+                                    </TableRow>
+                                    ))}
+                                </TableBody>
+                                </Table>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <BookOpen className="mr-3 h-7 w-7 text-primary"/>
+                                    {portfolioBondBreakdown.title}
+                                </CardTitle>
+                                <CardDescription>{portfolioBondBreakdown.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-8">
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.structure.title}</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.structure.description}</p>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Component</TableHead>
+                                                <TableHead>Function</TableHead>
+                                                <TableHead>M9A Significance</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {portfolioBondBreakdown.structure.table.map(item => (
+                                                <TableRow key={item.component}>
+                                                    <TableCell className="font-bold">{item.component}</TableCell>
+                                                    <TableCell className="text-sm">{item.func}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.significance.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.flexibility.title}</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.flexibility.description}</p>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Stage of Life</TableHead>
+                                                <TableHead>Investment Goal</TableHead>
+                                                <TableHead>Portfolio Bond Action</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {portfolioBondBreakdown.flexibility.table.map(item => (
+                                                <TableRow key={item.stage}>
+                                                    <TableCell className="font-semibold">{item.stage}</TableCell>
+                                                    <TableCell className="text-sm">{item.goal}</TableCell>
+                                                    <TableCell className="text-sm text-muted-foreground">{item.action}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold text-destructive mb-2">{portfolioBondBreakdown.traps.title}</h3>
+                                    <ul className="space-y-4">
+                                    {portfolioBondBreakdown.traps.items.map(trap => (
+                                        <li key={trap.title} className="p-4 bg-destructive/10 border-l-4 border-destructive rounded-r-md">
+                                            <h4 className="font-bold text-destructive">{trap.title}</h4>
+                                            <p className="text-sm text-destructive/90">{trap.description}</p>
+                                        </li>
+                                    ))}
                                     </ul>
                                 </div>
                             </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                M9A Chill Review: Wrapper Disadvantages 🛡️
-                            </CardTitle>
-                            <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Wrapper Type</TableHead>
-                                        <TableHead>Who Issues It</TableHead>
-                                        <TableHead>Most Critical Disadvantage</TableHead>
-                                        <TableHead>Rationale / Key Takeaway</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {wrapperDisadvantages.map((item, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell className="font-bold">{item.wrapper}</TableCell>
-                                            <TableCell>{item.issuer}</TableCell>
-                                            <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                            <GitCompare className="mr-3 h-7 w-7 text-primary"/>
-                            Conventional Bond vs. Portfolio Bond: Core Differences
-                            </CardTitle>
-                            <CardDescription>
-                            A Portfolio Bond is NOT a real bond; it's an insurance wrapper. This table clarifies the fundamental differences.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                            <TableHeader>
-                                <TableRow>
-                                <TableHead className="w-1/4">Feature</TableHead>
-                                <TableHead className="w-3/8">Conventional Bond (e.g., Corporate Bond)</TableHead>
-                                <TableHead className="w-3/8">Portfolio Bond (Insurance Wrapper/ILP)</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {bondComparison.map((item) => (
-                                <TableRow key={item.feature}>
-                                    <TableCell className="font-bold">{item.feature}</TableCell>
-                                    <TableCell>{item.conventional}</TableCell>
-                                    <TableCell>{item.portfolio}</TableCell>
-                                </TableRow>
-                                ))}
-                            </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <BookOpen className="mr-3 h-7 w-7 text-primary"/>
-                                {portfolioBondBreakdown.title}
-                            </CardTitle>
-                            <CardDescription>{portfolioBondBreakdown.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-8">
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.structure.title}</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.structure.description}</p>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <BarChart className="mr-3 h-7 w-7 text-primary"/>
+                                    Participation Certificates: Investor Risk Profile
+                                </CardTitle>
+                                <CardDescription>Participation Products are for Aggressive Investors, offering full upside with NO principal guarantee. The key is the quality of downside risk management.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead>Component</TableHead>
-                                            <TableHead>Function</TableHead>
-                                            <TableHead>M9A Significance</TableHead>
+                                            <TableHead className="w-[20%]">Certificate Type</TableHead>
+                                            <TableHead className="w-[30%]">Structure (Downside Feature)</TableHead>
+                                            <TableHead className="w-[35%]">Target Investor Profile</TableHead>
+                                            <TableHead className="w-[15%]">Risk Level</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {portfolioBondBreakdown.structure.table.map(item => (
-                                            <TableRow key={item.component}>
-                                                <TableCell className="font-bold">{item.component}</TableCell>
-                                                <TableCell className="text-sm">{item.func}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.significance.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.flexibility.title}</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.flexibility.description}</p>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Stage of Life</TableHead>
-                                            <TableHead>Investment Goal</TableHead>
-                                            <TableHead>Portfolio Bond Action</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {portfolioBondBreakdown.flexibility.table.map(item => (
-                                            <TableRow key={item.stage}>
-                                                <TableCell className="font-semibold">{item.stage}</TableCell>
-                                                <TableCell className="text-sm">{item.goal}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.action}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold text-destructive mb-2">{portfolioBondBreakdown.traps.title}</h3>
-                                <ul className="space-y-4">
-                                {portfolioBondBreakdown.traps.items.map(trap => (
-                                    <li key={trap.title} className="p-4 bg-destructive/10 border-l-4 border-destructive rounded-r-md">
-                                        <h4 className="font-bold text-destructive">{trap.title}</h4>
-                                        <p className="text-sm text-destructive/90">{trap.description}</p>
-                                    </li>
-                                ))}
-                                </ul>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <BarChart className="mr-3 h-7 w-7 text-primary"/>
-                                Participation Certificates: Investor Risk Profile
-                            </CardTitle>
-                            <CardDescription>Participation Products are for Aggressive Investors, offering full upside with NO principal guarantee. The key is the quality of downside risk management.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[20%]">Certificate Type</TableHead>
-                                        <TableHead className="w-[30%]">Structure (Downside Feature)</TableHead>
-                                        <TableHead className="w-[35%]">Target Investor Profile</TableHead>
-                                        <TableHead className="w-[15%]">Risk Level</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {participationCertificates.map(item => (
-                                        <TableRow key={item.type}>
-                                            <TableCell className="font-bold">{item.type}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.downside.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.profile.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.risk.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Exam Conclusion</h4>
-                                <p className="text-sm text-muted-foreground mt-2">
-                                    When asked about an investor who is aggressive but wants the <b>lowest risk</b> within this category, the <b>Airbag Certificate</b> is correct because it offers a "soft landing" by reducing the rate of loss, unlike the all-or-nothing protection of the other types.
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Zap className="mr-3 h-7 w-7 text-yellow-500" />
-                                Barrier Options: The Full Terminology Study Card
-                            </CardTitle>
-                            <CardDescription>
-                                Barrier options are defined by the interaction between the underlying asset's price and a specific, pre-set price level (the barrier).
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Barrier Type</TableHead>
-                                        <TableHead>Function</TableHead>
-                                        <TableHead>Meaning</TableHead>
-                                        <TableHead>Application in Structured Products</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {barrierOptionsTerminology.map((item) => (
-                                        <TableRow key={item.type}>
-                                            <TableCell className="font-bold">{item.type}</TableCell>
-                                            <TableCell>{item.func}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
-                                            <TableCell className="text-sm text-muted-foreground">{item.application}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                               <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />The Critical Distinction for the Exam</h4>
-                               <ul className="list-decimal pl-5 mt-2 text-sm text-muted-foreground space-y-1">
-                                    <li>**"In"** means the option **comes alive** when the barrier is touched.</li>
-                                    <li>**"Out"** means the option **dies** when the barrier is touched.</li>
-                                </ul>
-                            </div>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <DollarSign className="mr-3 h-7 w-7 text-primary"/>
-                                M9A Fee Comparison: All Investment Products
-                            </CardTitle>
-                            <CardDescription>Common charges across Unit Trusts, Structured Products, and ILPs.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[25%]">Charge Category / Name</TableHead>
-                                        <TableHead className="w-[25%]">Product Where It Applies</TableHead>
-                                        <TableHead className="w-[50%]">M9A Rationale (Why it Exists)</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {m9aFeeComparison.map((section, sectionIndex) => (
-                                        <React.Fragment key={sectionIndex}>
-                                            <TableRow className="bg-secondary">
-                                                <TableCell colSpan={3} className="font-bold text-secondary-foreground">{section.category}</TableCell>
-                                            </TableRow>
-                                            {section.charges.map(charge => (
-                                                <TableRow key={charge.name}>
-                                                    <TableCell className="font-semibold">{charge.name}</TableCell>
-                                                    <TableCell className="text-sm text-muted-foreground">{charge.applies}</TableCell>
-                                                    <TableCell className="text-sm text-muted-foreground">{charge.rationale}</TableCell>
-                                                </TableRow>
-                                            ))}
-                                        </React.Fragment>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-4">
-                                <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Exam Traps</h4>
-                                <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-1">
-                                    <li><b>Expense Ratio:</b> This metric measures the Fund's internal costs (Management, Admin) relative to its NAV, but <b>EXCLUDES</b> external costs like the ISC and Redemption Fees.</li>
-                                    <li><b>Portfolio Bonds:</b> This HNW wrapper includes <b>ALL</b> categories of fees (Product, Fund, Mortality, and Dealing) due to its specialized, high-service nature.</li>
-                                </ol>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                {counterpartyRiskConcept.title}
-                            </CardTitle>
-                            <CardDescription>{counterpartyRiskConcept.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">Defining Counterparty Risk (CR)</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.definition}</p>
-                            </div>
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">The Zero-Risk Mechanism: Central Clearing House (CCH)</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.zeroRiskMechanism}</p>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Product Type</TableHead>
-                                            <TableHead>Counterparty Risk Level</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {counterpartyRiskConcept.comparison.map(item => (
+                                        {participationCertificates.map(item => (
                                             <TableRow key={item.type}>
                                                 <TableCell className="font-bold">{item.type}</TableCell>
-                                                <TableCell className={`font-sans text-sm font-semibold ${item.cr.startsWith('Zero') ? 'text-green-600' : 'text-destructive'}`}>{item.cr}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.downside.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.profile.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.risk.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             </TableRow>
                                         ))}
                                     </TableBody>
                                 </Table>
-                            </div>
-                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                <h4 className="font-bold text-base flex items-center"><Zap className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Trap</h4>
-                                <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: counterpartyRiskConcept.examTrap }} />
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-            )}
-        </div>
+                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                    <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Exam Conclusion</h4>
+                                    <p className="text-sm text-muted-foreground mt-2">
+                                        When asked about an investor who is aggressive but wants the <b>lowest risk</b> within this category, the <b>Airbag Certificate</b> is correct because it offers a "soft landing" by reducing the rate of loss, unlike the all-or-nothing protection of the other types.
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Zap className="mr-3 h-7 w-7 text-yellow-500" />
+                                    Barrier Options: The Full Terminology Study Card
+                                </CardTitle>
+                                <CardDescription>
+                                    Barrier options are defined by the interaction between the underlying asset's price and a specific, pre-set price level (the barrier).
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Barrier Type</TableHead>
+                                            <TableHead>Function</TableHead>
+                                            <TableHead>Meaning</TableHead>
+                                            <TableHead>Application in Structured Products</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {barrierOptionsTerminology.map((item) => (
+                                            <TableRow key={item.type}>
+                                                <TableCell className="font-bold">{item.type}</TableCell>
+                                                <TableCell>{item.func}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
+                                                <TableCell className="text-sm text-muted-foreground">{item.application}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />The Critical Distinction for the Exam</h4>
+                                <ul className="list-decimal pl-5 mt-2 text-sm text-muted-foreground space-y-1">
+                                        <li>**"In"** means the option **comes alive** when the barrier is touched.</li>
+                                        <li>**"Out"** means the option **dies** when the barrier is touched.</li>
+                                    </ul>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <DollarSign className="mr-3 h-7 w-7 text-primary"/>
+                                    M9A Fee Comparison: All Investment Products
+                                </CardTitle>
+                                <CardDescription>Common charges across Unit Trusts, Structured Products, and ILPs.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[25%]">Charge Category / Name</TableHead>
+                                            <TableHead className="w-[25%]">Product Where It Applies</TableHead>
+                                            <TableHead className="w-[50%]">M9A Rationale (Why it Exists)</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {m9aFeeComparison.map((section, sectionIndex) => (
+                                            <React.Fragment key={sectionIndex}>
+                                                <TableRow className="bg-secondary">
+                                                    <TableCell colSpan={3} className="font-bold text-secondary-foreground">{section.category}</TableCell>
+                                                </TableRow>
+                                                {section.charges.map(charge => (
+                                                    <TableRow key={charge.name}>
+                                                        <TableCell className="font-semibold">{charge.name}</TableCell>
+                                                        <TableCell className="text-sm text-muted-foreground">{charge.applies}</TableCell>
+                                                        <TableCell className="text-sm text-muted-foreground">{charge.rationale}</TableCell>
+                                                    </TableRow>
+                                                ))}
+                                            </React.Fragment>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-4">
+                                    <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Exam Traps</h4>
+                                    <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-1">
+                                        <li><b>Expense Ratio:</b> This metric measures the Fund's internal costs (Management, Admin) relative to its NAV, but <b>EXCLUDES</b> external costs like the ISC and Redemption Fees.</li>
+                                        <li><b>Portfolio Bonds:</b> This HNW wrapper includes <b>ALL</b> categories of fees (Product, Fund, Mortality, and Dealing) due to its specialized, high-service nature.</li>
+                                    </ol>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-2xl flex items-center">
+                                    <Shield className="mr-3 h-7 w-7 text-primary"/>
+                                    {counterpartyRiskConcept.title}
+                                </CardTitle>
+                                <CardDescription>{counterpartyRiskConcept.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">Defining Counterparty Risk (CR)</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.definition}</p>
+                                </div>
+                                <div>
+                                    <h3 className="font-headline text-lg font-semibold mb-2">The Zero-Risk Mechanism: Central Clearing House (CCH)</h3>
+                                    <p className="text-sm text-muted-foreground mb-4">{counterpartyRiskConcept.zeroRiskMechanism}</p>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Product Type</TableHead>
+                                                <TableHead>Counterparty Risk Level</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {counterpartyRiskConcept.comparison.map(item => (
+                                                <TableRow key={item.type}>
+                                                    <TableCell className="font-bold">{item.type}</TableCell>
+                                                    <TableCell className={`font-sans text-sm font-semibold ${item.cr.startsWith('Zero') ? 'text-green-600' : 'text-destructive'}`}>{item.cr}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                                    <h4 className="font-bold text-base flex items-center"><Zap className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Trap</h4>
+                                    <p className="text-sm text-muted-foreground mt-2" dangerouslySetInnerHTML={{ __html: counterpartyRiskConcept.examTrap }} />
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
+            </div>
+        </>
       );
     }
 
@@ -2784,3 +2836,4 @@ export default function ExamPage() {
     
 
     
+
