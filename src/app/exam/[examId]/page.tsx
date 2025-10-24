@@ -109,18 +109,69 @@ const hiAcronyms = {
     ]
 };
 
-const pmbsTmisComparison = [
-  { feature: 'Framework/Mechanism', pmbs: 'Rides on the **MediSave/MediShield Life framework**. It involves cash contributions to a mandatory savings account.', tmis: 'An **enhancement of existing employer-sponsored Group Medical Expense Insurance (GHS)**. It is **outside of the CPF MediSave framework**.' },
-  { feature: 'Employer Action', pmbs: 'Makes **additional monthly contributions** to the employee\'s MediSave Account.', tmis: '**Purchases the policy** (GHS plan with enhanced benefits) and must pay **100% of the premium** for the Group MEI coverage.' },
-  { feature: 'Employee’s Insurance', pmbs: 'The employee uses the MediSave contributions to **purchase a MediSave-approved policy**, such as an **Integrated Shield Plan (IP)**.', tmis: 'The employee is covered under the employer\'s enhanced **Group H&S Insurance policy**. The plan is **not restricted** to MediSave-approved policies.' },
-  { feature: 'Duration of Coverage', pmbs: 'The coverage is **for life** for most Integrated Shield Plans (IPs), provided the premiums are paid. It reduces duplication of insurance plans and premium payments.', tmis: 'Coverage provides **continuation of coverage** up to **12 months** when the employee leaves employment, or until statutory retirement age.' },
-  { feature: 'Employee Choice/Control', pmbs: 'The employee **chooses which IP** to purchase from the approved private insurers. Any **surplus MediSave contribution will accumulate** in the employee\'s account and generate interest.', tmis: 'Employees are **not given the option** to choose whether they wish to be insured under the Group MEI plan.' },
-  { feature: 'Minimum Group Size', pmbs: 'No minimum size required for the employer to participate.', tmis: 'Employer must have a group size of **11 or more employees**. Must insure at least **50% of local employees**.' },
-  { feature: 'Tax Deduction for Employer', pmbs: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration for adopting the scheme.', tmis: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration. The additional premium is **partially offset** by this higher tax deduction.' },
-  { feature: 'Pre-Existing Conditions', pmbs: 'Handling of pre-existing conditions is at the **discretion of the private IP insurer**, who may exclude conditions or charge extra premiums.', tmis: 'Provides **waiver of exclusion** on pre-existing conditions if the employee has been continuously insured under TMIS plans for **12 months** before joining a new TMIS employer.' },
-  { feature: 'Policy Coverage Type', pmbs: 'Limited to MediSave-approved Medical Insurance policies (e.g., IPs).', tmis: 'Can purchase **any Group Hospital & Surgical (GHS) Insurance policy** offered in the market (other than those approved under the MediSave Scheme).' },
-  { feature: 'Special Features', pmbs: 'N/A (Coverage is through existing national schemes).', tmis: 'Has two main features: **Continuation benefit** and **Transferability benefit**. Requires the issuance of a **Transferable Medical Insurance Certificate (TMIC)** upon employment termination.' },
-];
+const pmbsTmisComparison = {
+  title: 'PMBS vs. TMIS: A Detailed Comparison',
+  description: 'The distinction between the Portable Medical Benefits Scheme (PMBS) and the Transferable Medical Insurance Scheme (TMIS) is highly important as they represent two fundamentally different approaches an employer can take to provide portable medical coverage. PMBS utilizes the national MediSave framework, while TMIS is a private, employer-sponsored group insurance product enhancement.',
+  headers: ['Feature', 'Portable Medical Benefits Scheme (PMBS)', 'Transferable Medical Insurance Scheme (TMIS)'],
+  rows: [
+    { feature: 'Framework/Mechanism', pmbs: 'Rides on the **MediSave/MediShield Life framework**. It involves cash contributions to a mandatory savings account.', tmis: 'An **enhancement of existing employer-sponsored Group Medical Expense Insurance (GHS)**. It is **outside of the CPF MediSave framework**.' },
+    { feature: 'Employer Action', pmbs: 'Makes **additional monthly contributions** to the employee\'s MediSave Account.', tmis: '**Purchases the policy** (GHS plan with enhanced benefits) and must pay **100% of the premium** for the Group MEI coverage.' },
+    { feature: 'Employee’s Insurance', pmbs: 'The employee uses the MediSave contributions to **purchase a MediSave-approved policy**, such as an **Integrated Shield Plan (IP)**.', tmis: 'The employee is covered under the employer\'s enhanced **Group H&S Insurance policy**. The plan is **not restricted** to MediSave-approved policies.' },
+    { feature: 'Duration of Coverage', pmbs: 'The coverage is **for life** for most Integrated Shield Plans (IPs), provided the premiums are paid. It reduces duplication of insurance plans and premium payments.', tmis: 'Coverage provides **continuation of coverage** up to **12 months** when the employee leaves employment, or until statutory retirement age.' },
+    { feature: 'Employee Choice/Control', pmbs: 'The employee **chooses which IP** to purchase from the approved private insurers. Any **surplus MediSave contribution will accumulate** in the employee\'s account and generate interest.', tmis: 'Employees are **not given the option** to choose whether they wish to be insured under the Group MEI plan.' },
+    { feature: 'Minimum Group Size', pmbs: 'No minimum size required for the employer to participate.', tmis: 'Employer must have a group size of **11 or more employees**. Must insure at least **50% of local employees**.' },
+    { feature: 'Tax Deduction for Employer', pmbs: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration for adopting the scheme.', tmis: 'Employer enjoys a higher tax deduction of **up to 2%** of total employees’ remuneration. The additional premium is **partially offset** by this higher tax deduction.' },
+    { feature: 'Pre-Existing Conditions', pmbs: 'Handling of pre-existing conditions is at the **discretion of the private IP insurer**, who may exclude conditions or charge extra premiums.', tmis: 'Provides **waiver of exclusion** on pre-existing conditions if the employee has been continuously insured under TMIS plans for **12 months** before joining a new TMIS employer.' },
+    { feature: 'Policy Coverage Type', pmbs: 'Limited to MediSave-approved Medical Insurance policies (e.g., IPs).', tmis: 'Can purchase **any Group Hospital & Surgical (GHS) Insurance policy** offered in the market (other than those approved under the MediSave Scheme).' },
+    { feature: 'Special Features', pmbs: 'N/A (Coverage is through existing national schemes).', tmis: 'Has two main features: **Continuation benefit** and **Transferability benefit**. Requires the issuance of a **Transferable Medical Insurance Certificate (TMIC)** upon employment termination.' },
+    { feature: 'Claim Eligibility (TMIS only)', pmbs: 'N/A (Standard IP rules apply).', tmis: '**Excluded** from TMIS special benefits are: pre/post hospitalisation outpatient, emergency outpatient accident, and outpatient kidney dialysis/cancer treatment expenses.' },
+  ],
+  takeaway: {
+    title: 'Key Takeaway on Portability',
+    description: 'The underlying goal of both schemes is to prevent the employee from losing coverage during unemployment or when switching jobs.',
+    points: [
+      '**PMBS** achieves portability by turning the employer\'s contribution into the employee\'s personal asset (MediSave funds), which the employee uses for their own long-term, individual policy (IP).',
+      '**TMIS** achieves portability by extending the life of the **group policy coverage** for a limited time (12 months) and facilitating automatic transfer to a new TMIS employer\'s group policy.'
+    ]
+  }
+};
+
+const advisoryEthicalTraps = {
+  title: 'Advisory and Ethical Traps (MAS 120 and Suitability)',
+  description: 'This card focuses on the legal, ethical, and advisory obligations designed to prevent consumer harm. Examiners use this area to test precision in rules and understanding of the Needs Selling philosophy.',
+  headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
+  rows: [
+    { trap: 'Affordability and Lapse (The Consumer Harm Trap)', rule: '**Affordability** is key because clients must be able to **sustain regular payments**, not just afford the initial premium. Early policy lapses harm the prospective client (losing coverage), the representative (losing goodwill/commission), and the insurer (absorbing high initial costs of underwriting).' },
+    { trap: 'Switching Policies (The Detriment Trap)', rule: 'An A&H insurance intermediary **shall not** advise a client to switch policies in a manner that would be **detrimental to the insured**. Detrimental factors include: **suffering a penalty** for terminating the original policy, **incurring transaction costs** without gaining real benefit, or the replacement policy offering a **lower level of benefit at a higher cost** or the **same level of benefit at a higher cost**.' },
+    { trap: 'Waiver of Advice (The Responsibility Trap)', rule: 'If a client ticks **Application Type III** on the Fact-Find Document, they explicitly state that they **did not undergo any needs analysis** and that **it is their responsibility** to ensure the selected product is suitable. The representative must proceed but **must document this decision**.' },
+    { trap: 'Mandatory Disclosure Format (The Compliance Trap)', rule: 'The word **“Shield”** cannot be used in naming an A&H policy unless it is a **MediSave-approved policy**. Furthermore, documents like the Product Summary and Conditional Offer Letter must use a minimum font size of **Times New Roman 10-point or larger**.' },
+  ]
+};
+
+const policyStatusTraps = {
+  title: 'Policy Status and Risk Acceptance Traps',
+  description: 'This card focuses on the contractual power dynamics between the insurer and the insured, specifically regarding acceptance decisions and the five types of policy renewability, which determine whether an insured can lose coverage.',
+  headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
+  rows: [
+    { trap: 'Underwriting Risk Modification (Lien vs. Loading Trap)', rule: 'When accepting a **substandard risk**: A **Lien** means the insurer pays **less than 100% of the benefits** for a claim within a specified period. **The premium charged is still based on the standard risk rate**. Charging a **premium loading** means the insured pays a higher premium, but receives the full benefit if a claim occurs.' },
+    { trap: 'Underwriting Method Guarantees (GIO vs. SIO Trap)', rule: '**Guaranteed Issuance Offer (GIO):** Gives **immediate coverage** and asks **no medical questions** (used for simple products like hospital cash income). **Simplified Issuance Offer (SIO):** Requires **simple medical questions**, but **acceptance is not guaranteed**.' },
+    { trap: 'Policy Renewability (The Coverage Risk Trap)', rule: '**Cancellable:** Insurer can cancel the policy at **any time** with prior notice. **Optionally Renewable:** Insurer has the **option to renew** on the renewal date. **Conditionally Renewable:** Insurer **must renew** unless one of the stated reasons for non-renewal (e.g., ceasing a profession) occurs. **Guaranteed Renewable:** Insurer **must renew** (cannot cancel), but premiums can be increased for the **entire class of insureds**. **Non-renewable:** Used for short-term policies (e.g., Travel Insurance), typically expires and is not renewed.' },
+    { trap: 'Misstatement of Age Trap', rule: 'If the policyholder **overstates their age** (pays excess premium), the insurer only **refunds the excess premium without interest**. The insurer **will not increase the coverage** to match the higher premium paid, as this would encourage anti-selection.' },
+  ]
+};
+
+const healthStrategyTraps = {
+  title: 'Health Strategy and Needs Assessment Traps',
+  description: 'This card addresses the broader conceptual questions (often found in Chapter 1) and the critical steps required in the Financial Needs Analysis (Chapter 14) that link client profile to product recommendation.',
+  headers: ['Trap Concept', 'Precise Rule/Concept'],
+  rows: [
+    { trap: 'Singapore’s Healthcare Strategy (The Conceptual Trap)', rule: 'The shift in strategic focus often appears in contextual questions: **Healthcare 2020 Masterplan Strategies:** Improved Accessibility, Improved Quality, Enhanced Affordability. **MOH\'s “3 Beyonds” (2016):** Beyond Healthcare to Health, Beyond Hospital to Community, Beyond Quality to Value.' },
+    { trap: 'Needs Selling Rationale (The Philosophy Trap)', rule: '**Needs selling** is the desired approach because it is **service-oriented**, **not pressure selling**, and **relationship-based**. It focuses on the client’s situation and ensures the solution meets their budget and needs.' },
+    { trap: 'Disability Income Proof (Self-Employed Trap)', rule: 'DII underwriting requires evidence of stable income. For a **self-employed** person, the unique documents required for proving income are the **Notice of Assessment (last 3 years)** and **Audited company\'s accounts (last 3 years)**.' },
+    { trap: 'CI Adequacy Calculation (Income Replacement Trap)', rule: 'Factors for determining **adequacy of CI coverage** are a **"weak area"**. The general guideline for CI coverage (lump sum) is providing for a minimum of **four years of income** after debts. This must cover debts, recovery expenses, and dependent support.' },
+    { trap: 'MAS Notice 120 Structure (The Division Trap)', rule: 'Candidates must distinguish the function of the MAS Notice 120 Divisions: **Division 4** covers the **Requirements on Provision of Advice** (KYC, Needs Analysis, Switching). **Division 1A, 2, and 3** cover **Disclosure Requirements**.' },
+  ]
+};
 
 
 const hiCalculationFormulas = {
@@ -134,7 +185,7 @@ const hiCalculationFormulas = {
                 { concept: 'Proration Factor', calculation: '**Pro-rated amount** = Total Medical Expenses × Proration Factor. Applies if admitted to a higher ward than entitled.' },
                 { concept: 'Deductible Application', calculation: '**Balance (Claimable Amount)** = Pro-rated amount - Deductible amount.' },
                 { concept: 'Co-insurance', calculation: 'A percentage of eligible medical expenses, *in excess of the deductible*, that the insured must personally pay.' },
-                { concept: 'Layered Co-insurance', calculation: 'Calculated sequentially on predefined portions of the balance amount (e.g., 10% on first S$5k, 5% on next S$4.5k).' },
+                { concept: 'Layered Co-insurance Calculation', calculation: 'Calculated sequentially on predefined portions of the balance amount (e.g., 10% on first S$5k, 5% on next S$4.5k).' },
                 { concept: 'Insurer Payout (Post-Deductible)', calculation: '**Insurer Pays** = Balance (Claimable Amount) - Co-insurance payment.' },
                 { concept: 'Policyowner Outlay', calculation: '**Policyowner Pays** = Total Medical Expenses - Insurer Pays.' },
                 { concept: 'Q8, QSet 2 Total Cash Payout', calculation: 'Total Cash Paid = Sum of deductible portion + Co-insurance portion. *Example: S$1,400 (Bill 1) + S$100 (Remaining Deductible) + S$75 (Co-insurance) = S$1,575*.' },
