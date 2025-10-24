@@ -614,7 +614,7 @@ const acmfCriteria = [
     { focus: 'Recognised Representative (Age)', criteria: 'Minimum Age', rationale: 'The individual who is a Recognised Representative (RR) must meet the fundamental age requirement.', timeframe: 'At least 21 years old' },
     { focus: 'Recognised Representative (Fit & Proper)', criteria: 'Fit & Proper Criteria', rationale: 'The individual RR must satisfy the Fit and Proper criteria set out under MAS guidelines (FSG-G01), covering integrity, competence, and financial soundness.', timeframe: '5 & 10 years (Declaration Look-back)' },
     { focus: 'Permitted Activity Scope', criteria: 'Limited Advice Scope', rationale: 'The RR is restricted. They are permitted to: 1. Issue research analysis/reports 2. Give general advice to investors. PROHIBITED from giving personalized advice.', timeframe: 'No personalized advice' },
-    { focus: 'Singapore Entity (Oversight)', criteria: 'Local Supervision', rationale: 'The Singapore Entity (licensed or exempt FA) that partners with the foreign firm must ensure the RR is attached to them and a full supervision.', timeframe: 'N/A' },
+    { focus: 'Singapore Entity (Oversight)', criteria: 'Local Supervision', rationale: 'The Singapore Entity (licensed or exempt FA) that partners with the foreign firm must ensure the RR is attached to them and a full supervision.', timeframe: 'N<A' },
     { focus: 'Retail Client Requirement', criteria: 'Accompanying Employee', rationale: 'If the RR is meeting any retail client (i.e., not an Accredited or Expert Investor), the Singapore Entity must ensure the RR is accompanied at all times by an authorized employee or representative of the Singapore Entity.', timeframe: '"At all times" with retail clients' },
 ];
 
@@ -816,6 +816,115 @@ export default function ExamPage() {
     if (!examState) {
       return (
         <div className="flex flex-col gap-8 items-center">
+            <ExamSelection 
+              onStartExam={handleStartExam} 
+              examId={examId}
+              questionSets={questionSets}
+              matchingQuestionSets={matchingQuestionSets}
+              onStartAiQuiz={handleStartAiQuiz}
+              hasAiQuiz={examId !== 'm9'}
+            />
+            {examId === 'm9' && (
+                <div className="w-full max-w-4xl mx-auto">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Calculator className="mr-3 h-7 w-7 text-primary"/>
+                                Coherence Reminders: M9 Calculations
+                            </CardTitle>
+                            <CardDescription>A quick reference for the core calculation sequences.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Goal</TableHead>
+                                        <TableHead>Sequence of Steps</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {m9Reminders.map(reminder => (
+                                        <TableRow key={reminder.goal}>
+                                            <TableCell className="font-bold">{reminder.goal}</TableCell>
+                                            <TableCell>{reminder.steps}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </div>
+            )}
+             {examId === 'm9a' && (
+                 <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Star className="mr-3 h-7 w-7 text-primary"/>
+                                M9A Rote Learning: Top 10 Must-Know Facts
+                            </CardTitle>
+                            <CardDescription>Frequently tested concepts requiring exact recall.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[20%]">Concept</TableHead>
+                                        <TableHead className="w-[40%]">The Rule to Memorize</TableHead>
+                                        <TableHead className="w-[40%]">Rationale/Context</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {m9aReminders.map(reminder => (
+                                        <TableRow key={reminder.concept}>
+                                            <TableCell className="font-bold">{reminder.concept}</TableCell>
+                                            <TableCell className="font-sans text-sm" dangerouslySetInnerHTML={{ __html: reminder.rule.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell className="text-sm text-muted-foreground">{reminder.rationale}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                 </div>
+            )}
+             {examId === 'res5' && (
+               <>
+                <div className="w-full max-w-6xl space-y-8">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <BookText className="mr-3 h-7 w-7 text-primary"/>
+                                RES5 Rote Learning: Key Facts & Figures
+                            </CardTitle>
+                            <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[15%]">Topic/Regulation</TableHead>
+                                        <TableHead className="w-[30%]">Specific Requirement</TableHead>
+                                        <TableHead className="w-[20%]">Exact Figure (Value to Memorize)</TableHead>
+                                        <TableHead className="w-[35%]">Source/Context</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {res5RoteLearning.map(item => (
+                                        <TableRow key={item.topic}>
+                                            <TableCell className="font-bold">{item.topic}</TableCell>
+                                            <TableCell className="font-sans text-sm">{item.requirement}</TableCell>
+                                            <TableCell className="font-sans text-sm font-bold">{item.figure}</TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{item.context}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </div>
+               </>
+            )}
              {examId === 'hi' && (
                 <Card>
                     <CardHeader>
@@ -899,7 +1008,7 @@ export default function ExamPage() {
                     </CardContent>
                 </Card>
              )}
-             {examId === 'res5' && (
+            {examId === 'res5' && (
                <>
                 <Card>
                     <CardHeader>
@@ -1466,37 +1575,6 @@ export default function ExamPage() {
                         </CardContent>
                     </Card>
                      <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <BookText className="mr-3 h-7 w-7 text-primary"/>
-                                RES5 Rote Learning: Key Facts & Figures
-                            </CardTitle>
-                            <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Topic/Regulation</TableHead>
-                                        <TableHead className="w-[30%]">Specific Requirement</TableHead>
-                                        <TableHead className="w-[20%]">Exact Figure (Value to Memorize)</TableHead>
-                                        <TableHead className="w-[35%]">Source/Context</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {res5RoteLearning.map(item => (
-                                        <TableRow key={item.topic}>
-                                            <TableCell className="font-bold">{item.topic}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.requirement}</TableCell>
-                                            <TableCell className="font-sans text-sm font-bold">{item.figure}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.context}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
                                 <Clock className="mr-3 h-7 w-7 text-primary"/>
@@ -2497,36 +2575,6 @@ export default function ExamPage() {
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-2xl flex items-center">
-                                <Star className="mr-3 h-7 w-7 text-primary"/>
-                                M9A Rote Learning: Top 10 Must-Know Facts
-                            </CardTitle>
-                            <CardDescription>Frequently tested concepts requiring exact recall.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[20%]">Concept</TableHead>
-                                        <TableHead className="w-[40%]">The Rule to Memorize</TableHead>
-                                        <TableHead className="w-[40%]">Rationale/Context</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {m9aReminders.map(reminder => (
-                                        <TableRow key={reminder.concept}>
-                                            <TableCell className="font-bold">{reminder.concept}</TableCell>
-                                            <TableCell className="font-sans text-sm" dangerouslySetInnerHTML={{ __html: reminder.rule.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            <TableCell className="text-sm text-muted-foreground">{reminder.rationale}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                    
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
                                 <Shield className="mr-3 h-7 w-7 text-primary"/>
                                 {counterpartyRiskConcept.title}
                             </CardTitle>
@@ -2653,45 +2701,6 @@ export default function ExamPage() {
                     </Card>
                 </div>
             )}
-            {examId === 'm9' && (
-                <div className="w-full max-w-4xl mx-auto">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <Calculator className="mr-3 h-7 w-7 text-primary"/>
-                                Coherence Reminders: M9 Calculations
-                            </CardTitle>
-                            <CardDescription>A quick reference for the core calculation sequences.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Goal</TableHead>
-                                        <TableHead>Sequence of Steps</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {m9Reminders.map(reminder => (
-                                        <TableRow key={reminder.goal}>
-                                            <TableCell className="font-bold">{reminder.goal}</TableCell>
-                                            <TableCell>{reminder.steps}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                </div>
-            )}
-            <ExamSelection 
-              onStartExam={handleStartExam} 
-              examId={examId}
-              questionSets={questionSets}
-              matchingQuestionSets={matchingQuestionSets}
-              onStartAiQuiz={handleStartAiQuiz}
-              hasAiQuiz={examId !== 'm9'}
-            />
         </div>
       );
     }
@@ -2761,5 +2770,7 @@ export default function ExamPage() {
 
 
 
+
+    
 
     
