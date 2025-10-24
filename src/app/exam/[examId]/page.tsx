@@ -173,6 +173,45 @@ const healthStrategyTraps = {
   ]
 };
 
+const philosophyTraps = {
+    title: 'Foundational Philosophy Traps',
+    description: 'This card focuses on the core ethical and strategic concepts—"Needs Selling," Affordability, and the fundamental principle governing multiple claims—areas often tested conceptually to ensure the representative understands their duty to the client.',
+    headers: ['Trap Concept', 'Precise Rule/Concept to Counter Confusion'],
+    rows: [
+        { trap: 'Needs Selling vs. Product Selling', rule: '**Needs selling** is the desired approach because it is **service-oriented**, **not pressure selling**, and **relationship-based**. The focus is on the client’s **situation**. **Product selling** focuses primarily on the features of the product itself.' },
+        { trap: 'Affordability Requirement', rule: 'Affordability must be assessed not just on the present capacity to pay, but the **ability to afford the premium in the long term**. This guards against the policy lapsing, which is harmful to the client.' },
+        { trap: 'Co-ordination of Benefits Clause (MEI Trap)', rule: 'The purpose of this clause is to ensure that the **total claims made by the policy owner cannot exceed the total actual medical expenses incurred**.' },
+        { trap: 'Hospital Cash vs. MEI (Claim Trap)', rule: '**Hospital Cash Insurance** pays a fixed daily benefit and **is not a reimbursement** for medical expenses. Therefore, a claim from Hospital Cash Insurance will **not affect** claims from a reimbursement policy (Medical Expense Insurance).' },
+        { trap: 'CI Adequacy Guide', rule: 'Adequate Critical Illness (CI) coverage should provide for a minimum of **four years of income**, after taking into account debt.' },
+    ]
+};
+
+const underwritingPrecisionTraps = {
+    title: 'Underwriting and Claims Document Precision',
+    description: 'Examiners frequently set traps around mandatory documentation and the specific underwriting requirements for different product types, testing precision in the advisory process.',
+    headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
+    rows: [
+        { trap: 'DII Proof for Self-Employed (The Documentation Trap)', rule: 'While a salaried employee can submit a CPF statement, a **self-employed** person must submit the **Notice of Assessment for the last three years** or **audited company\'s accounts for the last three years** to confirm stable income.' },
+        { trap: 'CI Underwriting Focus', rule: 'Key underwriting factors for Critical Illness Insurance include **Family History** and **Smoking habit**. The non-medical limit for CI covers is typically **lower** (more stringent) than for basic life policies.' },
+        { trap: 'Policy Renewability (The Risk Transfer Trap)', rule: 'Knowing the renewal type dictates the insurer\'s control over keeping the policy active: **Guaranteed Renewable** policies mean the insurer **must renew** but can increase premiums for the entire class of insureds. **Cancellable** policies allow the insurer to cancel at **any time** with prior notice.' },
+        { trap: 'Standard Claim Documents', rule: 'The insurer requires these four **standard documents** to assess an MEI claim: **Claim form, Physician’s statement, Discharge summary, and Original medical bills**.' },
+        { trap: 'Lien Acceptance Trap', rule: 'When coverage modification includes a **Lien**, the premium charged remains at the **standard risk premium rate**. The premium is **not** increased (loading).' },
+    ]
+};
+
+const mas120ComplianceTraps = {
+    title: 'MAS Notice 120 Strict Compliance',
+    description: 'MAS 120 is highly utilized by examiners to test rote recall on mandatory figures and specific regulatory wordings designed to protect the consumer from misleading marketing.',
+    headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
+    rows: [
+        { trap: 'Mandatory Document Format', rule: 'The required font size for documents like the Product Summary, Conditional Letter of Offer (CLO), or Termination Letter is **Times New Roman 10-point or larger**.' },
+        { trap: 'Policy Naming Trap', rule: 'The word **“Shield”** cannot be used when naming an Accident & Health (A&H) policy, **unless that policy is a Medisave-approved policy**.' },
+        { trap: 'Telemarketing Trap (MediSave Policies)', rule: 'For **MediSave-approved policies**, the A&H insurance intermediary **cannot close the sale** over the telephone; they must state the call is **only to provide information**.' },
+        { trap: 'DII Ineligibility Trap', rule: 'DII is an income-replacement product and is **not eligible** for individuals who cannot prove income. DII is generally **not eligible** for **students and housewives**.' },
+        { trap: 'MEI Exclusion Wording (The Specific Activity Trap)', rule: 'MEI excludes "Aerial activity other than air travel as a **fare-paying passenger in a licensed passenger-carrying aircraft**".' },
+    ]
+};
+
 
 const hiCalculationFormulas = {
     title: 'HI Exam: Core Calculation Concepts',
