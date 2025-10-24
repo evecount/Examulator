@@ -46,6 +46,69 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const hiAcronyms = {
+    title: "HI Exam: Key Acronyms & Schemes",
+    sections: [
+        {
+            title: 'I. National Healthcare & Long-Term Care Schemes (CPF/Government Administered)',
+            items: [
+                { acronym: 'MS', name: 'MediSave Account', purpose: 'A compulsory individual CPF savings account used primarily for healthcare expenses, including payment of premiums for approved health insurance plans, subject to withdrawal limits.' },
+                { acronym: 'MSL', name: 'MediShield Life Scheme', purpose: 'Compulsory basic healthcare insurance scheme providing universal coverage to all Singapore Citizens (SCs) and Permanent Residents (PRs). Designed for subsidized B2 and C wards of public hospitals. Administered by the CPF Board.' },
+                { acronym: 'IP', name: 'Integrated Shield Plan', purpose: 'MediSave-approved hospitalization insurance plans consisting of two parts: the mandatory MediShield Life component and Additional Private Insurance Coverage component. Provides enhanced coverage, typically for Class A/B1 wards or private hospitals. Optional and purchased from approved private insurers.' },
+                { acronym: 'ES', name: 'ElderShield', purpose: 'Opt-out Long-Term Care (LTC) insurance scheme launched in 2002. Provides basic financial protection against severe disability (inability to perform at least 3 out of 6 ADLs). Payout duration is limited (e.g., 60 months for ES300, 72 months for ES400).' },
+                { acronym: 'CSL', name: 'CareShield Life', purpose: 'Compulsory LTC scheme launched in 2020, administered by the Government. Provides better protection than ElderShield, with cash pay-outs starting at $600/month (2020) and lasting for the entire duration of disability (for life).' },
+                { acronym: 'ESS/CSLS', name: 'ElderShield/CareShield Life Supplement', purpose: 'Optional policies purchased from private insurers to provide higher or longer LTC payouts beyond the basic ES/CSL schemes. Premiums are payable via MediSave, subject to a limit (e.g., S$600 per year for CSLS).' },
+                { acronym: 'BHS', name: 'Basic Healthcare Sum', purpose: 'The maximum amount of money a CPF member is allowed to keep in their MediSave Account, set aside for future healthcare needs, which is announced annually by the government. (e.g., S$71,500 for members turning 65 in 2024).' },
+                { acronym: 'ADLs', name: 'Activities of Daily Living', purpose: 'The six essential actions (Washing, Dressing, Feeding, Toileting, Mobility, Transferring) used to define severe disability. Inability to perform at least three out of six ADLs is typically the benefit trigger for LTC policies like ElderShield and CareShield Life.' },
+                { acronym: 'MHC', name: 'Managed Healthcare', purpose: 'An overall strategy aiming to contain medical care costs while assuring appropriate care. In Singapore, MHC is primarily available as group MHC insurance.' },
+            ]
+        },
+        {
+            title: 'II. Insurance Products and Policy Types',
+            items: [
+                { acronym: 'MEI', name: 'Medical Expense Insurance', purpose: 'Insurance providing reimbursement for expenses incurred due to medical treatment or hospitalization. Also known as Hospital and Surgical insurance.' },
+                { acronym: 'DII', name: 'Disability Income Insurance', purpose: 'An income replacement product paid out regularly (usually monthly) when the insured is unable to work due to accident or illness.' },
+                { acronym: 'LTC/LTCI', name: 'Long-Term Care (Insurance)', purpose: 'Insurance designed to provide funding or income to help meet the costs of care for a person who cannot physically function independently (severe disability).' },
+                { acronym: 'CI', name: 'Critical Illness Insurance', purpose: 'Provides a lump sum benefit if the insured is diagnosed with a critical illness or undergoes a surgical procedure specified in the policy.' },
+                { acronym: 'HCI', name: 'Hospital Cash (Income) Insurance', purpose: 'Provides a fixed daily cash amount for each day spent hospitalized, irrespective of the actual medical expenses incurred. Can be claimed alongside MEI/IP.' },
+                { acronym: 'TPD', name: 'Total and Permanent Disability', purpose: 'A benefit (often lump sum) included in Life Insurance policies, paid out upon the insured becoming totally and permanently disabled (e.g., loss of limbs or eyesight). Differentiated from DII, which provides income replacement.' },
+                { acronym: 'GHS', name: 'Group Hospital & Surgical', purpose: 'Group insurance policy purchased by employers to cover multiple individuals under one master policy.' },
+                { acronym: 'GTL', name: 'Group Term Life', purpose: 'Group insurance policy providing a death benefit (and often TPD benefit) for employees.' },
+                { acronym: 'HMO', name: 'Health Maintenance Organisation', purpose: 'A type of Managed Healthcare plan. Considered the most restrictive; typically requires members to use a specific network of providers and elect a Primary Care Physician (PCP). Highest cost control.' },
+                { acronym: 'PPO', name: 'Preferred Provider Organisation', purpose: 'A type of Managed Healthcare plan offering a higher degree of choice compared to HMO and POS.' },
+                { acronym: 'POS', name: 'Point-of-Service Plan', purpose: 'A type of Managed Healthcare plan which is a combination of HMO and PPO features.' },
+            ]
+        },
+        {
+            title: 'III. Government Assistance and Financing Programs (Targeted Aid)',
+            items: [
+                { acronym: 'CHAS', name: 'Community Health Assist Scheme', purpose: 'A scheme that allows Singaporeans to access subsidized medical and/or dental care at participating GP and dental clinics. Card colours (Blue, Orange, Green) denote subsidy tiers.' },
+                { acronym: 'CDMP', name: 'Chronic Disease Management Programme', purpose: 'A program listing approved chronic conditions (23 mentioned) for which MediSave can be used for outpatient treatment.' },
+                { acronym: 'MF', name: 'MediFund', purpose: 'A government endowment fund that acts as a safety net for needy Singaporeans facing difficulties paying their remaining healthcare bills after utilizing subsidies, insurance, and MediSave. Must be a Singaporean.' },
+                { acronym: 'IDAPE', name: 'Interim Disability Assistance Programme for the Elderly', purpose: 'Cash assistance (S$150/month or S$250/month) for low-income SCs who developed severe disability but were ineligible for ElderShield due to age or pre-existing conditions in 2002. Payout is limited to 72 months.' },
+                { acronym: 'EF', name: 'ElderFund', purpose: 'Discretionary assistance scheme for lower-income SCs aged 30 and above with severe disability who are not eligible for CSL, ES, or IDAPE. Provides cash assistance (S$150/S$250 per month) with no fixed payout period.' },
+                { acronym: 'PioneerDAS', name: 'Pioneer Disability Assistance Scheme', purpose: 'Lifelong cash assistance (S$100 per month) for moderately disabled seniors under the Pioneer Generation Package.' },
+                { acronym: 'SMF', name: 'Seniors Mobility and Enabling Fund', purpose: 'Provides means-tested subsidies for assistive devices (e.g., wheelchairs, walking devices) to help seniors with mobility.' },
+                { acronym: 'PMBS', name: 'Portable Medical Benefits Scheme', purpose: 'Allows employers to make additional contributions to employees’ MediSave Accounts for the employee to purchase a MediSave-approved policy (like an IP) on their own.' },
+                { acronym: 'TMIS', name: 'Transferable Medical Insurance Scheme', purpose: 'Allows employees leaving a company to continue or transfer their group health benefits by carrying their Group H&S coverage to the next employer or converting it to an individual policy.' },
+            ]
+        },
+        {
+            title: 'IV. Regulatory and Underwriting Concepts',
+            items: [
+                { acronym: 'A&H', name: 'Accident & Health', purpose: 'General term referring to accident and health insurance policies.' },
+                { acronym: 'MAS Notice 120', name: 'Monetary Authority of Singapore Notice 120', purpose: 'Regulation containing mandatory requirements and best practice standards concerning disclosure of information and provision of advice for A&H policies. Division 4 specifically covers requirements on provision of advice (e.g., Needs Analysis).' },
+                { acronym: 'MAS Notice 117', name: 'Monetary Authority of Singapore Notice 117', purpose: 'Sets out minimum examination and Continuing Professional Development (CPD) requirements for shield plans.' },
+                { acronym: 'LIA', name: 'Life Insurance Association', purpose: 'Industry body that sets standards, such as the Critical Illness (CI) Framework (2019).' },
+                { acronym: 'SDIC/PPF Scheme', name: 'Singapore Deposit Insurance Corporation / Policy Owners’ Protection Scheme', purpose: 'SDIC administers the PPF Scheme, which provides automatic coverage to protect policy owners in the event of failure of a financial institution.' },
+                { acronym: 'GIO', name: 'Guaranteed Issuance Offer', purpose: 'An underwriting method where coverage is immediate and no medical questions are asked, typically used for simple products like hospital cash income.' },
+                { acronym: 'SIO', name: 'Simplified Issuance Offer', purpose: 'An underwriting method requiring simple questions, often resulting in a faster process, but acceptance is not guaranteed.' },
+                { acronym: 'TMIC', name: 'Transferable Medical Insurance Certificate', purpose: 'Certificate issued to an employee when they leave a TMIS-adopting employer, allowing them to transfer or continue benefits.' },
+            ]
+        }
+    ]
+};
+
 const hiCalculationFormulas = {
     title: 'HI Exam: Core Calculation Concepts',
     description: 'A compilation of the essential formulae and calculation sequences for the HI exam, covering MEI claims, needs analysis, and premium calculations.',
@@ -888,44 +951,8 @@ export default function ExamPage() {
                     </Card>
                  </div>
             )}
-             {examId === 'res5' && (
-               <>
-                <div className="w-full max-w-6xl space-y-8">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <BookText className="mr-3 h-7 w-7 text-primary"/>
-                                RES5 Rote Learning: Key Facts & Figures
-                            </CardTitle>
-                            <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[15%]">Topic/Regulation</TableHead>
-                                        <TableHead className="w-[30%]">Specific Requirement</TableHead>
-                                        <TableHead className="w-[20%]">Exact Figure (Value to Memorize)</TableHead>
-                                        <TableHead className="w-[35%]">Source/Context</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {res5RoteLearning.map(item => (
-                                        <TableRow key={item.topic}>
-                                            <TableCell className="font-bold">{item.topic}</TableCell>
-                                            <TableCell className="font-sans text-sm">{item.requirement}</TableCell>
-                                            <TableCell className="font-sans text-sm font-bold">{item.figure}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{item.context}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
-                </div>
-               </>
-            )}
              {examId === 'hi' && (
+                <>
                 <Card>
                     <CardHeader>
                         <CardTitle className="font-headline text-2xl flex items-center">
@@ -1007,7 +1034,76 @@ export default function ExamPage() {
                         </div>
                     </CardContent>
                 </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <BookOpen className="mr-3 h-7 w-7 text-primary"/>
+                            {hiAcronyms.title}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-8">
+                        {hiAcronyms.sections.map((section, index) => (
+                            <div key={index}>
+                                <h3 className="font-headline text-xl font-semibold mb-2">{section.title}</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[15%]">Acronym/Program</TableHead>
+                                            <TableHead className="w-[25%]">Full Name</TableHead>
+                                            <TableHead className="w-[60%]">Purpose & Key Features</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {section.items.map((item, itemIndex) => (
+                                            <TableRow key={itemIndex}>
+                                                <TableCell className="font-bold">{item.acronym}</TableCell>
+                                                <TableCell className="text-sm font-semibold">{item.name}</TableCell>
+                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.purpose.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+                </>
              )}
+            {examId === 'res5' && (
+               <>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center">
+                            <BookText className="mr-3 h-7 w-7 text-primary"/>
+                            RES5 Rote Learning: Key Facts & Figures
+                        </CardTitle>
+                        <CardDescription>Crucial figures, timeframes, and facts for exam recall.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[15%]">Topic/Regulation</TableHead>
+                                    <TableHead className="w-[30%]">Specific Requirement</TableHead>
+                                    <TableHead className="w-[20%]">Exact Figure (Value to Memorize)</TableHead>
+                                    <TableHead className="w-[35%]">Source/Context</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {res5RoteLearning.map(item => (
+                                    <TableRow key={item.topic}>
+                                        <TableCell className="font-bold">{item.topic}</TableCell>
+                                        <TableCell className="font-sans text-sm">{item.requirement}</TableCell>
+                                        <TableCell className="font-sans text-sm font-bold">{item.figure}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.context}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+               </>
+            )}
             {examId === 'res5' && (
                <>
                 <Card>
@@ -2611,94 +2707,6 @@ export default function ExamPage() {
                             </div>
                         </CardContent>
                     </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <ShieldCheckIcon className="mr-3 h-7 w-7 text-primary"/>
-                                ILP Sub-Fund Risk Governance (MAS Notice 307)
-                            </CardTitle>
-                            <CardDescription>Key risks and the corresponding regulatory mandates for ILP sub-funds.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[20%]">Risk Category</TableHead>
-                                        <TableHead className="w-[40%]">Definition & Impact</TableHead>
-                                        <TableHead className="w-[40%]">Regulatory Requirement (The Mandate)</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {ilpGovernanceRisks.map(risk => (
-                                        <TableRow key={risk.category}>
-                                            <TableCell className="font-bold">{risk.category}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{risk.definition}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: risk.mandate.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                               <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Key Exam Conclusion</h4>
-                               <p className="text-sm text-muted-foreground mt-2">
-                                   The underlying reason for all these restrictions is the <b>quasi-trust status</b> of ILP assets. Because the policy owner is directly exposed to these investment risks, the regulator (MAS) mandates these strict guidelines to prevent catastrophic failure in the fund structure.
-                               </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl flex items-center">
-                                <ScrollText className="mr-3 h-7 w-7 text-primary"/>
-                                {disclosureMandates.title}
-                            </CardTitle>
-                            <CardDescription>{disclosureMandates.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-8">
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">Point-of-Sale Disclosure (Before Signing)</h3>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Document</TableHead>
-                                            <TableHead>Purpose</TableHead>
-                                            <TableHead>Focus Area</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {disclosureMandates.pos.map(item => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-semibold">{item.type}</TableCell>
-                                                <TableCell className="text-sm">{item.purpose}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                             <div>
-                                <h3 className="font-headline text-lg font-semibold mb-2">After-Sales Disclosure (Ongoing)</h3>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Document</TableHead>
-                                            <TableHead>Purpose</TableHead>
-                                            <TableHead>Focus Area (Timeline)</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {disclosureMandates.afterSales.map(item => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-semibold">{item.type}</TableCell>
-                                                <TableCell className="text-sm">{item.purpose}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.focus}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </CardContent>
-                    </Card>
                 </div>
             )}
         </div>
@@ -2770,6 +2778,8 @@ export default function ExamPage() {
 
 
 
+
+    
 
     
 
