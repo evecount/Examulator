@@ -53,10 +53,10 @@ const hiAcronyms = {
             title: 'I. National Healthcare & Long-Term Care Schemes (CPF/Government Administered)',
             items: [
                 { acronym: 'MS', name: 'MediSave Account', purpose: 'A compulsory individual CPF savings account used primarily for healthcare expenses, including payment of premiums for approved health insurance plans, subject to withdrawal limits.' },
-                { acronym: 'MSL', name: 'MediShield Life Scheme', purpose: 'Compulsory basic healthcare insurance scheme providing universal coverage to all Singapore Citizens (SCs) and Permanent Residents (PRs). Designed for subsidized B2 and C wards of public hospitals. Administered by the CPF Board.' },
-                { acronym: 'IP', name: 'Integrated Shield Plan', purpose: 'MediSave-approved hospitalization insurance plans consisting of two parts: the mandatory MediShield Life component and Additional Private Insurance Coverage component. Provides enhanced coverage, typically for Class A/B1 wards or private hospitals. Optional and purchased from approved private insurers.' },
+                { acronym: 'MSL', name: 'MediShield Life Scheme', purpose: 'Compulsory basic healthcare insurance scheme providing universal coverage to all Singapore Citizens (SCs) and Permanent Residents (PRs). Designed for subsidized **B2 and C wards** of public hospitals. Administered by the CPF Board.' },
+                { acronym: 'IP', name: 'Integrated Shield Plan', purpose: 'MediSave-approved hospitalization insurance plans consisting of two parts: the mandatory **MediShield Life component** and **Additional Private Insurance Coverage** component. Provides enhanced coverage, typically for **Class A/B1** wards or private hospitals. Optional and purchased from approved private insurers.' },
                 { acronym: 'ES', name: 'ElderShield', purpose: 'Opt-out Long-Term Care (LTC) insurance scheme launched in 2002. Provides basic financial protection against severe disability (inability to perform at least 3 out of 6 ADLs). Payout duration is limited (e.g., 60 months for ES300, 72 months for ES400).' },
-                { acronym: 'CSL', name: 'CareShield Life', purpose: 'Compulsory LTC scheme launched in 2020, administered by the Government. Provides better protection than ElderShield, with cash pay-outs starting at $600/month (2020) and lasting for the entire duration of disability (for life).' },
+                { acronym: 'CSL', name: 'CareShield Life', purpose: 'Compulsory LTC scheme launched in 2020, administered by the Government. Provides better protection than ElderShield, with cash pay-outs starting at $600/month (2020) and **lasting for the entire duration of disability (for life)**.' },
                 { acronym: 'ESS/CSLS', name: 'ElderShield/CareShield Life Supplement', purpose: 'Optional policies purchased from private insurers to provide higher or longer LTC payouts beyond the basic ES/CSL schemes. Premiums are payable via MediSave, subject to a limit (e.g., S$600 per year for CSLS).' },
                 { acronym: 'BHS', name: 'Basic Healthcare Sum', purpose: 'The maximum amount of money a CPF member is allowed to keep in their MediSave Account, set aside for future healthcare needs, which is announced annually by the government. (e.g., S$71,500 for members turning 65 in 2024).' },
                 { acronym: 'ADLs', name: 'Activities of Daily Living', purpose: 'The six essential actions (Washing, Dressing, Feeding, Toileting, Mobility, Transferring) used to define severe disability. Inability to perform at least three out of six ADLs is typically the benefit trigger for LTC policies like ElderShield and CareShield Life.' },
@@ -66,15 +66,15 @@ const hiAcronyms = {
         {
             title: 'II. Insurance Products and Policy Types',
             items: [
-                { acronym: 'MEI', name: 'Medical Expense Insurance', purpose: 'Insurance providing reimbursement for expenses incurred due to medical treatment or hospitalization. Also known as Hospital and Surgical insurance.' },
-                { acronym: 'DII', name: 'Disability Income Insurance', purpose: 'An income replacement product paid out regularly (usually monthly) when the insured is unable to work due to accident or illness.' },
+                { acronym: 'MEI', name: 'Medical Expense Insurance', purpose: 'Insurance providing **reimbursement** for expenses incurred due to medical treatment or hospitalization. Also known as Hospital and Surgical insurance.' },
+                { acronym: 'DII', name: 'Disability Income Insurance', purpose: 'An **income replacement** product paid out regularly (usually monthly) when the insured is unable to work due to accident or illness.' },
                 { acronym: 'LTC/LTCI', name: 'Long-Term Care (Insurance)', purpose: 'Insurance designed to provide funding or income to help meet the costs of care for a person who cannot physically function independently (severe disability).' },
-                { acronym: 'CI', name: 'Critical Illness Insurance', purpose: 'Provides a lump sum benefit if the insured is diagnosed with a critical illness or undergoes a surgical procedure specified in the policy.' },
-                { acronym: 'HCI', name: 'Hospital Cash (Income) Insurance', purpose: 'Provides a fixed daily cash amount for each day spent hospitalized, irrespective of the actual medical expenses incurred. Can be claimed alongside MEI/IP.' },
+                { acronym: 'CI', name: 'Critical Illness Insurance', purpose: 'Provides a **lump sum benefit** if the insured is diagnosed with a critical illness or undergoes a surgical procedure specified in the policy.' },
+                { acronym: 'HCI', name: 'Hospital Cash (Income) Insurance', purpose: 'Provides a fixed **daily cash amount** for each day spent hospitalized, irrespective of the actual medical expenses incurred. Can be claimed alongside MEI/IP.' },
                 { acronym: 'TPD', name: 'Total and Permanent Disability', purpose: 'A benefit (often lump sum) included in Life Insurance policies, paid out upon the insured becoming totally and permanently disabled (e.g., loss of limbs or eyesight). Differentiated from DII, which provides income replacement.' },
                 { acronym: 'GHS', name: 'Group Hospital & Surgical', purpose: 'Group insurance policy purchased by employers to cover multiple individuals under one master policy.' },
                 { acronym: 'GTL', name: 'Group Term Life', purpose: 'Group insurance policy providing a death benefit (and often TPD benefit) for employees.' },
-                { acronym: 'HMO', name: 'Health Maintenance Organisation', purpose: 'A type of Managed Healthcare plan. Considered the most restrictive; typically requires members to use a specific network of providers and elect a Primary Care Physician (PCP). Highest cost control.' },
+                { acronym: 'HMO', name: 'Health Maintenance Organisation', purpose: 'A type of Managed Healthcare plan. Considered the **most restrictive**; typically requires members to use a specific network of providers and elect a Primary Care Physician (PCP). Highest cost control.' },
                 { acronym: 'PPO', name: 'Preferred Provider Organisation', purpose: 'A type of Managed Healthcare plan offering a higher degree of choice compared to HMO and POS.' },
                 { acronym: 'POS', name: 'Point-of-Service Plan', purpose: 'A type of Managed Healthcare plan which is a combination of HMO and PPO features.' },
             ]
@@ -82,10 +82,10 @@ const hiAcronyms = {
         {
             title: 'III. Government Assistance and Financing Programs (Targeted Aid)',
             items: [
-                { acronym: 'CHAS', name: 'Community Health Assist Scheme', purpose: 'A scheme that allows Singaporeans to access subsidized medical and/or dental care at participating GP and dental clinics. Card colours (Blue, Orange, Green) denote subsidy tiers.' },
+                { acronym: 'CHAS', name: 'Community Health Assist Scheme', purpose: 'A scheme that allows Singaporeans to access **subsidized medical and/or dental care** at participating GP and dental clinics. Card colours (Blue, Orange, Green) denote subsidy tiers.' },
                 { acronym: 'CDMP', name: 'Chronic Disease Management Programme', purpose: 'A program listing approved chronic conditions (23 mentioned) for which MediSave can be used for outpatient treatment.' },
-                { acronym: 'MF', name: 'MediFund', purpose: 'A government endowment fund that acts as a safety net for needy Singaporeans facing difficulties paying their remaining healthcare bills after utilizing subsidies, insurance, and MediSave. Must be a Singaporean.' },
-                { acronym: 'IDAPE', name: 'Interim Disability Assistance Programme for the Elderly', purpose: 'Cash assistance (S$150/month or S$250/month) for low-income SCs who developed severe disability but were ineligible for ElderShield due to age or pre-existing conditions in 2002. Payout is limited to 72 months.' },
+                { acronym: 'MF', name: 'MediFund', purpose: 'A government **endowment fund** that acts as a safety net for needy Singaporeans facing difficulties paying their remaining healthcare bills after utilizing subsidies, insurance, and MediSave. Must be a Singaporean.' },
+                { acronym: 'IDAPE', name: 'Interim Disability Assistance Programme for the Elderly', purpose: 'Cash assistance (S$150/month or S$250/month) for low-income SCs who developed severe disability but were ineligible for ElderShield due to age or pre-existing conditions in 2002. Payout is limited to **72 months**.' },
                 { acronym: 'EF', name: 'ElderFund', purpose: 'Discretionary assistance scheme for lower-income SCs aged 30 and above with severe disability who are not eligible for CSL, ES, or IDAPE. Provides cash assistance (S$150/S$250 per month) with no fixed payout period.' },
                 { acronym: 'PioneerDAS', name: 'Pioneer Disability Assistance Scheme', purpose: 'Lifelong cash assistance (S$100 per month) for moderately disabled seniors under the Pioneer Generation Package.' },
                 { acronym: 'SMF', name: 'Seniors Mobility and Enabling Fund', purpose: 'Provides means-tested subsidies for assistive devices (e.g., wheelchairs, walking devices) to help seniors with mobility.' },
@@ -97,10 +97,10 @@ const hiAcronyms = {
             title: 'IV. Regulatory and Underwriting Concepts',
             items: [
                 { acronym: 'A&H', name: 'Accident & Health', purpose: 'General term referring to accident and health insurance policies.' },
-                { acronym: 'MAS Notice 120', name: 'Monetary Authority of Singapore Notice 120', purpose: 'Regulation containing mandatory requirements and best practice standards concerning disclosure of information and provision of advice for A&H policies. Division 4 specifically covers requirements on provision of advice (e.g., Needs Analysis).' },
+                { acronym: 'MAS Notice 120', name: 'Monetary Authority of Singapore Notice 120', purpose: 'Regulation containing mandatory requirements and best practice standards concerning disclosure of information and provision of advice for A&H policies. **Division 4** specifically covers requirements on **provision of advice** (e.g., Needs Analysis).' },
                 { acronym: 'MAS Notice 117', name: 'Monetary Authority of Singapore Notice 117', purpose: 'Sets out minimum examination and Continuing Professional Development (CPD) requirements for shield plans.' },
                 { acronym: 'LIA', name: 'Life Insurance Association', purpose: 'Industry body that sets standards, such as the Critical Illness (CI) Framework (2019).' },
-                { acronym: 'SDIC/PPF Scheme', name: 'Singapore Deposit Insurance Corporation / Policy Owners’ Protection Scheme', purpose: 'SDIC administers the PPF Scheme, which provides automatic coverage to protect policy owners in the event of failure of a financial institution.' },
+                { acronym: 'SDIC/PPF Scheme', name: 'Singapore Deposit Insurance Corporation / Policy Owners’ Protection Scheme', purpose: 'SDIC administers the PPF Scheme, which provides **automatic coverage** to protect policy owners in the event of failure of a financial institution.' },
                 { acronym: 'GIO', name: 'Guaranteed Issuance Offer', purpose: 'An underwriting method where coverage is immediate and no medical questions are asked, typically used for simple products like hospital cash income.' },
                 { acronym: 'SIO', name: 'Simplified Issuance Offer', purpose: 'An underwriting method requiring simple questions, often resulting in a faster process, but acceptance is not guaranteed.' },
                 { acronym: 'TMIC', name: 'Transferable Medical Insurance Certificate', purpose: 'Certificate issued to an employee when they leave a TMIS-adopting employer, allowing them to transfer or continue benefits.' },
@@ -134,6 +134,7 @@ const hiCalculationFormulas = {
                 { concept: 'Proration Factor', calculation: '**Pro-rated amount** = Total Medical Expenses × Proration Factor. Applies if admitted to a higher ward than entitled.' },
                 { concept: 'Deductible Application', calculation: '**Balance (Claimable Amount)** = Pro-rated amount - Deductible amount.' },
                 { concept: 'Co-insurance', calculation: 'A percentage of eligible medical expenses, *in excess of the deductible*, that the insured must personally pay.' },
+                { concept: 'Layered Co-insurance', calculation: 'Calculated sequentially on predefined portions of the balance amount (e.g., 10% on first S$5k, 5% on next S$4.5k).' },
                 { concept: 'Insurer Payout (Post-Deductible)', calculation: '**Insurer Pays** = Balance (Claimable Amount) - Co-insurance payment.' },
                 { concept: 'Policyowner Outlay', calculation: '**Policyowner Pays** = Total Medical Expenses - Insurer Pays.' },
                 { concept: 'Q8, QSet 2 Total Cash Payout', calculation: 'Total Cash Paid = Sum of deductible portion + Co-insurance portion. *Example: S$1,400 (Bill 1) + S$100 (Remaining Deductible) + S$75 (Co-insurance) = S$1,575*.' },
@@ -1025,6 +1026,7 @@ export default function ExamPage() {
                             <div className="mt-8">
                                 <h3 className="font-headline text-xl font-semibold mb-2">{hiCalculationFormulas.summary.title}</h3>
                                 <p className="text-sm text-muted-foreground mb-4">{hiCalculationFormulas.summary.description}</p>
+
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
@@ -2435,293 +2437,6 @@ export default function ExamPage() {
                         <Card>
                             <CardHeader>
                                 <CardTitle className="font-headline text-2xl flex items-center">
-                                    <Package className="mr-3 h-7 w-7 text-primary"/>
-                                    M9A Wrapper Comparison: Core Distinctions
-                                </CardTitle>
-                                <CardDescription>The legal structure, regulator, and key features of the four primary product wrappers.</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                    <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                <TableHead className="w-[15%]">Wrapper</TableHead>
-                                                <TableHead className="w-[15%]">Primary Issuer</TableHead>
-                                                <TableHead className="w-[25%]">Legal Status & Regulator</TableHead>
-                                                <TableHead className="w-[45%]">Key Differentiating Feature</TableHead>
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            {m9aWrappers.map(item => (
-                                                <TableRow key={item.wrapper}>
-                                                    <TableCell className="font-bold">{item.wrapper}</TableCell>
-                                                    <TableCell className="font-sans text-sm">{item.issuer}</TableCell>
-                                                    <TableCell className="font-sans text-sm">{item.legal}</TableCell>
-                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.feature.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                    <div className="mt-6 space-y-4">
-                                        <h3 className="font-headline text-lg font-semibold">The Three Critical Indicators</h3>
-                                        <ul className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
-                                            <li><b>Who Issued It?</b> If the issuer is a <b>Life Insurer</b>, it <b>MUST</b> be an <b>ILP</b>.</li>
-                                            <li><b>Is the Principal Protected?</b> If the product is not covered by deposit insurance, it is likely a <b>Structured Deposit</b> (testing the legal trap).</li>
-                                            <li><b>Does it have Policyholder Priority?</b> If yes, it is an <b>ILP</b> (Insurance Act benefit).</li>
-                                        </ul>
-                                    </div>
-                                </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-2xl flex items-center">
-                                    <Shield className="mr-3 h-7 w-7 text-primary"/>
-                                    M9A Chill Review: Wrapper Disadvantages 🛡️
-                                </CardTitle>
-                                <CardDescription>A quick-reference table for the most critical disadvantage for each of the four main structured product wrappers.</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Wrapper Type</TableHead>
-                                            <TableHead>Who Issues It</TableHead>
-                                            <TableHead>Most Critical Disadvantage</TableHead>
-                                            <TableHead>Rationale / Key Takeaway</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {wrapperDisadvantages.map((item, index) => (
-                                            <TableRow key={index}>
-                                                <TableCell className="font-bold">{item.wrapper}</TableCell>
-                                                <TableCell>{item.issuer}</TableCell>
-                                                <TableCell className="font-semibold text-destructive">{item.disadvantage}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">{item.rationale}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-2xl flex items-center">
-                                <GitCompare className="mr-3 h-7 w-7 text-primary"/>
-                                Conventional Bond vs. Portfolio Bond: Core Differences
-                                </CardTitle>
-                                <CardDescription>
-                                A Portfolio Bond is NOT a real bond; it's an insurance wrapper. This table clarifies the fundamental differences.
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                    <TableHead className="w-1/4">Feature</TableHead>
-                                    <TableHead className="w-3/8">Conventional Bond (e.g., Corporate Bond)</TableHead>
-                                    <TableHead className="w-3/8">Portfolio Bond (Insurance Wrapper/ILP)</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {bondComparison.map((item) => (
-                                    <TableRow key={item.feature}>
-                                        <TableCell className="font-bold">{item.feature}</TableCell>
-                                        <TableCell>{item.conventional}</TableCell>
-                                        <TableCell>{item.portfolio}</TableCell>
-                                    </TableRow>
-                                    ))}
-                                </TableBody>
-                                </Table>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-2xl flex items-center">
-                                    <BookOpen className="mr-3 h-7 w-7 text-primary"/>
-                                    {portfolioBondBreakdown.title}
-                                </CardTitle>
-                                <CardDescription>{portfolioBondBreakdown.description}</CardDescription>
-                            </CardHeader>
-                            <CardContent className="space-y-8">
-                                <div>
-                                    <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.structure.title}</h3>
-                                    <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.structure.description}</p>
-                                    <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                <TableHead>Component</TableHead>
-                                                <TableHead>Function</TableHead>
-                                                <TableHead>M9A Significance</TableHead>
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            {portfolioBondBreakdown.structure.table.map(item => (
-                                                <TableRow key={item.component}>
-                                                    <TableCell className="font-bold">{item.component}</TableCell>
-                                                    <TableCell className="text-sm">{item.func}</TableCell>
-                                                    <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.significance.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                </div>
-                                <div>
-                                    <h3 className="font-headline text-lg font-semibold mb-2">{portfolioBondBreakdown.flexibility.title}</h3>
-                                    <p className="text-sm text-muted-foreground mb-4">{portfolioBondBreakdown.flexibility.description}</p>
-                                    <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                <TableHead>Stage of Life</TableHead>
-                                                <TableHead>Investment Goal</TableHead>
-                                                <TableHead>Portfolio Bond Action</TableHead>
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            {portfolioBondBreakdown.flexibility.table.map(item => (
-                                                <TableRow key={item.stage}>
-                                                    <TableCell className="font-semibold">{item.stage}</TableCell>
-                                                    <TableCell className="text-sm">{item.goal}</TableCell>
-                                                    <TableCell className="text-sm text-muted-foreground">{item.action}</TableCell>
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                </div>
-                                <div>
-                                    <h3 className="font-headline text-lg font-semibold text-destructive mb-2">{portfolioBondBreakdown.traps.title}</h3>
-                                    <ul className="space-y-4">
-                                    {portfolioBondBreakdown.traps.items.map(trap => (
-                                        <li key={trap.title} className="p-4 bg-destructive/10 border-l-4 border-destructive rounded-r-md">
-                                            <h4 className="font-bold text-destructive">{trap.title}</h4>
-                                            <p className="text-sm text-destructive/90">{trap.description}</p>
-                                        </li>
-                                    ))}
-                                    </ul>
-                                </div>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-2xl flex items-center">
-                                    <BarChart className="mr-3 h-7 w-7 text-primary"/>
-                                    Participation Certificates: Investor Risk Profile
-                                </CardTitle>
-                                <CardDescription>Participation Products are for Aggressive Investors, offering full upside with NO principal guarantee. The key is the quality of downside risk management.</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead className="w-[20%]">Certificate Type</TableHead>
-                                            <TableHead className="w-[30%]">Structure (Downside Feature)</TableHead>
-                                            <TableHead className="w-[35%]">Target Investor Profile</TableHead>
-                                            <TableHead className="w-[15%]">Risk Level</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {participationCertificates.map(item => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-bold">{item.type}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.downside.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.profile.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                <TableCell className="font-semibold" dangerouslySetInnerHTML={{ __html: item.risk.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                    <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />Exam Conclusion</h4>
-                                    <p className="text-sm text-muted-foreground mt-2">
-                                        When asked about an investor who is aggressive but wants the <b>lowest risk</b> within this category, the <b>Airbag Certificate</b> is correct because it offers a "soft landing" by reducing the rate of loss, unlike the all-or-nothing protection of the other types.
-                                    </p>
-                                </div>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-2xl flex items-center">
-                                    <Zap className="mr-3 h-7 w-7 text-yellow-500" />
-                                    Barrier Options: The Full Terminology Study Card
-                                </CardTitle>
-                                <CardDescription>
-                                    Barrier options are defined by the interaction between the underlying asset's price and a specific, pre-set price level (the barrier).
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Barrier Type</TableHead>
-                                            <TableHead>Function</TableHead>
-                                            <TableHead>Meaning</TableHead>
-                                            <TableHead>Application in Structured Products</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {barrierOptionsTerminology.map((item) => (
-                                            <TableRow key={item.type}>
-                                                <TableCell className="font-bold">{item.type}</TableCell>
-                                                <TableCell>{item.func}</TableCell>
-                                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.meaning }} />
-                                                <TableCell className="text-sm text-muted-foreground">{item.application}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                                <h4 className="font-bold text-base flex items-center"><Star className="mr-2 h-5 w-5 text-yellow-500" />The Critical Distinction for the Exam</h4>
-                                <ul className="list-decimal pl-5 mt-2 text-sm text-muted-foreground space-y-1">
-                                        <li>**"In"** means the option **comes alive** when the barrier is touched.</li>
-                                        <li>**"Out"** means the option **dies** when the barrier is touched.</li>
-                                    </ul>
-                                </div>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-2xl flex items-center">
-                                    <DollarSign className="mr-3 h-7 w-7 text-primary"/>
-                                    M9A Fee Comparison: All Investment Products
-                                </CardTitle>
-                                <CardDescription>Common charges across Unit Trusts, Structured Products, and ILPs.</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead className="w-[25%]">Charge Category / Name</TableHead>
-                                            <TableHead className="w-[25%]">Product Where It Applies</TableHead>
-                                            <TableHead className="w-[50%]">M9A Rationale (Why it Exists)</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {m9aFeeComparison.map((section, sectionIndex) => (
-                                            <React.Fragment key={sectionIndex}>
-                                                <TableRow className="bg-secondary">
-                                                    <TableCell colSpan={3} className="font-bold text-secondary-foreground">{section.category}</TableCell>
-                                                </TableRow>
-                                                {section.charges.map(charge => (
-                                                    <TableRow key={charge.name}>
-                                                        <TableCell className="font-semibold">{charge.name}</TableCell>
-                                                        <TableCell className="text-sm text-muted-foreground">{charge.applies}</TableCell>
-                                                        <TableCell className="text-sm text-muted-foreground">{charge.rationale}</TableCell>
-                                                    </TableRow>
-                                                ))}
-                                            </React.Fragment>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                                <div className="mt-6 p-4 bg-secondary/50 rounded-lg space-y-4">
-                                    <h4 className="font-bold text-base flex items-center"><AlertTriangle className="mr-2 h-5 w-5 text-destructive" />Key Exam Traps</h4>
-                                    <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-1">
-                                        <li><b>Expense Ratio:</b> This metric measures the Fund's internal costs (Management, Admin) relative to its NAV, but <b>EXCLUDES</b> external costs like the ISC and Redemption Fees.</li>
-                                        <li><b>Portfolio Bonds:</b> This HNW wrapper includes <b>ALL</b> categories of fees (Product, Fund, Mortality, and Dealing) due to its specialized, high-service nature.</li>
-                                    </ol>
-                                </div>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-2xl flex items-center">
                                     <Shield className="mr-3 h-7 w-7 text-primary"/>
                                     {counterpartyRiskConcept.title}
                                 </CardTitle>
@@ -2803,7 +2518,7 @@ export default function ExamPage() {
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-12 md:mb-16 relative">
         <h1 className="font-headline text-4xl md:text-5xl font-extrabold text-gray-900">
-          {examName} Mock Exam
+          Pass the CFMAS {examName} in one month.
         </h1>
         <p className="text-primary mt-2 text-lg">
           A digital version of your mock exam.
@@ -2837,3 +2552,4 @@ export default function ExamPage() {
 
     
 
+    
