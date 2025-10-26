@@ -52,6 +52,29 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const deductibleStructures = {
+  title: "Deductible Structures Explained",
+  description: "Understanding the different deductible types is key to analyzing a policy's cost-sharing features and its impact on the policyholder's out-of-pocket expenses.",
+  headers: ['Deductible Type', 'Purpose for the Insured', 'Impact on Premium & Risk'],
+  rows: [
+    {
+      type: '1. Per Annum Deductibles (Most Common)',
+      purpose: 'Offers the least financial burden over the long run, as the insured only pays the deductible **once per year**, no matter how many times they claim.',
+      impact: 'Appeals to consumers who expect multiple claims in a year and want stable, lower out-of-pocket risk for frequent medical issues.'
+    },
+    {
+      type: '2. Per Disability (Per Claim) Deductibles',
+      purpose: 'Forces the insured to bear the deductible for **each new claim**, regardless of whether it\'s in the same year.',
+      impact: 'This structure is **most restrictive**. It significantly reduces the insurer\'s exposure to paying small or frequent claims and commands a **lower premium** compared to a "Per Annum" model.'
+    },
+    {
+      type: '3. Per Disability (Per Year) Deductibles',
+      purpose: 'Requires the deductible to be paid only if the expenses are related to the **same illness** within the policy year.',
+      impact: 'This balances the risk. It protects the policyholder from paying multiple deductibles for a recurring condition, but requires payment if a totally new condition arises later in the year.'
+    }
+  ]
+};
+
 const hiBossLevelConcepts = {
     title: "HI Boss Level: Key Figures & Chapter Concepts",
     description: "A final consolidation of high-friction concepts, rote memorization figures, and key chapter-based rules.",
@@ -991,6 +1014,7 @@ const auditMethodsConcept = {
 };
 const studyCards = {
   hi: [
+    deductibleStructures,
     hiCalculationFormulas,
     hiAcronyms,
     pmbsTmisComparison,
@@ -1048,7 +1072,7 @@ const studyCards = {
     cisConcepts,
     misalignedInterestConcept,
     lifeInsuranceFormConcept,
-    storCkaCarConcept,
+storCkaCarConcept,
     auditMethodsConcept
   ],
   m9: [
