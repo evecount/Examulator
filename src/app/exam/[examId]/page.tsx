@@ -53,6 +53,22 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const mas120ComplianceTraps = {
+    title: 'MAS Notice 120: Definitive Study Card for HI Exam',
+    icon: ShieldBan,
+    description: '"A&H" stands for Accident and Health. It is the umbrella term used by regulators (like MAS) and the insurance industry to classify policies that provide benefits in the event of illness, injury, or disability. This notice applies to all products with an A&H component.',
+    headers: ['Area', 'Key Rule / Requirement', 'Rationale & Exam Focus (Why Distractors are Wrong)'],
+    rows: [
+        { area: 'Purpose and Scope', rule: 'Applies to: **Accident and Health (A&H) policies** and **Life policies that provide A&H benefits** (e.g., Life with CI rider).', rationale: 'Focus: Prevents consumer confusion by protecting terms associated with national schemes. **EXCLUDES** reinsurance and TPD-only benefits.' },
+        { area: 'Prohibited Term', rule: '1. **The "Shield" Rule:** No direct insurer shall use the word "**Shield**" in a policy name unless it is a **MediSave-approved policy**.', rationale: 'Focus: Prevents consumer confusion by protecting terms associated with national schemes.' },
+        { area: 'Advisory Process (KYC & Needs Analysis)', rule: '2. **Know Your Client (KYC) Mandate:** The intermediary must consider the client\'s **objectives**, **financial situation**, and **particular needs** to ensure the advice is suitable.', rationale: 'Focus: These financial details form the **Reasonable Basis** for recommendation.' },
+        { area: 'Basis of Advice (Division 4)', rule: '3. **Basis of Advice:** The intermediary must highlight in writing that the **information provided by the policy owner** will be the **basis** on which the advice will be made.', rationale: 'Focus: Acknowledging the client\'s responsibility for the truthfulness of KYC data. This requirement **DOES NOT apply** when advising on any **ElderShield policy**.' },
+        { area: 'Disclosure Quality (Part II - Best Practice)', rule: '4. **Plain Language/Jargon:** **Jargon and technical terms MUST be clearly explained** to the policy owner.', rationale: 'Focus: Ensures comprehension. Disclosure must not be limited to compliance but be **sufficient** for an informed decision.' },
+        { area: 'Policy Switching', rule: '5. **Detrimental Switch Prohibited:** The intermediary cannot advise a client to switch from an old policy to a new one if it would be **detrimental** to the insured. Must **disclose** any fees, charges, and changes in benefits.', rationale: 'Focus: Protecting clients from unnecessary costs (penalties, new underwriting) and loss of valuable, existing benefits.' },
+        { area: 'Record Keeping', rule: '6. **Documents** given to policy owners should be **kept up-to-date**.', rationale: 'Focus: Part II Best Practice standard (distracts from the mandatory requirements).' }
+    ]
+};
+
 const nationalMFundsCard = {
     title: 'The National "M" Funds: Purpose and Tier of Support',
     description: "These three schemes form the core financial pillars (S+3Ms) that ensure no Singaporean is denied appropriate healthcare due to an inability to pay.",
@@ -288,21 +304,6 @@ const underwritingPrecisionTraps = {
         { trap: 'Lien Acceptance Trap', rule: 'When coverage modification includes a **Lien**, the premium charged remains at the **standard risk premium rate**. The premium is **not** increased (loading).' },
     ]
 };
-
-const mas120ComplianceTraps = {
-    title: 'MAS Notice 120 Strict Compliance',
-    icon: ShieldBan,
-    description: 'MAS 120 is highly utilized by examiners to test rote recall on mandatory figures and specific regulatory wordings designed to protect the consumer from misleading marketing.',
-    headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
-    rows: [
-        { trap: 'Mandatory Document Format', rule: 'The required font size for documents like the Product Summary, Conditional Letter of Offer (CLO), or Termination Letter is **Times New Roman 10-point or larger**.' },
-        { trap: 'Policy Naming Trap', rule: 'The word **“Shield”** cannot be used when naming an Accident & Health (A&H) policy, **unless that policy is a Medisave-approved policy**.' },
-        { trap: 'Telemarketing Trap (MediSave Policies)', rule: 'For **MediSave-approved policies**, the A&H insurance intermediary **cannot close the sale** over the telephone; they must state the call is **only to provide information**.' },
-        { trap: 'DII Ineligibility Trap', rule: 'DII is an income-replacement product and is **not eligible** for individuals who cannot prove income. DII is generally **not eligible** for **students and housewives**.' },
-        { trap: 'MEI Exclusion Wording (The Specific Activity Trap)', rule: 'MEI excludes "Aerial activity other than air travel as a **fare-paying passenger in a licensed passenger-carrying aircraft**".' },
-    ]
-};
-
 
 const advisoryEthicalTraps = {
   title: 'Advisory and Ethical Traps (MAS 120 and Suitability)',
@@ -1396,7 +1397,7 @@ export default function ExamPage() {
                              {cardData.analysis.points && cardData.analysis.points.length > 0 && (
                                 <ul className="list-disc pl-5 space-y-2 text-sm">
                                     {cardData.analysis.points.map((point: string, pIndex: number) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                     ))}
                                 </ul>
                              )}
@@ -1419,11 +1420,10 @@ export default function ExamPage() {
                                             </TableRow>
                                         );
                                     }
-                                    const { type, ...restOfRow } = row;
-                                    return (
+                                     return (
                                         <TableRow key={rIndex}>
-                                            {Object.values(restOfRow).map((cell: any, cIndex: number) => (
-                                                <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            {Object.values(row).map((cell: any, cIndex: number) => (
+                                                <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             ))}
                                         </TableRow>
                                     );
