@@ -53,6 +53,19 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const governmentSubsidyTiers = {
+    title: 'Government Subsidy Tiers (Public Hospitals)',
+    icon: Landmark,
+    description: 'The level of government subsidy decreases as the patient chooses a ward class with higher amenities (closer to private care), as subsidies are heavily directed towards the basic B2/C tiers. Patients with an Integrated Shield Plan (IP) for private hospital or A/B1 ward coverage are not eligible for subsidies.',
+    headers: ['Ward Class', 'Amenities / Comfort Level', 'Subsidy Range (Singapore Citizen)', 'Subsidy Range (Permanent Resident)'],
+    rows: [
+        { ward: '**Class C**', amenities: 'Basic amenities, up to 8-10 beds per room.', sc_subsidy: '**up to 80%**', pr_subsidy: 'up to 60%' },
+        { ward: '**Class B2**', amenities: 'Basic amenities, 5-6 beds per room, with choice of doctor within a team.', sc_subsidy: '**up to 65%**', pr_subsidy: 'up to 45%' },
+        { ward: '**Class B1**', amenities: '4-bedders with air-conditioning, with choice of doctor.', sc_subsidy: '**up to 20%**', pr_subsidy: 'up to 0%' },
+        { ward: '**Class A**', amenities: 'Single-bedded rooms, premium amenities, with choice of doctor.', sc_subsidy: '**0% (No Subsidy)**', pr_subsidy: '0% (No Subsidy)' },
+    ]
+};
+
 const mas120StructureAndDisclosures = {
     title: 'MAS Notice 120: Mandatory Requirements and Disclosures',
     icon: ShieldBan,
@@ -1224,6 +1237,7 @@ const auditMethodsConcept = {
 };
 const studyCards = {
   hi: [
+    governmentSubsidyTiers,
     mas120StructureAndDisclosures,
     nationalMFundsCard,
     keyInstitutionsCard,
@@ -1545,7 +1559,7 @@ export default function ExamPage() {
                                                 {sub.table.map((row: any, rIndex: number) => (
                                                     <TableRow key={rIndex}>
                                                         <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
-                                                        <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || row.rule || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                        <TableCell dangerouslySetInnerHTML={{ __html: (String(row.calculation || row.fact || row.rule) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                                     </TableRow>
                                                 ))}
                                             </TableBody>
@@ -1683,4 +1697,5 @@ export default function ExamPage() {
 }
 
     
+
 
