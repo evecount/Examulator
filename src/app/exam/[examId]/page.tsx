@@ -1181,7 +1181,7 @@ export default function ExamPage() {
                             <TableBody>
                                 {cardData.rows.map((row: any, rIndex: number) => (
                                     <TableRow key={rIndex}>
-                                        {Object.values(row).map((cell: any, cIndex: number) => <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: cell.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />)}
+                                        {Object.values(row).map((cell: any, cIndex: number) => <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />)}
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -1211,7 +1211,7 @@ export default function ExamPage() {
                                                 <TableCell className="font-bold w-1/4">{item.acronym}</TableCell>
                                                 <TableCell>
                                                     <p className="font-semibold">{item.name}</p>
-                                                    <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: item.purpose.replace(/\*\*(.*?)\*\*/g, '<strong>$1!</strong>') }} />
+                                                    <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: (item.purpose || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1!</strong>') }} />
                                                 </TableCell>
                                             </TableRow>
                                         ))}
@@ -1227,7 +1227,7 @@ export default function ExamPage() {
                                             {sub.table.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
                                                 <TableCell className="font-bold w-1/3">{row.concept}</TableCell>
-                                                <TableCell dangerouslySetInnerHTML={{ __html: row.calculation.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
                                             </TableRow>
                                             ))}
                                         </TableBody>
@@ -1273,9 +1273,9 @@ export default function ExamPage() {
                     )}
                      {cardData.methods && cardData.methods.map((method: any, mIndex: number) => (
                         <div key={mIndex} className="mb-4">
-                            <h3 className="font-headline text-lg font-semibold mb-1" dangerouslySetInnerHTML={{ __html: method.method.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                            <p className="text-sm text-muted-foreground"><strong className="text-foreground">Focus:</strong> <span dangerouslySetInnerHTML={{ __html: method.focus.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
-                            <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Purpose:</strong> <span dangerouslySetInnerHTML={{ __html: method.purpose.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
+                            <h3 className="font-headline text-lg font-semibold mb-1" dangerouslySetInnerHTML={{ __html: (method.method || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                            <p className="text-sm text-muted-foreground"><strong className="text-foreground">Focus:</strong> <span dangerouslySetInnerHTML={{ __html: (method.focus || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
+                            <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Purpose:</strong> <span dangerouslySetInnerHTML={{ __html: (method.purpose || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
                         </div>
                     ))}
                      {cardData.definition && !Array.isArray(cardData.definition) && (
@@ -1302,7 +1302,7 @@ export default function ExamPage() {
                          <div className="space-y-4">
                             {cardData.definition.map((def: any, dIndex: number) => (
                                 <div key={dIndex}>
-                                    <h3 className="font-semibold" dangerouslySetInnerHTML={{ __html: def.term.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    <h3 className="font-semibold" dangerouslySetInnerHTML={{ __html: (def.term || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                     <p className="text-sm text-muted-foreground">{def.definition}</p>
                                 </div>
                             ))}
@@ -1318,7 +1318,7 @@ export default function ExamPage() {
                                     </ul>
                                 </>
                             )}
-                            {cardData.rationale && <p className="text-sm mt-4 p-3 bg-secondary/50 rounded-lg" dangerouslySetInnerHTML={{ __html: cardData.rationale.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
+                            {cardData.rationale && <p className="text-sm mt-4 p-3 bg-secondary/50 rounded-lg" dangerouslySetInnerHTML={{ __html: (cardData.rationale || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
                         </div>
                     )}
                      {cardData.stor && (
