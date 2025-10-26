@@ -28,6 +28,7 @@ type ExamState = {
   part: 'Part I' | 'Part II' | 'M9A Exam Mastery';
   questionSet: string;
   type: 'quiz';
+  duration: number;
 } | {
   questions: MatchingQuestion[];
   part: 'Part II';
@@ -1196,7 +1197,7 @@ export default function ExamPage() {
                                         {section.table.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
                                                 <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
-                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || row.rule).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || row.rule || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             </TableRow>
                                         ))}
                                     </TableBody>
