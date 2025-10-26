@@ -340,8 +340,8 @@ const hiBossLevelConcepts = {
                 { concept: 'CSHL Optional Premiums', rule: 'Optional Cohorts (born 1979-): Pay premiums for a minimum of 10 years OR until Age 67, WHICHEVER IS LATER.', focus: 'This is the highest-dissonance rule—don\'t default to 10 years.' }
             ]
         },
-        {
-            title: "Chapter 6: CI Mandatory Timeframes",
+         {
+            title: "Chapter 6: Critical Illness (CI) Mandatory Timeframes",
             table: [
                 { concept: '90 days', rule: 'Typical **Waiting Period** for a CI diagnosis (like Major Cancer) to be claimable after policy issue or reinstatement.', focus: 'Prevents anti-selection.' },
                 { concept: '6 weeks', rule: 'Minimum time after a Stroke for **Permanent Neurological Deficit** to be assessed.', focus: 'Ensures the disability is permanent, not temporary.' },
@@ -362,8 +362,8 @@ const hiBossLevelConcepts = {
                 { concept: 'Provider Choice vs. Cost', rule: 'Traditional MEI -> PPO -> POS -> HMO.', focus: 'Traditional MEI has the Highest Choice / Lowest Cost Control. HMO has the Lowest Choice / Highest Cost Control.' }
             ]
         },
-        {
-            title: "Chapter 11: Premium Rating",
+         {
+            title: "Chapter 11: Premium Rating Parameters",
             table: [
                 { concept: 'Morbidity Rate', rule: 'The likelihood of illness or injury; the direct cost of claims.', focus: 'Primary factor that INCREASES premium.' },
                 { concept: 'Investment Income', rule: 'Earnings on the invested premium pool.', focus: 'Auxiliary fund source that REDUCES premium.' },
@@ -1383,7 +1383,7 @@ export default function ExamPage() {
           examId={examId}
           questionSets={questionSets}
           matchingQuestionSets={matchingQuestionSets}
-          onStartAiQuiz={onStartAiQuiz}
+          onStartAiQuiz={handleStartAiQuiz}
           hasAiQuiz={!!textbookContent}
         />
         
@@ -1704,6 +1704,7 @@ export default function ExamPage() {
 }
 
     
+
 
 
 
