@@ -321,53 +321,46 @@ const hiBossLevelConcepts = {
             ]
         },
         {
-            title: "Chapter 2: MEI Mechanics",
+            title: "Chapter 2 & 10: MEI Mechanics and Policy Structure",
             table: [
-                { concept: 'MEI Name', rule: 'Also known as Hospital and Surgical insurance.', focus: 'Often tested against Hospital Cash or Permanent Health Insurance.' },
-                { concept: 'Expense Participation', rule: 'MANDATORY ORDER of deduction: 1. Pro-ration Factor (if applicable) -> 2. Deductible -> 3. Co-insurance.', focus: 'Must apply in this sequence.' },
-                { concept: 'HDU Charges', rule: 'Expenses incurred in the High Dependency Unit (HDU) are classified under Daily Room and Board or Other Services, NOT Intensive Care Unit (ICU) charges.', focus: 'Memorize this specific exclusion/classification.' }
+                { concept: 'Payment Basis', fact: '**Reimbursement Basis**', focus: 'Pays the **actual cost** of the bill, subject to limits. The total payout cannot exceed the loss (Indemnity).' },
+                { concept: 'Expense Participation Order', fact: '**1. Pro-ration -> 2. Deductible -> 3. Co-insurance**', focus: '**Must** be applied in this sequence. Pro-ration happens first to determine the **eligible bill size**.' },
+                { concept: 'Daily Confinement Claim', fact: 'At least **8 hours**', focus: 'Minimum duration a patient must be admitted to the hospital to claim the MediSave **Inpatient Daily Hospital Limit**.' },
+                { concept: 'Inpatient Psychiatric Limit', fact: 'Max **S$150 per day**, up to **S$5,000** per year', focus: 'Specific, mandatory MediSave withdrawal limits for mental health treatment.' },
             ]
         },
         {
-            title: "Chapter 4: DII Definitions",
+            title: "Chapter 4 & 6: DII and CI (Disability/Illness Risk)",
             table: [
-                 { concept: 'Total Disability', rule: 'Own Occupation is the easiest to claim under. It means you cannot perform the duties of your specific job.', focus: 'Differentiate between Own Occupation, Modified Own Occupation, and Any Occupation.' }
+                 { concept: 'DII Payout Cap', fact: 'Max **75%** of the insured\'s income', focus: 'The **anti-moral hazard** rule: ensures the insured retains an incentive to return to work.' },
+                 { concept: 'Underwriting Focus', fact: '**Financial Status** (Income Stability)', focus: 'Most crucial for **DII**. The underwriter assesses the risk of fraud based on income verification.' },
+                 { concept: 'Waiting Period', fact: '**90 days**', focus: 'Mandatory Waiting Period for a **CI** diagnosis to be claimable after issue/reinstatement. Prevents **anti-selection**.' },
+                 { concept: 'Stroke/Deficit Assessment', fact: 'Assessed after at least **6 weeks**', focus: 'Required period to confirm if the neurological damage is **Permanent**.' }
             ]
         },
         {
-            title: "Chapter 5: LTC Details",
+            title: "Chapter 5 & 9: LTC and CPF Financing",
              table: [
-                { concept: 'CSHL Optional Premiums', rule: 'Optional Cohorts (born 1979-): Pay premiums for a minimum of 10 years OR until Age 67, WHICHEVER IS LATER.', focus: 'This is the highest-dissonance rule—don\'t default to 10 years.' }
-            ]
-        },
-         {
-            title: "Chapter 6: Critical Illness (CI) Mandatory Timeframes",
-            table: [
-                { concept: '90 days', rule: 'Typical **Waiting Period** for a CI diagnosis (like Major Cancer) to be claimable after policy issue or reinstatement.', focus: 'Prevents anti-selection.' },
-                { concept: '6 weeks', rule: 'Minimum time after a Stroke for **Permanent Neurological Deficit** to be assessed.', focus: 'Ensures the disability is permanent, not temporary.' },
-                { concept: '12 months', rule: 'Expected maximum survival time to qualify for the **Terminal Illness** benefit.', focus: 'Standard definition for TI payout.' }
+                { concept: 'CSHL Premium Term', fact: 'Pay until **Age 67** or for **10 years**, **whichever is LATER**', focus: 'Applies to older cohorts switching from ElderShield (the "catch-up" component).' },
+                { concept: 'CSHL Benefit Trigger', fact: 'Inability to perform **3 of 6 ADLs**', focus: 'Standard medical threshold for **severe disability**.' },
+                { concept: 'Flexi-MediSave Age', fact: '**Age 60 and above**', focus: 'Allows seniors to use an additional **S$300/year** for general outpatient medical treatments.' },
+                { concept: 'IP Private Component (AWL)', fact: '**S$300 / S$600 / S$900**', focus: 'Age-tiered MediSave cap on the **IP private component** premium.' }
             ]
         },
         {
-            title: "Chapter 7: Specialized Policies",
+            title: "Chapter 7 & 8: Specialized Policies and MHO Models",
             table: [
-                { concept: 'Maternity Insurance', rule: '**Waiting Period** is often **10 months**. **Excludes** routine delivery costs.', focus: 'Covers complications, not standard birth.' },
-                { concept: 'Group Dental Care', rule: 'Initial period is typically **2 years**. **Excludes** cosmetic treatments and lost dentures.', focus: 'Covers necessary dental work.' },
-                { concept: 'Hospital Cash', rule: 'Payout is a **fixed cash benefit** per day. **Excludes** psychiatric disorders and pre-existing conditions.', focus: 'Indemnity, not reimbursement.' }
+                { concept: 'Maternity Waiting Period', fact: 'Typically **10 months**', focus: 'Enforced to prevent **anti-selection** (buying policy only after conception).' },
+                { concept: 'MHO Model Ranking', fact: '**HMO -> POS -> PPO -> MEI**', focus: 'Ranking in descending order of **Cost Control** / ascending order of **Provider Choice**.' },
+                { concept: 'MHO Payment Method', fact: '**Fee Schedule** (or Capitation/Discounted-FFS)', focus: 'Payment model used by the MHO to control provider costs (e.g., caps reimbursement per procedure).' }
             ]
         },
         {
-            title: "Chapter 8: Managed Healthcare",
-             table: [
-                { concept: 'Provider Choice vs. Cost', rule: 'Traditional MEI -> PPO -> POS -> HMO.', focus: 'Traditional MEI has the Highest Choice / Lowest Cost Control. HMO has the Lowest Choice / Highest Cost Control.' }
-            ]
-        },
-         {
-            title: "Chapter 11: Premium Rating Parameters",
+            title: "Chapter 11: Premium Pricing Factors",
             table: [
-                { concept: 'Morbidity Rate', rule: 'The likelihood of illness or injury; the direct cost of claims.', focus: 'Primary factor that INCREASES premium.' },
-                { concept: 'Investment Income', rule: 'Earnings on the invested premium pool.', focus: 'Auxiliary fund source that REDUCES premium.' },
-                { concept: 'Medical Inflation', rule: 'The upward trend in healthcare costs.', focus: 'Factor that INCREASES premium to ensure future claim adequacy.' }
+                 { concept: 'Morbidity Rate', fact: '**Increases Premium.**', focus: 'The direct cost of expected claims (risk).' },
+                 { concept: 'Investment Income', fact: '**Reduces Premium.**', focus: 'Auxiliary funding source from investing premiums.' },
+                 { concept: 'Medical Inflation', fact: '**Increases Premium.**', focus: 'Ensures premium adequacy to cover rising costs over time.' }
             ]
         }
     ]
@@ -528,27 +521,36 @@ const hiCalculationFormulas = {
                 {
                     title: 'A. Maintenance Costs (LTC/TPD)',
                     description: 'Provides a lump sum benefit needed to sustain living expenses in the event of TPD.',
-                    table: [
-                        { concept: 'Net Adjusted Returns', calculation: 'Expected Rate of Return - Annual Inflation Rate. *Example: 4% return - 2% inflation = 2% net adjusted return*.' },
-                        { concept: 'Lump Sum Required (Present Value)', calculation: '**Estimated Funds Required** = Yearly Income Needed × **Present Value of an Annuity Due Factor (PVAD)**. *PVAD is from Table A2*.' },
-                        { concept: 'Shortfall Amount', calculation: '**Additional Amount Required** = Estimated Funds Required - (Funds available + Existing Insurance with TPD benefit).' },
-                    ]
+                    table: {
+                        headers: ['Concept', 'Calculation'],
+                        rows: [
+                            { concept: 'Net Adjusted Returns', calculation: 'Expected Rate of Return - Annual Inflation Rate. *Example: 4% return - 2% inflation = 2% net adjusted return*.' },
+                            { concept: 'Lump Sum Required (Present Value)', calculation: '**Estimated Funds Required** = Yearly Income Needed × **Present Value of an Annuity Due Factor (PVAD)**. *PVAD is from Table A2*.' },
+                            { concept: 'Shortfall Amount', calculation: '**Additional Amount Required** = Estimated Funds Required - (Funds available + Existing Insurance with TPD benefit).' },
+                        ]
+                    }
                 },
                 {
                     title: 'B. Disability Income Insurance (DII) and Hospital Cash',
                     description: 'DII is an income replacement product paid on a regular basis.',
-                    table: [
-                        { concept: 'DII Protection Needs (Income Method)', calculation: '**DII Protection** = **75% × monthly income** - Existing disability benefit per month.' },
-                        { concept: 'Hospital Cash Income Required', calculation: '**Required Daily Benefit** = (Total monthly expenses ÷ 30 days).' },
-                        { concept: 'Partial Disability Benefit', calculation: '**Partial Disability Benefit** = [ (PDE - CE) / PDE ] × TDB. (PDE=Pre-disability Earnings, CE=Current Earnings, TDB=Total Disability Benefit).' },
-                        { concept: 'Future Value of DII Payout (Escalation)', calculation: '**Total Amount Received** = Monthly benefit × 12 × Duration × **Future Value of Annuity Factor (FVA)**. *FVA is from Table A1*.' },
-                    ]
+                    table: {
+                         headers: ['Concept', 'Calculation'],
+                        rows: [
+                            { concept: 'DII Protection Needs (Income Method)', calculation: '**DII Protection** = **75% × monthly income** - Existing disability benefit per month.' },
+                            { concept: 'Hospital Cash Income Required', calculation: '**Required Daily Benefit** = (Total monthly expenses ÷ 30 days).' },
+                            { concept: 'Partial Disability Benefit', calculation: '**Partial Disability Benefit** = [ (PDE - CE) / PDE ] × TDB. (PDE=Pre-disability Earnings, CE=Current Earnings, TDB=Total Disability Benefit).' },
+                            { concept: 'Future Value of DII Payout (Escalation)', calculation: '**Total Amount Received** = Monthly benefit × 12 × Duration × **Future Value of Annuity Factor (FVA)**. *FVA is from Table A1*.' },
+                        ]
+                    }
                 },
                 {
                     title: 'C. Critical Illness (CI) Coverage',
-                    table: [
-                        { concept: 'CI Adequacy Rule', calculation: 'Recommended Minimum CI Coverage = **4 times** annual income (after considering debts).' },
-                    ]
+                    table: {
+                         headers: ['Concept', 'Calculation'],
+                        rows: [
+                           { concept: 'CI Adequacy Rule', calculation: 'Recommended Minimum CI Coverage = **4 times** annual income (after considering debts).' },
+                        ]
+                    }
                 }
             ]
         },
@@ -1220,7 +1222,7 @@ const auditMethodsConcept = {
         {
             method: 'First Method (Type 1 Report)',
             focus: 'Reviews the <b>design</b> of internal controls and their suitability <b>at a specific point in time</b> (a snapshot).',
-            purpose: 'Confirms that the described controls, if operated as specified, are suitably designed to achieve their objectives. It is a "point-in-time" assessment and does <b>not</b> test effectiveness over a period.'
+            purpose: 'Confirms that the described controls, if they were operated as specified, are suitably designed to achieve their objectives. It is a "point-in-time" assessment and does <b>not</b> test effectiveness over a period.'
         },
         {
             method: 'Second Method (Type 2 Report)',
@@ -1394,7 +1396,7 @@ export default function ExamPage() {
                          {cardData.icon && <cardData.icon className="h-7 w-7 text-primary" />}
                         {cardData.title}
                     </CardTitle>
-                    {cardData.description && <CardDescription>{cardData.description}</CardDescription>}
+                    {cardData.description && <p className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: (cardData.description || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
                 </CardHeader>
                 <CardContent>
                     {cardData.definition && !Array.isArray(cardData.definition) && (
@@ -1550,13 +1552,13 @@ export default function ExamPage() {
                                 </Table>
                             )}
                             {section.points && (
-                                 <ul className="list-disc pl-5 space-y-2 text-sm" dangerouslySetInnerHTML={{ __html: section.points.map((point: string) => `<li>${point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</li>`).join('') }} />
+                                 <ul className="list-disc pl-5 space-y-2 text-sm" dangerouslySetInnerHTML={{ __html: section.points.map((point: string) => `<li>${(point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</li>`).join('') }} />
                             )}
                             {section.subSections && section.subSections.map((sub: any, subIndex: number) => (
                                 <div key={subIndex} className="mt-4">
                                     <h4 className="font-headline text-md font-semibold mb-2">{sub.title}</h4>
                                     {sub.description && <p className="text-xs text-muted-foreground mb-2">{sub.description}</p>}
-                                     {sub.table && sub.table.rows && (
+                                     {sub.table && sub.table.rows && !sub.table.headers && (
                                         <Table>
                                             <TableBody>
                                                 {sub.table.rows.map((row: any, rIndex: number) => (
@@ -1567,7 +1569,7 @@ export default function ExamPage() {
                                                 ))}
                                             </TableBody>
                                         </Table>
-                                    )}
+                                     )}
                                      {sub.table && sub.table.headers && (
                                         <Table>
                                             <TableHeader>
@@ -1725,6 +1727,7 @@ export default function ExamPage() {
 }
 
     
+
 
 
 
