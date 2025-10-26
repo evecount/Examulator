@@ -72,6 +72,7 @@ const hiBossLevelConcepts = {
                 { figure: '35%', fact: 'The maximum Pro-ration Factor (0.35) used when calculating MediShield Life claims for a Singapore Citizen staying in an A Ward.' },
                 { figure: '60 months', fact: 'The standard payout duration (in months) for the original ElderShield300 scheme.' },
                 { figure: '72 months', fact: 'The benefit duration (in months) for the Interim Disability Assistance Programme for the Elderly (IDAPE).' },
+                { figure: '75%', fact: 'The Maximum Monthly Benefit allowed for DII as a percentage of the policyholder\'s current income to prevent moral hazard.' },
                 { figure: 'S$100', fact: 'The monthly cash assistance amount for the PioneerDAS (Pioneer Generation Disability Assistance Scheme).' },
                 { figure: 'S$2,800', fact: 'The maximum Per Capita Household Income (PCHI) threshold for families to receive premium subsidies for CSHL/MSL.' },
                 { figure: 'S$60,000', fact: 'The compulsory medical insurance coverage limit (in S$1,000s) for migrant workers.' },
@@ -1145,7 +1146,7 @@ export default function ExamPage() {
                     {cardData.description && <CardDescription>{cardData.description}</CardDescription>}
                 </CardHeader>
                 <CardContent>
-                    {cardData.table && (
+                    {cardData.headers && cardData.rows && (
                          <Table>
                             <TableHeader>
                                 <TableRow>
@@ -1171,7 +1172,7 @@ export default function ExamPage() {
                                         {section.table.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
                                                 <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
-                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || row.rule).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                             </TableRow>
                                         ))}
                                     </TableBody>
