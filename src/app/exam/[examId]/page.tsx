@@ -6,7 +6,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2 } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2, Building } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -52,6 +52,40 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   }
   return array;
 }
+
+const keyInstitutionsCard = {
+    title: "Key National Institutions: Claims and Administration Roles",
+    description: "This table summarizes the roles of the key national institutions regarding health and disability claims and administration. Knowing who handles what is crucial.",
+    icon: Building,
+    headers: ['Institution', 'Primary Function', 'Role in Claims Submission'],
+    rows: [
+        {
+            institution: '**Agency for Integrated Care (AIC)**',
+            func: 'Manages community care services and disability support schemes.',
+            role: '**CORRECT ANSWER:** The insured submits **CareShield Life** and **ElderShield** disability claims here, along with the required assessor\'s report.'
+        },
+        {
+            institution: '**Central Provident Fund (CPF) Board**',
+            func: 'Manages national savings and insurance financing (MediSave and MediShield Life Fund).',
+            role: '**Administers MediShield Life payouts**. Note: Hospitals typically submit the claim data to the CPF Board via the MediClaim system.'
+        },
+        {
+            institution: '**Ministry of Health (MOH)**',
+            func: 'Sets healthcare policy, regulations, and subsidies (the overall supervisor).',
+            role: '**Sets claim rules and limits** for national schemes (like MSL and CSHL) but does not process individual claims submissions.'
+        },
+        {
+            institution: '**Monetary Authority of Singapore (MAS)**',
+            func: 'Regulates financial institutions (insurers, brokers) and sets market conduct rules (e.g., MAS Notice 120).',
+            role: 'Does not handle insurance claims.'
+        }
+    ],
+    takeaway: {
+        title: "Key Distinction",
+        description: 'For **hospital bills** (MSL/IP), the claim goes through the **CPF system** (via the hospital). For **disability** (CSHL/ESH), the claim goes through the **AIC**.',
+        points: []
+    }
+};
 
 const mediSaveLimitsCard = {
     title: "MediSave Withdrawal Limits Card (The Numbers to Know)",
@@ -1084,6 +1118,7 @@ const auditMethodsConcept = {
 };
 const studyCards = {
   hi: [
+    keyInstitutionsCard,
     mediSaveLimitsCard,
     policyDocumentsCard,
     deductibleStructures,
@@ -1138,7 +1173,7 @@ const studyCards = {
     indemnityVsBenefit,
     bscfGrading,
     fitAndProperTimeframes,
-    acmfCriteria,
+acmfCriteria,
     marketConductSafeguards,
     marketMisconductTypes,
     cisConcepts,
@@ -1238,7 +1273,10 @@ export default function ExamPage() {
         {currentStudyCards.map((cardData, index) => (
             <Card key={index} className="w-full max-w-4xl shadow-lg">
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl">{cardData.title}</CardTitle>
+                    <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                         {cardData.icon && <cardData.icon className="h-7 w-7 text-primary" />}
+                        {cardData.title}
+                    </CardTitle>
                     {cardData.description && <CardDescription>{cardData.description}</CardDescription>}
                 </CardHeader>
                 <CardContent>
@@ -1260,9 +1298,15 @@ export default function ExamPage() {
                                     }
                                     return (
                                         <TableRow key={rIndex}>
-                                            {Object.values(row).map((cell: any, cIndex: number) => (
-                                                <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            ))}
+                                            {Object.values(row).map((cell: any, cIndex: number) => {
+                                                // Check if the cell content is not of type 'heading' before rendering
+                                                if (typeof cell !== 'object' || cell === null || row.type !== 'heading') {
+                                                    return (
+                                                        <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                    );
+                                                }
+                                                return null; // Don't render the cell if it's part of a heading row's data
+                                            })}
                                         </TableRow>
                                     );
                                 })}
@@ -1273,13 +1317,20 @@ export default function ExamPage() {
                         <div key={sIndex} className="mb-6">
                             <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
                             {section.description && <p className="text-sm text-muted-foreground mb-4">{section.description}</p>}
+                            {section.content && <p className="text-sm text-muted-foreground mb-4">{section.content}</p>}
                             {section.table && (
                                 <Table>
+                                    <TableHeader>
+                                      <TableRow>
+                                        {Object.keys(section.table[0]).map(key => <TableHead key={key} className="capitalize">{key}</TableHead>)}
+                                      </TableRow>
+                                    </TableHeader>
                                     <TableBody>
                                         {section.table.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
-                                                <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
-                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || row.rule || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                {Object.values(row).map((cell: any, cIndex: number) => (
+                                                  <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                ))}
                                             </TableRow>
                                         ))}
                                     </TableBody>
@@ -1293,12 +1344,19 @@ export default function ExamPage() {
                                                 <TableCell className="font-bold w-1/4">{item.acronym}</TableCell>
                                                 <TableCell>
                                                     <p className="font-semibold">{item.name}</p>
-                                                    <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: (item.purpose || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1!</strong>') }} />
+                                                    <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: (item.purpose || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                                 </TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
                                 </Table>
+                            )}
+                            {section.points && (
+                                 <ul className="list-disc pl-5 space-y-2 text-sm">
+                                    {section.points.map((point: string, pIndex: number) => (
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    ))}
+                                 </ul>
                             )}
                             {section.subSections && section.subSections.map((sub: any, subIndex: number) => (
                                 <div key={subIndex} className="mt-4">
@@ -1345,12 +1403,14 @@ export default function ExamPage() {
                     {cardData.takeaway && (
                         <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
                              <h3 className="font-headline text-lg font-semibold mb-2">{cardData.takeaway.title}</h3>
-                             <p className="text-sm text-muted-foreground mb-3">{cardData.takeaway.description}</p>
-                             <ul className="list-disc pl-5 space-y-2 text-sm">
-                                {cardData.takeaway.points.map((point: string, pIndex: number) => (
-                                    <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                ))}
-                             </ul>
+                             {cardData.takeaway.description && <p className="text-sm text-muted-foreground mb-3">{cardData.takeaway.description}</p>}
+                             {cardData.takeaway.points && cardData.takeaway.points.length > 0 && (
+                                <ul className="list-disc pl-5 space-y-2 text-sm">
+                                    {cardData.takeaway.points.map((point: string, pIndex: number) => (
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    ))}
+                                </ul>
+                             )}
                         </div>
                     )}
                      {cardData.methods && cardData.methods.map((method: any, mIndex: number) => (
