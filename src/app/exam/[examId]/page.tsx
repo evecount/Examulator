@@ -6,7 +6,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2, Building } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2, Building, PiggyBank, University } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -53,6 +53,29 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const nationalMFundsCard = {
+    title: 'The National "M" Funds: Purpose and Tier of Support',
+    description: "These three schemes form the core financial pillars (S+3Ms) that ensure no Singaporean is denied appropriate healthcare due to an inability to pay.",
+    icon: University,
+    table: {
+        headers: ['Fund / Scheme', 'Primary Function / Goal', 'Funding Tier & Payout Mechanism', 'Rationale'],
+        rows: [
+            { scheme: '**Medifund**', func: '**The Final Safety Net** (Question 27).', mechanism: '**Tier 4 (Grant):** Provides a discretionary grant for **needy Singaporeans**.', rationale: 'Assists with **remaining medical bills** *after* all other means (subsidies, MediShield Life, MediSave) have been exhausted.' },
+            { scheme: '**MediShield Life Fund**', func: '**National Insurance Pool**.', mechanism: '**Tier 2 (Insurance):** Holds premiums to pay **claims** for all policyholders for large medical bills.', rationale: 'Ensures universal and lifelong protection through **risk pooling**.' },
+            { scheme: '**MediSave (MA)**', func: '**Individual Medical Savings Account**.', mechanism: '**Tier 3 (Savings):** Used for premiums, deductibles, co-insurance, and basic outpatient costs.', rationale: 'Promotes individual responsibility and provides funds for current and future healthcare needs.' }
+        ]
+    },
+    analysis: {
+        title: 'Analysis of Distractors (Question 27)',
+        points: [
+            '**MediShield Life Fund:** This pays claims for **everyone** who has paid premiums; it does not specifically target the "needy".',
+            '**Community Health Assist Scheme (CHAS):** This provides **outpatient subsidies** at GP/dental clinics. It is not the ultimate fund for clearing residual hospital debt.',
+            '**Pioneer Generation Disability Assistance Scheme:** This is a **fixed monthly cash grant** for severely disabled Pioneers. It is not a fund for residual medical bills.'
+        ]
+    }
+};
+
+
 const keyInstitutionsCard = {
     title: "Key National Institutions: Claims and Administration Roles",
     description: "This table summarizes the roles of the key national institutions regarding health and disability claims and administration. Knowing who handles what is crucial.",
@@ -90,6 +113,7 @@ const keyInstitutionsCard = {
 const mediSaveLimitsCard = {
     title: "MediSave Withdrawal Limits Card (The Numbers to Know)",
     description: "A consolidated card for rote memorization of essential MediSave Withdrawal Limits (AWL) and specific claim caps.",
+    icon: PiggyBank,
     headers: ['Category / Policy', 'Context', 'Limit / Rule'],
     rows: [
         { type: 'heading', title: 'I. Insurance Premiums (AWL)' },
@@ -111,6 +135,7 @@ const mediSaveLimitsCard = {
 const policyDocumentsCard = {
     title: "Policy Documents and Unique Sections/Clauses",
     description: "The key for your exam is that the Schedule of Allowances is unique to Group Dental Care, while the Benefit Provisions and Exclusions are found across all types of policies.",
+    icon: ScrollText,
     headers: ['Document/Section/Clause', 'Policy Type', 'Purpose and Key Inclusions/Exclusions'],
     rows: [
         {
@@ -159,6 +184,7 @@ const policyDocumentsCard = {
 const deductibleStructures = {
   title: "Deductible Structures Explained",
   description: "Understanding the different deductible types is key to analyzing a policy's cost-sharing features and its impact on the policyholder's out-of-pocket expenses.",
+  icon: MinusCircle,
   headers: ['Deductible Type', 'Purpose for the Insured', 'Impact on Premium & Risk'],
   rows: [
     {
@@ -182,6 +208,7 @@ const deductibleStructures = {
 const hiBossLevelConcepts = {
     title: "HI Boss Level: Key Figures & Chapter Concepts",
     description: "A final consolidation of high-friction concepts, rote memorization figures, and key chapter-based rules.",
+    icon: Star,
     sections: [
         {
             title: "Numerical Rote Memorization",
@@ -236,6 +263,7 @@ const hiBossLevelConcepts = {
 
 const philosophyTraps = {
     title: 'Foundational Philosophy Traps',
+    icon: BrainCircuit,
     description: 'This card focuses on the core ethical and strategic concepts—"Needs Selling," Affordability, and the fundamental principle governing multiple claims—areas often tested conceptually to ensure the representative understands their duty to the client.',
     headers: ['Trap Concept', 'Precise Rule/Concept to Counter Confusion'],
     rows: [
@@ -249,6 +277,7 @@ const philosophyTraps = {
 
 const underwritingPrecisionTraps = {
     title: 'Underwriting and Claims Document Precision',
+    icon: FileCheck,
     description: 'Examiners frequently set traps around mandatory documentation and the specific underwriting requirements for different product types, testing precision in the advisory process.',
     headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
     rows: [
@@ -262,6 +291,7 @@ const underwritingPrecisionTraps = {
 
 const mas120ComplianceTraps = {
     title: 'MAS Notice 120 Strict Compliance',
+    icon: ShieldBan,
     description: 'MAS 120 is highly utilized by examiners to test rote recall on mandatory figures and specific regulatory wordings designed to protect the consumer from misleading marketing.',
     headers: ['Trap Concept', 'Precise Rule/Requirement to Counter Confusion'],
     rows: [
@@ -276,6 +306,7 @@ const mas120ComplianceTraps = {
 
 const advisoryEthicalTraps = {
   title: 'Advisory and Ethical Traps (MAS 120 and Suitability)',
+  icon: Handshake,
   description: 'This card focuses on the legal, ethical, and advisory obligations designed to prevent consumer harm. Examiners use this area to test precision in rules and understanding of the Needs Selling philosophy.',
   headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
   rows: [
@@ -288,6 +319,7 @@ const advisoryEthicalTraps = {
 
 const policyStatusTraps = {
   title: 'Policy Status and Risk Acceptance Traps',
+  icon: GitCompare,
   description: 'This card focuses on the contractual power dynamics between the insurer and the insured, specifically regarding acceptance decisions and the five types of policy renewability, which determine whether an insured can lose coverage.',
   headers: ['Trap Concept', 'Precise Rule/Requirement to Overcome Confusion'],
   rows: [
@@ -300,6 +332,7 @@ const policyStatusTraps = {
 
 const healthStrategyTraps = {
   title: 'Health Strategy and Needs Assessment Traps',
+  icon: Waypoints,
   description: 'This card addresses the broader conceptual questions (often found in Chapter 1) and the critical steps required in the Financial Needs Analysis (Chapter 14) that link client profile to product recommendation.',
   headers: ['Trap Concept', 'Precise Rule/Concept'],
   rows: [
@@ -314,6 +347,7 @@ const healthStrategyTraps = {
 
 const pmbsTmisComparison = {
   title: 'PMBS vs. TMIS: A Detailed Comparison',
+  icon: Repeat,
   description: 'The distinction between the Portable Medical Benefits Scheme (PMBS) and the Transferable Medical Insurance Scheme (TMIS) is highly important as they represent two fundamentally different approaches an employer can take to provide portable medical coverage. PMBS utilizes the national MediSave framework, while TMIS is a private, employer-sponsored group insurance product enhancement.',
   headers: ['Feature', 'Portable Medical Benefits Scheme (PMBS)', 'Transferable Medical Insurance Scheme (TMIS)'],
   rows: [
@@ -342,6 +376,7 @@ const pmbsTmisComparison = {
 
 const hiAcronyms = {
     title: "HI Exam: Key Acronyms & Schemes",
+    icon: ListTree,
     sections: [
         {
             title: 'I. National Healthcare & Long-Term Care Schemes (CPF/Government Administered)',
@@ -405,6 +440,7 @@ const hiAcronyms = {
 
 const hiCalculationFormulas = {
     title: 'HI Exam: Core Calculation Concepts',
+    icon: Calculator,
     description: 'A compilation of the essential formulae and calculation sequences for the HI exam, covering MEI claims, needs analysis, and premium calculations.',
     sections: [
         {
@@ -851,6 +887,7 @@ const wrapperDisadvantages = [
 const mhoModelsCard = {
     title: "Managed Healthcare Organization (MHO) Models and Fee Structures",
     description: "This table summarizes the three main MHO models, their access/cost features, and the primary Fee Structure that governs how they pay doctors. The model determines the level of control, and the fee structure is the tool used to enforce that control.",
+    icon: Building,
     headers: ['MHO Model', 'Patient Access & Control', 'Cost Control (Insurer\'s Goal)', 'Primary Fee Structure (Provider Payment)'],
     rows: [
         { model: '**Health Maintenance Organization (HMO)**', access: '**Most Restrictive.** Requires a PCP (gatekeeper) for referrals; little to no coverage for out-of-network care.', control: '**Highest Control.** Focus on prevention and volume control.', payment: '**Capitation** or **Salary** (Fixed payment to provider regardless of service volume).' },
@@ -1128,6 +1165,7 @@ const auditMethodsConcept = {
 };
 const studyCards = {
   hi: [
+    nationalMFundsCard,
     keyInstitutionsCard,
     mediSaveLimitsCard,
     policyDocumentsCard,
@@ -1281,7 +1319,7 @@ export default function ExamPage() {
           hasAiQuiz={!!textbookContent}
         />
         
-        {currentStudyCards.map((cardData, index) => (
+        {currentStudyCards.map((cardData: any, index) => (
             <Card key={index} className="w-full max-w-4xl shadow-lg">
                 <CardHeader>
                     <CardTitle className="font-headline text-2xl flex items-center gap-3">
@@ -1291,7 +1329,81 @@ export default function ExamPage() {
                     {cardData.description && <CardDescription>{cardData.description}</CardDescription>}
                 </CardHeader>
                 <CardContent>
-                    {cardData.headers && cardData.rows && (
+                    {cardData.definition && !Array.isArray(cardData.definition) && (
+                        <div className="space-y-4">
+                            <p className="text-sm text-muted-foreground">{cardData.definition}</p>
+                             {cardData.zeroRiskMechanism && <p className="text-sm text-muted-foreground">{cardData.zeroRiskMechanism}</p>}
+                             {cardData.comparison && (
+                                <Table>
+                                    <TableBody>
+                                        {cardData.comparison.map((row: any, rIndex: number) => (
+                                            <TableRow key={rIndex}>
+                                                <TableCell className="font-bold w-1/3">{row.type}</TableCell>
+                                                <TableCell>{row.cr}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                             )}
+                             {cardData.examTrap && <p className="text-sm p-3 bg-destructive/10 border border-destructive/50 rounded-md">{cardData.examTrap}</p>}
+
+                        </div>
+                    )}
+                    {cardData.definition && Array.isArray(cardData.definition) && (
+                         <div className="space-y-4">
+                            {cardData.definition.map((def: any, dIndex: number) => (
+                                <div key={dIndex}>
+                                    <h3 className="font-semibold" dangerouslySetInnerHTML={{ __html: (def.term || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    <p className="text-sm text-muted-foreground">{def.definition}</p>
+                                </div>
+                            ))}
+                            {cardData.alternatives && (
+                                <>
+                                    <h4 className="font-headline text-md font-semibold pt-4">Common Incorrect Alternatives</h4>
+                                    <ul className="list-disc pl-5 space-y-2 text-sm">
+                                    {cardData.alternatives.map((alt: any, aIndex: number) => (
+                                        <li key={aIndex}>
+                                            <strong className="text-foreground">{alt.term}:</strong> <span className="text-muted-foreground">{alt.rationale}</span>
+                                        </li>
+                                    ))}
+                                    </ul>
+                                </>
+                            )}
+                            {cardData.rationale && <p className="text-sm mt-4 p-3 bg-secondary/50 rounded-lg" dangerouslySetInnerHTML={{ __html: (cardData.rationale || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
+                        </div>
+                    )}
+                    {cardData.table && (
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    {cardData.table.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {cardData.table.rows.map((row: any, rIndex: number) => (
+                                     <TableRow key={rIndex}>
+                                        {Object.values(row).map((cell: any, cIndex: number) => (
+                                            <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        ))}
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    )}
+                     {cardData.analysis && (
+                        <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
+                             <h3 className="font-headline text-lg font-semibold mb-2">{cardData.analysis.title}</h3>
+                             {cardData.analysis.points && cardData.analysis.points.length > 0 && (
+                                <ul className="list-disc pl-5 space-y-2 text-sm">
+                                    {cardData.analysis.points.map((point: string, pIndex: number) => (
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                    ))}
+                                </ul>
+                             )}
+                        </div>
+                    )}
+
+                    {cardData.headers && cardData.rows && !cardData.table && (
                          <Table>
                             <TableHeader>
                                 <TableRow>
@@ -1360,7 +1472,7 @@ export default function ExamPage() {
                             {section.points && (
                                  <ul className="list-disc pl-5 space-y-2 text-sm">
                                     {section.points.map((point: string, pIndex: number) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                     ))}
                                  </ul>
                             )}
@@ -1413,7 +1525,7 @@ export default function ExamPage() {
                              {cardData.takeaway.points && cardData.takeaway.points.length > 0 && (
                                 <ul className="list-disc pl-5 space-y-2 text-sm">
                                     {cardData.takeaway.points.map((point: string, pIndex: number) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                     ))}
                                 </ul>
                              )}
@@ -1426,49 +1538,8 @@ export default function ExamPage() {
                             <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Purpose:</strong> <span dangerouslySetInnerHTML={{ __html: (method.purpose || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
                         </div>
                     ))}
-                     {cardData.definition && !Array.isArray(cardData.definition) && (
-                        <div className="space-y-4">
-                            <p className="text-sm text-muted-foreground">{cardData.definition}</p>
-                             {cardData.zeroRiskMechanism && <p className="text-sm text-muted-foreground">{cardData.zeroRiskMechanism}</p>}
-                             {cardData.comparison && (
-                                <Table>
-                                    <TableBody>
-                                        {cardData.comparison.map((row: any, rIndex: number) => (
-                                            <TableRow key={rIndex}>
-                                                <TableCell className="font-bold w-1/3">{row.type}</TableCell>
-                                                <TableCell>{row.cr}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                             )}
-                             {cardData.examTrap && <p className="text-sm p-3 bg-destructive/10 border border-destructive/50 rounded-md">{cardData.examTrap}</p>}
+                     
 
-                        </div>
-                    )}
-                    {cardData.definition && Array.isArray(cardData.definition) && (
-                         <div className="space-y-4">
-                            {cardData.definition.map((def: any, dIndex: number) => (
-                                <div key={dIndex}>
-                                    <h3 className="font-semibold" dangerouslySetInnerHTML={{ __html: (def.term || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                    <p className="text-sm text-muted-foreground">{def.definition}</p>
-                                </div>
-                            ))}
-                            {cardData.alternatives && (
-                                <>
-                                    <h4 className="font-headline text-md font-semibold pt-4">Common Incorrect Alternatives</h4>
-                                    <ul className="list-disc pl-5 space-y-2 text-sm">
-                                    {cardData.alternatives.map((alt: any, aIndex: number) => (
-                                        <li key={aIndex}>
-                                            <strong className="text-foreground">{alt.term}:</strong> <span className="text-muted-foreground">{alt.rationale}</span>
-                                        </li>
-                                    ))}
-                                    </ul>
-                                </>
-                            )}
-                            {cardData.rationale && <p className="text-sm mt-4 p-3 bg-secondary/50 rounded-lg" dangerouslySetInnerHTML={{ __html: (cardData.rationale || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
-                        </div>
-                    )}
                      {cardData.stor && (
                         <div className="space-y-6">
                             <div>
