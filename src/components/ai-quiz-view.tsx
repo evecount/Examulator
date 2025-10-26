@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import type { AIGeneratedQuestion, QuestionWithAnswer } from '@/lib/types';
 import { generateQuestion } from '@/ai/flows/generate-question-flow';
 import QuestionCard from './ai-question-card';
@@ -95,13 +95,6 @@ export default function AIQuizView({ partName, onGoBack, textbookContent, examId
     setStartTime(Date.now());
     fetchQuestion();
   };
-
-  useEffect(() => {
-    if (quizStarted) {
-      fetchQuestion();
-    }
-  }, [quizStarted]);
-
 
   const handleQuestionAnswered = (isCorrect: boolean) => {
     if (isCorrect) {
