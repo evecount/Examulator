@@ -301,6 +301,7 @@ const hiBossLevelConcepts = {
             title: "Numerical Rote Memorization",
             content: "Mandatory numerical figures, percentages, ages, and timelines.",
             table: [
+                { figure: '0%', fact: 'The subsidy for Class A/Private wards or for those with an IP covering those wards.' },
                 { figure: '2%', fact: 'Maximum tax deduction percentage for employers adopting the Portable Medical Benefits Scheme (PMBS).' },
                 { figure: '3', fact: 'Minimum number of Activities of Daily Living (ADLs) a person must be unable to perform to be considered severely disabled (CSHL, ESH, MediSave Care).' },
                 { figure: '3', fact: 'Number of consecutive years of documentation a self-employed person must submit for DII underwriting (NOA or Audited Accounts).' },
@@ -340,9 +341,33 @@ const hiBossLevelConcepts = {
             ]
         },
         {
+            title: "Chapter 6: CI Mandatory Timeframes",
+            table: [
+                { concept: '90 days', rule: 'Typical **Waiting Period** for a CI diagnosis (like Major Cancer) to be claimable after policy issue or reinstatement.', focus: 'Prevents anti-selection.' },
+                { concept: '6 weeks', rule: 'Minimum time after a Stroke for **Permanent Neurological Deficit** to be assessed.', focus: 'Ensures the disability is permanent, not temporary.' },
+                { concept: '12 months', rule: 'Expected maximum survival time to qualify for the **Terminal Illness** benefit.', focus: 'Standard definition for TI payout.' }
+            ]
+        },
+        {
+            title: "Chapter 7: Specialized Policies",
+            table: [
+                { concept: 'Maternity Insurance', rule: '**Waiting Period** is often **10 months**. **Excludes** routine delivery costs.', focus: 'Covers complications, not standard birth.' },
+                { concept: 'Group Dental Care', rule: 'Initial period is typically **2 years**. **Excludes** cosmetic treatments and lost dentures.', focus: 'Covers necessary dental work.' },
+                { concept: 'Hospital Cash', rule: 'Payout is a **fixed cash benefit** per day. **Excludes** psychiatric disorders and pre-existing conditions.', focus: 'Indemnity, not reimbursement.' }
+            ]
+        },
+        {
             title: "Chapter 8: Managed Healthcare",
              table: [
                 { concept: 'Provider Choice vs. Cost', rule: 'Traditional MEI -> PPO -> POS -> HMO.', focus: 'Traditional MEI has the Highest Choice / Lowest Cost Control. HMO has the Lowest Choice / Highest Cost Control.' }
+            ]
+        },
+        {
+            title: "Chapter 11: Premium Rating",
+            table: [
+                { concept: 'Morbidity Rate', rule: 'The likelihood of illness or injury; the direct cost of claims.', focus: 'Primary factor that INCREASES premium.' },
+                { concept: 'Investment Income', rule: 'Earnings on the invested premium pool.', focus: 'Auxiliary fund source that REDUCES premium.' },
+                { concept: 'Medical Inflation', rule: 'The upward trend in healthcare costs.', focus: 'Factor that INCREASES premium to ensure future claim adequacy.' }
             ]
         }
     ]
@@ -1679,6 +1704,7 @@ export default function ExamPage() {
 }
 
     
+
 
 
 
