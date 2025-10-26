@@ -56,13 +56,13 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 const governmentSubsidyTiers = {
     title: 'Government Subsidy Tiers (Public Hospitals)',
     icon: Landmark,
-    description: 'The level of government subsidy decreases as the patient chooses a ward class with higher amenities (closer to private care), as subsidies are heavily directed towards the basic B2/C tiers. Patients with an Integrated Shield Plan (IP) for private hospital or A/B1 ward coverage are not eligible for subsidies.',
+    description: 'The level of government subsidy decreases as the patient chooses a ward class with higher amenities. Patients with an Integrated Shield Plan (IP) for private hospital or A/B1 ward coverage are not eligible for subsidies for that portion of their bill.',
     headers: ['Ward Class', 'Amenities / Comfort Level', 'Subsidy Range (Singapore Citizen)', 'Subsidy Range (Permanent Resident)'],
     rows: [
         { ward: '**Class C**', amenities: 'Basic amenities, up to 8-10 beds per room.', sc_subsidy: '**up to 80%**', pr_subsidy: 'up to 60%' },
         { ward: '**Class B2**', amenities: 'Basic amenities, 5-6 beds per room, with choice of doctor within a team.', sc_subsidy: '**up to 65%**', pr_subsidy: 'up to 45%' },
         { ward: '**Class B1**', amenities: '4-bedders with air-conditioning, with choice of doctor.', sc_subsidy: '**up to 20%**', pr_subsidy: 'up to 0%' },
-        { ward: '**Class A**', amenities: 'Single-bedded rooms, premium amenities, with choice of doctor.', sc_subsidy: '**0% (No Subsidy)**', pr_subsidy: '0% (No Subsidy)' },
+        { ward: '**Class A / Private**', amenities: 'Single-bedded rooms, premium amenities, with choice of doctor.', sc_subsidy: '**0% (No Subsidy)**', pr_subsidy: '0% (No Subsidy)' },
     ]
 };
 
@@ -447,65 +447,34 @@ const pmbsTmisComparison = {
 
 
 const hiAcronyms = {
-    title: "HI Exam: Key Acronyms & Schemes",
+    title: "Definitive List of Government Healthcare Schemes and Funds",
     icon: ListTree,
+    description: "This table covers MOH's social safety nets, savings schemes, and insurance programs.",
     sections: [
         {
-            title: 'I. National Healthcare & Long-Term Care Schemes (CPF/Government Administered)',
+            title: 'I. Insurance & Savings Pillars (3Ms)',
             items: [
-                { acronym: 'MS', name: 'MediSave Account', purpose: 'A compulsory individual CPF savings account used primarily for healthcare expenses, including payment of premiums for approved health insurance plans, subject to withdrawal limits.' },
-                { acronym: 'MSL', name: 'MediShield Life Scheme', purpose: 'Compulsory basic healthcare insurance scheme providing universal coverage to all Singapore Citizens (SCs) and Permanent Residents (PRs). Designed for subsidized **B2 and C wards** of public hospitals. Administered by the CPF Board.' },
-                { acronym: 'IP', name: 'Integrated Shield Plan', purpose: 'MediSave-approved hospitalization insurance plans consisting of two parts: the mandatory **MediShield Life component** and **Additional Private Insurance Coverage** component. Provides enhanced coverage, typically for **Class A/B1** wards or private hospitals. Optional and purchased from approved private insurers.' },
-                { acronym: 'ES', name: 'ElderShield', purpose: 'Opt-out Long-Term Care (LTC) insurance scheme launched in 2002. Provides basic financial protection against severe disability (inability to perform at least 3 out of 6 ADLs). Payout duration is limited (e.g., 60 months for ES300, 72 months for ES400).' },
-                { acronym: 'CSL', name: 'CareShield Life', purpose: 'Compulsory LTC scheme launched in 2020, administered by the Government. Provides better protection than ElderShield, with cash pay-outs starting at $600/month (2020) and **lasting for the entire duration of disability (for life)**.' },
-                { acronym: 'ESS/CSLS', name: 'ElderShield/CareShield Life Supplement', purpose: 'Optional policies purchased from private insurers to provide higher or longer LTC payouts beyond the basic ES/CSL schemes. Premiums are payable via MediSave, subject to a limit (e.g., S$600 per year for CSLS).' },
-                { acronym: 'BHS', name: 'Basic Healthcare Sum', purpose: 'The maximum amount of money a CPF member is allowed to keep in their MediSave Account, set aside for future healthcare needs, which is announced annually by the government. (e.g., S$71,500 for members turning 65 in 2024).' },
-                { acronym: 'ADLs', name: 'Activities of Daily Living', purpose: 'The six essential actions (Washing, Dressing, Feeding, Toileting, Mobility, Transferring) used to define severe disability. Inability to perform at least three out of six ADLs is typically the benefit trigger for LTC policies like ElderShield and CareShield Life.' },
-                { acronym: 'MHC', name: 'Managed Healthcare', purpose: 'An overall strategy aiming to contain medical care costs while assuring appropriate care. In Singapore, MHC is primarily available as group MHC insurance.' },
+                { acronym: 'MA', name: 'MediSave', purpose: 'Individual Savings: Mandatory national savings for medical needs. Used for premiums, deductibles, co-insurance, and certain outpatient costs.' },
+                { acronym: 'MSL', name: 'MediShield Life', purpose: 'Basic Insurance: Mandatory, lifelong insurance against large hospital bills (B2/C wards). Annual limit: S$150,000 (old limit), no lifetime limit.' },
+                { acronym: 'CSHL', name: 'CareShield Life', purpose: 'Long-Term Care Insurance: Mandatory scheme providing lifelong, escalating monthly cash payouts for severe disability (3/6 ADLs).' },
+                { acronym: 'ESH', name: 'ElderShield', purpose: 'Older LTC Scheme: Provided fixed payouts (S$300 or S$400) for limited duration (60 or 72 months). Closed to new enrollment; replaced by CSHL.' },
             ]
         },
         {
-            title: 'II. Insurance Products and Policy Types',
-            items: [
-                { acronym: 'MEI', name: 'Medical Expense Insurance', purpose: 'Insurance providing **reimbursement** for expenses incurred due to medical treatment or hospitalization. Also known as Hospital and Surgical insurance.' },
-                { acronym: 'DII', name: 'Disability Income Insurance', purpose: 'An **income replacement** product paid out regularly (usually monthly) when the insured is unable to work due to accident or illness.' },
-                { acronym: 'LTC/LTCI', name: 'Long-Term Care (Insurance)', purpose: 'Insurance designed to provide funding or income to help meet the costs of care for a person who cannot physically function independently (severe disability).' },
-                { acronym: 'CI', name: 'Critical Illness Insurance', purpose: 'Provides a **lump sum benefit** if the insured is diagnosed with a critical illness or undergoes a surgical procedure specified in the policy.' },
-                { acronym: 'HCI', name: 'Hospital Cash (Income) Insurance', purpose: 'Provides a fixed **daily cash amount** for each day spent hospitalized, irrespective of the actual medical expenses incurred. Can be claimed alongside MEI/IP.' },
-                { acronym: 'TPD', name: 'Total and Permanent Disability', purpose: 'A benefit (often lump sum) included in Life Insurance policies, paid out upon the insured becoming totally and permanently disabled (e.g., loss of limbs or eyesight). Differentiated from DII, which provides income replacement.' },
-                { acronym: 'GHS', name: 'Group Hospital & Surgical', purpose: 'Group insurance policy purchased by employers to cover multiple individuals under one master policy.' },
-                { acronym: 'GTL', name: 'Group Term Life', purpose: 'Group insurance policy providing a death benefit (and often TPD benefit) for employees.' },
-                { acronym: 'HMO', name: 'Health Maintenance Organisation', purpose: 'A type of Managed Healthcare plan. Considered the **most restrictive**; typically requires members to use a specific network of providers and elect a Primary Care Physician (PCP). Highest cost control.' },
-                { acronym: 'PPO', name: 'Preferred Provider Organisation', purpose: 'A type of Managed Healthcare plan offering a higher degree of choice compared to HMO and POS.' },
-                { acronym: 'POS', name: 'Point-of-Service Plan', purpose: 'A type of Managed Healthcare plan which is a combination of HMO and PPO features.' },
-            ]
-        },
-        {
-            title: 'III. Government Assistance and Financing Programs (Targeted Aid)',
-            items: [
-                { acronym: 'CHAS', name: 'Community Health Assist Scheme', purpose: 'A scheme that allows Singaporeans to access **subsidized medical and/or dental care** at participating GP and dental clinics. Card colours (Blue, Orange, Green) denote subsidy tiers.' },
-                { acronym: 'CDMP', name: 'Chronic Disease Management Programme', purpose: 'A program listing approved chronic conditions (23 mentioned) for which MediSave can be used for outpatient treatment.' },
-                { acronym: 'MF', name: 'MediFund', purpose: 'A government **endowment fund** that acts as a safety net for needy Singaporeans facing difficulties paying their remaining healthcare bills after utilizing subsidies, insurance, and MediSave. Must be a Singaporean.' },
-                { acronym: 'IDAPE', name: 'Interim Disability Assistance Programme for the Elderly', purpose: 'Cash assistance (S$150/month or S$250/month) for low-income SCs who developed severe disability but were ineligible for ElderShield due to age or pre-existing conditions in 2002. Payout is limited to **72 months**.' },
-                { acronym: 'EF', name: 'ElderFund', purpose: 'Discretionary assistance scheme for lower-income SCs aged 30 and above with severe disability who are not eligible for CSL, ES, or IDAPE. Provides cash assistance (S$150/S$250 per month) with no fixed payout period.' },
-                { acronym: 'PioneerDAS', name: 'Pioneer Disability Assistance Scheme', purpose: 'Lifelong cash assistance (S$100 per month) for moderately disabled seniors under the Pioneer Generation Package.' },
-                { acronym: 'SMF', name: 'Seniors Mobility and Enabling Fund', purpose: 'Provides means-tested subsidies for assistive devices (e.g., wheelchairs, walking devices) to help seniors with mobility.' },
-                { acronym: 'PMBS', name: 'Portable Medical Benefits Scheme', purpose: 'Allows employers to make additional contributions to employees’ MediSave Accounts for the employee to purchase a MediSave-approved policy (like an IP) on their own.' },
-                { acronym: 'TMIS', name: 'Transferable Medical Insurance Scheme', purpose: 'Allows employees leaving a company to continue or transfer their group health benefits by carrying their Group H&S coverage to the next employer or converting it to an individual policy.' },
-            ]
-        },
-        {
-            title: 'IV. Regulatory and Underwriting Concepts',
-            items: [
-                { acronym: 'A&H', name: 'Accident & Health', purpose: 'General term referring to accident and health insurance policies.' },
-                { acronym: 'MAS Notice 120', name: 'Monetary Authority of Singapore Notice 120', purpose: 'Regulation containing mandatory requirements and best practice standards concerning disclosure of information and provision of advice for A&H policies. **Division 4** specifically covers requirements on **provision of advice** (e.g., Needs Analysis).' },
-                { acronym: 'MAS Notice 117', name: 'Monetary Authority of Singapore Notice 117', purpose: 'Sets out minimum examination and Continuing Professional Development (CPD) requirements for shield plans.' },
-                { acronym: 'LIA', name: 'Life Insurance Association', purpose: 'Industry body that sets standards, such as the Critical Illness (CI) Framework (2019).' },
-                { acronym: 'SDIC/PPF Scheme', name: 'Singapore Deposit Insurance Corporation / Policy Owners’ Protection Scheme', purpose: 'SDIC administers the PPF Scheme, which provides **automatic coverage** to protect policy owners in the event of failure of a financial institution.' },
-                { acronym: 'GIO', name: 'Guaranteed Issuance Offer', purpose: 'An underwriting method where coverage is immediate and no medical questions are asked, typically used for simple products like hospital cash income.' },
-                { acronym: 'SIO', name: 'Simplified Issuance Offer', purpose: 'An underwriting method requiring simple questions, often resulting in a faster process, but acceptance is not guaranteed.' },
-                { acronym: 'TMIC', name: 'Transferable Medical Insurance Certificate', purpose: 'Certificate issued to an employee when they leave a TMIS-adopting employer, allowing them to transfer or continue benefits.' },
-            ]
+            title: 'II. Subsidies, Grants, and Final Safety Nets',
+            table: {
+                headers: ['Scheme Name', 'Purpose / Function', 'Target Group & Key Rule'],
+                rows: [
+                    { scheme: '**Medifund**', func: '**Ultimate Safety Net:** Government endowment fund for the **needy**.', target: 'Provides grants to cover **remaining medical bills** *after* all subsidies and insurance are exhausted.' },
+                    { scheme: '**CHAS**', func: '**Outpatient Subsidies:** Provides subsidies for GP/dental care.', target: 'All citizens are eligible for some tier of subsidy, based on PCHI.' },
+                    { scheme: '**Flexi-MediSave**', func: '**Outpatient Relief for Elderly:** Allows additional MediSave use for outpatient treatments.', target: 'Patients aged **60 and above** (limit: S$300/year).' },
+                    { scheme: '**IDAPE**', func: '**Grant for Non-Eligible Elderly:** Cash assistance for severely disabled elderly who missed ESH eligibility due to age/pre-existing condition.', target: 'Means-tested (S$150 or S$250/month for up to 72 months).' },
+                    { scheme: '**ElderFund**', func: '**Discretionary LTC Grant:** Provides financial assistance to severely disabled, **lower-income** citizens who are not eligible for CSHL/ESH/IDAPE.', target: 'Cash assistance (up to S$250/month).' },
+                    { scheme: '**Home Caregiving Grant (HCG)**', func: 'Cash payout to partially offset caregiving costs.', target: 'For care recipients requiring assistance with 3/6 ADLs.' },
+                    { scheme: '**Pioneer Generation Package (PG Pkt)**', func: '**Subsidies/Top-ups:** Provides extra subsidies for medical bills and annual MediSave top-ups for Pioneers.', target: 'Target: Citizens born **on or before 1949**.' },
+                    { scheme: '**Merdeka Generation Package (MG Pkt)**', func: '**Subsidies/Top-ups:** Provides extra subsidies for medical bills and annual MediSave top-ups for the MG cohort.', target: 'Target: Citizens born **1950 to 1959**.' },
+                ]
+            }
         }
     ]
 };
@@ -1389,7 +1358,7 @@ export default function ExamPage() {
           examId={examId}
           questionSets={questionSets}
           matchingQuestionSets={matchingQuestionSets}
-          onStartAiQuiz={handleStartAiQuiz}
+          onStartAiQuiz={onStartAiQuiz}
           hasAiQuiz={!!textbookContent}
         />
         
@@ -1509,15 +1478,28 @@ export default function ExamPage() {
                             <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
                             {section.description && <p className="text-sm text-muted-foreground mb-4">{section.description}</p>}
                             {section.content && <p className="text-sm text-muted-foreground mb-4">{section.content}</p>}
-                            {section.table && (
+                            {section.table && Array.isArray(section.table) && (
+                                <Table>
+                                    <TableBody>
+                                        {section.table.map((row: any, rIndex: number) => (
+                                            <TableRow key={rIndex}>
+                                                <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
+                                                 <TableCell dangerouslySetInnerHTML={{ __html: (String(row.calculation || row.fact || row.rule) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                  {row.focus && <TableCell className="text-xs text-muted-foreground">{row.focus}</TableCell>}
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            )}
+                             {section.table && !Array.isArray(section.table) && (
                                 <Table>
                                     <TableHeader>
                                       <TableRow>
-                                        {Object.keys(section.table[0] || {}).map(key => <TableHead key={key} className="capitalize">{key}</TableHead>)}
+                                        {section.table.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
                                       </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {section.table.map((row: any, rIndex: number) => (
+                                        {section.table.rows.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
                                                 {Object.values(row).map((cell: any, cIndex: number) => (
                                                   <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
@@ -1697,5 +1679,6 @@ export default function ExamPage() {
 }
 
     
+
 
 
