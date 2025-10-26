@@ -848,6 +848,16 @@ const wrapperDisadvantages = [
     { wrapper: '4. Structured ILP', issuer: 'Life Insurers', disadvantage: 'Insurers typically outsource the structuring, which adds an additional layer of cost.', rationale: 'The life insurer often relies on a third-party investment bank for the complex derivative structuring, adding an extra layer of cost compared to a simpler Unit Trust.'}
 ];
 
+const mhoModelsCard = {
+    title: "Managed Healthcare Organization (MHO) Models and Fee Structures",
+    description: "This table summarizes the three main MHO models, their access/cost features, and the primary Fee Structure that governs how they pay doctors. The model determines the level of control, and the fee structure is the tool used to enforce that control.",
+    headers: ['MHO Model', 'Patient Access & Control', 'Cost Control (Insurer\'s Goal)', 'Primary Fee Structure (Provider Payment)'],
+    rows: [
+        { model: '**Health Maintenance Organization (HMO)**', access: '**Most Restrictive.** Requires a PCP (gatekeeper) for referrals; little to no coverage for out-of-network care.', control: '**Highest Control.** Focus on prevention and volume control.', payment: '**Capitation** or **Salary** (Fixed payment to provider regardless of service volume).' },
+        { model: '**Preferred Provider Organization (PPO)**', access: '**Less Restrictive.** Incentivizes using a preferred network, but allows out-of-network use at a higher cost.', control: '**Moderate Control.** Achieved via negotiated provider fees.', payment: '**Discounted-Fee-for-Service** (Pays a pre-negotiated percentage of the provider\'s usual fee).' },
+        { model: '**Point-of-Service (POS) Plan**', access: '**Hybrid Model.** Combines HMO gatekeeper role with PPO out-of-network option.', control: '**Moderate Control.** Falls between HMO and PPO control.', payment: '**Mix of Methods** (Often utilizes **Fee Schedule** or Capitation for in-network providers).' }
+    ]
+};
 
 const res5Reminders = [
     { topic: 'FAR', requirement: 'Registering personal interest in a listed specified product', timeframe: 'Within 7 days', context: 'MAS regulation to manage conflicts of interest.' },
@@ -1122,6 +1132,7 @@ const studyCards = {
     mediSaveLimitsCard,
     policyDocumentsCard,
     deductibleStructures,
+    mhoModelsCard,
     hiCalculationFormulas,
     hiAcronyms,
     pmbsTmisComparison,
@@ -1296,17 +1307,12 @@ export default function ExamPage() {
                                             </TableRow>
                                         );
                                     }
+                                    const { type, ...restOfRow } = row;
                                     return (
                                         <TableRow key={rIndex}>
-                                            {Object.values(row).map((cell: any, cIndex: number) => {
-                                                // Check if the cell content is not of type 'heading' before rendering
-                                                if (typeof cell !== 'object' || cell === null || row.type !== 'heading') {
-                                                    return (
-                                                        <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                    );
-                                                }
-                                                return null; // Don't render the cell if it's part of a heading row's data
-                                            })}
+                                            {Object.values(restOfRow).map((cell: any, cIndex: number) => (
+                                                <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            ))}
                                         </TableRow>
                                     );
                                 })}
@@ -1322,14 +1328,14 @@ export default function ExamPage() {
                                 <Table>
                                     <TableHeader>
                                       <TableRow>
-                                        {Object.keys(section.table[0]).map(key => <TableHead key={key} className="capitalize">{key}</TableHead>)}
+                                        {Object.keys(section.table[0] || {}).map(key => <TableHead key={key} className="capitalize">{key}</TableHead>)}
                                       </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {section.table.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
                                                 {Object.values(row).map((cell: any, cIndex: number) => (
-                                                  <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                  <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                                 ))}
                                             </TableRow>
                                         ))}
@@ -1366,8 +1372,8 @@ export default function ExamPage() {
                                         <TableBody>
                                             {sub.table.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
-                                                <TableCell className="font-bold w-1/3">{row.concept}</TableCell>
-                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                                                <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
+                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
                                             </TableRow>
                                             ))}
                                         </TableBody>
