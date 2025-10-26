@@ -53,6 +53,54 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const policyDocumentsCard = {
+    title: "Policy Documents and Unique Sections/Clauses",
+    description: "The key for your exam is that the Schedule of Allowances is unique to Group Dental Care, while the Benefit Provisions and Exclusions are found across all types of policies.",
+    headers: ['Document/Section/Clause', 'Policy Type', 'Purpose and Key Inclusions/Exclusions'],
+    rows: [
+        {
+            clause: '**Schedule of Allowances**',
+            type: 'Group Dental Care',
+            purpose: 'States the **benefits or procedures covered** and the **maximum dollar limit** (allowance) for each specific dental treatment (e.g., scale/polish, extraction).'
+        },
+        {
+            clause: '**Benefit Provisions**',
+            type: 'All Health Policies',
+            purpose: 'Details the **nature and extent of benefits payable** (e.g., how the daily room and board is defined, or how surgical benefits are paid).'
+        },
+        {
+            clause: '**Exclusions**',
+            type: 'All Policies',
+            purpose: 'Lists conditions or services the policy **will NOT pay for**. Common examples include cosmetic surgery, war/riot injuries, self-inflicted injury, and specific pre-existing conditions.'
+        },
+        {
+            clause: '**Insuring Clause**',
+            type: 'All Policies',
+            purpose: 'The operative clause that states the **purpose of the policy** and outlines the **conditions under which the policy will pay** (the fundamental agreement).'
+        },
+        {
+            clause: '**Pro-ration Factor**',
+            type: 'MEI / IPs',
+            purpose: 'A clause defining the **percentage reduction** applied to the bill if the insured chooses a hospital/ward class higher than their entitlement.'
+        },
+        {
+            clause: '**Table of Surgical Procedures (TOSP)**',
+            type: 'MediSave / MEI',
+            purpose: 'A fixed list that classifies surgical operations by complexity and assigns a corresponding **MediSave withdrawal limit** (used for calculating benefits).'
+        },
+        {
+            clause: '**Co-ordination of Benefits**',
+            type: 'MEI / IPs',
+            purpose: 'Clause that prevents the insured from **profiting from a claim** by ensuring the total reimbursement from *all* sources does not exceed the actual loss.'
+        },
+        {
+            clause: '**Cancer Drug List (CDL)**',
+            type: 'MediShield Life / IPs',
+            purpose: 'A dynamic list of clinically proven and cost-effective cancer drug treatments that are claimable under the policy, with specific **claim limits**.'
+        }
+    ]
+};
+
 const deductibleStructures = {
   title: "Deductible Structures Explained",
   description: "Understanding the different deductible types is key to analyzing a policy's cost-sharing features and its impact on the policyholder's out-of-pocket expenses.",
@@ -1015,6 +1063,7 @@ const auditMethodsConcept = {
 };
 const studyCards = {
   hi: [
+    policyDocumentsCard,
     deductibleStructures,
     hiCalculationFormulas,
     hiAcronyms,
