@@ -1516,7 +1516,7 @@ export default function ExamPage() {
                                     </TableBody>
                                 </Table>
                             )}
-                             {section.table && !Array.isArray(section.table) && (
+                             {section.table && !Array.isArray(section.table) && section.table.headers && section.table.rows && (
                                 <Table>
                                     <TableHeader>
                                       <TableRow>
@@ -1550,20 +1550,16 @@ export default function ExamPage() {
                                 </Table>
                             )}
                             {section.points && (
-                                 <ul className="list-disc pl-5 space-y-2 text-sm">
-                                    {section.points.map((point: string, pIndex: number) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                    ))}
-                                 </ul>
+                                 <ul className="list-disc pl-5 space-y-2 text-sm" dangerouslySetInnerHTML={{ __html: section.points.map((point: string) => `<li>${point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</li>`).join('') }} />
                             )}
                             {section.subSections && section.subSections.map((sub: any, subIndex: number) => (
                                 <div key={subIndex} className="mt-4">
                                     <h4 className="font-headline text-md font-semibold mb-2">{sub.title}</h4>
                                     {sub.description && <p className="text-xs text-muted-foreground mb-2">{sub.description}</p>}
-                                     {sub.table && (
+                                     {sub.table && sub.table.rows && (
                                         <Table>
                                             <TableBody>
-                                                {sub.table.map((row: any, rIndex: number) => (
+                                                {sub.table.rows.map((row: any, rIndex: number) => (
                                                     <TableRow key={rIndex}>
                                                         <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
                                                         <TableCell dangerouslySetInnerHTML={{ __html: (String(row.calculation || row.fact || row.rule) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
@@ -1571,6 +1567,31 @@ export default function ExamPage() {
                                                 ))}
                                             </TableBody>
                                         </Table>
+                                    )}
+                                     {sub.table && sub.table.headers && (
+                                        <Table>
+                                            <TableHeader>
+                                                <TableRow>
+                                                    {sub.table.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
+                                                </TableRow>
+                                            </TableHeader>
+                                            <TableBody>
+                                                {sub.table.rows.map((row: any, rIndex: number) => (
+                                                    <TableRow key={rIndex}>
+                                                        {Object.values(row).map((cell: any, cIndex: number) => (
+                                                            <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                        ))}
+                                                    </TableRow>
+                                                ))}
+                                            </TableBody>
+                                        </Table>
+                                     )}
+                                     {sub.points && (
+                                        <ul className="list-disc pl-5 space-y-2 text-sm">
+                                            {sub.points.map((point: string, pIndex: number) => (
+                                                <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            ))}
+                                        </ul>
                                     )}
                                 </div>
                             ))}
@@ -1704,6 +1725,7 @@ export default function ExamPage() {
 }
 
     
+
 
 
 
