@@ -53,6 +53,27 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const mediSaveLimitsCard = {
+    title: "MediSave Withdrawal Limits Card (The Numbers to Know)",
+    description: "A consolidated card for rote memorization of essential MediSave Withdrawal Limits (AWL) and specific claim caps.",
+    headers: ['Category / Policy', 'Context', 'Limit / Rule'],
+    rows: [
+        { type: 'heading', title: 'I. Insurance Premiums (AWL)' },
+        { category: '**CareShield Life Supplement**', context: 'Max amount of premium payable by MediSave per person per year.', limit: '**S$600** per calendar year.' },
+        { category: '**IP Private Component (Age ≤ 40)**', context: 'Max MediSave withdrawal for Integrated Shield Plan (IP) premiums (Age Next Birthday).', limit: '**S$300** per year.' },
+        { category: '**IP Private Component (Age 41-70)**', context: 'Max MediSave withdrawal for IP premiums (Age Next Birthday).', limit: '**S$600** per year.' },
+        { category: '**IP Private Component (Age ≥ 71)**', context: 'Max MediSave withdrawal for IP premiums (Age Next Birthday).', limit: '**S$900** per year.' },
+        { type: 'heading', title: 'II. Treatment Claim Limits' },
+        { category: '**Inpatient Psychiatric Treatment**', context: 'Max claim per day (hospital charges).', limit: '**S$150** per day.' },
+        { category: '**Inpatient Psychiatric Treatment**', context: 'Max claim total per year.', limit: '**S$5,000** per year.' },
+        { category: '**Inpatient Stay (Daily Hospital)**', context: 'Limit per day for the 3rd day onwards.', limit: '**S$400** per day.' },
+        { category: '**Day Surgery Episode**', context: 'Max claim limit for hospital charges.', limit: '**S$300** per day.' },
+        { category: '**Chronic Disease Management (CDMP)**', context: 'Max claim limit per year for *complex* chronic conditions.', limit: '**S$700** per year.' },
+        { category: '**Flexi-MediSave for Elderly**', context: 'Max claim limit per person per year.', limit: '**S$300** per year (for those aged 60 and above).' },
+    ]
+};
+
+
 const policyDocumentsCard = {
     title: "Policy Documents and Unique Sections/Clauses",
     description: "The key for your exam is that the Schedule of Allowances is unique to Group Dental Care, while the Benefit Provisions and Exclusions are found across all types of policies.",
@@ -1063,6 +1084,7 @@ const auditMethodsConcept = {
 };
 const studyCards = {
   hi: [
+    mediSaveLimitsCard,
     policyDocumentsCard,
     deductibleStructures,
     hiCalculationFormulas,
@@ -1228,11 +1250,22 @@ export default function ExamPage() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {cardData.rows.map((row: any, rIndex: number) => (
-                                    <TableRow key={rIndex}>
-                                        {Object.values(row).map((cell: any, cIndex: number) => <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />)}
-                                    </TableRow>
-                                ))}
+                                {cardData.rows.map((row: any, rIndex: number) => {
+                                    if (row.type === 'heading') {
+                                        return (
+                                            <TableRow key={rIndex} className="bg-secondary">
+                                                <TableCell colSpan={cardData.headers.length} className="font-bold text-secondary-foreground">{row.title}</TableCell>
+                                            </TableRow>
+                                        );
+                                    }
+                                    return (
+                                        <TableRow key={rIndex}>
+                                            {Object.values(row).map((cell: any, cIndex: number) => (
+                                                <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            ))}
+                                        </TableRow>
+                                    );
+                                })}
                             </TableBody>
                         </Table>
                     )}
