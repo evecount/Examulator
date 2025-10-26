@@ -53,6 +53,64 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return array;
 }
 
+const mas120StructureAndDisclosures = {
+    title: 'MAS Notice 120: Mandatory Requirements and Disclosures',
+    icon: ShieldBan,
+    description: 'A deep dive into the structure of MAS Notice 120 and the specific definitions of its mandatory disclosure requirements, which are crucial for the HI exam.',
+    sections: [
+        {
+            title: 'I. Structure of Mandatory Requirements (Part I)',
+            description: 'The Mandatory Requirements are structured into Divisions to delineate rules for disclosure and advice.',
+            table: {
+                headers: ['Division', 'Focus Area', 'What It Governs'],
+                rows: [
+                    { division: '**Division 1**', focus: 'General Requirements for A&H Policies', governs: 'Prohibits the use of the word "**Shield**" unless the policy is a **MediSave-approved policy**.' },
+                    { division: '**Division 1A**', focus: 'Disclosure Requirements for A&H Policies', governs: 'Mandatory disclosure of the intermediary\'s name, remuneration, conflicts of interest, and the nature/risks of the A&H policy.' },
+                    { division: '**Division 2**', focus: 'Disclosure for Life Policies with A&H Benefits', governs: 'Specifies that disclosure rules apply to life policies if they contain A&H benefits (like a Critical Illness rider).' },
+                    { division: '**Division 3**', focus: 'Additional Disclosure for Direct Insurers', governs: 'Rules for documentation (e.g., minimum font size of **10-point Times New Roman**), and disclosures required in letters for Integrated Shield Plans (IPs).' },
+                    { division: '**Division 4**', focus: 'Requirements on Provision of Advice', governs: 'The mandatory three-step advisory process: **Know-Your-Client (KYC)**, **Needs Analysis**, and **Documentation and Record Keeping**.' }
+                ]
+            }
+        },
+        {
+            title: 'II. Definition and Scope of Disclosures',
+            description: 'This covers what "Disclosure" means and the specific information that must be revealed to the client.',
+            subSections: [
+                {
+                    title: 'A. Disclosure of Intermediary Information',
+                    table: {
+                        headers: ['Disclosure Focus', 'Definition and Requirement', 'Why It Must Be Disclosed'],
+                        rows: [
+                             { focus: 'Intermediary\'s Identity', requirement: 'Disclosing the intermediary\'s **business name, address, and telephone number** and the name of the representative.', why: 'Ensures the client knows the legal entity they are contracting with and whom to contact.' },
+                            { focus: 'Remuneration & Conflict', requirement: 'Disclosing all **remuneration** (commission, fees) received or to be received, and any actual or potential **conflict of interest**.', why: 'Addresses the financial incentive the intermediary has, ensuring the advice remains objective.' }
+                        ]
+                    }
+                },
+                {
+                    title: 'B. Mandatory Disclosures for the Policy (The Product Contract)',
+                    points: [
+                        '**Nature and Objective:** Clearly state whether the policy is a **health policy** or a **personal accident policy**, and whether it provides reimbursement, income, or a lump sum.',
+                        '**Contractual Rights and Obligations:** Explain the client\'s responsibility for **accuracy of information** and the consequences of **mis-statement or non-disclosure** (e.g., policy may be void).',
+                        '**Benefits and Risks:** Disclose the **conditions** under which payments will and will not be made, and explain the risks (e.g., insurer may alter terms or decline renewal).',
+                        '**Cost Structure:** Disclose whether the premium rate is **guaranteed or non-guaranteed**.',
+                        '**Free-Look & Termination:** Explain the **free-look period** (time to reconsider purchase) and the procedures/restrictions on terminating the policy.',
+                        '**Exclusions:** Disclose and explain all **warnings, exclusions, and disclaimers** clearly.'
+                    ]
+                },
+                {
+                    title: 'C. Additional Mandatory Disclosures (Regulatory)',
+                    points: [
+                        '**Prohibited Term Rule:** Direct insurers must disclose they **will not use the word "Shield"** unless the policy is **MediSave-approved**.',
+                        '**IP Components:** For IPs, documents must disclose that the plan comprises the **MediShield Life Component** and the **additional private insurance coverage**.',
+                        '**Written Amendments:** If an insurer amends the policy terms, they must notify the policy owner in writing **at least 30 days** before the change takes effect.'
+                    ]
+                }
+            ]
+        }
+    ]
+};
+
+
 const mas120ComplianceTraps = {
     title: 'MAS Notice 120: Definitive Study Card for HI Exam',
     icon: ShieldBan,
@@ -1166,6 +1224,7 @@ const auditMethodsConcept = {
 };
 const studyCards = {
   hi: [
+    mas120StructureAndDisclosures,
     nationalMFundsCard,
     keyInstitutionsCard,
     mediSaveLimitsCard,
@@ -1384,7 +1443,7 @@ export default function ExamPage() {
                                 {cardData.table.rows.map((row: any, rIndex: number) => (
                                      <TableRow key={rIndex}>
                                         {Object.values(row).map((cell: any, cIndex: number) => (
-                                            <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (cell || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                         ))}
                                     </TableRow>
                                 ))}
@@ -1480,16 +1539,18 @@ export default function ExamPage() {
                                 <div key={subIndex} className="mt-4">
                                     <h4 className="font-headline text-md font-semibold mb-2">{sub.title}</h4>
                                     {sub.description && <p className="text-xs text-muted-foreground mb-2">{sub.description}</p>}
-                                    <Table>
-                                        <TableBody>
-                                            {sub.table.map((row: any, rIndex: number) => (
-                                            <TableRow key={rIndex}>
-                                                <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
-                                                <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
-                                            </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
+                                     {sub.table && (
+                                        <Table>
+                                            <TableBody>
+                                                {sub.table.map((row: any, rIndex: number) => (
+                                                    <TableRow key={rIndex}>
+                                                        <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
+                                                        <TableCell dangerouslySetInnerHTML={{ __html: (row.calculation || row.fact || row.rule || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                                    </TableRow>
+                                                ))}
+                                            </TableBody>
+                                        </Table>
+                                    )}
                                 </div>
                             ))}
                         </div>
@@ -1622,3 +1683,4 @@ export default function ExamPage() {
 }
 
     
+
