@@ -63,10 +63,10 @@ export default function JoinPage() {
                         </h3>
                         <div className="text-center bg-muted/50 p-4 rounded-lg">
                            <p className="text-sm text-muted-foreground">
-                                Anyone who has taken these exams knows: static mock papers don't work for harder papers like M9A or RES5. They don't teach you *how* to think.
+                                Traditional mock papers are often just rehashed official content. They don't prepare you for the 30% of wildcard questions that cause people to fail, and they don't provide instant feedback.
                            </p>
                            <p className="text-sm text-foreground font-semibold mt-2">
-                                Our system is designed to help you map your knowledge, identify gaps, and truly absorb the content. It’s about raising the bar for understanding, so you become a more competent and confident FA representative.
+                                Learning an answer incorrectly without immediate correction is like writing corrupted data to a drive. It's harder to unlearn and relearn. Our system gives you instant, detailed explanations for every option, ensuring you learn correctly the first time. It's about raising the bar for true understanding.
                            </p>
                         </div>
                     </div>
