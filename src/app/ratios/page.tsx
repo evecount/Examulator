@@ -61,7 +61,7 @@ export default function RatiosPage() {
                     <Percent className="w-5 h-5 mr-2" />
                     Four essential ratios for financial health analysis.
                 </p>
-                <Link href="/cfmas" passHref className="absolute top-0 left-0">
+                <Link href="/" passHref className="absolute top-0 left-0">
                     <Button variant="outline">
                         <Home className="mr-2 h-4 w-4" />
                         Hub

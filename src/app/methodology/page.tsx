@@ -1,9 +1,8 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail } from 'lucide-react';
+import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home } from 'lucide-react';
 import Link from 'next/link';
 
 const learningPillars = [
@@ -36,7 +35,7 @@ export default function MethodologyPage() {
          <div className="mb-8 flex justify-center">
             <Link href="/" passHref>
                 <Button variant="outline">
-                    <BookOpen className="h-5 w-5 mr-2" />
+                    <Home className="h-5 w-5 mr-2" />
                     Go to Exam Hub
                 </Button>
             </Link>
@@ -95,13 +94,6 @@ export default function MethodologyPage() {
         </Card>
 
       </div>
-      <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
-          <p className="mt-4">
-              <Link href="/" className="text-primary hover:underline font-semibold">
-                  Return to Exam Hub
-              </Link>
-          </p>
-      </footer>
     </main>
   );
 }

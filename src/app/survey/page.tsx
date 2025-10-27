@@ -19,13 +19,13 @@ import { cn } from '@/lib/utils';
 
 const hardQuestions: QuestionWithAnswer[] = [
     // RES5 Hard Question (Churning/Switching)
-    (getExamData('res5').questionSets['Set 1'] || []).find(q => q.id === 113)!,
+    (getExamData('res5').questionSets['boss-level'] || []).find(q => q.id === 113)!,
     // M9A Hard Question (Reverse Convertible Bond)
-    (getExamData('m9a').questionSets['M9A Exam Mastery'] || []).find(q => q.id === 4)!,
+    (getExamData('m9a').questionSets['boss-level'] || []).find(q => q.id === 4)!,
     // M9 Hard Question (DB4 Mortality Charge)
-    (getExamData('m9').questionSets['Set 1'] || []).find(q => q.id === 56)!,
+    (getExamData('m9').questionSets['boss-level'] || []).find(q => q.id === 56)!,
     // HI Hard Question (Pro-ration calculation)
-    (getExamData('hi').questionSets['Set 1'] || []).find(q => q.id === 7)!,
+    (getExamData('hi').questionSets['boss-level'] || []).find(q => q.id === 7)!,
 ].filter(Boolean);
 
 
