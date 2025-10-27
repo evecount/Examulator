@@ -44,7 +44,7 @@ export default function MethodologyPage() {
           The EXAMULATOR Method
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            A proven, accelerated learning system combining spaced repetition, active recall, metacognition, and AI-powered question generation.
+            Inspired by Nobel-winning research and forged by the biggest pickle of a student any teacher could hope to encounter, our system combines spaced repetition, active recall, and AI to create a proven path to mastery.
         </p>
       </header>
 
