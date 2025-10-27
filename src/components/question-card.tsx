@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import type { QuestionWithAnswer } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -17,7 +17,16 @@ interface QuestionCardProps {
   userAnswer?: string; // The answer selected by the user
 }
 
-const indexToLetter = (index: number) => String.fromCharCode(65 + index);
+// Helper function to shuffle an array
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+};
+
 
 export default function QuestionCard({
   question,
@@ -26,6 +35,8 @@ export default function QuestionCard({
 }: QuestionCardProps) {
   const { id: questionId, questionText, options, correctAnswer, explanation } = question;
   const isAnswered = userAnswer !== undefined;
+
+  const shuffledOptions = useMemo(() => shuffleArray(options), [options]);
 
   const handleValueChange = (value: string) => {
     if (isAnswered) return;
@@ -59,7 +70,7 @@ export default function QuestionCard({
           value={userAnswer}
           className="space-y-3"
         >
-          {options.map((option, index) => (
+          {shuffledOptions.map((option, index) => (
             <Label
               key={index}
               htmlFor={`q${questionId}-o${index}`}
@@ -102,3 +113,5 @@ export default function QuestionCard({
     </Card>
   );
 }
+
+    

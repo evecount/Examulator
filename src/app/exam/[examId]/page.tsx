@@ -43,15 +43,14 @@ type ExamState = {
 
 // Helper function to shuffle an array
 const shuffleArray = <T,>(array: T[]): T[] => {
-  let currentIndex = array.length, randomIndex;
-  while (currentIndex !== 0) {
-    randomIndex = Math.floor(Math.random() * currentIndex);
-    currentIndex--;
-    [array[currentIndex], array[randomIndex]] = [
-      array[randomIndex], array[randomIndex]];
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
   }
-  return array;
-}
+  return newArray;
+};
+
 
 const governmentSubsidyTiers = {
     title: 'Government Subsidy Tiers (Public Hospitals)',
@@ -1322,10 +1321,10 @@ export default function ExamPage() {
     const partIIMatchingItems = matchingItems.filter(item => part === 'Part II');
 
     if (partIIMatchingItems.length > 0) {
-        setExamState({ type: 'matching', questions: partIIMatchingItems, part: 'Part II', questionSet });
+        setExamState({ type: 'matching', questions: shuffleArray(partIIMatchingItems), part: 'Part II', questionSet });
     } else {
         const quizDuration = part === 'Part I' ? 75 : (part === 'Part II' ? 75 : 90);
-        setExamState({ type: 'quiz', questions: partQuestions, part, questionSet, duration: quizDuration });
+        setExamState({ type: 'quiz', questions: shuffleArray(partQuestions), part, questionSet, duration: quizDuration });
     }
   };
 
@@ -1734,3 +1733,6 @@ export default function ExamPage() {
 
 
 
+
+
+    
