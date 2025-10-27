@@ -8,169 +8,164 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
-import { ArrowRight, BookOpen, Brain, Download, FileText, Gift, Lightbulb, Mail } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, Download, FileText, Gift, Lightbulb, Mail, BarChart, Target, Repeat, DollarSign, Clock } from 'lucide-react';
 import Link from 'next/link';
 import { getExamData } from '@/lib/exams';
 import QuestionCard from '@/components/question-card';
 import type { QuestionWithAnswer } from '@/lib/types';
 import { useRouter } from 'next/navigation';
+import { cn } from '@/lib/utils';
 
-const totalSteps = 5;
 
-const goals = [
-    "Pass my financial exams as fast as possible.",
-    "Change careers into the financial advisory industry.",
-    "Deepen my technical knowledge for my current role.",
-    "Explore how AI can improve my study habits."
+const hardQuestions: QuestionWithAnswer[] = [
+    // RES5 Hard Question (Churning/Switching)
+    (getExamData('res5').questionSets['Set 1'] || []).find(q => q.id === 113)!,
+    // M9A Hard Question (Reverse Convertible Bond)
+    (getExamData('m9a').questionSets['M9A Exam Mastery'] || []).find(q => q.id === 4)!,
+    // M9 Hard Question (DB4 Mortality Charge)
+    (getExamData('m9').questionSets['Set 1'] || []).find(q => q.id === 56)!,
+    // HI Hard Question (Pro-ration calculation)
+    (getExamData('hi').questionSets['Set 1'] || []).find(q => q.id === 7)!,
+].filter(Boolean);
+
+
+const selfReflectionQuestions = [
+    {
+        id: 'confidence',
+        question: "On a scale of 1-5, how confident are you about passing your exam right now?",
+        options: ["1 - Not confident at all", "2 - A little nervous", "3 - It's a coin-flip", "4 - Fairly confident", "5 - Very confident, just reviewing"],
+    },
+    {
+        id: 'weakness',
+        question: "What's your biggest weakness when studying for professional exams?",
+        options: ["Memorizing rote facts and numbers", "Understanding complex concepts", "Applying knowledge to tricky questions", "Staying disciplined and motivated"],
+    },
+    {
+        id: 'style',
+        question: "Which best describes your primary study method so far?",
+        options: ["Reading textbooks and notes", "Doing mock exam papers", "Watching video tutorials", "I haven't started studying seriously yet"],
+    },
+    {
+        id: 'feedback',
+        question: "How do you typically react when you get a question wrong?",
+        options: ["I move on to the next question", "I check the right answer and memorize it", "I try to understand why my choice was wrong", "I get frustrated"],
+    }
 ];
 
-const exams = [
-    { id: 'res5', name: 'RES5' },
-    { id: 'm9a', name: 'M9A' },
-    { id: 'm9', name: 'M9' },
-    { id: 'hi', name: 'HI' },
-];
+const goalQuestions = [
+    {
+        id: 'cost',
+        question: "The fee to retake the RES5 exam is over S$200. What does the financial cost of failing mean to you?",
+        options: ["It's a significant financial burden.", "It's an acceptable cost of the process.", "It's an annoying but manageable expense.", "I haven't thought about it."],
+    },
+    {
+        id: 'time',
+        question: "Besides the fee, failing means a 2-3 month delay in your career or qualification. What does this delay mean to you?",
+        options: ["It's a major setback for my career goals.", "It would be very frustrating and demotivating.", "It's a delay I can afford to take.", "It's just part of the journey."],
+    }
+]
 
-const timelines = [
-    "My exam is in less than 1 month.",
-    "I have 1-3 months to prepare.",
-    "I'm just starting to plan my study schedule.",
-    "I'm exploring options and don't have a deadline."
+const surveyFlow = [
+    { type: 'question', content: hardQuestions[0] },
+    { type: 'info', title: 'Why Was That So Hard?', text: 'Standard mock papers often use recycled, predictable questions. The real exams use wildcard questions to test for deep conceptual understanding, which is why many candidates fail despite feeling prepared.'},
+    { type: 'question', content: selfReflectionQuestions[0] },
+    { type: 'question', content: selfReflectionQuestions[1] },
+    { type: 'info', title: 'The Science of Error Correction', text: 'When you answer a question incorrectly and don\'t get immediate feedback, your brain reinforces the wrong answer. It\'s like writing corrupted data to a drive. Our system gives you instant, detailed explanations for every option, ensuring you learn correctly—and quickly.'},
+    { type: 'question', content: hardQuestions[1] },
+    { type: 'question', content: hardQuestions[2] },
+    { type: 'info', title: 'Dynamic Questions for Deeper Learning', text: 'Our system shuffles both questions and answers. This prevents pattern recognition and forces you to read, analyze, and truly understand the content, building the mental flexibility needed for the real exam.'},
+    { type: 'question', content: selfReflectionQuestions[2] },
+    { type: 'question', content: selfReflectionQuestions[3] },
+    { type: 'question', content: hardQuestions[3] },
+    { type: 'question', content: goalQuestions[0] },
+    { type: 'question', content: goalQuestions[1] },
 ];
 
 export default function SurveyPage() {
-    const [step, setStep] = useState(1);
-    const [goal, setGoal] = useState('');
-    const [exam, setExam] = useState('');
-    const [timeline, setTimeline] = useState('');
-    const [email, setEmail] = useState('');
-    const [name, setName] = useState('');
-
+    const [step, setStep] = useState(0);
+    const [answers, setAnswers] = useState<Record<string, any>>({});
     const router = useRouter();
 
-    const { questionSets } = getExamData(exam);
-    const previewQuestions: QuestionWithAnswer[] = exam && questionSets ? Object.values(questionSets).flat().slice(0, 6) : [];
-    const [answers, setAnswers] = useState<Record<number, { selected: string, isCorrect: boolean }>>({});
+    const currentItem = surveyFlow[step];
+    const totalSteps = surveyFlow.length;
 
-    const handleNext = () => setStep(s => Math.min(s + 1, totalSteps));
-    
-    // TODO: Implement email capture and delivery logic
-    const handleDownload = () => {
-        if (name && email) {
-            console.log('Capturing lead:', { name, email });
-            // For now, just proceed to the next step.
-            // In a real app, this would trigger a download or email.
+    const handleAnswer = (id: string | number, value: any, isCorrect?: boolean) => {
+        setAnswers(prev => ({ ...prev, [id]: { value, isCorrect } }));
+        // Automatically go to next step after a short delay for feedback
+        setTimeout(() => {
             handleNext();
+        }, isCorrect !== undefined ? 1500 : 200);
+    };
+
+    const handleNext = () => {
+        if (step < totalSteps - 1) {
+            setStep(s => s + 1);
         } else {
-            alert('Please enter your name and email to continue.');
+            router.push('/join');
         }
     };
-
-    const renderStep = () => {
-        switch (step) {
-            case 1: // Goal Selection
-                return (
-                    <CardContent className="space-y-4">
-                        <p className="font-semibold text-lg">What is your primary goal?</p>
-                        <RadioGroup value={goal} onValueChange={setGoal}>
-                            {goals.map((g, i) => (
-                                <Label key={i} className="flex items-center space-x-3 p-4 border rounded-md hover:bg-muted cursor-pointer has-[:checked]:bg-primary/10 has-[:checked]:border-primary">
-                                    <RadioGroupItem value={g} id={`goal-${i}`} />
-                                    <span>{g}</span>
-                                </Label>
-                            ))}
-                        </RadioGroup>
-                        <Button onClick={handleNext} disabled={!goal} className="w-full mt-4">Next <ArrowRight className="ml-2" /></Button>
-                    </CardContent>
-                );
-
-            case 2: // Exam Selection
-                 return (
-                    <CardContent className="space-y-4">
-                        <p className="font-semibold text-lg">Which exam are you preparing for?</p>
-                        <RadioGroup value={exam} onValueChange={setExam}>
-                            {exams.map((e) => (
-                                <Label key={e.id} className="flex items-center space-x-3 p-4 border rounded-md hover:bg-muted cursor-pointer has-[:checked]:bg-primary/10 has-[:checked]:border-primary">
-                                    <RadioGroupItem value={e.id} id={`exam-${e.id}`} />
-                                    <span>{e.name}</span>
-                                </Label>
-                            ))}
-                        </RadioGroup>
-                        <Button onClick={handleNext} disabled={!exam} className="w-full mt-4">Next <ArrowRight className="ml-2" /></Button>
-                    </CardContent>
-                );
-
-            case 3: // Lead Magnet
-                return (
-                    <CardContent className="text-center">
-                        <Gift className="mx-auto h-12 w-12 text-primary mb-4" />
-                        <h3 className="font-headline text-2xl font-bold">Get a FREE Rote-Learning Cheatsheet!</h3>
-                        <p className="text-muted-foreground mt-2 mb-6">Enter your email to get the definitive list of all mandatory numbers, timeframes, and rules you MUST memorize for the RES5 exam.</p>
-                        <div className="space-y-4 text-left">
-                            <Input placeholder="Your Name" value={name} onChange={e => setName(e.target.value)} />
-                            <Input type="email" placeholder="Your Email Address" value={email} onChange={e => setEmail(e.target.value)} />
-                        </div>
-                        <Button onClick={handleDownload} className="w-full mt-6" size="lg">
-                            <Download className="mr-2" /> Download Now & Continue
-                        </Button>
-                    </CardContent>
-                );
-
-            case 4: // Interactive Preview
-                return (
-                    <CardContent>
-                        <h3 className="font-headline text-2xl font-bold text-center mb-2">See It In Action</h3>
-                        <p className="text-muted-foreground text-center mb-6">Answer a few questions to get a feel for the system.</p>
-                        <div className="space-y-6">
-                            {previewQuestions.map(q => (
-                                <QuestionCard 
-                                    key={q.id}
-                                    question={q}
-                                    onAnswered={(selected, isCorrect) => setAnswers(prev => ({...prev, [q.id]: { selected, isCorrect }}))}
-                                    userAnswer={answers[q.id]?.selected}
-                                    textbookContent={""}
-                                />
-                            ))}
-                        </div>
-                         <Button onClick={handleNext} disabled={Object.keys(answers).length < previewQuestions.length} className="w-full mt-8">
-                            See Your AI Analysis <ArrowRight className="ml-2" />
-                        </Button>
-                    </CardContent>
-                );
-
-            case 5: // AI Showcase & Paywall
-                return (
-                    <CardContent className="text-center">
-                        <Brain className="mx-auto h-12 w-12 text-primary mb-4" />
-                        <h3 className="font-headline text-2xl font-bold">The Magic is in the Method</h3>
-                         <p className="text-muted-foreground mt-2 mb-6 max-w-md mx-auto">Based on your answers, our AI notes your weak spots. The full version creates unlimited, personalized quizzes that target these gaps until they become strengths.</p>
-                        <Card className="text-left p-4 bg-muted/50 mb-6">
-                            <h4 className="font-semibold flex items-center"><Lightbulb className="text-yellow-400 mr-2" /> The Raison D'être: Dynamic Learning</h4>
-                            <p className="text-sm text-muted-foreground mt-2">
-                                Static, predictable questions allow users to memorize patterns instead of mastering concepts. Making them dynamic is a huge step up for candidates who aim for excellence in accuracy and retention. This is why our system shuffles both questions and answers every time.
-                            </p>
-                        </Card>
-                        <Button onClick={() => router.push('/join')} className="w-full mt-4" size="lg">
-                            Unlock Full Access Now <ArrowRight className="ml-2" />
-                        </Button>
-                    </CardContent>
-                );
-        }
-    };
-
+    
     return (
         <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
-            <Card className="w-full max-w-2xl shadow-xl">
+            <Card className="w-full max-w-2xl shadow-xl transition-all">
                 <CardHeader>
                     <div className="flex justify-between items-center">
-                        <CardTitle className="font-headline text-2xl">Start Your Journey</CardTitle>
+                        <CardTitle className="font-headline text-2xl">Your Path to Mastery</CardTitle>
                         <Link href="/" className="text-sm text-muted-foreground hover:text-primary">Exit</Link>
                     </div>
-                    <CardDescription>Just a few questions to personalize your experience.</CardDescription>
-                    <Progress value={(step / totalSteps) * 100} className="mt-4" />
+                    <CardDescription>A quick assessment to reveal your learning style.</CardDescription>
+                    <Progress value={((step + 1) / totalSteps) * 100} className="mt-4" />
                 </CardHeader>
-                {renderStep()}
+
+                <CardContent className="min-h-[300px] flex flex-col justify-center">
+                    {currentItem.type === 'question' && 'options' in currentItem.content && (
+                         <div className="space-y-4 animate-in fade-in duration-500">
+                            <p className="font-semibold text-lg">{currentItem.content.question}</p>
+                            <RadioGroup onValueChange={(value) => handleAnswer(currentItem.content.id, value)}>
+                                {currentItem.content.options.map((opt: string, i: number) => (
+                                    <Label key={i} className={cn(
+                                        "flex items-center space-x-3 p-4 border rounded-md hover:bg-muted cursor-pointer transition-colors",
+                                        answers[currentItem.content.id]?.value === opt && "bg-primary/10 border-primary"
+                                    )}>
+                                        <RadioGroupItem value={opt} id={`opt-${i}`} />
+                                        <span>{opt}</span>
+                                    </Label>
+                                ))}
+                            </RadioGroup>
+                        </div>
+                    )}
+
+                    {currentItem.type === 'question' && 'questionText' in currentItem.content && (
+                         <div className="animate-in fade-in duration-500">
+                           <QuestionCard 
+                                question={currentItem.content as QuestionWithAnswer}
+                                onAnswered={(selected, isCorrect) => handleAnswer(currentItem.content.id, selected, isCorrect)}
+                                userAnswer={answers[currentItem.content.id]?.value}
+                                textbookContent="" // Not needed for this context
+                           />
+                         </div>
+                    )}
+                    
+                    {currentItem.type === 'info' && (
+                        <div className="text-center p-4 animate-in fade-in duration-500">
+                            <Lightbulb className="mx-auto h-12 w-12 text-yellow-400 mb-4" />
+                            <h3 className="font-headline text-2xl font-bold">{currentItem.title}</h3>
+                            <p className="text-muted-foreground mt-2 max-w-lg mx-auto">{currentItem.text}</p>
+                            <Button onClick={handleNext} className="mt-6">Continue <ArrowRight className="ml-2" /></Button>
+                        </div>
+                    )}
+                </CardContent>
+
+                 {step === totalSteps -1 && (
+                     <CardFooter>
+                         <Button onClick={handleNext} className="w-full" size="lg">
+                            See Your Solution <ArrowRight className="ml-2" />
+                         </Button>
+                     </CardFooter>
+                 )}
             </Card>
         </main>
     );
 }
+
+    
