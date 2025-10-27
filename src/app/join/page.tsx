@@ -10,7 +10,8 @@ const features = [
     "Full access to all mock exams (RES5, M9, M9A, HI)",
     "Complete library of all study cards and reference guides",
     "Unlimited AI-powered adaptive quizzes",
-    "Targeted training for your specific weak spots",
+    "Dynamic AI tracking to pinpoint your exact weak topics—an industry first.",
+    "Fully mobile-friendly to study on the go (even right before the test).",
     "Proven methodology to pass in under 30 days"
 ];
 
