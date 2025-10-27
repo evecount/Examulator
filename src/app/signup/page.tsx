@@ -17,24 +17,49 @@ import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  PhoneAuthProvider,
+  linkWithCredential,
 } from 'firebase/auth';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useAuthState } from 'react-firebase-hooks/auth';
+
+type Step = 'signup' | 'verify-phone' | 'enter-code';
 
 export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [verificationCode, setVerificationCode] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [step, setStep] = useState<Step>('signup');
+  const [confirmationResult, setConfirmationResult] =
+    useState<any>(null);
+  
   const router = useRouter();
   const auth = useAuth();
+  const [user] = useAuthState(auth!);
+
+  useEffect(() => {
+    if (!auth) return;
+    window.recaptchaVerifier = new RecaptchaVerifier(
+      auth,
+      'recaptcha-container',
+      {
+        size: 'invisible',
+      }
+    );
+  }, [auth]);
 
   const handleSignup = async () => {
     if (!auth) return;
     setError(null);
     try {
       await createUserWithEmailAndPassword(auth, email, password);
-      router.push('/');
+      setStep('verify-phone');
     } catch (e: any) {
       setError(e.message);
     }
@@ -46,67 +71,174 @@ export default function SignupPage() {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
+      setStep('verify-phone');
+    } catch (e: any) {
+      setError(e.message);
+    }
+  };
+
+  const handleSendVerificationCode = async () => {
+    if (!auth) return;
+    setError(null);
+    try {
+      const verifier = window.recaptchaVerifier;
+      const result = await signInWithPhoneNumber(auth, phoneNumber, verifier);
+      setConfirmationResult(result);
+      setStep('enter-code');
+    } catch (e: any) {
+      setError(e.message);
+    }
+  };
+
+  const handleVerifyCode = async () => {
+    if (!auth || !user || !confirmationResult) return;
+    setError(null);
+    try {
+      const credential = PhoneAuthProvider.credential(
+        confirmationResult.verificationId,
+        verificationCode
+      );
+      await linkWithCredential(user, credential);
       router.push('/');
     } catch (e: any) {
       setError(e.message);
     }
   };
 
+  const renderStep = () => {
+    switch (step) {
+      case 'signup':
+        return (
+          <>
+            <CardHeader className="text-center">
+              <CardTitle className="font-headline text-2xl">
+                Create an Account
+              </CardTitle>
+              <CardDescription>
+                Enter your details to get started.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="m@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+            </CardContent>
+            <CardFooter className="flex flex-col gap-4">
+              <Button className="w-full" onClick={handleSignup}>
+                Sign Up
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={handleGoogleSignIn}
+              >
+                Sign Up with Google
+              </Button>
+              <p className="text-center text-sm text-muted-foreground">
+                Already have an account?{' '}
+                <Link
+                  href="/login"
+                  className="underline underline-offset-4 hover:text-primary"
+                >
+                  Sign in
+                </Link>
+              </p>
+            </CardFooter>
+          </>
+        );
+      case 'verify-phone':
+        return (
+          <>
+            <CardHeader className="text-center">
+              <CardTitle className="font-headline text-2xl">
+                Verify Your Phone
+              </CardTitle>
+              <CardDescription>
+                To secure your account, please enter your phone number to
+                receive a verification code.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone Number</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  placeholder="+16505551234"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  required
+                />
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full" onClick={handleSendVerificationCode}>
+                Send Verification Code
+              </Button>
+            </CardFooter>
+          </>
+        );
+      case 'enter-code':
+        return (
+          <>
+            <CardHeader className="text-center">
+              <CardTitle className="font-headline text-2xl">
+                Enter Verification Code
+              </CardTitle>
+              <CardDescription>
+                A code has been sent to {phoneNumber}.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="code">Verification Code</Label>
+                <Input
+                  id="code"
+                  type="text"
+                  placeholder="123456"
+                  value={verificationCode}
+                  onChange={(e) => setVerificationCode(e.target.value)}
+                  required
+                />
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full" onClick={handleVerifyCode}>
+                Verify & Continue
+              </Button>
+            </CardFooter>
+          </>
+        );
+    }
+  };
+
   return (
     <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
       <Card className="w-full max-w-sm">
-        <CardHeader className="text-center">
-          <CardTitle className="font-headline text-2xl">Create an Account</CardTitle>
-          <CardDescription>
-            Enter your details to get started.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="m@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-          {error && <p className="text-sm text-destructive">{error}</p>}
-        </CardContent>
-        <CardFooter className="flex flex-col gap-4">
-          <Button className="w-full" onClick={handleSignup}>
-            Sign Up
-          </Button>
-          <Button
-            variant="outline"
-            className="w-full"
-            onClick={handleGoogleSignIn}
-          >
-            Sign Up with Google
-          </Button>
-          <p className="text-center text-sm text-muted-foreground">
-            Already have an account?{' '}
-            <Link
-              href="/login"
-              className="underline underline-offset-4 hover:text-primary"
-            >
-              Sign in
-            </Link>
-          </p>
-        </CardFooter>
+        {renderStep()}
+        {error && (
+          <p className="p-4 text-sm text-center text-destructive">{error}</p>
+        )}
       </Card>
+      <div id="recaptcha-container"></div>
     </main>
   );
 }

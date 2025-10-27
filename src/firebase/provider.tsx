@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -6,11 +7,11 @@ import {
   ReactNode,
   useState,
   useEffect,
-  useMemo,
 } from 'react';
-import { getApps, FirebaseApp } from 'firebase/app';
+import { FirebaseApp } from 'firebase/app';
 import { Auth, User, getAuth } from 'firebase/auth';
 import { Firestore, getFirestore } from 'firebase/firestore';
+import { useAuthState } from 'react-firebase-hooks/auth';
 
 type FirebaseContextValue = {
   app: FirebaseApp | null;
@@ -54,20 +55,9 @@ export const useFirestore = () => useContext(FirebaseContext).firestore;
 
 export const useUser = () => {
   const auth = useAuth();
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, loading, error] = useAuthState(auth!);
 
-  useEffect(() => {
-    if (!auth) {
-      setLoading(false);
-      return;
-    }
-    const unsubscribe = auth.onAuthStateChanged((user) => {
-      setUser(user);
-      setLoading(false);
-    });
-    return () => unsubscribe();
-  }, [auth]);
+  const isAuthenticated = !!user && !!user.phoneNumber;
 
-  return { user, loading };
+  return { user, loading, error, isAuthenticated };
 };
