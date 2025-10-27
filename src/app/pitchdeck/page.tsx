@@ -29,38 +29,41 @@ const learningPillars = [
     }
 ];
 
-const investorPoints = [
+const valueProposition = [
     {
-        title: 'Predictive Analytics for Hiring',
-        description: 'Our dataset can predict with high accuracy which candidates will pass their exams on the first attempt, reducing agency recruitment costs and onboarding time.',
+        title: 'For the Student: Accelerated Mastery',
+        description: 'The fastest, most effective path to passing the exam. Better learning means quicker onboarding and faster career progression.',
+        icon: GraduationCap
+    },
+    {
+        title: 'For the Manager: A More Competent Team',
+        description: 'Identify the best candidates and train them more effectively. Reduce turnover and build a team that is not just certified, but truly competent and ethical.',
         icon: Users
     },
     {
-        title: 'Behavioral Insights for Training',
-        description: 'Analyze how top-performing candidates study, what concepts they struggle with, and how they correct errors. Use this data to build hyper-effective training modules for your entire agency.',
+        title: 'For the Institution: The Data Edge',
+        description: 'Gain unprecedented data across the entire lifecycle of an FA representative, from their first study session to their performance in simulated client meetings. This is a unique, unrepeatable behavioral dataset for understanding human decision-making.',
         icon: BarChart
-    },
-    {
-        title: 'Reduced Regulatory & Compliance Risk',
-        description: "A system that rigorously tests and validates knowledge ensures your advisers are not just certified, but truly competent, reducing the risk of mis-selling and compliance breaches. This is a tool for accountability, not a mechanism to offload it.",
-        icon: ShieldCheck
-    },
-    {
-        title: 'Adviser-Centric Data, Not Client Data',
-        description: "Our dataset is unique because it models the adviser's behavior—their learning patterns, ethical choices, and blind spots. This provides a 360-degree view of their professional DNA without touching sensitive client information.",
-        icon: UserCheck
     }
-]
+];
 
 export default function PitchDeckPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12 bg-slate-50">
       <header className="text-center mb-12 md:mb-16">
+         <div className="mb-8 flex justify-center">
+            <Link href="/" passHref>
+                <Button variant="outline">
+                    <Home className="h-5 w-5 mr-2" />
+                    Return to Main Hub
+                </Button>
+            </Link>
+         </div>
         <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
           The EXAMULATOR: For Institutions
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            More than a study tool—it's a high-fidelity sandbox for identifying and cultivating top-tier financial advisory talent.
+            More than a study tool—it's a high-fidelity sandbox for identifying, training, and retaining top-tier financial advisory talent.
         </p>
       </header>
 
@@ -68,45 +71,39 @@ export default function PitchDeckPage() {
         
         <Card className="mb-12 bg-background border-primary/20">
             <CardHeader>
-                <CardTitle className="font-headline text-2xl flex items-center">
-                    <Briefcase className="mr-3 h-7 w-7 text-blue-500"/>
-                    The Business Problem
+                <CardTitle className="font-headline text-3xl flex items-center">
+                    <Briefcase className="mr-3 h-8 w-8 text-blue-500"/>
+                    The Business Problem: High-Stakes Hiring
                 </CardTitle>
-                <CardDescription>
-                    Hiring financial advisers is a high-stakes bet. Agencies spend thousands on recruitment and training, only for a significant percentage of candidates to fail their mandatory licensing exams. This results in wasted resources, delayed revenue, and high turnover.
+                <CardDescription className="pt-2 text-base">
+                    Hiring financial advisers is a bet. Agencies spend thousands on recruitment and licensing, only for a significant percentage of candidates to fail their mandatory exams. This results in wasted resources, delayed revenue, and high turnover. More importantly, it fails to identify the candidates who possess the ethical judgment and competence to succeed in the long run.
                 </CardDescription>
             </CardHeader>
         </Card>
 
-        <Card className="mb-12 bg-background border-green-500/20">
-            <CardHeader>
-                <CardTitle className="font-headline text-2xl flex items-center">
-                    <GraduationCap className="mr-3 h-7 w-7 text-green-500"/>
-                    Our Solution: A Talent Identification Engine
-                </CardTitle>
-                <CardDescription>
-                    The EXAMULATOR is a dynamic learning environment that doubles as a behavioral dataset. By observing how candidates learn, react to failure, and apply concepts under pressure, we build a detailed psychometric and cognitive profile of each user. This data is the real product.
-                </CardDescription>
-            </CardHeader>
-            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {investorPoints.map((point) => (
-                    <div key={point.title} className="p-4 rounded-lg bg-slate-100">
-                        <point.icon className="w-10 h-10 text-primary mb-3"/>
-                        <h3 className="font-headline text-lg font-semibold mb-2">{point.title}</h3>
-                        <p className="text-sm text-muted-foreground">{point.description}</p>
-                    </div>
-                ))}
-            </CardContent>
-        </Card>
+        <div className="text-center mb-12">
+             <h2 className="font-headline text-3xl font-bold">A Virtuous Cycle of Value</h2>
+             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Our system creates a powerful feedback loop where every stakeholder wins. Better learning for the individual creates better data for the institution, which in turn helps build a more competent and ethical industry.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            {valueProposition.map((point) => (
+                <div key={point.title} className="p-4 text-center">
+                    <point.icon className="w-12 h-12 text-primary mb-4 mx-auto"/>
+                    <h3 className="font-headline text-xl font-semibold mb-2">{point.title}</h3>
+                    <p className="text-sm text-muted-foreground">{point.description}</p>
+                </div>
+            ))}
+        </div>
 
         <Card className="mb-12 bg-background border-amber-500/20">
             <CardHeader>
-                <CardTitle className="font-headline text-2xl flex items-center">
-                    <ShieldCheck className="mr-3 h-7 w-7 text-amber-500"/>
+                <CardTitle className="font-headline text-3xl flex items-center">
+                    <ShieldCheck className="mr-3 h-8 w-8 text-amber-500"/>
                     The Data Edge: A Behavioral Sandbox
                 </CardTitle>
-                <CardDescription>
-                   The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* performs in a simulated fact-finding session. We can analyze their questioning strategy, their grasp of KYC, and their ability to build trust—long before they face a real client. We are constructing an invaluable dataset on adviser competency and human decision-making.
+                <CardDescription className="pt-2 text-base">
+                   The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* performs in a simulated fact-finding session. This is an invaluable dataset on adviser competency, ethical decision-making, and human irrationality—all without touching sensitive client information. This is a tool for accountability, not a mechanism to offload the responsibilities of the financial adviser.
                 </CardDescription>
             </CardHeader>
         </Card>
