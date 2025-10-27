@@ -1,8 +1,6 @@
 
 'use client';
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
-import { getAuth, Auth } from 'firebase/auth';
-import { getFirestore, Firestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -15,17 +13,13 @@ const firebaseConfig = {
 
 function initializeFirebase(): {
   app: FirebaseApp;
-  auth: Auth;
-  firestore: Firestore;
 } {
   const apps = getApps();
   const app = apps.length
     ? apps[0]
     : initializeApp(firebaseConfig, 'firebase-app');
-  const auth = getAuth(app);
-  const firestore = getFirestore(app);
 
-  return { app, auth, firestore };
+  return { app };
 }
 
 export * from './provider';

@@ -51,6 +51,10 @@ export default function ProfilePage() {
             <h3 className="font-semibold">Email</h3>
             <p className="text-muted-foreground">{user.email}</p>
           </div>
+           <div>
+            <h3 className="font-semibold">Phone Number</h3>
+            <p className="text-muted-foreground">{user.phoneNumber || 'Not provided'}</p>
+          </div>
           <div>
             <h3 className="font-semibold">User ID</h3>
             <p className="text-muted-foreground text-sm">{user.uid}</p>
