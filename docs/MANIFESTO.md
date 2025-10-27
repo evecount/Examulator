@@ -4,7 +4,7 @@
 
 The EXAMULATOR Method is an accelerated learning system designed to achieve subject matter mastery in compressed timeframes. It is built on a single core philosophy: **"Learn by Building, Teach by Testing."**
 
-Inspired by research into cognitive science and behavioral economics, this system moves beyond passive memorization. The user actively constructs their knowledge by building the very tool they use to study. The system then reinforces this knowledge by continuously testing for deep conceptual understanding, not just recall. This creates a powerful feedback loop where learning, application, and assessment are a single, unified process.
+Inspired by the Nobel Prize-winning research of cognitive scientists and behavioral economists like **Daniel Kahneman**, this system moves beyond passive memorization. It acknowledges that human beings often make irrational decisions and learn through biased heuristics. Our method is engineered to counter these tendencies. The user actively constructs their knowledge by building the very tool they use to study. The system then reinforces this knowledge by continuously testing for deep conceptual understanding, not just recall. This creates a powerful feedback loop where learning, application, and assessment are a single, unified process.
 
 This document outlines the four pillars of the method, which serve as the blueprint for creating custom, AI-powered study systems.
 
