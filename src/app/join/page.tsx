@@ -66,7 +66,7 @@ export default function JoinPage() {
                                 Traditional mock papers are often just rehashed official content. They don't prepare you for the 30% of wildcard questions that cause people to fail, and they don't provide instant feedback.
                            </p>
                            <p className="text-sm text-foreground font-semibold mt-2">
-                                Learning an answer incorrectly without immediate correction is like writing corrupted data to a drive. It's harder to unlearn and relearn. Our system gives you instant, detailed explanations for every option, ensuring you learn correctly the first time. It's about raising the bar for true understanding.
+                                In learning science, this is known as preventing **error reinforcement**. Learning an answer incorrectly without immediate correction is like writing corrupted data to a drive—it's harder to unlearn. Our system gives you instant, detailed explanations for every option, ensuring you learn correctly the first time. It's about raising the bar for true understanding, speed, and long-term retention.
                            </p>
                         </div>
                     </div>
