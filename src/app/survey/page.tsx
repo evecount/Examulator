@@ -49,8 +49,8 @@ export default function SurveyPage() {
     const router = useRouter();
 
     const { questionSets } = getExamData(exam);
-    const previewQuestions: QuestionWithAnswer[] = exam && questionSets ? Object.values(questionSets).flat().slice(0, 3) : [];
-    const [answers, setAnswers] = useState<Record<number, boolean>>({});
+    const previewQuestions: QuestionWithAnswer[] = exam && questionSets ? Object.values(questionSets).flat().slice(0, 6) : [];
+    const [answers, setAnswers] = useState<Record<number, { selected: string, isCorrect: boolean }>>({});
 
     const handleNext = () => setStep(s => Math.min(s + 1, totalSteps));
     
@@ -126,8 +126,8 @@ export default function SurveyPage() {
                                 <QuestionCard 
                                     key={q.id}
                                     question={q}
-                                    onAnswered={(_, isCorrect) => setAnswers(prev => ({...prev, [q.id]: isCorrect}))}
-                                    userAnswer={answers[q.id] !== undefined ? (answers[q.id] ? q.correctAnswer : q.options.find(o => o !== q.correctAnswer) || q.options[0]) : undefined}
+                                    onAnswered={(selected, isCorrect) => setAnswers(prev => ({...prev, [q.id]: { selected, isCorrect }}))}
+                                    userAnswer={answers[q.id]?.selected}
                                     textbookContent={""}
                                 />
                             ))}
@@ -142,11 +142,13 @@ export default function SurveyPage() {
                 return (
                     <CardContent className="text-center">
                         <Brain className="mx-auto h-12 w-12 text-primary mb-4" />
-                        <h3 className="font-headline text-2xl font-bold">The Magic Is in the AI</h3>
+                        <h3 className="font-headline text-2xl font-bold">The Magic is in the Method</h3>
                          <p className="text-muted-foreground mt-2 mb-6 max-w-md mx-auto">Based on your answers, our AI notes your weak spots. The full version creates unlimited, personalized quizzes that target these gaps until they become strengths.</p>
                         <Card className="text-left p-4 bg-muted/50 mb-6">
-                            <h4 className="font-semibold flex items-center"><Lightbulb className="text-yellow-400 mr-2" /> AI Insight Example:</h4>
-                            <p className="text-sm text-muted-foreground mt-2">"You seem to be struggling with questions related to **FAA-N20 (Balanced Scorecard)**. The full EXAMULATOR will now generate a focused 10-question quiz on this topic to solidify your knowledge."</p>
+                            <h4 className="font-semibold flex items-center"><Lightbulb className="text-yellow-400 mr-2" /> The Raison D'être: Dynamic Learning</h4>
+                            <p className="text-sm text-muted-foreground mt-2">
+                                Static, predictable questions allow users to memorize patterns instead of mastering concepts. Making them dynamic is a huge step up for candidates who aim for excellence in accuracy and retention. This is why our system shuffles both questions and answers every time.
+                            </p>
                         </Card>
                         <Button onClick={() => router.push('/join')} className="w-full mt-4" size="lg">
                             Unlock Full Access Now <ArrowRight className="ml-2" />
