@@ -9,18 +9,20 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useUser, useFirestore } from '@/firebase';
 import { doc, setDoc, serverTimestamp, collection } from 'firebase/firestore';
-import { Download, Mail, PartyPopper, ArrowLeft, BookOpen, Repeat } from "lucide-react";
+import { Download, Mail, PartyPopper, ArrowLeft, Briefcase, BookDashed } from "lucide-react";
 import Link from "next/link";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Progress } from '@/components/ui/progress';
 
-type Step = 'context' | 'email' | 'submitted';
+type Step = 'context' | 'persona' | 'email' | 'submitted';
 
 export default function FreeDownloadPage() {
     const [step, setStep] = useState<Step>('context');
     const [exam, setExam] = useState('');
     const [attempts, setAttempts] = useState('');
+    const [role, setRole] = useState('');
+    const [struggle, setStruggle] = useState('');
     const [email, setEmail] = useState('');
 
     const { user } = useUser();
@@ -40,12 +42,13 @@ export default function FreeDownloadPage() {
 
         if (user && firestore) {
              try {
-                // Use email as doc ID for simplicity or generate a new ID
                 const leadRef = doc(collection(firestore, 'leads'), email);
                 await setDoc(leadRef, {
                     email: email,
                     exam: exam,
                     attempts: attempts,
+                    role: role,
+                    struggle: struggle,
                     source: 'RES5 Free Download',
                     uid: user.uid,
                     isAnonymous: user.isAnonymous,
@@ -63,7 +66,7 @@ export default function FreeDownloadPage() {
                  toast({
                     variant: 'destructive',
                     title: 'Submission failed',
-                    description: 'Could not save your email. Please try again.',
+                    description: 'Could not save your information. Please try again.',
                 });
             }
         } else {
@@ -75,7 +78,7 @@ export default function FreeDownloadPage() {
         }
     };
     
-    const progressValue = step === 'context' ? 33 : step === 'email' ? 66 : 100;
+    const progressValue = step === 'context' ? 25 : step === 'persona' ? 50 : step === 'email' ? 75 : 100;
 
     const renderStep = () => {
         switch(step) {
@@ -119,16 +122,62 @@ export default function FreeDownloadPage() {
                                 </div>
                             </RadioGroup>
                         </div>
-                        <Button size="lg" className="w-full text-lg" onClick={() => setStep('email')} disabled={!exam || !attempts}>
+                        <Button size="lg" className="w-full text-lg" onClick={() => setStep('persona')} disabled={!exam || !attempts}>
                             Next
                         </Button>
                     </CardContent>
+                );
+            case 'persona':
+                return (
+                     <CardContent className="px-8 space-y-6">
+                        <Button variant="ghost" onClick={() => setStep('context')} className="mb-2 -ml-4">
+                            <ArrowLeft className="mr-2 h-4 w-4" /> Back
+                        </Button>
+                         <div className="space-y-2">
+                             <Label htmlFor="role" className="text-base flex items-center gap-2"><Briefcase className="h-5 w-5 text-muted-foreground"/>Which of these best describes you?</Label>
+                             <Select onValueChange={setRole} value={role}>
+                                 <SelectTrigger id="role" className="h-12 text-base">
+                                     <SelectValue placeholder="Select your current role..." />
+                                 </SelectTrigger>
+                                 <SelectContent>
+                                     <SelectItem value="student">Student / Fresh Graduate</SelectItem>
+                                     <SelectItem value="career_switcher">Career Switcher</SelectItem>
+                                     <SelectItem value="existing_agent">Existing Agent / Professional</SelectItem>
+                                     <SelectItem value="other">Other</SelectItem>
+                                 </SelectContent>
+                             </Select>
+                         </div>
+                         <div className="space-y-3">
+                             <Label className="text-base flex items-center gap-2"><BookDashed className="h-5 w-5 text-muted-foreground"/>What's your biggest challenge when studying?</Label>
+                             <RadioGroup onValueChange={setStruggle} value={struggle} className="grid grid-cols-2 gap-4">
+                                 <RadioGroupItem value="memorization" id="s1" className="peer sr-only" />
+                                 <Label htmlFor="s1" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Memorizing facts
+                                 </Label>
+                                 <RadioGroupItem value="concepts" id="s2" className="peer sr-only" />
+                                 <Label htmlFor="s2" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Understanding concepts
+                                 </Label>
+                                 <RadioGroupItem value="application" id="s3" className="peer sr-only" />
+                                 <Label htmlFor="s3" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Applying to questions
+                                 </Label>
+                                  <RadioGroupItem value="discipline" id="s4" className="peer sr-only" />
+                                 <Label htmlFor="s4" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Staying disciplined
+                                 </Label>
+                             </RadioGroup>
+                         </div>
+                         <Button size="lg" className="w-full text-lg" onClick={() => setStep('email')} disabled={!role || !struggle}>
+                             Next
+                         </Button>
+                     </CardContent>
                 );
             case 'email':
                 return (
                      <form onSubmit={handleSubmit}>
                         <CardContent className="px-8 space-y-4">
-                             <Button variant="ghost" onClick={() => setStep('context')} className="mb-4">
+                             <Button variant="ghost" onClick={() => setStep('persona')} className="mb-4 -ml-4">
                                 <ArrowLeft className="mr-2 h-4 w-4" /> Back
                              </Button>
                             <div className="space-y-2">
@@ -157,7 +206,7 @@ export default function FreeDownloadPage() {
                         <PartyPopper className="mx-auto h-12 w-12 text-green-500 mb-4" />
                         <h3 className="text-2xl font-bold text-gray-900">Thank You!</h3>
                         <p className="text-muted-foreground mt-2">
-                            We've "sent" the download link to your email. Check your inbox! You'll also be notified about future workshops and free content.
+                            We've "sent" the download link to your email. You'll also be notified about future workshops and free content.
                         </p>
                         <Link href="/" passHref className="mt-6 inline-block">
                              <Button>Back to Home</Button>
@@ -176,7 +225,7 @@ export default function FreeDownloadPage() {
                         Get the RES5 Numerical List
                     </CardTitle>
                     <CardDescription className="text-lg mt-2">
-                        A must-have study aid for the RES5 exam. First, tell us a bit about your journey.
+                        A must-have study aid. First, tell us a bit about yourself so we can help you better.
                     </CardDescription>
                      <Progress value={progressValue} className="mt-4" />
                 </CardHeader>
@@ -192,3 +241,5 @@ export default function FreeDownloadPage() {
         </main>
     );
 }
+
+    
