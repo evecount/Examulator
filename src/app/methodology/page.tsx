@@ -33,8 +33,8 @@ export default function MethodologyPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-12 md:mb-16">
-         <div className="mb-8 flex justify-center md:justify-start">
-            <Link href="/cfmas" passHref>
+         <div className="mb-8 flex justify-center">
+            <Link href="/" passHref>
                 <Button variant="outline" size="icon">
                     <BookOpen className="h-5 w-5" />
                     <span className="sr-only">Exam Hub</span>
@@ -45,7 +45,7 @@ export default function MethodologyPage() {
           The EXAMULATOR Method
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            An accelerated learning system to achieve subject matter mastery in compressed timeframes.
+            A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
         </p>
       </header>
 
@@ -55,10 +55,10 @@ export default function MethodologyPage() {
             <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center">
                     <GraduationCap className="mr-3 h-7 w-7 text-green-500"/>
-                    A System for Deeper Learning
+                    A System That Adapts to You
                 </CardTitle>
                 <CardDescription>
-                    The EXAMULATOR Method is not just for passing exams; it's a repeatable system designed to build deep, lasting knowledge in any subject. Here are the four pillars of our methodology:
+                    Standardized learning archetypes (like Myers-Briggs, ADHD, or dyslexia) are often inaccurate because every person learns differently. The EXAMULATOR Method is a better system because it is dynamic to YOU. It builds a custom ML dataset of how you learn, creating a personalized pathway to mastery.
                 </CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -73,8 +73,8 @@ export default function MethodologyPage() {
         </Card>
 
         <div className="text-center mb-12">
-             <h2 className="font-headline text-3xl font-bold">Bespoke Learning Systems</h2>
-             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">We partner with parents, educators, and professionals to design and build custom, AI-powered learning systems based on the EXAMULATOR method for any academic or professional curriculum.</p>
+             <h2 className="font-headline text-3xl font-bold">Bespoke Learning Systems for Any Context</h2>
+             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Because the system is dynamic, it can be adapted for executives, PhD candidates, corporate training programs, and young children with specific needs. We partner with parents, educators, and professionals to design and build custom, AI-powered learning systems for any curriculum.</p>
         </div>
 
         <Card className="text-center p-8">
@@ -109,5 +109,3 @@ export default function MethodologyPage() {
     </main>
   );
 }
-
-      
