@@ -4,7 +4,7 @@
 
 The EXAMULATOR Method is an accelerated learning system designed to achieve subject matter mastery in compressed timeframes. It is built on a single core philosophy: **"Learn by Building, Teach by Testing."**
 
-Instead of passive memorization, the user actively constructs their knowledge by building the very tool they use to study. The system then reinforces this knowledge by continuously testing for deep conceptual understanding, not just recall. This creates a powerful feedback loop where learning, application, and assessment are a single, unified process.
+Inspired by research into cognitive science and behavioral economics, this system moves beyond passive memorization. The user actively constructs their knowledge by building the very tool they use to study. The system then reinforces this knowledge by continuously testing for deep conceptual understanding, not just recall. This creates a powerful feedback loop where learning, application, and assessment are a single, unified process.
 
 This document outlines the four pillars of the method, which serve as the blueprint for creating custom, AI-powered study systems.
 
@@ -36,7 +36,7 @@ This document outlines the four pillars of the method, which serve as the bluepr
 
 ### Pillar 3: AI-Powered Dynamic Questions
 
-**Principle:** True understanding is demonstrated not just by knowing the right answer, but by knowing *why* the wrong answers are wrong. Static question banks have limited teaching potential.
+**Principle:** True understanding is demonstrated not just by knowing the right answer, but by knowing *why* the wrong answers are wrong. Static question banks have limited teaching potential. This is our application of the science of immediate error correction.
 
 **Implementation:**
 - **Genkit-Powered Workflow:** Create a generative AI flow (using a framework like Genkit) to dynamically generate new multiple-choice questions on demand.

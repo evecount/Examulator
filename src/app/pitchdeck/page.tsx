@@ -100,8 +100,8 @@ export default function PitchDeckPage() {
         </Card>
 
         <div className="text-center mb-12">
-             <h2 className="font-headline text-3xl font-bold">The Underlying Pedagogy: Our "Nobel-Winning" Process</h2>
-             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Our system's effectiveness is rooted in a proven, four-pillar methodology that drives mastery and reveals the learning patterns that predict success.</p>
+             <h2 className="font-headline text-3xl font-bold">The Underlying Pedagogy: Our Process</h2>
+             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Our system's effectiveness is rooted in a four-pillar methodology inspired by proven learning science, driving mastery and revealing the patterns that predict success.</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
