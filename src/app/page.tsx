@@ -51,7 +51,7 @@ export default function Home() {
 
       <div className="max-w-5xl mx-auto">
         
-        {!user && (
+        {!user && !loading && (
           <div className="text-center mb-12">
             <Link href="/survey" passHref>
                 <Button size="lg" className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg">
