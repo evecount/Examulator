@@ -1,21 +1,21 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
-import { ArrowRight, BookOpen, Brain, Download, FileText, Gift, Lightbulb, Mail, BarChart, Target, Repeat, DollarSign, Clock } from 'lucide-react';
+import { ArrowRight, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import { getExamData } from '@/lib/exams';
 import QuestionCard from '@/components/question-card';
 import type { QuestionWithAnswer } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
-
+import { useUser, useFirestore } from '@/firebase';
+import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 const hardQuestions: QuestionWithAnswer[] = [
     // RES5 Hard Question (Churning/Switching)
@@ -85,13 +85,32 @@ export default function SurveyPage() {
     const [step, setStep] = useState(0);
     const [answers, setAnswers] = useState<Record<string, any>>({});
     const router = useRouter();
+    const { user, loading } = useUser();
+    const firestore = useFirestore();
 
     const currentItem = surveyFlow[step];
     const totalSteps = surveyFlow.length;
 
-    const handleAnswer = (id: string | number, value: any, isCorrect?: boolean) => {
+    const handleAnswer = async (id: string | number, value: any, isCorrect?: boolean) => {
         setAnswers(prev => ({ ...prev, [id]: { value, isCorrect } }));
-        // Automatically go to next step after a short delay for feedback
+
+        if (user && firestore) {
+            try {
+                const responseRef = doc(collection(firestore, 'survey_responses'), user.uid);
+                await setDoc(responseRef, {
+                    uid: user.uid,
+                    isAnonymous: user.isAnonymous,
+                    responses: {
+                        ...answers,
+                        [id]: { value, isCorrect, timestamp: serverTimestamp() }
+                    },
+                    lastUpdated: serverTimestamp()
+                }, { merge: true });
+            } catch (error) {
+                console.error("Error saving survey response:", error);
+            }
+        }
+
         setTimeout(() => {
             handleNext();
         }, isCorrect !== undefined ? 1500 : 200);
@@ -105,6 +124,14 @@ export default function SurveyPage() {
         }
     };
     
+    if (loading) {
+        return (
+            <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
+                <p>Loading user state...</p>
+            </main>
+        )
+    }
+
     return (
         <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
             <Card className="w-full max-w-2xl shadow-xl transition-all">
@@ -141,7 +168,7 @@ export default function SurveyPage() {
                                 question={currentItem.content as QuestionWithAnswer}
                                 onAnswered={(selected, isCorrect) => handleAnswer(currentItem.content.id, selected, isCorrect)}
                                 userAnswer={answers[currentItem.content.id]?.value}
-                                textbookContent="" // Not needed for this context
+                                textbookContent="" 
                            />
                          </div>
                     )}
@@ -167,5 +194,3 @@ export default function SurveyPage() {
         </main>
     );
 }
-
-    

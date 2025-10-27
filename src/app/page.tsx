@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookOpen, Brain, FileText, Percent, User } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download } from 'lucide-react';
 import Link from 'next/link';
 import { useUser } from '@/firebase';
 
@@ -36,7 +36,7 @@ export default function Home() {
              <Button variant="outline" size="icon" disabled>
                 <User className="h-5 w-5" />
              </Button>
-          ) : user ? (
+          ) : user && !user.isAnonymous ? (
             <Link href="/profile" passHref>
                <Button variant="outline" size="icon">
                 <User className="h-5 w-5" />
@@ -44,7 +44,7 @@ export default function Home() {
             </Link>
           ) : (
             <Link href="/login" passHref>
-               <Button>Login</Button>
+               <Button>Login / Sign Up</Button>
             </Link>
           )}
         </div>
@@ -52,15 +52,19 @@ export default function Home() {
 
       <div className="max-w-5xl mx-auto">
         
-        {!user && !loading && (
-          <div className="text-center mb-12">
-            <Link href="/survey" passHref>
-                <Button size="lg" className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg">
-                  Start Your Free Preview <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-            </Link>
-          </div>
-        )}
+        {!user || (user.isAnonymous && !loading) ? (
+            <Card className="mb-12 bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8">
+                <CardContent className="p-0">
+                    <h2 className="font-headline text-3xl font-bold">Find Your Weakness</h2>
+                    <p className="mt-2 text-purple-200">Take our free 3-minute assessment to diagnose your learning style and see how the EXAMULATOR can help you pass.</p>
+                    <Link href="/survey" passHref className="mt-6 inline-block">
+                        <Button size="lg" variant="secondary" className="text-base">
+                          Start Your Free Preview <ArrowRight className="ml-2 h-5 w-5" />
+                        </Button>
+                    </Link>
+                </CardContent>
+            </Card>
+        ) : null}
 
         <div className="text-center mb-12">
              <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
@@ -100,6 +104,20 @@ export default function Home() {
               </Card>
             </Link>
           ))}
+
+           <Link href="/free-download" passHref>
+              <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
+                    Free RES5 Study Aid
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
+                </CardContent>
+              </Card>
+            </Link>
         </div>
       </div>
       
