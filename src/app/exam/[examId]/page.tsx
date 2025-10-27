@@ -1230,6 +1230,22 @@ const auditMethodsConcept = {
         }
     ]
 };
+
+const externalResources = {
+    title: 'External Regulatory & Reference Links',
+    icon: LinkIcon,
+    description: 'Direct links to the official regulatory bodies and consumer resources that govern financial advisory services in Singapore.',
+    links: [
+        { name: 'MAS - Financial Advisers Act (FAA)', url: 'https://sso.agc.gov.sg/Act/FAA2001', category: 'Legislation' },
+        { name: 'MAS - Financial Advisers Regulations (FAR)', url: 'https://sso.agc.gov.sg/SL/FAA2001-RG2', category: 'Legislation' },
+        { name: 'MAS Notices (for FAs)', url: 'https://www.mas.gov.sg/regulation/notices?fq=regulation_s:26611593-4523-441A-986D-77A47C1021A5', category: 'Regulation' },
+        { name: 'MAS - Code on Collective Investment Schemes', url: 'https://www.mas.gov.sg/regulation/codes/code-on-collective-investment-schemes', category: 'Regulation' },
+        { name: 'MoneySENSE - National Financial Education', url: 'https://www.moneysense.gov.sg/', category: 'Consumer Education' },
+        { name: 'CPF Board Official Website', url: 'https://www.cpf.gov.sg/', category: 'National Schemes' },
+        { name: 'FIDReC - Dispute Resolution', url: 'https://www.fidrec.com.sg/', category: 'Dispute Resolution' }
+    ]
+};
+
 const studyCards = {
   hi: [
     governmentSubsidyTiers,
@@ -1298,7 +1314,8 @@ acmfCriteria,
     misalignedInterestConcept,
     lifeInsuranceFormConcept,
 storCkaCarConcept,
-    auditMethodsConcept
+    auditMethodsConcept,
+    externalResources
   ],
   m9: [
     m9Reminders,
@@ -1439,6 +1456,16 @@ export default function ExamPage() {
                                 </>
                             )}
                             {cardData.rationale && <p className="text-sm mt-4 p-3 bg-secondary/50 rounded-lg" dangerouslySetInnerHTML={{ __html: (cardData.rationale || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
+                        </div>
+                    )}
+                    {cardData.links && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {cardData.links.map((link: any, lIndex: number) => (
+                                <Link key={lIndex} href={link.url} target="_blank" rel="noopener noreferrer" className="block p-4 rounded-lg border hover:bg-muted transition-colors">
+                                    <p className="font-semibold text-primary">{link.name}</p>
+                                    <p className="text-xs text-muted-foreground">{link.category}</p>
+                                </Link>
+                            ))}
                         </div>
                     )}
                     {cardData.table && (
@@ -1707,7 +1734,7 @@ export default function ExamPage() {
     <main className="container mx-auto px-4 py-8">
       <header className="flex items-center justify-between mb-8 md:mb-12">
         <div className="flex items-center gap-4">
-            <Link href="/cfmas" passHref>
+            <Link href="/" passHref>
                 <Button variant="outline" size="icon">
                     <Home className="h-5 w-5" />
                 </Button>
@@ -1734,5 +1761,7 @@ export default function ExamPage() {
 
 
 
+
+    
 
     
