@@ -16,13 +16,22 @@ const slides = [
         type: 'intro',
         title: 'The EXAMULATOR: For Institutions',
         description: 'More than a study tool—it\'s a high-fidelity sandbox for identifying, training, and retaining top-tier financial advisory talent.',
-        icon: Home
+        icon: Briefcase
     },
     {
         type: 'problem',
-        title: 'The Business Problem: High-Stakes Hiring',
-        description: 'Hiring financial advisers is a bet. Agencies spend thousands on recruitment and licensing, only for a significant percentage of candidates to fail their mandatory exams. This results in wasted resources, delayed revenue, and high turnover.',
-        icon: Briefcase
+        title: 'The Core Industry Challenges We Solve',
+        icon: AlertTriangle,
+        points: [
+            {
+                title: 'The Regulatory & Financial Gap',
+                description: 'The cost of non-compliance is surging. The FIDReC claims limit has increased to S$150,000 per case, with an average claim amount of S$51,599. Market Conduct failures (unsuitability) are the #1 cause, making up 38% of all disputes.'
+            },
+            {
+                title: 'The Competency & Turnover Crisis',
+                description: 'High adviser turnover means valuable client relationships walk out the door. The majority of disputes (64%) originate from licensed FAs and brokers, proving the problem lies with inadequate training and assessment within agencies themselves.'
+            }
+        ]
     },
     {
         type: 'data_financial_risk',
@@ -48,13 +57,13 @@ const slides = [
         type: 'data_regulatory_risk',
         title: 'The Regulatory & Operational Nightmare (BSC Failure)',
         description: 'Market Conduct failures are the largest source of disputes, directly challenging the Balanced Scorecard (BSC) mandate and creating massive operational drag.',
-        icon: AlertTriangle,
+        icon: BarChart,
         table: {
             headers: ['KPI Failure', 'Quantified Risk (FIDReC)', 'EXAMULATOR Solution'],
             rows: [
-                { kpi: 'Market Misconduct', risk: '**38% of all claims** (829 total) are from Market Conduct failures.', solution: 'Automated Reason-Why Statement generation proves compliance with all non-sales KPIs.' },
-                { kpi: 'Target Vulnerability', risk: '**25% of claimants** are in the vulnerable 61-70 age group.', solution: 'AI conflict-flagging system identifies high-risk interactions with vulnerable client profiles.' },
-                { kpi: 'Operational Drag', risk: '**Over 44% of claims** take more than 6 months to resolve.', solution: 'Faster compliance sign-off frees up agent time currently wasted on audit and resolution.' },
+                { kpi: 'Market Misconduct', risk: '**38% of all claims** are from Market Conduct failures.', solution: 'Simulations prove adviser competency on suitability, providing an auditable trail for non-sales KPIs.' },
+                { kpi: 'Target Vulnerability', risk: '**50% of claimants** are in the vulnerable 51-70 age group.', solution: 'Behavioral analytics flags knowledge gaps that lead to high-risk interactions with vulnerable clients.' },
+                { kpi: 'Operational Drag', risk: '**Over 44% of claims** take more than 6 months to resolve.', solution: 'By identifying high-risk candidates early, we reduce the number of future disputes, freeing up compliance resources.' },
             ]
         }
     },
@@ -64,19 +73,19 @@ const slides = [
         description: 'Our system creates a powerful feedback loop. Better learning for the individual creates better data for the institution, which in turn helps build a more competent and ethical industry.',
         points: [
             {
-                title: 'For the Student: Accelerated Mastery',
+                title: 'For the Student',
                 description: 'The fastest, most effective path to passing mandatory exams, leading to quicker onboarding and career progression.',
                 icon: GraduationCap
             },
             {
-                title: 'For the Manager: A More Competent Team',
-                description: 'Identify the best candidates and train them more effectively. Reduce turnover and build a team that is not just certified, but truly competent.',
+                title: 'For the Manager',
+                description: 'Identify the best candidates and train them effectively. Reduce turnover and build a team that is not just certified, but truly competent.',
                 icon: Users
             },
             {
-                title: 'For the Institution: The Data Edge',
-                description: 'Gain unprecedented behavioral data across the entire lifecycle of an FA representative, from study habits to simulated client meetings.',
-                icon: BarChart
+                title: 'For the Institution',
+                description: 'Gain unprecedented behavioral data on adviser competency, from study habits to simulated ethical challenges.',
+                icon: ShieldCheck
             }
         ]
     },
@@ -84,7 +93,7 @@ const slides = [
         type: 'data_edge',
         title: 'The Data Edge: A Behavioral Sandbox',
         description: 'The ultimate value lies in simulation. We model the adviser\'s behavior—not the client\'s—providing an invaluable tool for accountability and risk management. This is a tool for adviser development, not an offloading mechanism that contravenes the responsibilities of an FA representative.',
-        icon: ShieldCheck
+        icon: UserCheck
     },
     {
         type: 'pedagogy_pillars',
@@ -124,7 +133,7 @@ const slides = [
 
 export default function PitchDeckPage() {
     const plugin = React.useRef(
-        Autoplay({ delay: 5000, stopOnInteraction: true })
+        Autoplay({ delay: 8000, stopOnInteraction: true })
     )
 
   return (
@@ -143,13 +152,23 @@ export default function PitchDeckPage() {
                   <CardHeader className="text-center">
                     <slide.icon className="w-12 h-12 text-primary mb-4 mx-auto" />
                     <CardTitle className="font-headline text-3xl md:text-4xl">{slide.title}</CardTitle>
-                    <CardDescription className="text-lg mt-2 max-w-3xl mx-auto">{slide.description}</CardDescription>
+                    {slide.description && <CardDescription className="text-lg mt-2 max-w-3xl mx-auto">{slide.description}</CardDescription>}
                   </CardHeader>
                   <CardContent>
+                     {slide.type === 'problem' && 'points' in slide && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 text-center">
+                            {slide.points.map((point) => (
+                                <div key={point.title} className="p-4 bg-secondary/50 rounded-lg">
+                                    <h3 className="font-headline text-xl font-semibold text-foreground">{point.title}</h3>
+                                    <p className="text-muted-foreground mt-2">{point.description}</p>
+                                </div>
+                            ))}
+                        </div>
+                     )}
                      {slide.type === 'data_financial_risk' && 'points' in slide && (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
                             {slide.points.map((point) => (
-                                <div key={point.label} className="p-4 bg-secondary/50 rounded-lg">
+                                <div key={point.label} className="p-4 bg-primary/10 rounded-lg">
                                     <p className="text-4xl font-bold text-primary font-headline">{point.stat}</p>
                                     <p className="text-sm text-muted-foreground mt-2">{point.label}</p>
                                 </div>
@@ -236,5 +255,3 @@ export default function PitchDeckPage() {
     </main>
   );
 }
-
-    
