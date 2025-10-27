@@ -42,7 +42,7 @@ const valueProposition = [
     },
     {
         title: 'For the Institution: The Data Edge',
-        description: 'Gain unprecedented data across the entire lifecycle of an FA representative, from their first study session to their performance in simulated client meetings. This is a unique, unrepeatable behavioral dataset for understanding human decision-making.',
+        description: 'Gain unprecedented data across the entire lifecycle of an FA representative, from their first study session to their performance in simulated client meetings. This provides a unique, unrepeatable behavioral dataset for talent identification and risk management.',
         icon: BarChart
     }
 ];
@@ -103,7 +103,7 @@ export default function PitchDeckPage() {
                     The Data Edge: A Behavioral Sandbox
                 </CardTitle>
                 <CardDescription className="pt-2 text-base">
-                   The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* performs in a simulated fact-finding session. This is an invaluable dataset on adviser competency, ethical decision-making, and human irrationality—all without touching sensitive client information. This is a tool for accountability, not a mechanism to offload the responsibilities of the financial adviser.
+                   The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* performs during study and in simulated fact-finding sessions. This is an invaluable dataset on adviser competency and ethical decision-making—all without touching sensitive client information. Our system is a tool for accountability and adviser development, not a mechanism to offload the responsibilities of the financial adviser.
                 </CardDescription>
             </CardHeader>
         </Card>
