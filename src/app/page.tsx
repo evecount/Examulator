@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -80,7 +81,7 @@ export default function Home() {
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
           <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Study System?</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
-              The EXAMULATOR system is dynamic and can be adapted to grow with you. We build bespoke systems for both academic and professional contexts.
+              The EXAMULATOR system is dynamic because it adapts to YOU. We build bespoke systems by tailoring the learning journey to the individual, not just the subject matter, for both academic and professional contexts.
           </p>
           <p className="mt-4">
               <Link href="/methodology" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
