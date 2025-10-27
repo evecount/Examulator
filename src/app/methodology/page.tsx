@@ -35,9 +35,9 @@ export default function MethodologyPage() {
       <header className="text-center mb-12 md:mb-16">
          <div className="mb-8 flex justify-center">
             <Link href="/" passHref>
-                <Button variant="outline" size="icon">
-                    <BookOpen className="h-5 w-5" />
-                    <span className="sr-only">Exam Hub</span>
+                <Button variant="outline">
+                    <BookOpen className="h-5 w-5 mr-2" />
+                    Go to Exam Hub
                 </Button>
             </Link>
          </div>
@@ -45,7 +45,7 @@ export default function MethodologyPage() {
           The EXAMULATOR Method
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            A proven, accelerated learning system of spaced repetition + active recall + metacognition + AI-powered question generation all rolled into one.
+            A proven, accelerated learning system combining spaced repetition, active recall, metacognition, and AI-powered question generation.
         </p>
       </header>
 
@@ -58,7 +58,7 @@ export default function MethodologyPage() {
                     A System That Adapts to You
                 </CardTitle>
                 <CardDescription>
-                    Standardized learning archetypes (like Myers-Briggs, ADHD, or dyslexia) are often inaccurate because every person learns differently. The EXAMULATOR Method is a better system because it is dynamic to YOU. It builds a custom ML dataset of how you learn, creating a personalized pathway to mastery.
+                    Standardized learning archetypes are often inaccurate because every person learns differently. The EXAMULATOR Method is a better system because it is dynamic to YOU. It builds a custom dataset of how you learn, creating a personalized pathway to mastery.
                 </CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -96,13 +96,9 @@ export default function MethodologyPage() {
 
       </div>
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
-          <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Study System?</h3>
-          <p className="mt-2 max-w-2xl mx-auto text-sm">
-              The EXAMULATOR system is dynamic and can be adapted to grow with you, creating a custom ML dataset of how YOU learn. We build bespoke systems for both academic and professional contexts.
-          </p>
           <p className="mt-4">
-              <Link href="https://www.linkedin.com/company/examulator/" className="text-primary hover:underline font-semibold" target="_blank" rel="noopener noreferrer">
-                  Contact Us to Build Your Custom Solution
+              <Link href="/" className="text-primary hover:underline font-semibold">
+                  Return to Exam Hub
               </Link>
           </p>
       </footer>
