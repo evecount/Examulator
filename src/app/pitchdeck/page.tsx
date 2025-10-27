@@ -4,10 +4,12 @@
 import * as React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart, ShieldCheck, UserCheck } from 'lucide-react';
+import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart, ShieldCheck, UserCheck, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
 
 const slides = [
     {
@@ -19,27 +21,61 @@ const slides = [
     {
         type: 'problem',
         title: 'The Business Problem: High-Stakes Hiring',
-        description: 'Hiring financial advisers is a bet. Agencies spend thousands on recruitment and licensing, only for a significant percentage of candidates to fail their mandatory exams. This results in wasted resources, delayed revenue, and high turnover. More importantly, it fails to identify the candidates who possess the ethical judgment and competence to succeed in the long run.',
+        description: 'Hiring financial advisers is a bet. Agencies spend thousands on recruitment and licensing, only for a significant percentage of candidates to fail their mandatory exams. This results in wasted resources, delayed revenue, and high turnover.',
         icon: Briefcase
+    },
+    {
+        type: 'data_financial_risk',
+        title: 'The Financial Cost of Failure (ROI on Risk)',
+        description: 'Our system prevents a direct financial drain by solving the root cause of high-cost disputes, validated by FIDReC Annual Report data.',
+        icon: DollarSign,
+        points: [
+            {
+                stat: 'S$51,599',
+                label: 'Average cost per loss from a single mis-selling case.'
+            },
+            {
+                stat: 'S$150,000',
+                label: 'The new, higher claims adjudication limit, effective July 2024.'
+            },
+            {
+                stat: '77%',
+                label: 'The rate at which consumers accept a settlement offer at mediation, confirming a near-certain cost for the institution.'
+            },
+        ]
+    },
+     {
+        type: 'data_regulatory_risk',
+        title: 'The Regulatory & Operational Nightmare (BSC Failure)',
+        description: 'Market Conduct failures are the largest source of disputes, directly challenging the Balanced Scorecard (BSC) mandate and creating massive operational drag.',
+        icon: AlertTriangle,
+        table: {
+            headers: ['KPI Failure', 'Quantified Risk (FIDReC)', 'EXAMULATOR Solution'],
+            rows: [
+                { kpi: 'Market Misconduct', risk: '**38% of all claims** (829 total) are from Market Conduct failures.', solution: 'Automated Reason-Why Statement generation proves compliance with all non-sales KPIs.' },
+                { kpi: 'Target Vulnerability', risk: '**25% of claimants** are in the vulnerable 61-70 age group.', solution: 'AI conflict-flagging system identifies high-risk interactions with vulnerable client profiles.' },
+                { kpi: 'Operational Drag', risk: '**Over 44% of claims** take more than 6 months to resolve.', solution: 'Faster compliance sign-off frees up agent time currently wasted on audit and resolution.' },
+            ]
+        }
     },
     {
         type: 'value_cycle',
         title: 'A Virtuous Cycle of Value',
-        description: 'Our system creates a powerful feedback loop where every stakeholder wins. Better learning for the individual creates better data for the institution, which in turn helps build a more competent and ethical industry.',
+        description: 'Our system creates a powerful feedback loop. Better learning for the individual creates better data for the institution, which in turn helps build a more competent and ethical industry.',
         points: [
             {
                 title: 'For the Student: Accelerated Mastery',
-                description: 'The fastest, most effective path to passing the exam. Better learning means quicker onboarding and faster career progression.',
+                description: 'The fastest, most effective path to passing mandatory exams, leading to quicker onboarding and career progression.',
                 icon: GraduationCap
             },
             {
                 title: 'For the Manager: A More Competent Team',
-                description: 'Identify the best candidates and train them more effectively. Reduce turnover and build a team that is not just certified, but truly competent and ethical.',
+                description: 'Identify the best candidates and train them more effectively. Reduce turnover and build a team that is not just certified, but truly competent.',
                 icon: Users
             },
             {
                 title: 'For the Institution: The Data Edge',
-                description: 'Gain unprecedented behavioral data across the entire lifecycle of an FA representative, from their first study session to their performance in simulated client meetings.',
+                description: 'Gain unprecedented behavioral data across the entire lifecycle of an FA representative, from study habits to simulated client meetings.',
                 icon: BarChart
             }
         ]
@@ -47,45 +83,40 @@ const slides = [
     {
         type: 'data_edge',
         title: 'The Data Edge: A Behavioral Sandbox',
-        description: 'The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* studies and performs in simulated fact-finding sessions—all without touching sensitive client information. Our dataset models the **adviser\'s behavior**, not the client\'s. This is an invaluable tool for accountability, identifying high-potential candidates, and managing risk. It is a tool for adviser development, not an offloading mechanism that contravenes the responsibilities of an FA representative.',
+        description: 'The ultimate value lies in simulation. We model the adviser\'s behavior—not the client\'s—providing an invaluable tool for accountability and risk management. This is a tool for adviser development, not an offloading mechanism that contravenes the responsibilities of an FA representative.',
         icon: ShieldCheck
     },
     {
-        type: 'pedagogy_intro',
-        title: 'The Underlying Pedagogy: Our Process',
-        description: 'Our system\'s effectiveness is rooted in a four-pillar methodology inspired by the Nobel Prize-winning work of behavioral economists like Daniel Kahneman, driving mastery and revealing the patterns that predict success.',
-        icon: BrainCircuit,
-    },
-    {
         type: 'pedagogy_pillars',
-        title: 'The Four Pillars',
+        title: 'The Four Pillars of Our Pedagogy',
+        description: 'Our system\'s effectiveness is rooted in a four-pillar methodology inspired by the Nobel Prize-winning work of behavioral economists like Daniel Kahneman.',
         points: [
             {
                 title: '1. Concept Bottleneck Identification',
-                description: "Instead of linear memorization, we actively identify and link concepts that connect chapters and often trip students up.",
+                description: "We actively identify and link the most difficult concepts that connect chapters and trip students up.",
                 icon: BrainCircuit
             },
             {
                 title: '2. Harder-Than-Real Mock Exams',
-                description: 'By making practice more demanding than the actual test, the real exam feels easier. This builds true "test fitness" and resilience under pressure.',
+                description: 'Our practice is more demanding than the actual test, building resilience and making the real exam feel easier.',
                 icon: Target
             },
             {
                 title: '3. AI-Powered Dynamic Questions',
-                description: 'Our Genkit-powered workflow explains not just why an answer is right, but why the distractors are wrong—a process that corrects errors before they become ingrained.',
+                description: 'Our system explains not just why an answer is right, but why the distractors are wrong—correcting errors before they become ingrained.',
                 icon: Zap
             },
             {
                 title: '4. Adaptive Knowledge Gap Training',
-                description: 'After a mock exam failure, the system adapts. The user tells the AI their weak chapters, and it generates a targeted quiz to turn those weaknesses into strengths.',
+                description: 'After a mock exam, the AI adapts, generating targeted quizzes to turn specific weaknesses into strengths.',
                 icon: Lightbulb
             }
         ]
     },
      {
         type: 'cta',
-        title: 'Partner With Us',
-        description: 'Gain an unfair advantage in the war for talent. Let us build a custom data sandbox for your agency to identify, train, and retain the next generation of elite advisers.',
+        title: 'The Irrefutable Conclusion',
+        description: 'We are not selling a new tool; we are selling auditable, quantifiable defense against the industry\'s biggest regulatory expense. Partner with us to gain an unfair advantage in the war for talent.',
         icon: Home
     },
 ]
@@ -100,7 +131,7 @@ export default function PitchDeckPage() {
     <main className="container mx-auto px-4 py-8 md:py-12 bg-slate-50 flex flex-col items-center justify-center min-h-screen">
        <Carousel
         plugins={[plugin.current]}
-        className="w-full max-w-4xl"
+        className="w-full max-w-5xl"
         onMouseEnter={plugin.current.stop}
         onMouseLeave={plugin.current.reset}
        >
@@ -108,13 +139,45 @@ export default function PitchDeckPage() {
           {slides.map((slide, index) => (
             <CarouselItem key={index}>
               <div className="p-1">
-                <Card className="min-h-[550px] flex flex-col justify-center shadow-lg">
+                <Card className="min-h-[600px] flex flex-col justify-center shadow-lg">
                   <CardHeader className="text-center">
                     <slide.icon className="w-12 h-12 text-primary mb-4 mx-auto" />
                     <CardTitle className="font-headline text-3xl md:text-4xl">{slide.title}</CardTitle>
                     <CardDescription className="text-lg mt-2 max-w-3xl mx-auto">{slide.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
+                     {slide.type === 'data_financial_risk' && 'points' in slide && (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
+                            {slide.points.map((point) => (
+                                <div key={point.label} className="p-4 bg-secondary/50 rounded-lg">
+                                    <p className="text-4xl font-bold text-primary font-headline">{point.stat}</p>
+                                    <p className="text-sm text-muted-foreground mt-2">{point.label}</p>
+                                </div>
+                            ))}
+                        </div>
+                     )}
+                     {slide.type === 'data_regulatory_risk' && 'table' in slide && (
+                        <div className="mt-6">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        {slide.table.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {slide.table.rows.map(row => (
+                                        <TableRow key={row.kpi}>
+                                            <TableCell className="font-semibold">{row.kpi}</TableCell>
+                                            <TableCell>
+                                                <p dangerouslySetInnerHTML={{ __html: (row.risk || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                            </TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">{row.solution}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                     )}
                     {slide.type === 'value_cycle' && 'points' in slide && (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
                             {slide.points.map((point) => (
@@ -140,7 +203,7 @@ export default function PitchDeckPage() {
                     {slide.type === 'cta' && (
                          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
                             <Link href="/whitepaper" passHref>
-                                <Button size="lg" variant="secondary" className="w-full sm:w-auto">
+                                <Button size="lg" variant="outline" className="w-full sm:w-auto">
                                     <BookOpen className="mr-2 h-4 w-4" />
                                     Read the Manifesto
                                 </Button>
@@ -173,3 +236,5 @@ export default function PitchDeckPage() {
     </main>
   );
 }
+
+    
