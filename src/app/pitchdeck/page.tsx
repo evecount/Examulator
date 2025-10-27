@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart } from 'lucide-react';
+import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 const learningPillars = [
@@ -102,11 +102,11 @@ export default function PitchDeckPage() {
         <Card className="mb-12 bg-background border-amber-500/20">
             <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center">
-                    <Heart className="mr-3 h-7 w-7 text-amber-500"/>
-                    The "Inner Track": Our Deeper Mission
+                    <ShieldCheck className="mr-3 h-7 w-7 text-amber-500"/>
+                    The Data Edge: A Behavioral Sandbox
                 </CardTitle>
                 <CardDescription>
-                    Our ultimate goal is to elevate the entire industry. The data we gather isn't just for prediction; it's for cultivation. We can use our AI to create role-playing scenarios, simulating a naive customer in a fact-finding session. This allows you to test and train a new adviser's understanding of their ethical duties—KYC, BSC, and the true privilege of being a financial adviser—before they ever meet a real client. This fosters a generation of advisers who are not just compliant, but competent and compassionate.
+                   The ultimate value lies in simulation. Our framework allows an AI to role-play a naive customer during a fact-finding session, providing unbridled access to how a new recruit *actually* performs. We can analyze their questioning strategy, their grasp of KYC, and their ability to build trust—long before they face a real client. This isn't just training; it's the construction of an invaluable dataset on human decision-making and adviser competency.
                 </CardDescription>
             </CardHeader>
         </Card>
