@@ -43,12 +43,12 @@ const investorPoints = [
     {
         title: 'Reduced Regulatory & Compliance Risk',
         description: 'A system that rigorously tests and validates knowledge ensures your advisers are not just certified, but truly competent, reducing the risk of mis-selling and compliance breaches.',
-        icon: DollarSign
+        icon: ShieldCheck
     },
     {
-        title: 'Performance Benchmarking',
-        description: 'Benchmark your agency\'s new recruits against industry-wide performance data. Identify strengths and weaknesses in your current training programs and optimize for success.',
-        icon: LineChart
+        title: 'Modeling Human Irrationality',
+        description: 'The learning process creates an unrepeatable dataset on user decision-making. This becomes the basis for an AI that understands and can counter human irrationality in financial advice.',
+        icon: BrainCircuit
     }
 ]
 
@@ -106,7 +106,7 @@ export default function PitchDeckPage() {
                     The Data Edge: A Behavioral Sandbox
                 </CardTitle>
                 <CardDescription>
-                   The ultimate value lies in simulation. Our framework allows an AI to role-play a naive customer during a fact-finding session, providing unbridled access to how a new recruit *actually* performs. We can analyze their questioning strategy, their grasp of KYC, and their ability to build trust—long before they face a real client. This isn't just training; it's the construction of an invaluable dataset on human decision-making and adviser competency.
+                   The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* performs in a simulated fact-finding session. We can analyze their questioning strategy, their grasp of KYC, and their ability to build trust—long before they face a real client. We aren't just training; we are constructing an invaluable dataset on human decision-making and adviser competency.
                 </CardDescription>
             </CardHeader>
         </Card>
