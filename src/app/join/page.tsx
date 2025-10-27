@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, DollarSign, Repeat, TrendingDown, Zap } from "lucide-react";
+import { Check, DollarSign, Repeat, TrendingDown, Zap, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 const features = [
@@ -89,11 +89,21 @@ export default function JoinPage() {
                         <p className="text-4xl font-bold font-headline tracking-tight">S$99</p>
                         <p className="text-muted-foreground text-sm">One-time payment for full lifetime access</p>
                     </div>
+
+                    <div className="border-t pt-6 text-center">
+                        <h3 className="font-headline text-lg font-semibold mb-2">How to Join</h3>
+                        <div className="p-4 bg-primary/10 rounded-lg text-sm text-left">
+                            <p>1. Pay <strong className="text-primary">S$99</strong> via PayNow to UEN:</p>
+                            <p className="font-mono bg-background p-2 my-2 rounded text-center text-lg">T24LL0209G</p>
+                            <p>2. **Crucially**, in the payment reference/comment field, enter the email address you will use to create your account.</p>
+                            <p className="mt-2">3. After payment, click the button below to create your account. Your access will be manually verified and granted within 12 hours.</p>
+                        </div>
+                    </div>
                 </CardContent>
                 <CardFooter className="p-8">
-                    <Link href="/" passHref className="w-full">
+                    <Link href="/signup" passHref className="w-full">
                         <Button size="lg" className="w-full text-lg bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg">
-                            Get Instant Access Now
+                           Create Account & Get Started <ArrowRight className="ml-2 h-5 w-5"/>
                         </Button>
                     </Link>
                 </CardFooter>

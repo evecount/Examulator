@@ -3,8 +3,9 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookOpen, Brain, FileText, Percent } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, FileText, Percent, User } from 'lucide-react';
 import Link from 'next/link';
+import { useUser } from '@/firebase';
 
 const examLinks = [
   { id: 'res5', name: 'RES5 Exam', icon: BookOpen },
@@ -19,24 +20,48 @@ const referenceLinks = [
 ]
 
 export default function Home() {
+  const { user, loading } = useUser();
+
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
-      <header className="text-center mb-12 md:mb-16">
-        <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
-          The EXAMULATOR
-        </h1>
-        <p className="text-muted-foreground mt-2 text-lg">Pass the CFMAS RES5, M9, M9A and HI exams in one month.</p>
-        <div className="mt-8">
-           <Link href="/survey" passHref>
-             <Button size="lg" className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg">
-                Start Your Free Preview <ArrowRight className="ml-2 h-5 w-5" />
+      <header className="flex justify-between items-center mb-12 md:mb-16">
+        <div>
+          <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
+            The EXAMULATOR
+          </h1>
+          <p className="text-muted-foreground mt-2 text-lg">Pass the CFMAS RES5, M9, M9A and HI exams in one month.</p>
+        </div>
+        <div>
+          {loading ? (
+             <Button variant="outline" size="icon" disabled>
+                <User className="h-5 w-5" />
              </Button>
-           </Link>
+          ) : user ? (
+            <Link href="/profile" passHref>
+               <Button variant="outline" size="icon">
+                <User className="h-5 w-5" />
+              </Button>
+            </Link>
+          ) : (
+            <Link href="/login" passHref>
+               <Button>Login</Button>
+            </Link>
+          )}
         </div>
       </header>
 
       <div className="max-w-5xl mx-auto">
         
+        {!user && (
+          <div className="text-center mb-12">
+            <Link href="/survey" passHref>
+                <Button size="lg" className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg">
+                  Start Your Free Preview <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+            </Link>
+          </div>
+        )}
+
         <div className="text-center mb-12">
              <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
              <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
