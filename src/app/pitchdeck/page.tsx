@@ -3,28 +3,28 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase } from 'lucide-react';
+import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart } from 'lucide-react';
 import Link from 'next/link';
 
 const learningPillars = [
     {
         title: '1. Concept Bottleneck Identification',
-        description: "Instead of linear memorization, we actively identify and link concepts that connect chapters and often trip students up. It's metacognitive learning at a higher level.",
+        description: "Inspired by research into cognitive science, we identify and link the core concepts that cause most learning failures, moving beyond simple memorization.",
         icon: BrainCircuit
     },
     {
         title: '2. Harder-Than-Real Mock Exams',
-        description: 'By making practice harder than the actual test, the real exam feels easier. Using AI to generate questions from real exam references and textbook content ensures you cover the full scope while testing for deeper understanding.',
+        description: 'By making practice more demanding than the actual test, the real exam feels easier. This builds true "test fitness" and resilience under pressure.',
         icon: Target
     },
     {
         title: '3. AI-Powered Dynamic Questions',
-        description: 'Our Genkit-powered workflow dynamically regenerates questions, with multiple-choice options that explain not just why an answer is right, but also why the others are wrong, solidifying your knowledge.',
+        description: 'Our Genkit-powered workflow explains not just why an answer is right, but why the distractors are wrong—a process that corrects errors before they become ingrained.',
         icon: Zap
     },
     {
         title: '4. Adaptive Knowledge Gap Training',
-        description: 'Failed an exam? Our AI Speed Quiz adapts to you. Tell it which chapters you were weak in, and it will generate a targeted quiz to turn your specific knowledge gaps into strengths.',
+        description: 'After a mock exam failure, the system adapts. The user tells the AI their weak chapters, and it generates a targeted quiz to turn those weaknesses into strengths.',
         icon: Lightbulb
     }
 ];
@@ -97,6 +97,18 @@ export default function PitchDeckPage() {
                     </div>
                 ))}
             </CardContent>
+        </Card>
+
+        <Card className="mb-12 bg-background border-amber-500/20">
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center">
+                    <Heart className="mr-3 h-7 w-7 text-amber-500"/>
+                    The "Inner Track": Our Deeper Mission
+                </CardTitle>
+                <CardDescription>
+                    Our ultimate goal is to elevate the entire industry. The data we gather isn't just for prediction; it's for cultivation. We can use our AI to create role-playing scenarios, simulating a naive customer in a fact-finding session. This allows you to test and train a new adviser's understanding of their ethical duties—KYC, BSC, and the true privilege of being a financial adviser—before they ever meet a real client. This fosters a generation of advisers who are not just compliant, but competent and compassionate.
+                </CardDescription>
+            </CardHeader>
         </Card>
 
         <div className="text-center mb-12">
