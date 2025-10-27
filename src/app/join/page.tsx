@@ -11,7 +11,7 @@ const features = [
     "Complete library of all study cards and reference guides",
     "Unlimited AI-powered adaptive quizzes",
     "Dynamic AI tracking to pinpoint your exact weak topics—an industry first.",
-    "Fully mobile-friendly to study on the go (even right before the test).",
+    "Fully mobile-friendly to study on your personal devices during your commute or right before the test.",
     "Proven methodology to pass in under 30 days"
 ];
 
