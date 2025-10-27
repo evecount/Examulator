@@ -100,8 +100,8 @@ export default function PitchDeckPage() {
         </Card>
 
         <div className="text-center mb-12">
-             <h2 className="font-headline text-3xl font-bold">The Underlying Pedagogy</h2>
-             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Our system's effectiveness is rooted in a proven, four-pillar methodology that drives mastery and reveals learning patterns.</p>
+             <h2 className="font-headline text-3xl font-bold">The Underlying Pedagogy: Our "Nobel-Winning" Process</h2>
+             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Our system's effectiveness is rooted in a proven, four-pillar methodology that drives mastery and reveals the learning patterns that predict success.</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
@@ -125,7 +125,7 @@ export default function PitchDeckPage() {
                 <Link href="/whitepaper" passHref>
                     <Button size="lg" variant="secondary" className="w-full sm:w-auto">
                         <BookOpen className="mr-2 h-4 w-4" />
-                        Read the Whitepaper
+                        Read the Manifesto
                     </Button>
                 </Link>
                 <Link href="https://www.linkedin.com/company/examulator/" passHref target="_blank" rel="noopener noreferrer">
