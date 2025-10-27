@@ -1,8 +1,8 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { BookOpen, FileText, Percent, Brain } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, BookOpen, Brain, FileText, Percent } from 'lucide-react';
 import Link from 'next/link';
 
 const examLinks = [
@@ -25,12 +25,19 @@ export default function Home() {
           The EXAMULATOR
         </h1>
         <p className="text-muted-foreground mt-2 text-lg">Pass the CFMAS RES5, M9, M9A and HI exams in one month.</p>
+        <div className="mt-8">
+           <Link href="/survey" passHref>
+             <Button size="lg" className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg">
+                Start Your Free Preview <ArrowRight className="ml-2 h-5 w-5" />
+             </Button>
+           </Link>
+        </div>
       </header>
 
       <div className="max-w-5xl mx-auto">
         
         <div className="text-center mb-12">
-             <h2 className="font-headline text-3xl font-bold">Get Started</h2>
+             <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
              <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
         </div>
 
