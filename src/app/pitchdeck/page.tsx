@@ -20,18 +20,24 @@ const slides = [
     },
     {
         type: 'problem',
-        title: 'The Core Industry Challenges We Solve',
+        title: 'The Core Industry Challenge: A Crisis of Bad Advice',
         icon: AlertTriangle,
         points: [
             {
-                title: 'The Regulatory & Financial Gap',
-                description: 'The cost of non-compliance is surging. The FIDReC claims limit has increased to S$150,000 per case, with an average claim amount of S$51,599. Market Conduct failures (unsuitability) are the #1 cause, making up 38% of all disputes.'
+                title: 'Regulatory & Financial Risk',
+                description: 'Market Conduct failures are the #1 cause of disputes (38%), leading to an average claim of S$51,599 and a new adjudication limit of S$150,000.'
             },
             {
-                title: 'The Competency & Turnover Crisis',
-                description: 'High adviser turnover means valuable client relationships walk out the door. The majority of disputes (64%) originate from licensed FAs and brokers, proving the problem lies with inadequate training and assessment within agencies themselves.'
+                title: 'Competency & Turnover',
+                description: 'Licensed FAs & Brokers drive the majority of all claims (64%), proving the problem is adviser competence, not the products themselves.'
             }
         ]
+    },
+     {
+        type: 'data_insight',
+        title: 'The Data: An Advisory, Not Product, Problem',
+        icon: BarChart,
+        description: 'The FIDReC report is clear: with Life Insurance at 54% of claims and advisory firms at 64%, the crisis is in the quality of advice, especially for complex products like ILPs where fund selection risk is borne by the client.',
     },
     {
         type: 'data_financial_risk',
@@ -70,13 +76,14 @@ const slides = [
     {
         type: 'data_edge',
         title: 'The Data Edge: A Behavioral Sandbox',
+        icon: UserCheck,
         description: 'The ultimate value lies in simulation. We model the adviser\'s behavior—not the client\'s—providing an invaluable tool for accountability and risk management. This is a tool for adviser development, not an offloading mechanism that contravenes the responsibilities of an FA representative.',
-        icon: UserCheck
     },
     {
         type: 'value_cycle',
         title: 'A Virtuous Cycle of Value',
         description: 'Our system creates a powerful feedback loop. Better learning for the individual creates better data for the institution, which in turn helps build a more competent and ethical industry.',
+        icon: ShieldCheck,
         points: [
             {
                 title: 'For the Student',
@@ -99,6 +106,7 @@ const slides = [
         type: 'pedagogy_pillars',
         title: 'The Four Pillars of Our Pedagogy',
         description: 'Our system\'s effectiveness is rooted in a four-pillar methodology inspired by the Nobel Prize-winning work of behavioral economists like Daniel Kahneman.',
+        icon: BrainCircuit,
         points: [
             {
                 title: '1. Concept Bottleneck Identification',
@@ -150,7 +158,7 @@ export default function PitchDeckPage() {
               <div className="p-1">
                 <Card className="min-h-[600px] flex flex-col justify-center shadow-lg">
                   <CardHeader className="text-center">
-                    <slide.icon className="w-12 h-12 text-primary mb-4 mx-auto" />
+                    {slide.icon && <slide.icon className="w-12 h-12 text-primary mb-4 mx-auto" />}
                     <CardTitle className="font-headline text-3xl md:text-4xl">{slide.title}</CardTitle>
                     {slide.description && <CardDescription className="text-lg mt-2 max-w-3xl mx-auto">{slide.description}</CardDescription>}
                   </CardHeader>
