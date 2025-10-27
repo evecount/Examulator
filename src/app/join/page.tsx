@@ -3,17 +3,34 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check } from "lucide-react";
+import { Check, DollarSign, Repeat, TrendingDown } from "lucide-react";
 import Link from "next/link";
 
 const features = [
     "Full access to all mock exams (RES5, M9, M9A, HI)",
     "Complete library of all study cards and reference guides",
-    "Unlimited AI-powered adaptive quizzes",
-    "Dynamic AI tracking to pinpoint your exact weak topics—an industry first.",
-    "Fully mobile-friendly to study on your personal devices during your commute or right before the test.",
+    "Unlimited AI-powered adaptive quizzes to pinpoint your exact weak topics—an industry first.",
+    "Fully mobile-friendly to study on your personal devices during your commute, not just on a work computer.",
     "Proven methodology to pass in under 30 days"
 ];
+
+const stats = [
+    {
+        icon: TrendingDown,
+        title: "High Failure Rates",
+        description: "Many professional exams have high failure rates on the first attempt, leading to costly delays in your career."
+    },
+    {
+        icon: Repeat,
+        title: "Costly Retakes",
+        description: "The fee to retake just one exam like the RES5 can be over S$200, not including the cost of your time."
+    },
+    {
+        icon: DollarSign,
+        title: "Invest in Success",
+        description: "Our one-time fee is a small investment to ensure you pass on your first try, saving you time and money."
+    }
+]
 
 export default function JoinPage() {
     return (
@@ -39,9 +56,23 @@ export default function JoinPage() {
                             ))}
                         </ul>
                     </div>
+
+                    <div className="mt-6 border-t pt-6">
+                        <h3 className="font-headline text-lg font-semibold mb-4 text-center">Stop Wasting Time & Money</h3>
+                        <div className="grid grid-cols-1 gap-4 text-center">
+                            {stats.map((stat, index) => (
+                                <div key={index} className="p-4 bg-muted/50 rounded-lg">
+                                    <stat.icon className="h-8 w-8 text-primary mx-auto mb-2" />
+                                    <h4 className="font-semibold text-foreground">{stat.title}</h4>
+                                    <p className="text-sm text-muted-foreground">{stat.description}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
                     <div className="text-center pt-4">
                         <p className="text-4xl font-bold font-headline tracking-tight">S$99</p>
-                        <p className="text-muted-foreground text-sm">One-time payment for full access</p>
+                        <p className="text-muted-foreground text-sm">One-time payment for full lifetime access</p>
                     </div>
                 </CardContent>
                 <CardFooter className="p-8">
