@@ -6,7 +6,7 @@ import React, { useState, useMemo } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2, Building, PiggyBank, University } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2, Building, PiggyBank, University, Users, Globe2 } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -232,7 +232,7 @@ const policyDocumentsCard = {
         {
             clause: '**Benefit Provisions**',
             type: 'All Health Policies',
-            purpose: 'Details the **nature and extent of benefits payable** (e.g., how the daily room and board is defined, or how surgical benefits are paid).'
+            purpose: 'Details the **nature and extent of benefits payable** (e.g., how the daily room and board is defined, or how a surgical benefits are paid).'
         },
         {
             clause: '**Exclusions**',
@@ -1233,8 +1233,8 @@ const auditMethodsConcept = {
 
 const externalResources = {
     title: 'External Regulatory & Reference Links',
-    icon: LinkIcon,
-    description: 'Direct links to the official regulatory bodies and consumer resources that govern financial advisory services in Singapore.',
+    icon: Globe2,
+    description: 'Direct links to the official regulatory bodies, consumer resources, and key industry associations that govern financial advisory services in Singapore.',
     links: [
         { name: 'MAS - Financial Advisers Act (FAA)', url: 'https://sso.agc.gov.sg/Act/FAA2001', category: 'Legislation' },
         { name: 'MAS - Financial Advisers Regulations (FAR)', url: 'https://sso.agc.gov.sg/SL/FAA2001-RG2', category: 'Legislation' },
@@ -1242,7 +1242,11 @@ const externalResources = {
         { name: 'MAS - Code on Collective Investment Schemes', url: 'https://www.mas.gov.sg/regulation/codes/code-on-collective-investment-schemes', category: 'Regulation' },
         { name: 'MoneySENSE - National Financial Education', url: 'https://www.moneysense.gov.sg/', category: 'Consumer Education' },
         { name: 'CPF Board Official Website', url: 'https://www.cpf.gov.sg/', category: 'National Schemes' },
-        { name: 'FIDReC - Dispute Resolution', url: 'https://www.fidrec.com.sg/', category: 'Dispute Resolution' }
+        { name: 'FIDReC - Dispute Resolution', url: 'https://www.fidrec.com.sg/', category: 'Dispute Resolution' },
+        { name: 'LifeSG - Government Services Portal', url: 'https://www.life.gov.sg/', category: 'Government Services' },
+        { name: 'SIAS - Securities Investors Association', url: 'https://sias.org.sg/', category: 'Investor Advocacy' },
+        { name: 'IMAS - Investment Management Association', url: 'https://www.imas.org.sg/', category: 'Industry Association' },
+        { name: 'ABS - The Association of Banks in Singapore', url: 'https://abs.org.sg/', category: 'Industry Association' }
     ]
 };
 
