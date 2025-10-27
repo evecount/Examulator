@@ -3,15 +3,14 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, DollarSign, Repeat, TrendingDown } from "lucide-react";
+import { Check, DollarSign, Repeat, TrendingDown, Zap } from "lucide-react";
 import Link from "next/link";
 
 const features = [
     "Full access to all mock exams (RES5, M9, M9A, HI)",
     "Complete library of all study cards and reference guides",
     "Unlimited AI-powered adaptive quizzes to pinpoint your exact weak topics—an industry first.",
-    "Fully mobile-friendly to study on your personal devices during your commute, not just on a work computer.",
-    "Proven methodology to pass in under 30 days"
+    "Fully mobile-friendly to study on your personal devices during your commute, not just on a work computer."
 ];
 
 const stats = [
@@ -56,8 +55,24 @@ export default function JoinPage() {
                             ))}
                         </ul>
                     </div>
+                    
+                    <div className="border-t pt-6">
+                        <h3 className="font-headline text-lg font-semibold mb-4 text-center flex items-center justify-center gap-2">
+                            <Zap className="h-6 w-6 text-yellow-500" />
+                            Go Beyond Mock Papers
+                        </h3>
+                        <div className="text-center bg-muted/50 p-4 rounded-lg">
+                           <p className="text-sm text-muted-foreground">
+                                Anyone who has taken these exams knows: static mock papers don't work for harder papers like M9A or RES5. They don't teach you *how* to think.
+                           </p>
+                           <p className="text-sm text-foreground font-semibold mt-2">
+                                Our system is designed to help you map your knowledge, identify gaps, and truly absorb the content. It’s about raising the bar for understanding, so you become a more competent and confident FA representative.
+                           </p>
+                        </div>
+                    </div>
 
-                    <div className="mt-6 border-t pt-6">
+
+                    <div className="border-t pt-6">
                         <h3 className="font-headline text-lg font-semibold mb-4 text-center">Stop Wasting Time & Money</h3>
                         <div className="grid grid-cols-1 gap-4 text-center">
                             {stats.map((stat, index) => (
