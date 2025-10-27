@@ -61,11 +61,17 @@ const slides = [
         table: {
             headers: ['KPI Failure', 'Quantified Risk (FIDReC)', 'EXAMULATOR Solution'],
             rows: [
-                { kpi: 'Market Misconduct', risk: '**38% of all claims** are from Market Conduct failures.', solution: 'Simulations prove adviser competency on suitability, providing an auditable trail for non-sales KPIs.' },
+                { kpi: 'Market Misconduct', risk: '**38% of all claims** are from Market Conduct failures.', solution: 'AI-driven simulations prove adviser competency on suitability, providing an auditable trail for non-sales KPIs.' },
                 { kpi: 'Target Vulnerability', risk: '**50% of claimants** are in the vulnerable 51-70 age group.', solution: 'Behavioral analytics flags knowledge gaps that lead to high-risk interactions with vulnerable clients.' },
                 { kpi: 'Operational Drag', risk: '**Over 44% of claims** take more than 6 months to resolve.', solution: 'By identifying high-risk candidates early, we reduce the number of future disputes, freeing up compliance resources.' },
             ]
         }
+    },
+    {
+        type: 'data_edge',
+        title: 'The Data Edge: A Behavioral Sandbox',
+        description: 'The ultimate value lies in simulation. We model the adviser\'s behavior—not the client\'s—providing an invaluable tool for accountability and risk management. This is a tool for adviser development, not an offloading mechanism that contravenes the responsibilities of an FA representative.',
+        icon: UserCheck
     },
     {
         type: 'value_cycle',
@@ -84,16 +90,10 @@ const slides = [
             },
             {
                 title: 'For the Institution',
-                description: 'Gain unprecedented behavioral data on adviser competency, from study habits to simulated ethical challenges.',
+                description: 'Gain unprecedented behavioral data on adviser competency, from study habits to simulated ethical challenges, across the entire career lifecycle.',
                 icon: ShieldCheck
             }
         ]
-    },
-    {
-        type: 'data_edge',
-        title: 'The Data Edge: A Behavioral Sandbox',
-        description: 'The ultimate value lies in simulation. We model the adviser\'s behavior—not the client\'s—providing an invaluable tool for accountability and risk management. This is a tool for adviser development, not an offloading mechanism that contravenes the responsibilities of an FA representative.',
-        icon: UserCheck
     },
     {
         type: 'pedagogy_pillars',
