@@ -42,7 +42,7 @@ const investorPoints = [
     },
     {
         title: 'Reduced Regulatory & Compliance Risk',
-        description: 'A system that rigorously tests and validates knowledge ensures your advisers are not just certified, but truly competent, reducing the risk of mis-selling and compliance breaches.',
+        description: "A system that rigorously tests and validates knowledge ensures your advisers are not just certified, but truly competent, reducing the risk of mis-selling and compliance breaches. This is a tool for accountability, not a mechanism to offload it.",
         icon: ShieldCheck
     },
     {
