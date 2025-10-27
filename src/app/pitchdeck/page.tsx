@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart, ShieldCheck } from 'lucide-react';
+import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart, ShieldCheck, UserCheck } from 'lucide-react';
 import Link from 'next/link';
 
 const learningPillars = [
@@ -46,9 +46,9 @@ const investorPoints = [
         icon: ShieldCheck
     },
     {
-        title: 'Modeling Human Irrationality',
-        description: 'The learning process creates an unrepeatable dataset on user decision-making. This becomes the basis for an AI that understands and can counter human irrationality in financial advice.',
-        icon: BrainCircuit
+        title: 'Adviser-Centric Data, Not Client Data',
+        description: "Our dataset is unique because it models the adviser's behavior—their learning patterns, ethical choices, and blind spots. This provides a 360-degree view of their professional DNA without touching sensitive client information.",
+        icon: UserCheck
     }
 ]
 
@@ -106,7 +106,7 @@ export default function PitchDeckPage() {
                     The Data Edge: A Behavioral Sandbox
                 </CardTitle>
                 <CardDescription>
-                   The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* performs in a simulated fact-finding session. We can analyze their questioning strategy, their grasp of KYC, and their ability to build trust—long before they face a real client. We aren't just training; we are constructing an invaluable dataset on human decision-making and adviser competency.
+                   The ultimate value lies in simulation. We provide unbridled access to how a new recruit *actually* performs in a simulated fact-finding session. We can analyze their questioning strategy, their grasp of KYC, and their ability to build trust—long before they face a real client. We are constructing an invaluable dataset on adviser competency and human decision-making.
                 </CardDescription>
             </CardHeader>
         </Card>
