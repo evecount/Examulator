@@ -61,9 +61,14 @@ export default function Home() {
                   </Button>
                 </Link>
               ) : (
-                <Link href="/login" passHref>
-                   <Button>Login / Sign Up</Button>
-                </Link>
+                <div className="flex items-center gap-2">
+                    <Link href="/login" passHref>
+                       <Button variant="ghost">Login</Button>
+                    </Link>
+                    <Link href="/join" passHref>
+                        <Button>Sign Up</Button>
+                    </Link>
+                </div>
               )}
             </div>
         </header>
@@ -80,44 +85,48 @@ export default function Home() {
         
         <div className="relative mb-16">
             <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-                 <Card className="bg-white/80 dark:bg-black/80 backdrop-blur-md text-center p-8 shadow-2xl w-full max-w-3xl animate-in fade-in-50 duration-1000">
+                 <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full max-w-4xl animate-in fade-in-50 duration-1000 rounded-2xl">
                    <Tabs defaultValue="diagnostic" className="w-full">
-                        <TabsList className="grid w-full grid-cols-2">
-                            <TabsTrigger value="diagnostic">AI Diagnostic</TabsTrigger>
-                            <TabsTrigger value="mock">Try a Mock Exam</TabsTrigger>
+                        <TabsList className="grid w-full grid-cols-2 bg-purple-900/50 text-purple-200">
+                            <TabsTrigger value="diagnostic" className="data-[state=active]:bg-white/90 data-[state=active]:text-purple-800 data-[state=active]:shadow-lg">AI Diagnostic</TabsTrigger>
+                            <TabsTrigger value="mock" className="data-[state=active]:bg-white/90 data-[state=active]:text-purple-800 data-[state=active]:shadow-lg">Try a Mock Exam</TabsTrigger>
                         </TabsList>
                         <TabsContent value="diagnostic" className="mt-6">
-                            <CardHeader className="p-0">
-                                <CardTitle className="font-headline text-3xl font-bold">The Bias-Free AI Diagnostic</CardTitle>
-                                <CardDescription className="mt-2">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
-                            </CardHeader>
-                            <CardContent className="p-0 mt-4">
-                                <div className="bg-black/10 dark:bg-black/20 p-4 rounded-lg italic text-foreground/80 max-w-2xl mx-auto">
-                                     <p><strong>The Truth About Why Candidates Fail.</strong></p>
-                                     <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
-                                </div>
-                                <Link href="/survey" passHref className="mt-6 inline-block">
-                                    <Button size="lg" className="text-base bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
-                                      Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
-                                    </Button>
-                                </Link>
-                            </CardContent>
+                           <Card className="bg-white/10 dark:bg-black/20 text-white border-white/20">
+                               <CardHeader>
+                                   <CardTitle className="font-headline text-3xl font-bold">The Bias-Free AI Diagnostic</CardTitle>
+                                   <CardDescription className="text-purple-200">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
+                               </CardHeader>
+                               <CardContent className="text-center">
+                                   <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
+                                        <p><strong>The Truth About Why Candidates Fail.</strong></p>
+                                        <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
+                                   </div>
+                                   <Link href="/survey" passHref className="mt-6 inline-block">
+                                       <Button size="lg" className="text-base bg-white text-purple-700 hover:bg-gray-100 font-bold shadow-lg">
+                                         Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
+                                       </Button>
+                                   </Link>
+                               </CardContent>
+                           </Card>
                         </TabsContent>
                         <TabsContent value="mock" className="mt-6">
-                             <CardHeader className="p-0">
-                                <CardTitle className="font-headline text-3xl font-bold">Dive Straight In</CardTitle>
-                                <CardDescription className="mt-2">Ready to test your knowledge? Jump into a full mock exam for any of the CFMAS modules right now.</CardDescription>
-                            </CardHeader>
-                            <CardContent className="p-0 mt-4">
-                               <div className="bg-black/10 dark:bg-black/20 p-4 rounded-lg italic text-foreground/80 max-w-2xl mx-auto">
-                                    <p>Our mock exams are designed to be harder than the real thing, using AI-vetted questions that simulate the actual computer-based test environment.</p>
-                               </div>
-                                <Link href="#exam-hub" passHref className="mt-6 inline-block">
-                                    <Button size="lg" variant="secondary" className="text-base">
-                                      Go to Exam Hub <ArrowRight className="ml-2 h-5 w-5" />
-                                    </Button>
-                                </Link>
-                            </CardContent>
+                             <Card className="bg-white/10 dark:bg-black/20 text-white border-white/20">
+                               <CardHeader>
+                                   <CardTitle className="font-headline text-3xl font-bold">Dive Straight In</CardTitle>
+                                   <CardDescription className="text-purple-200">Ready to test your knowledge? Jump into a full mock exam for any of the CFMAS modules right now.</CardDescription>
+                               </CardHeader>
+                               <CardContent className="text-center">
+                                  <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
+                                       <p>Our mock exams are designed to be harder than the real thing, using AI-vetted questions that simulate the actual computer-based test environment.</p>
+                                  </div>
+                                   <Link href="#exam-hub" passHref className="mt-6 inline-block">
+                                       <Button size="lg" variant="secondary" className="text-base font-bold shadow-lg">
+                                         Go to Exam Hub <ArrowRight className="ml-2 h-5 w-5" />
+                                       </Button>
+                                   </Link>
+                               </CardContent>
+                             </Card>
                         </TabsContent>
                     </Tabs>
                 </Card>
