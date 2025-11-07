@@ -106,20 +106,20 @@ export default function Home() {
                 <p className="text-muted-foreground mt-2">Get a head start with our free, high-value study materials.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-                <Link href="/free-download" passHref>
+                <Link href="/res5-numerics" passHref>
                     <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-3">
                         <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
-                        Free RES5 Study Aid
+                        Free RES5 Numerical List
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="flex-grow">
-                        <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
+                        <CardDescription>A must-have study aid covering all the key numbers for the RES5 exam.</CardDescription>
                     </CardContent>
                     </Card>
                 </Link>
-                <Link href="/free-download" passHref>
+                <Link href="/flashcards" passHref>
                     <Card className="h-full flex flex-col bg-sky-50 hover:border-sky-500 hover:shadow-lg transition-all group border-sky-200">
                         <CardHeader>
                         <CardTitle className="flex items-center gap-3">
