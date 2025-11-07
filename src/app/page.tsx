@@ -84,7 +84,7 @@ export default function Home() {
       <div className="max-w-5xl mx-auto">
         
         <div className="relative mb-16">
-            <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
+             <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
                  <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full max-w-4xl animate-in fade-in-50 duration-1000 rounded-2xl">
                    <Tabs defaultValue="diagnostic" className="w-full">
                         <TabsList className="grid w-full grid-cols-2 bg-purple-900/50 text-purple-200">
@@ -181,6 +181,19 @@ export default function Home() {
                         </CardContent>
                       </Card>
                     </Link>
+                    <Link href="/free-download" passHref>
+                       <Card className="h-full flex flex-col bg-sky-50 hover:border-sky-500 hover:shadow-lg transition-all group border-sky-200">
+                         <CardHeader>
+                           <CardTitle className="flex items-center gap-3">
+                             <Brain className="w-6 h-6 text-sky-600 group-hover:scale-110 transition-transform" />
+                             Free 100 Flashcards
+                           </CardTitle>
+                         </CardHeader>
+                         <CardContent className="flex-grow">
+                           <CardDescription>Get a deck of 100 flashcards covering 25 questions from each of the 4 main exams.</CardDescription>
+                         </CardContent>
+                       </Card>
+                     </Link>
                 </div>
             </div>
         </div>
