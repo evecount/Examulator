@@ -18,7 +18,6 @@ export default function Header() {
                 <BrainCircuit className="h-7 w-7" />
                 <span className="font-headline text-xl font-bold">EXAMULATOR</span>
             </Link>
-            <Link href="/cfmas" className="text-gray-300 hover:text-white transition-colors">CFMAS Exams</Link>
             <Link href="/learn" className="text-gray-300 hover:text-white transition-colors">Why Learning is Hard</Link>
             <Link href="/methodology" className="text-gray-300 hover:text-white transition-colors">Our Method</Link>
             <Link href="/for-parents" className="text-gray-300 hover:text-white transition-colors">For Parents</Link>
