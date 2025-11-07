@@ -92,17 +92,19 @@ export default function DiagnosticPage() {
     const totalSteps = surveyFlow.length;
 
     const handleAnswer = async (id: string | number, value: any, isCorrect?: boolean) => {
-        setAnswers(prev => ({ ...prev, [id]: { value, isCorrect } }));
+        const newAnswers = { ...answers, [id]: { value, isCorrect } };
+        setAnswers(newAnswers);
 
         if (user && firestore) {
             try {
+                // Use a consistent document ID, like the user's UID, to update their responses
                 const responseRef = doc(collection(firestore, 'survey_responses'), user.uid);
                 await setDoc(responseRef, {
                     uid: user.uid,
                     isAnonymous: user.isAnonymous,
                     responses: {
-                        ...answers,
-                        [id]: { value, isCorrect, timestamp: serverTimestamp() }
+                        ...answers, // pass the previous state of answers
+                        [id]: { value, isCorrect, timestamp: serverTimestamp() } // add the new answer
                     },
                     lastUpdated: serverTimestamp()
                 }, { merge: true });
@@ -111,15 +113,17 @@ export default function DiagnosticPage() {
             }
         }
 
+        // Auto-advance after a short delay
         setTimeout(() => {
             handleNext();
-        }, isCorrect !== undefined ? 1500 : 200);
+        }, isCorrect !== undefined ? 1500 : 200); // Longer delay for answered questions to read feedback
     };
 
     const handleNext = () => {
         if (step < totalSteps - 1) {
             setStep(s => s + 1);
         } else {
+            // Finished the diagnostic, navigate to the next logical page
             router.push('/join');
         }
     };
@@ -131,6 +135,21 @@ export default function DiagnosticPage() {
             </main>
         )
     }
+
+    // This handles cases where a hard question might be missing from the data
+    if (!currentItem?.content) {
+        if (step < totalSteps -1) {
+            setStep(s => s + 1);
+        } else {
+            router.push('/join');
+        }
+        return (
+             <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
+                <p>Loading question...</p>
+            </main>
+        )
+    }
+
 
     return (
         <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
