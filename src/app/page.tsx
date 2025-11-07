@@ -48,6 +48,7 @@ export default function Home() {
                 <Link href="/" className="font-bold text-lg text-primary">EXAMULATOR</Link>
                 <Link href="/learn" className="text-muted-foreground hover:text-primary transition-colors">Why Learning is Hard</Link>
                 <Link href="/methodology" className="text-muted-foreground hover:text-primary transition-colors">Our Method</Link>
+                <Link href="/for-parents" className="text-muted-foreground hover:text-primary transition-colors">For Parents</Link>
             </nav>
              <div>
               {loading ? (
@@ -79,22 +80,40 @@ export default function Home() {
                     CFMAS Guaranteed: Pass RES5, M9, M9A & HI in 27 Days.
                 </h1>
                 <p className="text-muted-foreground mt-4 text-lg max-w-xl">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
+                 <div className="mt-6 flex gap-4">
+                    <Link href="#exam-hub" passHref>
+                        <Button size="lg" className="text-base">
+                            Try a Mock Exam <ArrowRight className="ml-2 h-5 w-5" />
+                        </Button>
+                    </Link>
+                    <Link href="/survey" passHref>
+                        <Button size="lg" variant="outline" className="text-base">
+                           Take the AI Diagnostic
+                        </Button>
+                    </Link>
+                 </div>
             </div>
             <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full rounded-2xl">
                  <CardHeader>
-                    <CardTitle className="font-headline text-3xl font-bold">Try a Mock Exam Now</CardTitle>
-                    <CardDescription className="text-purple-200">Ready to test your knowledge? Jump into a full mock exam for any of the CFMAS modules right now.</CardDescription>
+                    <CardTitle className="font-headline text-3xl font-bold">The EXAMULATOR Method</CardTitle>
+                    <CardDescription className="text-purple-200">A smarter way to learn, built on four pillars of cognitive science and AI.</CardDescription>
 
                 </CardHeader>
-                <CardContent className="text-center">
-                    <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
-                        <p>Our mock exams are designed to be harder than the real thing, using AI-vetted questions that simulate the actual computer-based test environment.</p>
+                <CardContent className="text-left space-y-4">
+                    <div className="flex items-start gap-3">
+                        <Zap className="h-6 w-6 text-yellow-300 mt-1"/>
+                        <div>
+                            <h4 className="font-bold">AI-Powered Dynamic Questions</h4>
+                            <p className="text-sm text-purple-200">Our AI doesn't just test you; it teaches you why wrong answers are wrong, creating an unbreakable foundation of knowledge.</p>
+                        </div>
                     </div>
-                    <Link href="#exam-hub" passHref className="mt-6 inline-block">
-                        <Button size="lg" className="text-base bg-white text-purple-700 hover:bg-gray-100 font-bold shadow-lg">
-                            Go to Exam Hub <ArrowRight className="ml-2 h-5 w-5" />
-                        </Button>
-                    </Link>
+                     <div className="flex items-start gap-3">
+                        <Brain className="h-6 w-6 text-yellow-300 mt-1"/>
+                        <div>
+                            <h4 className="font-bold">Adaptive Knowledge Gap Training</h4>
+                            <p className="text-sm text-purple-200">The system identifies your weak spots and generates personalized quizzes to turn them into strengths, dynamically.</p>
+                        </div>
+                    </div>
                 </CardContent>
             </Card>
         </section>
