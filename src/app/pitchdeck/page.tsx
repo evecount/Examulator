@@ -163,7 +163,7 @@ export default function PitchDeckPage() {
                     {slide.description && <CardDescription className="text-lg mt-2 max-w-3xl mx-auto">{slide.description}</CardDescription>}
                   </CardHeader>
                   <CardContent>
-                     {slide.type === 'problem' && 'points' in slide && (
+                     {slide.type === 'problem' && 'points' in slide && slide.points && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 text-center">
                             {slide.points.map((point) => (
                                 <div key={point.title} className="p-4 bg-secondary/50 rounded-lg">
@@ -173,7 +173,7 @@ export default function PitchDeckPage() {
                             ))}
                         </div>
                      )}
-                     {slide.type === 'data_financial_risk' && 'points' in slide && (
+                     {slide.type === 'data_financial_risk' && 'points' in slide && slide.points && (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
                             {slide.points.map((point) => (
                                 <div key={point.label} className="p-4 bg-primary/10 rounded-lg">
@@ -183,7 +183,7 @@ export default function PitchDeckPage() {
                             ))}
                         </div>
                      )}
-                     {slide.type === 'data_regulatory_risk' && 'table' in slide && (
+                     {slide.type === 'data_regulatory_risk' && 'table' in slide && slide.table && (
                         <div className="mt-6">
                             <Table>
                                 <TableHeader>
@@ -205,7 +205,7 @@ export default function PitchDeckPage() {
                             </Table>
                         </div>
                      )}
-                    {slide.type === 'value_cycle' && 'points' in slide && (
+                    {slide.type === 'value_cycle' && 'points' in slide && slide.points && (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
                             {slide.points.map((point) => (
                                 <div key={point.title} className="p-4 text-center">
@@ -216,7 +216,7 @@ export default function PitchDeckPage() {
                             ))}
                         </div>
                     )}
-                    {slide.type === 'pedagogy_pillars' && 'points' in slide && (
+                    {slide.type === 'pedagogy_pillars' && 'points' in slide && slide.points && (
                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
                             {slide.points.map((pillar) => (
                                 <div key={pillar.title} className="p-4">
@@ -263,3 +263,5 @@ export default function PitchDeckPage() {
     </main>
   );
 }
+
+    
