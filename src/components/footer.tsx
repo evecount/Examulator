@@ -17,7 +17,7 @@ const footerLinks = {
         { href: '/whitepaper', text: 'Manifesto' },
     ],
     "Free Resources": [
-        { href: '/diagnostic', text: 'AI Diagnostic' },
+        { href: '/diagnostic', text: 'AI Diagnostic Hub' },
         { href: '/survey', text: '3-Min Survey' },
         { href: '/res5-numerics', text: 'RES5 Numerics List' },
         { href: '/flashcards', text: 'Free Flashcards' },

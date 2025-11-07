@@ -74,7 +74,7 @@ export default function LearnPage() {
 
         <div className="text-center mb-12">
              <h2 className="font-headline text-3xl font-bold">Ready to Start Learning Smarter?</h2>
-             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Take our 3-minute diagnostic to discover your unique learning style and see how our AI can build a personalized path to success for you or your child.</p>
+             <p className="text-muted-foreground mt-2 max-w-3xl mx-auto">Take our diagnostic assessment to discover your unique learning style and see how our AI can build a personalized path to success for you or your child.</p>
                 <Link href="/diagnostic" passHref className="mt-6 inline-block">
                     <Button size="lg" variant="default" className="text-base">
                       Take the Bias-Free Diagnostic Now <Zap className="ml-2 h-5 w-5" />
