@@ -37,8 +37,8 @@ export default function Footer() {
     return (
         <footer className="bg-gray-900 text-gray-300">
             <div className="container mx-auto px-4 py-12">
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
-                    <div className="col-span-2 md:col-span-1">
+                <div className="flex flex-wrap justify-between gap-8">
+                    <div className="w-full md:w-1/4 mb-8 md:mb-0">
                         <Link href="/" className="flex items-center gap-2 text-white">
                             <BrainCircuit className="h-7 w-7" />
                             <span className="font-headline text-xl font-bold">EXAMULATOR</span>
@@ -47,21 +47,22 @@ export default function Footer() {
                             A bespoke ML engine for human learning. Pass your CFMAS exams in 27 days, guaranteed.
                         </p>
                     </div>
-
-                    {Object.entries(footerLinks).map(([title, links]) => (
-                        <div key={title}>
-                            <h3 className="font-headline text-base font-semibold text-white tracking-wider uppercase">{title}</h3>
-                            <ul className="mt-4 space-y-3">
-                                {links.map(link => (
-                                    <li key={link.href}>
-                                        <Link href={link.href} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">
-                                            {link.text}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
+                    <div className="w-full md:w-auto grid grid-cols-2 sm:grid-cols-4 gap-8">
+                        {Object.entries(footerLinks).map(([title, links]) => (
+                            <div key={title}>
+                                <h3 className="font-headline text-base font-semibold text-white tracking-wider uppercase">{title}</h3>
+                                <ul className="mt-4 space-y-3">
+                                    {links.map(link => (
+                                        <li key={link.href}>
+                                            <Link href={link.href} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">
+                                                {link.text}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
                 <div className="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
