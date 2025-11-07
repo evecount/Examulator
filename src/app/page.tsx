@@ -5,8 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { ArrowRight, BrainCircuit, ShieldCheck, Zap, MonitorPlay, GraduationCap, Briefcase, Users } from 'lucide-react';
 import Link from 'next/link';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 import React from 'react';
 
 const valueProps = [
@@ -27,7 +25,7 @@ const valueProps = [
     }
 ]
 
-const heroSlides = [
+const heroCards = [
     {
         icon: GraduationCap,
         title: "For the Individual",
@@ -52,10 +50,6 @@ const heroSlides = [
 ]
 
 export default function Home() {
-    const plugin = React.useRef(
-        Autoplay({ delay: 5000, stopOnInteraction: true })
-    )
-
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
         <section className="text-center my-16">
@@ -64,38 +58,25 @@ export default function Home() {
             </h1>
             <p className="text-muted-foreground mt-4 text-lg max-w-2xl mx-auto">This is not Edutech. This is a system that learns how people learn, designed to model and optimize the path to mastery for any subject.</p>
         </section>
-
-        <Carousel
-            plugins={[plugin.current]}
-            className="w-full max-w-4xl mx-auto"
-            onMouseEnter={plugin.current.stop}
-            onMouseLeave={plugin.current.reset}
-        >
-            <CarouselContent>
-                {heroSlides.map((slide, index) => (
-                <CarouselItem key={index}>
-                    <div className="p-1">
-                        <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white shadow-2xl w-full rounded-2xl">
-                             <CardHeader className="items-center text-center">
-                                <slide.icon className="h-10 w-10 text-yellow-300 mb-2"/>
-                                <CardTitle className="font-headline text-3xl font-bold">{slide.title}</CardTitle>
-                                <CardDescription className="text-purple-200 text-base max-w-md mx-auto">{slide.description}</CardDescription>
-                            </CardHeader>
-                            <CardContent className="text-center pb-8">
-                                <Link href={slide.link}>
-                                    <Button size="lg" variant="secondary" className="text-base">
-                                        {slide.cta} <ArrowRight className="ml-2 h-5 w-5" />
-                                    </Button>
-                                </Link>
-                            </CardContent>
-                        </Card>
-                    </div>
-                </CarouselItem>
-                ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-        </Carousel>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto my-16">
+            {heroCards.map((card, index) => (
+                <Card key={index} className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white shadow-2xl w-full rounded-2xl flex flex-col">
+                     <CardHeader className="items-center text-center">
+                        <card.icon className="h-10 w-10 text-yellow-300 mb-2"/>
+                        <CardTitle className="font-headline text-2xl font-bold">{card.title}</CardTitle>
+                        <CardDescription className="text-purple-200 text-base max-w-md mx-auto">{card.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-center pb-8 mt-auto">
+                        <Link href={card.link}>
+                            <Button size="lg" variant="secondary" className="text-base">
+                                {card.cta} <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
+                        </Link>
+                    </CardContent>
+                </Card>
+            ))}
+        </div>
 
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12 mt-24">
