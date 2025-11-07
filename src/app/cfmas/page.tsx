@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay, UploadCloud } from 'lucide-react';
 import Link from 'next/link';
 import { useUser } from '@/firebase';
 
@@ -142,6 +142,19 @@ export default function CfmasPage() {
                       </Card>
                     </Link>
                   ))}
+                   <Link href="/custom-exam" passHref>
+                      <Card className="h-full flex flex-col bg-green-50 border-green-200 hover:border-green-500 hover:shadow-lg transition-all group">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-3">
+                            <UploadCloud className="w-6 h-6 text-green-600 group-hover:scale-110 transition-transform" />
+                            Custom Exam Builder
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                          <CardDescription>Upload your own PDF study notes to generate a personalized practice exam.</CardDescription>
+                        </CardContent>
+                      </Card>
+                    </Link>
                 </div>
             </div>
         </div>
