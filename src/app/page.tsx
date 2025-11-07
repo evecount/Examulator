@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay } from 'lucide-react';
 import Link from 'next/link';
 import { useUser } from '@/firebase';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const examLinks = [
   { id: 'res5', name: 'RES5 Exam', icon: BookOpen },
@@ -79,26 +80,50 @@ export default function Home() {
         
         <div className="relative mb-16">
             <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-                <Card className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8 shadow-2xl w-full max-w-2xl animate-in fade-in-50 duration-1000">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-3xl font-bold text-white">The Bias-Free AI Diagnostic</CardTitle>
-                        <CardDescription className="text-purple-200 mt-2">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                        <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
-                             <p><strong>The Truth About Why Candidates Fail.</strong></p>
-                             <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
-                        </div>
-                        <Link href="/survey" passHref className="mt-6 inline-block">
-                            <Button size="lg" variant="secondary" className="text-base">
-                              Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
-                            </Button>
-                        </Link>
-                    </CardContent>
+                 <Card className="bg-white/80 dark:bg-black/80 backdrop-blur-md text-center p-8 shadow-2xl w-full max-w-3xl animate-in fade-in-50 duration-1000">
+                   <Tabs defaultValue="diagnostic" className="w-full">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="diagnostic">AI Diagnostic</TabsTrigger>
+                            <TabsTrigger value="mock">Try a Mock Exam</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="diagnostic" className="mt-6">
+                            <CardHeader className="p-0">
+                                <CardTitle className="font-headline text-3xl font-bold">The Bias-Free AI Diagnostic</CardTitle>
+                                <CardDescription className="mt-2">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="p-0 mt-4">
+                                <div className="bg-black/10 dark:bg-black/20 p-4 rounded-lg italic text-foreground/80 max-w-2xl mx-auto">
+                                     <p><strong>The Truth About Why Candidates Fail.</strong></p>
+                                     <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
+                                </div>
+                                <Link href="/survey" passHref className="mt-6 inline-block">
+                                    <Button size="lg" className="text-base bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
+                                      Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
+                                    </Button>
+                                </Link>
+                            </CardContent>
+                        </TabsContent>
+                        <TabsContent value="mock" className="mt-6">
+                             <CardHeader className="p-0">
+                                <CardTitle className="font-headline text-3xl font-bold">Dive Straight In</CardTitle>
+                                <CardDescription className="mt-2">Ready to test your knowledge? Jump into a full mock exam for any of the CFMAS modules right now.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="p-0 mt-4">
+                               <div className="bg-black/10 dark:bg-black/20 p-4 rounded-lg italic text-foreground/80 max-w-2xl mx-auto">
+                                    <p>Our mock exams are designed to be harder than the real thing, using AI-vetted questions that simulate the actual computer-based test environment.</p>
+                               </div>
+                                <Link href="#exam-hub" passHref className="mt-6 inline-block">
+                                    <Button size="lg" variant="secondary" className="text-base">
+                                      Go to Exam Hub <ArrowRight className="ml-2 h-5 w-5" />
+                                    </Button>
+                                </Link>
+                            </CardContent>
+                        </TabsContent>
+                    </Tabs>
                 </Card>
             </div>
 
-            <div>
+            <div id="exam-hub">
                 <div className="text-center mb-12">
                      <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
                      <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
