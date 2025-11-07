@@ -11,7 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 const features = [
     "Full access to all mock exams (RES5, M9, M9A, HI)",
     "Complete library of all study cards and reference guides",
-    "Unlimited AI-powered adaptive quizzes to pinpoint your exact weak topics—an industry first.",
+    "Unlimited AI-powered adaptive quizzes that generate endless questions—unlike competitors' static 200-question banks—and dynamically readjust to pinpoint your exact weak topics.",
     "Fully mobile-friendly to study on your personal devices during your commute, not just on a work computer."
 ];
 
@@ -26,7 +26,7 @@ const faqItems = [
     },
     {
         question: "How is this different from just reading the textbook or using other mock exams?",
-        answer: "Textbooks provide information, but our system teaches you how to *think* and *apply* that information under pressure. Unlike static mock exams that use predictable questions, our AI generates dynamic 'wildcard' questions that test deep conceptual understanding, simulating the real computer-based exam environment."
+        answer: "Textbooks provide information, but our system teaches you how to *think* and *apply* that information under pressure. Unlike static mock exams that use predictable, finite question banks, our AI generates dynamic 'wildcard' questions that test deep conceptual understanding. More importantly, it knows which questions you struggle with and dynamically readjusts to focus on your weak areas, creating a personalized and far more effective learning experience."
     },
     {
         question: "Can I use this for my entire agency or team?",
