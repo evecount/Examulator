@@ -95,14 +95,14 @@ export default function Home() {
       </div>
       
        <div className="mt-16 pt-8 border-t text-center text-muted-foreground">
-          <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Learning Architecture?</h3>
+          <h3 className="font-headline text-lg font-semibold text-foreground">Inspired by Nobel-Winning Science</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
-             The Examulator is built on a proprietary multi-AI methodology designed by an AI Architect. We deliver solutions that tailor learning to <strong>age, language, and topic</strong> for maximum LTV and results.
+             Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
           </p>
           <p className="mt-4">
-              <Link href="/research" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
+              <Link href="/methodology" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
                   <BrainCircuit className="w-4 h-4" />
-                  Discover Our Research & Methodology →
+                  Discover Our Methodology →
               </Link>
           </p>
       </div>
