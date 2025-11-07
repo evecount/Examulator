@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import Footer from '@/components/footer';
+import Header from '@/components/header';
 
 export const metadata: Metadata = {
   title: 'EXAMULATOR | Pass Your CFMAS Exams in One Month',
@@ -32,6 +33,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background min-h-full flex flex-col">
         <FirebaseClientProvider>
+          <Header />
           <div className="flex-grow">
             {children}
           </div>
