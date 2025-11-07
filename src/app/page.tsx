@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay } from 'lucide-react';
 import Link from 'next/link';
 import { useUser } from '@/firebase';
 
@@ -17,6 +17,24 @@ const examLinks = [
 const referenceLinks = [
   { href: '/cpf', name: 'CPF Reference', description: 'Key facts for CPF & related schemes.', icon: FileText },
   { href: '/ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
+]
+
+const valueProps = [
+    {
+        icon: ShieldCheck,
+        title: "Zero-Bias Study Fellow",
+        description: "Our AI gives you an objective chance at success every time, free from the bias or lowered expectations of human systems. Your progress is based purely on cognitive need."
+    },
+    {
+        icon: Zap,
+        title: "Accelerated Learning Scaffolding",
+        description: "The system monitors for fatigue and confusion, using Behavioral Scaffolding to intervene before you quit. It helps you return to skipped topics and ensures you finish the exam path."
+    },
+    {
+        icon: MonitorPlay,
+        title: "True Digital Exam Simulation",
+        description: "Prepare for the computer-based test environment. Our AI is trained on actual testing body styles, providing questions that are accurate—or even harder—than the CFMAS exam."
+    }
 ]
 
 export default function Home() {
@@ -53,16 +71,37 @@ export default function Home() {
       <div className="max-w-5xl mx-auto">
         
         <Card className="mb-12 bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8">
+            <CardHeader>
+                <CardTitle className="font-headline text-3xl font-bold">The Bias-Free AI Diagnostic</CardTitle>
+                <CardDescription className="text-purple-200 mt-2">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
+            </CardHeader>
             <CardContent className="p-0">
-                <h2 className="font-headline text-3xl font-bold">Find Your Weakness</h2>
-                <p className="mt-2 text-purple-200">Take our 3-minute diagnostic to reveal your learning style and see how our AI can build your personalized path to success.</p>
+                <div className="bg-white/10 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
+                     <p><strong>The Truth About Why Candidates Fail.</strong></p>
+                     <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
+                </div>
                 <Link href="/survey" passHref className="mt-6 inline-block">
                     <Button size="lg" variant="secondary" className="text-base">
-                      Take the Bias-Free Diagnostic: Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
+                      Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                 </Link>
             </CardContent>
         </Card>
+        
+        <div className="text-center mb-12">
+             <h2 className="font-headline text-3xl font-bold">Why The Examulator Works: Your Bespoke ML Engine</h2>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            {valueProps.map((prop) => (
+                <div key={prop.title} className="text-center p-4">
+                    <prop.icon className="mx-auto h-10 w-10 text-primary mb-3" />
+                    <h3 className="font-headline font-semibold">{prop.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{prop.description}</p>
+                </div>
+            ))}
+        </div>
+
 
         <div className="text-center mb-12">
              <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
@@ -120,14 +159,14 @@ export default function Home() {
       </div>
       
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
-          <h3 className="font-headline text-lg font-semibold text-foreground">Why We Guarantee Success: The Bespoke ML Engine</h3>
+          <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Learning Architecture?</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
-              Your learning is unique. Our <strong>Bias-Free AI Study Fellow</strong> creates a <strong>personalized learning profile</strong> that tracks focus, fatigue, and knowledge gaps (ADHD/ESL aware). We tailor your path to maximize results, not just subject matter—<em>eliminating the frustration of static test banks.</em>
+             The Examulator is built on a proprietary multi-AI methodology designed by a former AI System Architect. We deliver solutions that tailor learning to <strong>age, language, and topic</strong> for maximum LTV and results.
           </p>
           <p className="mt-4">
               <Link href="/pitchdeck" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
                   <Brain className="w-4 h-4" />
-                  Partner with Our AI Architects: Discover Custom ML Solutions for Your Training Needs →
+                  Discover Custom ML Solutions for Your Training Needs →
               </Link>
           </p>
       </footer>
