@@ -16,6 +16,7 @@ import { useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
+import { useUser } from '@/firebase';
 import {
   Accordion,
   AccordionContent,
@@ -1333,6 +1334,7 @@ export default function ExamPage() {
   const examId = Array.isArray(params.examId) ? params.examId[0] : params.examId;
   const { questionSets, matchingQuestionSets, textbookContent, examName } = useMemo(() => getExamData(examId), [examId]);
   const [examState, setExamState] = useState<ExamState | null>(null);
+  const { isAuthenticated } = useUser();
 
   const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
     const allQuestionsForSet = questionSets[questionSet] || [];
@@ -1373,6 +1375,7 @@ export default function ExamPage() {
               onGoBack={handleGoBack}
               textbookContent={textbookContent}
               examId={examId}
+              isFreeTrial={!isAuthenticated}
             />
           );
         case 'matching':
@@ -1755,19 +1758,3 @@ export default function ExamPage() {
     </main>
   );
 }
-
-    
-
-
-
-
-
-
-
-
-
-    
-
-    
-
-

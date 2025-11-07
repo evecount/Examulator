@@ -75,7 +75,7 @@ export default function Home() {
 
         <div className="text-center my-16">
             <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
-                CFMAS Guaranteed: Pass All 4 Exams in 27 Days.
+                CFMAS Guaranteed: Pass RES5, M9, M9A & HI in 27 Days.
             </h1>
             <p className="text-muted-foreground mt-4 text-lg max-w-3xl mx-auto">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
         </div>
@@ -118,8 +118,8 @@ export default function Home() {
       <div className="max-w-5xl mx-auto">
         
         <div className="relative mb-16">
-             <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-                 <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full max-w-4xl animate-in fade-in-50 duration-1000 rounded-2xl">
+             <div className="absolute inset-0 z-10 flex items-center justify-center p-4 animate-in fade-in-50 duration-1000">
+                 <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full max-w-4xl rounded-2xl">
                    <Tabs defaultValue="diagnostic" className="w-full">
                         <TabsList className="grid w-full grid-cols-2 bg-purple-900/50 text-purple-200">
                             <TabsTrigger value="diagnostic" className="data-[state=active]:bg-white/90 data-[state=active]:text-purple-800 data-[state=active]:shadow-lg">AI Diagnostic</TabsTrigger>
@@ -149,6 +149,7 @@ export default function Home() {
                                <CardHeader>
                                    <CardTitle className="font-headline text-3xl font-bold">Dive Straight In</CardTitle>
                                    <CardDescription className="text-purple-200">Ready to test your knowledge? Jump into a full mock exam for any of the CFMAS modules right now.</CardDescription>
+
                                </CardHeader>
                                <CardContent className="text-center">
                                   <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
@@ -166,7 +167,7 @@ export default function Home() {
                 </Card>
             </div>
 
-            <div className="space-y-12">
+            <div className="space-y-12 pt-[600px] md:pt-[500px]">
                 <div id="exam-hub">
                     <div className="text-center mb-8">
                          <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
