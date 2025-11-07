@@ -3,162 +3,168 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay, UploadCloud } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay, UploadCloud, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
-import { useUser } from '@/firebase';
 
-const examLinks = [
-  { id: 'res5', name: 'RES5 Exam', icon: BookOpen },
-  { id: 'm9a', name: 'M9A Exam', icon: BookOpen },
-  { id: 'm9', name: 'M9 Exam', icon: BookOpen },
-  { id: 'hi', name: 'HI Exam', icon: BookOpen },
+const pillars = [
+    {
+        title: "The Bias-Free AI Diagnostic",
+        description: "Our system doesn't use 'learning style' myths. It starts with a 3-minute diagnostic to find your actual cognitive gaps and error patterns.",
+        icon: Brain
+    },
+    {
+        title: "The AI Study Fellow",
+        description: "Our AI isn't just a quizzer; it's a Bias-Free Tutor that provides Behavioral Scaffolding and explains why wrong answers are wrong, so you stop reinforcing mistakes.",
+        icon: User
+    },
+    {
+        title: "'Harder-Than-Real' Mock Exams",
+        description: "Our mocks are AI-designed to be harder than the real thing, simulating the 'wildcard' questions that cause others to fail. When you sit for the real exam, it will feel easy.",
+        icon: ShieldCheck
+    },
+    {
+        title: "Adaptive Knowledge Training",
+        description: "After a mock, the AI builds a custom quiz focused only on your weakest conceptual links, cutting your study time in half.",
+        icon: Zap
+    }
 ];
 
-const referenceLinks = [
-  { href: '/cpf', name: 'CPF Reference', description: 'Key facts for CPF & related schemes.', icon: FileText },
-  { href: '/ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
-]
+const offerings = [
+    {
+        title: "Find Your Weakness",
+        subtitle: "Take our 3-Minute AI Diagnostic.",
+        price: "Free",
+        features: ["See your #1 conceptual flaw."],
+        cta: "Start My Free Diagnostic",
+        href: "/methodology/assessment",
+        variant: "outline"
+    },
+    {
+        title: "The 27-Day Challenge",
+        subtitle: "Full Access to the AI Study Fellow",
+        price: "S$129",
+        price_desc: "A 40% saving on one retake fee",
+        features: [
+            "Behavioral Scaffolding & ADHD Support",
+            "Unlimited 'Harder-Than-Real' Mock Exams",
+            "Adaptive Knowledge Gap Training",
+            "The 27-Day Money-Back Guarantee"
+        ],
+        cta: "Start the 27-Day Challenge",
+        href: "/join",
+        variant: "default"
+    },
+    {
+        title: "Lifetime Career Pass",
+        subtitle: "All Features from the Pro Fellow",
+        price: "S$249",
+        price_desc: "One-time payment",
+        features: [
+            "Lifetime Access to your Personalized Learning Profile (PLP)",
+            "Access to ALL Future Exams we add (Real Estate, K-12, etc.)"
+        ],
+        cta: "Get Lifetime Access",
+        href: "/join",
+        variant: "secondary"
+    }
+];
 
 export default function CfmasHubPage() {
-  const { user, loading } = useUser();
 
   return (
-    <main className="container mx-auto px-4 py-8 md:py-12">
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center my-16">
-            <div className="text-left">
-                <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
-                    CFMAS Guaranteed: Pass RES5, M9, M9A & HI in 27 Days.
-                </h1>
-                <p className="text-muted-foreground mt-4 text-lg max-w-xl">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
-                 <div className="mt-6 flex gap-4">
-                    <Link href="#exam-hub" passHref>
-                        <Button size="lg" className="text-base">
-                            Try a Mock Exam <ArrowRight className="ml-2 h-5 w-5" />
-                        </Button>
-                    </Link>
-                    <Link href="/methodology/assessment" passHref>
-                        <Button size="lg" variant="outline" className="text-base">
-                           Take the AI Diagnostic
-                        </Button>
-                    </Link>
-                 </div>
-            </div>
-            <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full rounded-2xl">
-                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl font-bold">The EXAMULATOR Method</CardTitle>
-                    <CardDescription className="text-purple-200">A smarter way to learn, built on four pillars of cognitive science and AI.</CardDescription>
-
-                </CardHeader>
-                <CardContent className="text-left space-y-4">
-                    <div className="flex items-start gap-3">
-                        <Zap className="h-6 w-6 text-yellow-300 mt-1"/>
-                        <div>
-                            <h4 className="font-bold">AI-Powered Dynamic Questions</h4>
-                            <p className="text-sm text-purple-200">Our AI doesn't just test you; it teaches you why wrong answers are wrong, creating an unbreakable foundation of knowledge.</p>
-                        </div>
-                    </div>
-                     <div className="flex items-start gap-3">
-                        <Brain className="h-6 w-6 text-yellow-300 mt-1"/>
-                        <div>
-                            <h4 className="font-bold">Adaptive Knowledge Gap Training</h4>
-                            <p className="text-sm text-purple-200">The system identifies your weak spots and generates personalized quizzes to turn them into strengths, dynamically.</p>
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
+    <main className="container mx-auto px-4 py-12 md:py-16">
+        <section className="text-center my-12 md:my-16">
+            <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+                Stop Failing. Start Accelerating.
+            </h1>
+            <p className="text-primary mt-4 text-xl md:text-2xl font-semibold">Pass All 4 CFMAS Exams (RES5, M9, M9A, HI) in 27 Days. Guaranteed.</p>
         </section>
 
+        <section className="max-w-4xl mx-auto text-lg text-center space-y-6 text-muted-foreground mb-16">
+             <p>You know the industry secret: the CMFAS failure rate is over 80%. You've seen the forums. You've heard the horror stories of candidates taking the M9 exam 7 times.</p>
+             <p>You're spending months studying "dry," 800-page textbooks and buying outdated, error-filled "mock papers" from Carousell that are nowhere close to the real exam.</p>
+             <p className="text-foreground font-semibold">This isn't a you problem. It's a <span className="text-primary">methodology problem.</span></p>
+        </section>
 
-        <div className="mb-16">
-            <div className="text-center mb-8">
-                <h2 className="font-headline text-3xl font-bold">Free Study Aids</h2>
-                <p className="text-muted-foreground mt-2">Get a head start with our free, high-value study materials.</p>
+         <section className="max-w-4xl mx-auto bg-primary/5 p-8 rounded-2xl mb-16 border border-primary/20">
+            <div className="text-center">
+                <h2 className="font-headline text-3xl font-bold text-gray-900">The Solution is a Better Engine</h2>
+                <div className="mt-4 text-muted-foreground text-lg space-y-4">
+                    <p>My name is [Founder's Name]. I'm a Quantum AI System Architect, and I was in your exact spot. I built this engine while I was studying for the exams because I was so frustrated with the broken tools.</p>
+                    <p>I didn't know I was supposed to fail. So I built a system that learns how you learn, and I passed all 4 exams in 27 days.</p>
+                    <p className="font-bold text-primary">This is not another test bank. This is my 3X accelerated, empirical learning engine.</p>
+                </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-                <Link href="/res5-numerics" passHref>
-                    <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-3">
-                        <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
-                        Free RES5 Numerical List
-                        </CardTitle>
+        </section>
+
+        <section className="mb-16">
+            <div className="text-center mb-12">
+                <h2 className="font-headline text-3xl font-bold">How Our AI Makes You Pass</h2>
+                <p className="text-muted-foreground mt-2 text-lg">This is why we can offer a guarantee that our competitors (who just sell "unlimited extensions") can't.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+                {pillars.map((pillar) => (
+                    <Card key={pillar.title} className="text-center border-0 shadow-lg">
+                        <CardHeader>
+                            <pillar.icon className="w-10 h-10 text-primary mb-3 mx-auto"/>
+                            <CardTitle className="font-headline text-xl">{pillar.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">{pillar.description}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+             <div className="text-center mt-12">
+                <Card className="max-w-3xl mx-auto bg-green-50 border-green-200 text-green-900 p-4">
+                    <CardHeader className="p-2 flex-row items-center gap-3 justify-center">
+                        <ShieldCheck className="h-8 w-8 text-green-600"/>
+                        <CardTitle className="text-lg font-headline">The 27-Day Challenge (Our Guarantee)</CardTitle>
                     </CardHeader>
-                    <CardContent className="flex-grow">
-                        <CardDescription>A must-have study aid covering all the key numbers for the RES5 exam.</CardDescription>
+                    <CardContent className="p-2 text-sm">
+                        <p>We are so confident in our ML-driven method that we offer a simple guarantee: Pass your exam in 27 days, or your money back. (Terms and conditions apply: Must complete 90% of the AI-driven diagnostic path.)</p>
                     </CardContent>
-                    </Card>
-                </Link>
-                <Link href="/flashcards" passHref>
-                    <Card className="h-full flex flex-col bg-sky-50 hover:border-sky-500 hover:shadow-lg transition-all group border-sky-200">
-                        <CardHeader>
-                        <CardTitle className="flex items-center gap-3">
-                            <Brain className="w-6 h-6 text-sky-600 group-hover:scale-110 transition-transform" />
-                            Free 100 Flashcards
-                        </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                        <CardDescription>Get a deck of 100 flashcards covering 25 questions from each of the 4 main exams.</CardDescription>
-                        </CardContent>
-                    </Card>
-                </Link>
+                </Card>
             </div>
-        </div>
+        </section>
 
-      <div className="max-w-5xl mx-auto">
-        <div className="space-y-12">
-            <div id="exam-hub">
-                <div className="text-center mb-8">
-                     <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
-                     <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {examLinks.map((exam) => (
-                    <Link key={exam.id} href={`/exam/${exam.id}`} passHref>
-                      <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-3">
-                            <exam.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                            {exam.name}
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                          <CardDescription>Practice questions and materials for the {exam.name}.</CardDescription>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                  {referenceLinks.map((ref) => (
-                    <Link key={ref.href} href={ref.href} passHref>
-                      <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-3">
-                            <ref.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                            {ref.name}
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                          <CardDescription>{ref.description}</CardDescription>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                   <Link href="/custom-exam" passHref>
-                      <Card className="h-full flex flex-col bg-green-50 border-green-200 hover:border-green-500 hover:shadow-lg transition-all group">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-3">
-                            <UploadCloud className="w-6 h-6 text-green-600 group-hover:scale-110 transition-transform" />
-                            Custom Exam Builder
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                          <CardDescription>Upload your own PDF study notes to generate a personalized practice exam.</CardDescription>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                </div>
+        <section className="bg-muted py-16 rounded-2xl">
+            <div className="text-center mb-12 px-4">
+                <h2 className="font-headline text-3xl font-bold">Choose Your Path to Mastery</h2>
             </div>
-        </div>
-      </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
+                {offerings.map((offer) => (
+                    <Card key={offer.title} className={`shadow-xl flex flex-col ${offer.variant === 'default' ? 'border-primary border-2' : ''}`}>
+                        <CardHeader className="text-center">
+                            <CardTitle className="font-headline text-2xl">{offer.title}</CardTitle>
+                            <CardDescription>{offer.subtitle}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="flex-grow space-y-4">
+                            <div className="text-center">
+                                <p className="text-4xl font-bold font-headline tracking-tight">{offer.price}</p>
+                                {offer.price_desc && <p className="text-xs text-muted-foreground">{offer.price_desc}</p>}
+                            </div>
+                            <ul className="space-y-3 text-sm">
+                                {offer.features.map((feature, i) => (
+                                    <li key={i} className="flex items-start">
+                                        <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
+                                        <span>{feature}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </CardContent>
+                        <CardContent>
+                             <Link href={offer.href} passHref>
+                                <Button size="lg" className="w-full text-base" variant={offer.variant as any}>
+                                    {offer.cta} <ArrowRight className="ml-2 h-5 w-5"/>
+                                </Button>
+                            </Link>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </section>
+
     </main>
   );
 }
