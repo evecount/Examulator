@@ -4,144 +4,109 @@
 import * as React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, BrainCircuit, Target, Zap, Lightbulb, GraduationCap, Mail, Home, BarChart, Users, DollarSign, LineChart, Briefcase, Heart, ShieldCheck, UserCheck, AlertTriangle } from 'lucide-react';
+import { BrainCircuit, Milestone, DollarSign, Cpu, Search, Target, Zap, FileText, Home } from 'lucide-react';
 import Link from 'next/link';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-
 
 const slides = [
     {
         type: 'intro',
-        title: 'The EXAMULATOR: For Institutions',
-        description: 'More than a study tool—it\'s a high-fidelity sandbox for identifying, training, and retaining top-tier financial advisory talent.',
-        icon: Briefcase
-    },
-    {
-        type: 'problem',
-        title: 'The Core Industry Challenge: A Crisis of Bad Advice',
-        icon: AlertTriangle,
+        title: 'The Empirical Learning Pipeline',
+        subtitle: "Building the 'Google' for Human Cognition.",
+        icon: BrainCircuit,
         points: [
-            {
-                title: 'Regulatory & Financial Risk',
-                description: 'Market Conduct failures are the #1 cause of disputes (38%), leading to an average claim of S$51,599 and a new adjudication limit of S$150,000.'
-            },
-            {
-                title: 'Competency & Turnover',
-                description: 'Licensed FAs & Brokers drive the majority of all claims (64%), proving the problem is adviser competence, not the products themselves.'
-            }
+            "The $60B EdTech market is built on a scientific 'neuromyth': the idea of 'learning styles.'",
+            "This industry fails to improve outcomes and, in high-stakes markets, creates catastrophic risk.",
+            "Why? Because no one has built the empirical pipeline to understand how humans actually learn. That's the company we are building."
         ]
     },
-     {
-        type: 'data_insight',
-        title: 'The Data: An Advisory, Not Product, Problem',
-        icon: BarChart,
-        description: 'The FIDReC report is clear: with Life Insurance at 54% of claims and advisory firms at 64%, the crisis is in the quality of advice, especially for complex products like ILPs where fund selection risk is borne by the client.',
+    {
+        type: 'solution_holy_grail',
+        title: "The Solution: Reverse-Engineering the Human Learning Model",
+        icon: Target,
+        points: [
+            "We are a Data & Architecture company, not an EdTech company.",
+            "Our system is built on empirical, behavioral data—tracking fatigue, error patterns, and cognitive biases in real-time, not on flawed self-reported surveys.",
+            "Our proprietary '3-Phase ML Mandate' effectively 'programs a neural network in a human, backwards,' discovering each user's unique, optimal learning path."
+        ]
     },
     {
-        type: 'data_financial_risk',
-        title: 'The Financial Cost of Failure (ROI on Risk)',
-        description: 'Our system prevents a direct financial drain by solving the root cause of high-cost disputes, validated by FIDReC Annual Report data.',
+        type: 'architecture',
+        title: 'The Product: A Subject-Agnostic Utility Layer',
+        icon: Cpu,
+        description: "Our core IP is a scalable ML engine. The Personalized Learning Profile (PLP) is the user's key asset, creating a 'Client for Life' and forming the foundation of our proprietary Data Moat.",
+        diagram: true
+    },
+    {
+        type: 'origin',
+        title: "The Origin: An Outsider's Advantage",
+        icon: Zap,
+        points: [
+            "As the founder, I was an outlier—the kid who aced tests without conventional studying.",
+            "While switching careers into Quantum AI and Finance simultaneously, I had to rediscover my own high-speed learning 'tricks' to survive.",
+            "The result? I passed 4 complex financial exams in just 27 days."
+        ]
+    },
+    {
+        type: 'aha_moment',
+        title: 'The "Aha" Moment: I Didn\'t Know I Was Supposed to Fail',
+        icon: Search,
+        description: "I only discovered later that the industry expects failure, with 80% churn rates and candidates taking the same exam up to 9 times. I realized the problem wasn't the people; it was the terrible, outdated tools. So, during those 27 days, I coded the solution.",
+        image_cite: "image_8fbf6e.jpg"
+    },
+    {
+        type: 'pipeline_solution',
+        title: 'The Empirical Pipeline: My "Trick" Is The Engine',
+        icon: Cpu,
+        points: [
+            "This app is my 27-day method, codified. It is our '3-Phase Mandate' to reverse-engineer the human learning model.",
+            "Track A (The App): The CFMAS app is our capital-efficient proof-of-concept, making data acquisition profitable from day one.",
+            "Track B (The Pipeline): We are simultaneously pitching our ML engine to a pre-vetted list of 80+ SCI Donors, offering a pilot program to solve their recruitment bottleneck."
+        ]
+    },
+    {
+        type: 'vision',
+        title: 'The Vision: The Market is Not EdTech. The Market is Data.',
+        icon: BrainCircuit,
+        description: "EdTech is just our first, most profitable data source. The proprietary dataset we're building—a map of how humans learn, think, and communicate—has massive applications in Enterprise, Defense, Healthcare, and Foundational AI model development.",
+    },
+    {
+        type: 'business_model',
+        title: 'The Business Model: Utility & Data',
         icon: DollarSign,
         points: [
             {
-                stat: 'S$51,599',
-                label: 'Average cost per loss from a single mis-selling case.'
+                title: "SaaS (The Utility)",
+                description: "The 'Pay-When-You-Need' Lifetime Engine. Users (B2C and B2B) subscribe to access our ML engine and their 'Personalized Learning Profile' for life."
             },
             {
-                stat: 'S$150,000',
-                label: 'The new, higher claims adjudication limit, effective July 2024.'
-            },
-            {
-                stat: '77%',
-                label: 'The rate at which consumers accept a settlement offer at mediation, confirming a near-certain cost for the institution.'
-            },
-        ]
-    },
-     {
-        type: 'data_regulatory_risk',
-        title: 'The Regulatory & Operational Nightmare (BSC Failure)',
-        description: 'Market Conduct failures are the largest source of disputes, directly challenging the Balanced Scorecard (BSC) mandate and creating massive operational drag.',
-        icon: BarChart,
-        table: {
-            headers: ['KPI Failure', 'Quantified Risk (FIDReC)', 'EXAMULATOR Solution'],
-            rows: [
-                { kpi: 'Market Misconduct', risk: '**38% of all claims** are from Market Conduct failures.', solution: 'AI-driven simulations prove adviser competency on suitability, providing an auditable trail for non-sales KPIs.' },
-                { kpi: 'Target Vulnerability', risk: '**50% of claimants** are in the vulnerable 51-70 age group.', solution: 'Behavioral analytics flags knowledge gaps that lead to high-risk interactions with vulnerable clients.' },
-                { kpi: 'Operational Drag', risk: '**Over 44% of claims** take more than 6 months to resolve.', solution: 'By identifying high-risk candidates early, we reduce the number of future disputes, freeing up compliance resources.' },
-            ]
-        }
-    },
-    {
-        type: 'data_edge',
-        title: 'The Data Edge: A Behavioral Sandbox',
-        icon: UserCheck,
-        description: 'The ultimate value lies in simulation. We model the adviser\'s behavior—not the client\'s—providing an invaluable tool for accountability and risk management. This is a tool for adviser development, not an offloading mechanism that contravenes the responsibilities of an FA representative.',
-    },
-    {
-        type: 'value_cycle',
-        title: 'A Virtuous Cycle of Value',
-        description: 'Our system creates a powerful feedback loop. Better learning for the individual creates better data for the institution, which in turn helps build a more competent and ethical industry.',
-        icon: ShieldCheck,
-        points: [
-            {
-                title: 'For the Student',
-                description: 'The fastest, most effective path to passing mandatory exams, leading to quicker onboarding and career progression.',
-                icon: GraduationCap
-            },
-            {
-                title: 'For the Manager',
-                description: 'Identify the best candidates and train them effectively. Reduce turnover and build a team that is not just certified, but truly competent.',
-                icon: Users
-            },
-            {
-                title: 'For the Institution',
-                description: 'Gain unprecedented behavioral data on adviser competency, from study habits to simulated ethical challenges, across the entire career lifecycle.',
-                icon: ShieldCheck
+                title: "DaaS (The Data)",
+                description: "We will license our anonymized, high-fidelity dataset on learning interventions to institutional partners, researchers, and AI labs."
             }
         ]
     },
     {
-        type: 'pedagogy_pillars',
-        title: 'The Four Pillars of Our Pedagogy',
-        description: 'Our system\'s effectiveness is rooted in a four-pillar methodology inspired by the Nobel Prize-winning work of behavioral economists like Daniel Kahneman.',
-        icon: BrainCircuit,
-        points: [
-            {
-                title: '1. Concept Bottleneck Identification',
-                description: "We actively identify and link the most difficult concepts that connect chapters and trip students up.",
-                icon: BrainCircuit
-            },
-            {
-                title: '2. Harder-Than-Real Mock Exams',
-                description: 'Our practice is more demanding than the actual test, building resilience and making the real exam feel easier.',
-                icon: Target
-            },
-            {
-                title: '3. AI-Powered Dynamic Questions',
-                description: 'Our system explains not just why an answer is right, but why the distractors are wrong—correcting errors before they become ingrained.',
-                icon: Zap
-            },
-            {
-                title: '4. Adaptive Knowledge Gap Training',
-                description: 'After a mock exam, the AI adapts, generating targeted quizzes to turn specific weaknesses into strengths.',
-                icon: Lightbulb
-            }
+        type: 'milestones',
+        title: 'The Milestones: Our 18-Month Path to Building the Pipeline',
+        icon: Milestone,
+        timeline: [
+            { "time": "Next 3 Months", "action": "Launch CFMAS app, secure first 5 B2B pilots, and validate the 3X acceleration claim." },
+            { "time": "Next 12 Months", "action": "Convert pilots to paying contracts and launch our 'Track C' (International School) program to enrich our dataset." },
+            { "time": "Next 18 Months", "action": "Begin licensing our anonymized dataset and raise our Series A to scale the ML architecture globally." }
         ]
     },
-     {
-        type: 'cta',
-        title: 'The Irrefutable Conclusion',
-        description: 'We are not selling a new tool; we are selling auditable, quantifiable defense against the industry\'s biggest regulatory expense. Partner with us to gain an unfair advantage in the war for talent.',
-        icon: Home
+    {
+        type: 'ask',
+        title: 'The Ask: We Are Seeking Partners to Build the Empirical Pipeline',
+        icon: FileText,
+        description: "We are seeking pre-seed funding. More than just capital, we are looking for strategic partners with the vision and contacts to help us build this category-defining company. We have the founder, the proven methodology, and a capital-efficient GTM plan. Let's build the empirical future of learning.",
     },
 ];
 
-
 export default function PitchDeckPage() {
     const plugin = React.useRef(
-        Autoplay({ delay: 8000, stopOnInteraction: true })
+        Autoplay({ delay: 12000, stopOnInteraction: true })
     )
 
   return (
@@ -156,14 +121,32 @@ export default function PitchDeckPage() {
           {slides.map((slide, index) => (
             <CarouselItem key={index}>
               <div className="p-1">
-                <Card className="min-h-[600px] flex flex-col justify-center shadow-lg">
+                <Card className="min-h-[600px] flex flex-col justify-center shadow-lg p-6">
                   <CardHeader className="text-center">
                     {slide.icon && <slide.icon className="w-12 h-12 text-primary mb-4 mx-auto" />}
                     <CardTitle className="font-headline text-3xl md:text-4xl">{slide.title}</CardTitle>
+                    { 'subtitle' in slide && slide.subtitle && <CardDescription className="text-lg mt-2 max-w-3xl mx-auto font-semibold text-primary">{slide.subtitle}</CardDescription>}
                     {slide.description && <CardDescription className="text-lg mt-2 max-w-3xl mx-auto">{slide.description}</CardDescription>}
                   </CardHeader>
-                  <CardContent>
-                     {slide.type === 'problem' && 'points' in slide && slide.points && (
+                  <CardContent className="flex-grow flex flex-col justify-center">
+                     { (slide.type === 'intro' || slide.type === 'origin' || slide.type === 'pipeline_solution' || slide.type === 'solution_holy_grail') && 'points' in slide && slide.points && (
+                        <div className="space-y-4 mt-6 text-center max-w-3xl mx-auto">
+                            {slide.points.map((point, i) => (
+                                <p key={i} className="text-lg text-muted-foreground">{point}</p>
+                            ))}
+                        </div>
+                     )}
+                     {slide.type === 'architecture' && 'diagram' in slide && (
+                        <div className="text-center mt-8 p-8 bg-muted rounded-lg">
+                           <p className="font-mono text-muted-foreground">[High-Level Diagram of ML Architecture: Ingest -&gt; Process -&gt; Intervene]</p>
+                        </div>
+                     )}
+                     {slide.type === 'aha_moment' && 'image_cite' in slide && (
+                         <div className="text-center mt-8 p-8 bg-muted rounded-lg">
+                           <p className="font-mono text-muted-foreground">[Visual: "I didn't know it was expected that I failed." overlayed on the "M9 - 7x Fails" screenshot]</p>
+                        </div>
+                     )}
+                    {slide.type === 'business_model' && 'points' in slide && slide.points && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 text-center">
                             {slide.points.map((point) => (
                                 <div key={point.title} className="p-4 bg-secondary/50 rounded-lg">
@@ -173,74 +156,21 @@ export default function PitchDeckPage() {
                             ))}
                         </div>
                      )}
-                     {slide.type === 'data_financial_risk' && 'points' in slide && slide.points && (
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
-                            {slide.points.map((point) => (
-                                <div key={point.label} className="p-4 bg-primary/10 rounded-lg">
-                                    <p className="text-4xl font-bold text-primary font-headline">{point.stat}</p>
-                                    <p className="text-sm text-muted-foreground mt-2">{point.label}</p>
-                                </div>
-                            ))}
+                     {slide.type === 'milestones' && 'timeline' in slide && slide.timeline && (
+                        <div className="mt-6 space-y-4">
+                           {slide.timeline.map(item => (
+                               <div key={item.time} className="flex items-center gap-4 p-3 bg-secondary/50 rounded-lg">
+                                   <p className="font-bold font-headline text-primary w-1/4 text-right">{item.time}:</p>
+                                   <p className="text-muted-foreground w-3/4">{item.action}</p>
+                               </div>
+                           ))}
                         </div>
                      )}
-                     {slide.type === 'data_regulatory_risk' && 'table' in slide && slide.table && (
-                        <div className="mt-6">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        {slide.table.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {slide.table.rows.map(row => (
-                                        <TableRow key={row.kpi}>
-                                            <TableCell className="font-semibold">{row.kpi}</TableCell>
-                                            <TableCell>
-                                                <p dangerouslySetInnerHTML={{ __html: (row.risk || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            </TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{row.solution}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </div>
-                     )}
-                    {slide.type === 'value_cycle' && 'points' in slide && slide.points && (
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
-                            {slide.points.map((point) => (
-                                <div key={point.title} className="p-4 text-center">
-                                    <point.icon className="w-10 h-10 text-primary mb-3 mx-auto"/>
-                                    <h3 className="font-headline text-lg font-semibold mb-1">{point.title}</h3>
-                                    <p className="text-sm text-muted-foreground">{point.description}</p>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                    {slide.type === 'pedagogy_pillars' && 'points' in slide && slide.points && (
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
-                            {slide.points.map((pillar) => (
-                                <div key={pillar.title} className="p-4">
-                                    <pillar.icon className="w-7 h-7 text-primary mb-2"/>
-                                    <h3 className="font-headline text-lg font-semibold mb-1">{pillar.title}</h3>
-                                    <p className="text-muted-foreground text-sm">{pillar.description}</p>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                    {slide.type === 'cta' && (
+                    {slide.type === 'ask' && (
                          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-                            <Link href="/whitepaper" passHref>
-                                <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                                    <BookOpen className="mr-2 h-4 w-4" />
-                                    Read the Manifesto
-                                </Button>
-                            </Link>
-                            <Link href="https://www.linkedin.com/company/examulator/" passHref target="_blank" rel="noopener noreferrer">
-                                <Button size="lg" className="w-full sm:w-auto">
-                                    <Mail className="mr-2 h-4 w-4" />
-                                    Contact Us for a Demo
-                                </Button>
-                            </Link>
+                            <div className="text-center p-8 border-dashed border-2 border-primary rounded-lg">
+                               <p className="font-headline text-3xl font-bold text-primary">Seeking Pre-Seed Funding</p>
+                            </div>
                         </div>
                     )}
                   </CardContent>
