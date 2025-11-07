@@ -5,10 +5,7 @@ import { Button } from './ui/button';
 
 const footerLinks = {
     "Exams & Learning": [
-        { href: '/exam/res5', text: 'RES5 Exam Hub' },
-        { href: '/exam/m9a', text: 'M9A Exam Hub' },
-        { href: '/exam/m9', text: 'M9 Exam Hub' },
-        { href: '/exam/hi', text: 'HI Exam Hub' },
+        { href: '/cfmas', text: 'CFMAS Exam Hub' },
         { href: '/learn', text: 'Why Learning is Hard' },
         { href: '/methodology', text: 'The EXAMULATOR Method' },
     ],
