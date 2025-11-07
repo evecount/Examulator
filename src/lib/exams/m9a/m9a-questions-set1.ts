@@ -260,7 +260,6 @@ export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q =
     const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo.correct}.`));
     
     // For calculation questions, the correct answer might not have a letter prefix.
-    // Let's find the option that matches the answer value.
     const correctOptionByValue = q.options.find(opt => {
          // Normalize option text by removing prefixes like "A. " and any currency symbols/commas
         const normalizedOpt = opt.replace(/^[A-D]\.\s*/, '').replace(/S?\$|,/g, '').trim();

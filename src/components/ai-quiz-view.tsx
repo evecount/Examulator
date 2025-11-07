@@ -71,8 +71,8 @@ export default function AIQuizView({ partName, onGoBack, textbookContent, examId
 
 
       const question = await generateQuestion({
-        topic: `${topic} within the context of ${chapterContext}`,
-        textbookContent,
+        topic: `${topic}`,
+        textbookContent: `${textbookContent}\n\n${chapterContext}`,
         examId,
       });
       setCurrentQuestion(question);

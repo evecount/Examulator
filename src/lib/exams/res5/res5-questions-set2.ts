@@ -1,28 +1,160 @@
 
 import type { QuestionWithAnswer } from '../../types';
 
-const answerKeyPart1_Set2: { [key: number]: string } = {
-    1: "D", 2: "B", 3: "D", 4: "A", 5: "C", 6: "D", 7: "A", 8: "D", 9: "C", 10: "B",
-    11: "A", 12: "D", 13: "B", 14: "B", 15: "B", 16: "C", 17: "D", 18: "A", 19: "C", 20: "B",
-    21: "C", 22: "A", 23: "D", 24: "A", 25: "B", 26: "B", 27: "C", 28: "B", 29: "C", 30: "B",
-    31: "D", 32: "C", 33: "C", 34: "D", 35: "C", 36: "B", 37: "A", 38: "A", 39: "D", 40: "D",
-    41: "D", 42: "A", 43: "B", 44: "C", 45: "C", 46: "C", 47: "B", 48: "C", 49: "B", 50: "B",
-    51: "D", 52: "A", 53: "C", 54: "D", 55: "C", 56: "D", 57: "D", 58: "C", 59: "D", 60: "D",
-    61: "C", 62: "B", 63: "B", 64: "A", 65: "D", 66: "A", 67: "D", 68: "D", 69: "C", 70: "A",
-    71: "B", 72: "A", 73: "C", 74: "B", 75: "B", 76: "C", 77: "D", 78: "B", 79: "B", 80: "C",
-    81: "A", 82: "D", 83: "B", 84: "D", 85: "B", 86: "A", 87: "B", 88: "B", 89: "D", 90: "B",
-    91: "C", 92: "A", 93: "D", 94: "D", 95: "B", 96: "C", 97: "B", 98: "D", 99: "A", 100: "C",
-    101: "B", 102: "D", 103: "A", 104: "C", 105: "B", 106: "D", 107: "D", 108: "D", 109: "D", 110: "B"
+const answerKeyPart1_Set2: { [key: number]: { correct: string, explanation: string, chapter: string } } = {
+    1: { correct: "D", explanation: "Customers' interest is a core principle of the FAA.", chapter: "FAA & Regulations" },
+    2: { correct: "B", explanation: "The SFA is a separate act that governs the broader securities and futures markets.", chapter: "FAA & Regulations" },
+    3: { correct: "D", explanation: "The fit and proper criteria apply to key personnel with influence over the FA's operations, not all employees.", chapter: "Licensing & Representatives" },
+    4: { correct: "A", explanation: "The limit for an exempt FA is 30 qualified/accredited investors.", chapter: "Licensing & Representatives" },
+    5: { correct: "C", explanation: "DPI disclosure must warn clients that non-guaranteed benefits are not certain.", chapter: "Market Conduct" },
+    6: { correct: "D", explanation: "Client insurance premiums must be held in a separate bank account.", chapter: "FAA & Regulations" },
+    7: { correct: "A", explanation: "FAA-N16 requirements do not apply to simple life policies sold as ancillary products.", chapter: "Needs Analysis & Recommendations" },
+    8: { correct: "D", explanation: "All three documents (Product Summary, Policy Illustration, PHS) are required for life policies.", chapter: "Needs Analysis & Recommendations" },
+    9: { correct: "C", explanation: "Switching involves disposing of one investment to increase interest in another.", chapter: "Market Conduct" },
+    10: { correct: "B", explanation: "The client is responsible for the accuracy of information provided, which forms the basis of advice.", chapter: "Conduct & Ethics" },
+    11: { correct: "A", explanation: "Futures are complex derivatives requiring a CAR or CKA for unadvised sales.", chapter: "Needs Analysis & Recommendations" },
+    12: { correct: "D", explanation: "An introducer must have a written agreement with the insurer they are introducing for.", chapter: "Licensing & Representatives" },
+    13: { correct: "B", explanation: "The minimum age for an appointed representative is 21 years old.", chapter: "Licensing & Representatives" },
+    14: { correct: "B", explanation: "Failure to meet CPD hours is an internal competency issue, not typically reportable as misconduct unless it leads to other breaches.", chapter: "Conduct & Ethics" },
+    15: { correct: "B", explanation: "Misconduct must be reported to MAS within 14 days of discovery (FAA-N14).", chapter: "Conduct & Ethics" },
+    16: { correct: "C", explanation: "The cancellation period notice for unlisted debentures does not apply to excluded FAs.", chapter: "Market Conduct" },
+    17: { correct: "D", explanation: "A high-ranking political figure is classified as a Politically Exposed Person (PEP) for AML/CFT purposes.", chapter: "Conduct & Ethics" },
+    18: { correct: "A", explanation: "For online direct channel sales, a fact sheet is provided instead of a full needs analysis.", chapter: "Needs Analysis & Recommendations" },
+    19: { correct: "C", explanation: "A beneficial owner is the person who ultimately owns or controls the customer entity.", chapter: "Conduct & Ethics" },
+    20: { correct: "B", explanation: "AML/CFT regulations require retaining CDD records for at least 5 years after termination.", chapter: "Conduct & Ethics" },
+    21: { correct: "C", explanation: "Capital market products (like securities and funds) are regulated under the FAA.", chapter: "FAA & Regulations" },
+    22: { correct: "A", explanation: "MAS requires financial advisers who advise on DPI-comparable products to make DPIs available, but not necessarily online.", chapter: "Market Conduct" },
+    23: { correct: "D", explanation: "The revised CIS code introduced the concept of weighted portfolio maturities for money market funds.", chapter: "CIS & ILPs" },
+    24: { correct: "A", explanation: "The stringent rules and warnings for dual currency investments apply to retail investors.", chapter: "Market Conduct" },
+    25: { correct: "B", explanation: "The audit certificate for a terminated ILP sub-fund must be completed within 6 months.", chapter: "CIS & ILPs" },
+    26: { correct: "B", explanation: "An undischarged bankrupt is not eligible to participate in the CPFIS.", chapter: "CPF & Schemes" },
+    27: { correct: "C", explanation: "The minimum paid-up capital for an FA advising on futures contracts is S$300,000.", chapter: "Licensing & Representatives" },
+    28: { correct: "B", explanation: "A prohibition order is a severe regulatory action that directly impacts an individual's fitness and propriety.", chapter: "Licensing & Representatives" },
+    29: { correct: "C", explanation: "Marital status is personal information not typically required for probity checks.", chapter: "Licensing & Representatives" },
+    30: { correct: "B", explanation: "MAS uses a principle-based approach to determine independence, focusing on whether remuneration structures create conflicts of interest.", chapter: "Conduct & Ethics" },
+    31: { correct: "D", explanation: "The key risk of a structured deposit is the potential loss of principal if not held to maturity.", chapter: "Market Conduct" },
+    32: { correct: "C", explanation: "A front-end procedure would involve the client declaring in writing that they have been advised on the switch.", chapter: "Market Conduct" },
+    33: { correct: "C", explanation: "If a client refuses to provide information, the FA should proceed but document the client's decision and waiver of advice.", chapter: "Needs Analysis & Recommendations" },
+    34: { correct: "D", explanation: "An FA is not required to disclose the specific remuneration package of its representatives.", chapter: "Needs Analysis & Recommendations" },
+    35: { correct: "C", explanation: "The Board of Directors and Senior Management are ultimately responsible for establishing a culture of fair dealing.", chapter: "Conduct & Ethics" },
+    36: { correct: "B", explanation: "MAS uses mystery shopping and customer surveys to assess the on-the-ground application of fair dealing principles.", chapter: "Supervision" },
+    37: { correct: "A", explanation: "T+4 is the settlement period for liquid bond and money market ILP sub-funds.", chapter: "CIS & ILPs" },
+    38: { correct: "A", explanation: "Participants must be notified of significant changes to a CIS at least one month in advance.", chapter: "CIS & ILPs" },
+    39: { correct: "D", explanation: "T+7 is the settlement period for more complex fund-of-funds structures.", chapter: "CIS & ILPs" },
+    40: { correct: "D", explanation: "Both employers and their employees are required to make mandatory CPF contributions.", chapter: "CPF & Schemes" },
+    41: { correct: "D", explanation: "A provisional representative must have at least 12 months of comparable experience in an overseas jurisdiction.", chapter: "Licensing & Representatives" },
+    42: { correct: "A", explanation: "For members below 55, the largest portion of their CPF contribution goes to the Ordinary Account.", chapter: "CPF & Schemes" },
+    43: { correct: "B", explanation: "CPF Life is an annuity scheme designed to meet retirement income needs.", chapter: "CPF & Schemes" },
+    44: { correct: "C", explanation: "The ISA unit must conduct three rounds of post-transaction checks per representative per quarter.", chapter: "Supervision" },
+    45: { correct: "C", explanation: "Deposit-taking products are considered low-risk and are regulated under the Banking Act, not the FAA.", chapter: "FAA & Regulations" },
+    46: { correct: "C", explanation: "If a prohibition order is in effect, MAS can refuse a licence application without a hearing.", chapter: "Licensing & Representatives" },
+    47: { correct: "B", explanation: "CPF LIFE provides a monthly payout, not an annual one.", chapter: "CPF & Schemes" },
+    48: { correct: "C", explanation: "Excluded FAs (like lawyers or accountants providing incidental advice) cannot call themselves life insurance brokers.", chapter: "Licensing & Representatives" },
+    49: { correct: "B", explanation: "If there is no trading on the preceding day, the value is based on the last transacted/bid price within the preceding 30 days.", chapter: "Market Conduct" },
+    50: { correct: "B", explanation: "The FAA prohibits negotiating with unlicensed insurers to protect consumers.", chapter: "FAA & Regulations" },
+    51: { correct: "D", explanation: "CPF is a comprehensive social security system covering retirement, healthcare, and housing.", chapter: "CPF & Schemes" },
+    52: { correct: "A", explanation: "The penalty for an officer failing to secure compliance is a fine up to S$100,000 or imprisonment up to 2 years, or both.", chapter: "FAA & Regulations" },
+    53: { correct: "C", explanation: "Marital status is part of a client's personal circumstances but not a required data point for needs analysis itself, unlike risk tolerance or portfolio.", chapter: "Needs Analysis & Recommendations" },
+    54: { correct: "D", explanation: "An AML/CFT compliance officer must be appointed at the management level to have sufficient authority.", chapter: "Conduct & Ethics" },
+    55: { correct: "C", explanation: "An introducer must not be doing it as their full-time occupation.", chapter: "Licensing & Representatives" },
+    56: { correct: "D", explanation: "An exclusive contract with one insurer prevents the FA from acting independently.", chapter: "Conduct & Ethics" },
+    57: { correct: "D", explanation: "A risk warning statement is required for overseas-listed investment products.", chapter: "Market Conduct" },
+    58: { correct: "C", explanation: "The STRO is part of the Commercial Affairs Department (CAD) of the Singapore Police Force.", chapter: "Conduct & Ethics" },
+    59: { correct: "D", explanation: "Research policies must address all potential conflicts, including reporting lines, personal trading, and business relationships.", chapter: "Conduct & Ethics" },
+    60: { correct: "D", explanation: "Switching is defined as reducing interest in one product to increase it in another.", chapter: "Market Conduct" },
+    61: { correct: "C", explanation: "For a CIS, rights are enforced through the nominee company that holds the units.", chapter: "CIS & ILPs" },
+    62: { correct: "B", explanation: "MAS Notice 117 on health insurance competency is issued under the Insurance Act.", chapter: "FAA & Regulations" },
+    63: { correct: "B", explanation: "Exam passes like RES5 are valid for 3 years (FAA-N26).", chapter: "Licensing & Representatives" },
+    64: { correct: "A", explanation: "Under the FAA, a 'person' licensed as a financial adviser must be a corporation.", chapter: "FAA & Regulations" },
+    65: { correct: "D", explanation: "An approved trustee is an example of an excluded financial adviser.", chapter: "Licensing & Representatives" },
+    66: { correct: "A", explanation: "FA licences are now perpetual and no longer require renewal, subject to ongoing compliance.", chapter: "Licensing & Representatives" },
+    67: { correct: "D", explanation: "The base currency is the one in which the initial investment is made.", chapter: "Market Conduct" },
+    68: { correct: "D", explanation: "Ceasing the relevant service, licence revocation, or death will cause a representative's appointment to cease.", chapter: "Licensing & Representatives" },
+    69: { correct: "C", explanation: "An introducer must have their details entered into the FA's register.", chapter: "Licensing & Representatives" },
+    70: { correct: "A", explanation: "Conflicts of interest must be disclosed before establishing a client relationship.", chapter: "Conduct & Ethics" },
+    71: { correct: "B", explanation: "The fine for making a false statement in a notification to MAS is S$50,000.", chapter: "FAA & Regulations" },
+    72: { correct: "A", explanation: "Section 36 of the FAA requires a 'reasonable basis' for all recommendations.", chapter: "Needs Analysis & Recommendations" },
+    73: { correct: "C", explanation: "A CKA is valid for 1 year from the date of assessment.", chapter: "Needs Analysis & Recommendations" },
+    74: { correct: "B", explanation: "The financial institution has the right to repay in either the base or alternate currency, not just the base.", chapter: "Market Conduct" },
+    75: { correct: "B", explanation: "An exempt person can advise on life policies and unit trusts but not more complex products like forex.", chapter: "Licensing & Representatives" },
+    76: { correct: "C", explanation: "Simple failure to meet CPD hours is not a reportable misconduct event itself.", chapter: "Conduct & Ethics" },
+    77: { correct: "D", explanation: "The Code on CIS is issued under the Securities and Futures Act (SFA).", chapter: "CIS & ILPs" },
+    78: { correct: "B", explanation: "Business transaction records must be kept for a minimum of 5 years.", chapter: "FAA & Regulations" },
+    79: { correct: "B", explanation: "A police report is specifically required for acts involving suspected fraud.", chapter: "Conduct & Ethics" },
+    80: { correct: "C", explanation: "The FAR are subsidiary legislation, which are regulations made under the authority of a primary Act (the FAA).", chapter: "FAA & Regulations" },
+    81: { correct: "A", explanation: "Fraud, misrepresentation, or dishonesty is a failure of the 'Honesty, integrity and reputation' criterion.", chapter: "Licensing & Representatives" },
+    82: { correct: "D", explanation: "All licensed FAs must have Professional Indemnity (PI) insurance.", chapter: "Licensing & Representatives" },
+    83: { correct: "B", explanation: "Customers from countries with inadequate AML/CFT measures are considered higher risk.", chapter: "Conduct & Ethics" },
+    84: { correct: "D", explanation: "Self-declarations on fitness and propriety must be obtained annually.", chapter: "Licensing & Representatives" },
+    85: { correct: "B", explanation: "If there is no misconduct to report, a 'nil' return must be submitted within 14 days of the year-end.", chapter: "Conduct & Ethics" },
+    86: { correct: "A", explanation: "The ISA unit must be independent; the head of finance fits this requirement, while supervisors do not.", chapter: "Supervision" },
+    87: { correct: "B", explanation: "Listening to feedback is crucial for improving services and meeting fair dealing outcomes.", chapter: "Conduct & Ethics" },
+    88: { correct: "B", explanation: "The BSC framework has two types of infractions: Category 1 (severe) and Category 2 (less severe).", chapter: "Supervision" },
+    89: { correct: "D", explanation: "The stringent guidelines on structured deposits apply to advice given to retail investors.", chapter: "Market Conduct" },
+    90: { correct: "B", explanation: "A manager must notify participants of significant changes at least 1 month in advance.", chapter: "CIS & ILPs" },
+    91: { correct: "C", explanation: "The CPF Retirement Account has a floor interest rate of 4% per annum.", chapter: "CPF & Schemes" },
+    92: { correct: "A", explanation: "An infraction that impinges on the fitness and propriety of a representative is a Category 1 infraction.", chapter: "Supervision" },
+    93: { correct: "C", explanation: "Performance fees for CIS must be based on a high water mark arrangement.", chapter: "CIS & ILPs" },
+    94: { correct: "D", explanation: "Management fees are hard-dollar costs, not soft-dollar benefits like research or travel.", chapter: "CIS & ILPs" },
+    95: { correct: "B", explanation: "The PHS must use a font size of at least 10-points Times New Roman.", chapter: "Needs Analysis & Recommendations" },
+    96: "C",
+    97: "B",
+    98: "D",
+    99: "A",
+    100: "D",
+    101: "B",
+    102: "D",
+    103: "A",
+    104: "C",
+    105: "B",
+    106: "D",
+    107: "D",
+    108: "D",
+    109: "D",
+110: { correct: "B", explanation: "The second method of audit (Type 2 Report) covers the operating effectiveness of controls over a specified period.", chapter: "CIS & ILPs" },
+111: { correct: "C", explanation: "The unique position to ask for sensitive financial information from a stranger.", chapter: "Ethics & Professionalism" },
+    112: { correct: "D", explanation: "clients, company, and relevant stakeholders.", chapter: "Ethics & Professionalism" },
+    113: { correct: "D", explanation: "Allowing the professional's interest to prevail whenever there is a conflict of interest.", chapter: "Ethics & Professionalism" },
+    114: { correct: "A", explanation: "act for only 1 principal.", chapter: "FAA & Regulations" },
+    115: { correct: "D", explanation: "principle of objectivity", chapter: "Ethics & Professionalism" },
+    116: { correct: "B", explanation: "Selling products that earn the highest commission.", chapter: "Ethics & Professionalism" },
+    117: { correct: "A", explanation: "Biased advice.", chapter: "Ethics & Professionalism" },
+    118: { correct: "A", explanation: "Involuntary cross selling.", chapter: "Ethics & Professionalism" },
+    119: { correct: "C", explanation: "the switch to the term insurance has no real benefits.", chapter: "Market Conduct" },
+    120: { correct: "C", explanation: "Review client's estate planning needs.", chapter: "Needs Analysis & Recommendations" },
+    121: { correct: "D", explanation: "Having a sustainable profitable business to reward its shareholders, contribute to the community at large and care for the sustainability of the environment.", chapter: "Ethics & Professionalism" },
+    122: { correct: "A", explanation: "The client.", chapter: "Insurance Concepts" },
+    123: { correct: "B", explanation: "Failure to disclose remuneration and bonus.", chapter: "Ethics & Professionalism" },
+    124: { correct: "D", explanation: "There was a representation of fact made by the representative to Owen before the purchase of the universal life insurance.", chapter: "Conduct & Ethics" },
+    125: { correct: "A", explanation: "Providing gifts of significant value.", chapter: "Ethics & Professionalism" },
+    126: { correct: "B", explanation: "Using an unpleasant tone of voice.", chapter: "Conduct & Ethics" },
+    127: { correct: "D", explanation: "Summarise the actions that you and the client have agreed to adopt and send a written acknowledgement following that.", chapter: "Conduct & Ethics" },
+    128: { correct: "B", explanation: "Proceed with the appointment but inform her company of the situation.", chapter: "Needs Analysis & Recommendations" },
+    129: { correct: "B", explanation: "Customer Knowledge Assessment.", chapter: "Needs Analysis & Recommendations" },
+    130: { correct: "A", explanation: "Source of wealth.", chapter: "Needs Analysis & Recommendations" },
+    131: { correct: "D", explanation: "Total income less off expenditures.", chapter: "Financial Planning" },
+    132: { correct: "D", explanation: "Investment Assets.", chapter: "Financial Planning" },
+    133: { correct: "B", explanation: "Total Assets - Total Liabilities", chapter: "Financial Planning" },
+    134: { correct: "A", explanation: "Income less than expenditure.", chapter: "Financial Planning" },
+    135: { correct: "D", explanation: "Selling the property away and staying with children.", chapter: "Financial Planning" },
+    136: { correct: "A", explanation: "10%", chapter: "Financial Planning" },
+    137: { correct: "C", explanation: "Inflation erodes the purchasing power of money over time.", chapter: "Financial Planning" },
+    138: { correct: "B", explanation: "It is activated when a person loses mental capacity.", chapter: "Financial Planning" },
+    139: { correct: "D", explanation: "investment-linked insurance plans.", chapter: "Needs Analysis & Recommendations" },
+    140: { correct: "B", explanation: "New product launches.", chapter: "Needs Analysis & Recommendations" },
+    141: { correct: "D", explanation: "Singapore Savings Bond.", chapter: "Financial Planning" },
+    142: { correct: "A", explanation: "4x annual income.", chapter: "Financial Planning" },
+    143: { correct: "B", explanation: "Reputation.", chapter: "Ethics & Professionalism" },
+    144: { correct: "B", explanation: "Comply with the spirit and letter of the law.", chapter: "Ethics & Professionalism" },
+    145: { correct: "A", explanation: "Explain who bears the risk.", chapter: "Conduct & Ethics" },
+    146: { correct: "A", explanation: "Fraud.", chapter: "Conduct & Ethics" },
+    147: { correct: "A", explanation: "CPF Nomination.", chapter: "Financial Planning" },
+    148: { correct: "A", explanation: "3 to 6 months' worth of expenses.", chapter: "Financial Planning" },
+    149: { correct: "C", explanation: "Not being thorough and painstaking in your approach to work.", chapter: "Ethics & Professionalism" },
+    150: { correct: "B", explanation: "It is based on a set of principles.", chapter: "Ethics & Professionalism" }
 };
 
-const answerKeyPart2_Set2: { [key: number]: string } = {
-    1: "C", 2: "D", 3: "D", 4: "A", 5: "D", 6: "B", 7: "A", 8: "A", 9: "C", 10: "C",
-    11: "D", 12: "A", 13: "B", 14: "D", 15: "A", 16: "B", 17: "D", 18: "B", 19: "B", 20: "A",
-    21: "A", 22: "D", 23: "B", 24: "A", 25: "D", 26: "A", 27: "C", 28: "B", 29: "D", 30: "D",
-    31: "D", 32: "A", 33: "A", 34: "B", 35: "A", 36: "A", 37: "A", 38: "A", 39: "D", 40: "B"
-};
-
-const rawQuestions_Set2: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation'>[] = [
+const rawQuestions_Set2: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
     // Part 1
     {
         id: 1,
@@ -831,12 +963,12 @@ const rawQuestions_Set2: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
     {
         "id": 124,
         "part": "Part II",
-        "questionText": "Owen has a US dollar fixed deposit with a bank meant for his retirement. He was advised by a bank representative to use the money to purchase a universal life insurance and to take up premium financing. 3 years later, due to an increase in interest rate, the premium financing was no longer sustainable. Owen had to terminate the plan and suffered losses as a result. Which condition must be satisfied before Owen can seek remedies for misrepresentation?",
+        "questionText": "Owen has an appointment with a selected client. Just before the meeting, the client informed Owen that his trusted individual is unable to attend. What should Owen do?",
         "options": [
-            "A. The representation of fact was true.",
-            "B. The misrepresentation must be intentional.",
-            "C. Owen has to prove that he would have not suffered the losses if he had remained with the US dollar fixed deposit.",
-            "D. There was a representation of fact made by the representative to Owen before the purchase of the universal life insurance."
+            "A. Reschedule the appointment as the trusted individual must be present.",
+            "B. Proceed with the appointment but inform her company of the situation.",
+            "C. Go to the appointment with her manager and ask her manager to be the client's trusted individual.",
+            "D. Proceed with the appointment and give the trusted individual a call about how the appointment went."
         ]
     },
     {
@@ -1130,37 +1262,38 @@ const rawQuestions_Set2: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 
 export const allQuestions_Set2: QuestionWithAnswer[] = rawQuestions_Set2.map(q => {
     let correctAnswerLetter: string | undefined;
+    let explanationText: string = "Placeholder explanation.";
+    let chapterText: string = "TBD";
     let questionNumberInPart: number;
 
     if (q.part === 'Part I') {
         questionNumberInPart = q.id;
-        correctAnswerLetter = answerKeyPart1_Set2[questionNumberInPart as keyof typeof answerKeyPart1_Set2];
+        const answerInfo = answerKeyPart1_Set2[questionNumberInPart as keyof typeof answerKeyPart1_Set2];
+        if (typeof answerInfo === 'object' && answerInfo !== null) {
+            correctAnswerLetter = answerInfo.correct;
+            explanationText = answerInfo.explanation;
+            chapterText = answerInfo.chapter;
+        }
     } else { // Part II
-        questionNumberInPart = q.id - 110;
-        correctAnswerLetter = answerKeyPart2_Set2[questionNumberInPart as keyof typeof answerKeyPart2_Set2];
+        questionNumberInPart = q.id; 
+        const answerInfo = answerKeyPart1_Set2[questionNumberInPart as keyof typeof answerKeyPart1_Set2];
+         if (typeof answerInfo === 'object' && answerInfo !== null) {
+            correctAnswerLetter = answerInfo.correct;
+            explanationText = answerInfo.explanation;
+            chapterText = answerInfo.chapter;
+        }
     }
     
     if (!correctAnswerLetter) {
-        // Fallback for placeholder questions without an answer key entry
-        correctAnswerLetter = 'A';
+        correctAnswerLetter = 'A'; // Default fallback
     }
 
-    const correctAnswer = q.options.find(opt => opt.startsWith(`${correctAnswerLetter}.`));
-
-    const explanation = `This is a placeholder explanation for Set 2, question ${q.id}. The correct option is ${correctAnswerLetter}.`
-
-    if (!correctAnswer) {
-        // Fallback if the letter doesn't match any option
-        return {
-            ...q,
-            correctAnswer: q.options[0],
-            explanation
-        };
-    }
+    const correctOption = q.options.find(opt => opt.startsWith(`${correctAnswerLetter}.`));
 
     return {
         ...q,
-        correctAnswer: correctAnswer,
-        explanation
+        correctAnswer: correctOption || q.options[0],
+        explanation: explanationText,
+        chapter: chapterText,
     };
 });

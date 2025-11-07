@@ -1,20 +1,110 @@
 
 import type { QuestionWithAnswer, MatchingQuestion } from '../../types';
 
-const answerKeyPart1_Set3: { [key: number]: string } = {
-    1: 'D', 2: 'C', 3: 'A', 4: 'D', 5: 'B', 6: 'C', 7: 'A', 8: 'C', 9: 'B', 10: 'D',
-    11: 'B', 12: 'C', 13: 'B', 14: 'C', 15: 'A', 16: 'D', 17: 'B', 18: 'C', 19: 'C', 20: 'A',
-    21: 'C', 22: 'D', 23: 'B', 24: 'A', 25: 'D', 26: 'D', 27: 'A', 28: 'B', 29: 'C', 30: 'C',
-    31: 'A', 32: 'B', 33: 'C', 34: 'D', 35: 'C', 36: 'D', 37: 'A', 38: 'B', 39: 'C', 40: 'B',
-    41: 'A', 42: 'A', 43: 'C', 44: 'D', 45: 'D', 46: 'B', 47: 'B', 48: 'C', 49: 'A', 50: 'B',
-    51: 'C', 52: 'D', 53: 'C', 54: 'D', 55: 'A', 56: 'C', 57: 'B', 58: 'C', 59: 'A', 60: 'D',
-    61: 'B', 62: 'B', 63: 'C', 64: 'A', 65: 'C', 66: 'D', 67: 'C', 68: 'B', 69: 'D', 70: 'A',
-    71: 'C', 72: 'A', 73: 'B', 74: 'C', 75: 'D', 76: 'D', 77: 'A', 78: 'C', 79: 'D', 80: 'B',
-    81: 'A', 82: 'C', 83: 'B', 84: 'B', 85: 'A', 86: 'C', 87: 'D', 88: 'B', 89: 'B', 90: 'C',
-    91: 'A', 92: 'D', 93: 'C', 94: 'C', 95: 'B', 96: 'D', 97: 'A', 98: 'A', 99: 'B', 100: 'D'
+const answerKeyPart1_Set3: { [key: number]: { correct: string, explanation: string, chapter: string } } = {
+    1: { correct: 'D', explanation: 'The 1 principal rule ensures close supervision (FAA S.27).', chapter: 'Licensing & Representatives' },
+    2: { correct: 'C', explanation: 'Fitness and propriety is the primary criterion for granting an FA license.', chapter: 'Licensing & Representatives' },
+    3: { correct: 'A', explanation: 'RNF applies to licensed FAs and their representatives.', chapter: 'Licensing & Representatives' },
+    4: { correct: 'D', explanation: 'FA licenses are now perpetual and do not require renewal, subject to ongoing compliance.', chapter: 'Licensing & Representatives' },
+    5: { correct: 'B', explanation: 'Client insurance premiums must be held in a separate account with a bank licensed under the Banking Act.', chapter: 'FAA & Regulations' },
+    6: { correct: 'C', explanation: 'A prohibition order bars an individual from acting as a substantial shareholder of an FA.', chapter: 'FAA & Regulations' },
+    7: { correct: 'A', explanation: 'Client funds must be deposited into the FA\'s designated client account.', chapter: 'FAA & Regulations' },
+    8: { correct: 'C', explanation: 'The maximum imprisonment term for an officer failing to secure compliance is 2 years.', chapter: 'FAA & Regulations' },
+    9: { correct: 'B', explanation: 'The client must be informed of the payment amount and frequency required for the product.', chapter: 'Needs Analysis & Recommendations' },
+    10: { correct: 'D', explanation: 'Transactions to reduce existing positions do not count as investment experience for CAR purposes.', chapter: 'Needs Analysis & Recommendations' },
+    11: { correct: 'B', explanation: 'CAR is valid for 3 years, after which a new assessment is needed.', chapter: 'Needs Analysis & Recommendations' },
+    12: { correct: 'C', explanation: 'The Board and Senior Management are responsible for designing and implementing the BSC framework.', chapter: 'Supervision' },
+    13: { correct: 'B', explanation: 'Minor clerical errors that do not impact the recommendation outcome may be disregarded as infractions.', chapter: 'Supervision' },
+    14: { correct: 'C', explanation: 'A provisional representative is given 3 months to pass the required CMFAS exams.', chapter: 'Licensing & Representatives' },
+    15: { correct: 'A', explanation: 'A \'C\' grade corresponds to a SVI entitlement of 50% to <75%.', chapter: 'Supervision' },
+    16: { correct: 'D', explanation: 'CPD hours are pro-rated. (6 hours * 120/365) = approx 2 hours.', chapter: 'Licensing & Representatives' },
+    17: { correct: 'B', explanation: 'A national identity card is a primary document for identifying a natural person.', chapter: 'Conduct & Ethics' },
+    18: { correct: 'C', explanation: 'CDD is required whenever a financial adviser establishes business relations with any customer.', chapter: 'Conduct & Ethics' },
+    19: { correct: 'C', explanation: 'Suspicious Transaction Reports (STRs) are filed with the STRO, which is part of the CAD.', chapter: 'Conduct & Ethics' },
+    20: { correct: 'A', explanation: 'An account with full, unrestricted privileges is an administrative account.', chapter: 'Technology Risk' },
+    21: { correct: 'C', explanation: 'The maximum unscheduled downtime for a critical system is 4 hours over a 12-month period.', chapter: 'Technology Risk' },
+    22: { correct: 'D', explanation: 'A root cause and impact analysis report must be submitted to MAS within 14 days.', chapter: 'Technology Risk' },
+    23: { correct: 'B', explanation: 'The insurer appoints the external auditor for the ILP sub-funds.', chapter: 'CIS & ILPs' },
+    24: { correct: 'A', explanation: 'A Product Highlights Sheet must be prepared for every ILP sub-fund, alongside the Product Summary.', chapter: 'CIS & ILPs' },
+    25: { correct: 'D', explanation: 'Deposits with a licensed bank are permissible; the others represent conflicts of interest.', chapter: 'CIS & ILPs' },
+    26: { correct: 'D', explanation: 'An audit certificate must be prepared for all terminated sub-funds.', chapter: 'CIS & ILPs' },
+    27: { correct: 'A', explanation: 'Soft dollars are non-cash benefits received in exchange for brokerage business, such as research.', chapter: 'CIS & ILPs' },
+    28: { correct: 'B', explanation: 'A CEO must have at least 3 years of managerial experience.', chapter: 'Licensing & Representatives' },
+    29: { correct: 'C', explanation: 'An adverse declaration requires a follow-up to assess the individual\'s fitness and propriety.', chapter: 'Licensing & Representatives' },
+    30: { correct: 'C', explanation: 'The standards of conduct require processing orders promptly and on the best available terms.', chapter: 'Conduct & Ethics' },
+    31: { correct: 'A', explanation: 'Advising on futures contracts requires a minimum paid-up capital of S$300,000.', chapter: 'Licensing & Representatives' },
+    32: { correct: 'A', explanation: 'An FA is not considered independent if commissions from a single provider exceed 50% of its total revenue.', chapter: 'Conduct & Ethics' },
+    33: { correct: 'C', explanation: 'A structured deposit is not insured and carries risks, unlike a traditional fixed deposit.', chapter: 'Market Conduct' },
+    34: { correct: 'D', explanation: 'MAS uses customer surveys and mystery shopping to assess fair dealing practices.', chapter: 'Supervision' },
+    35: { correct: 'C', explanation: 'Influencing a client\'s risk profile is a breach of KPI 1 (Needs Analysis) and KPI 2 (Suitability).', chapter: 'Supervision' },
+    36: { correct: 'D', explanation: 'Two consecutive \'Unsatisfactory\' gradings result in a minimum 1-year ban from supervisory roles.', chapter: 'Supervision' },
+    37: { correct: 'A', explanation: 'Failing to explain the risk of principal loss is a breach of Fair Dealing Outcome 4 (Clear Information).', chapter: 'Conduct & Ethics' },
+    38: { correct: 'B', explanation: 'Digital advisers that go beyond simple rebalancing require a full CMS licence.', chapter: 'FAA & Regulations' },
+    39: { correct: 'C', explanation: 'ACMF stands for ASEAN Capital Market Professional Mobility Framework.', chapter: 'FAA & Regulations' },
+    40: { correct: 'B', explanation: 'Internal policies must address conflicts arising from reporting lines and analyst compensation.', chapter: 'Conduct & Ethics' },
+    41: { correct: 'A', explanation: 'The Hosting Platform Operator is the Singapore entity making the research available.', chapter: 'Licensing & Representatives' },
+    42: { 'correct': 'A', 'explanation': 'Digital advisers that go beyond portfolio rebalancing are required to hold a Capital Markets Services (CMS) license.', 'chapter': 'FAA & Regulations' },
+    43: { 'correct': 'C', 'explanation': 'A CIS must have an appointed trustee to hold the assets, which is not a requirement for an ILP.', 'chapter': 'CIS & ILPs' },
+    44: { 'correct': 'D', 'explanation': 'The Trustee is responsible for notifying MAS upon completion of compensation for valuation errors.', 'chapter': 'CIS & ILPs' },
+    45: { 'correct': 'D', 'explanation': 'The two methods for calculating global exposure are the Commitment Approach and the Value at Risk (VaR) Approach.', 'chapter': 'CIS & ILPs' },
+    46: { 'correct': 'B', 'explanation': 'A VCC Director has a fiduciary duty to avoid any actual or potential conflicts of interest.', 'chapter': 'CIS & ILPs' },
+    47: { 'correct': 'B', 'explanation': 'Back-testing outcomes are classified into three zones: Green, Yellow, and Red.', 'chapter': 'CIS & ILPs' },
+    48: { 'correct': 'C', 'explanation': 'If more than 10% of NAV is sub-managed abroad, the manager must manage at least S$500 million of discretionary funds in Singapore.', 'chapter': 'CIS & ILPs' },
+    49: { 'correct': 'A', 'explanation': 'The guarantee for a capital guaranteed fund is 100% of the capital invested, less any initial sales charges.', 'chapter': 'CIS & ILPs' },
+    50: { 'correct': 'B', 'explanation': 'An eligible guarantor must have a minimum long-term rating of "AA" by Standard and Poor’s.', 'chapter': 'CIS & ILPs' },
+    51: { 'correct': 'C', 'explanation': 'Securities market manipulation is a prohibited market conduct under the SFA.', 'chapter': 'Market Conduct' },
+    52: { 'correct': 'D', 'explanation': 'This describes a wash trade, where there is no change in beneficial ownership, creating a false impression of trading activity.', 'chapter': 'Market Conduct' },
+    53: { 'correct': 'C', 'explanation': 'This describes a matching order, where two parties collude to create artificial trading volume.', 'chapter': 'Market Conduct' },
+    54: { 'correct': 'D', 'explanation': 'The prohibition on disseminating false information applies to any medium, including research papers, media, and word of mouth.', 'chapter': 'Market Conduct' },
+    55: { 'correct': 'A', 'explanation': 'A substantial shareholder is considered a "connected person" and is presumed to have access to inside information.', 'chapter': 'Market Conduct' },
+    56: { 'correct': 'C', 'explanation': 'Eddie breached his duty of confidentiality by sharing his client\'s material, non-public information with a third party.', 'chapter': 'Conduct & Ethics' },
+    57: { 'correct': 'B', 'explanation': 'Self-employed individuals with an annual trade income exceeding S$6,000 must contribute to their MediSave accounts.', 'chapter': 'CPF & Schemes' },
+    58: { 'correct': 'C', 'explanation': 'CPF members aged 55 and above earn an extra 2% interest on the first S$30,000 of their combined balances.', 'chapter': 'CPF & Schemes' },
+    59: { 'correct': 'A', 'explanation': 'Joe meets the age requirement and has more than the S$40,000 minimum in his SA.', 'chapter': 'CPF & Schemes' },
+    60: { 'correct': 'D', 'explanation': 'A CPF member will start receiving their CPF LIFE payouts from their Payout Eligibility Age.', 'chapter': 'CPF & Schemes' },
+    61: { 'correct': 'B', 'explanation': 'To be eligible for the MRSS, a senior must have an average monthly income of not more than S$4,000.', 'chapter': 'CPF & Schemes' },
+    62: { 'correct': 'B', 'explanation': 'The Standard Plan provides level payouts, which would suit a modest lifestyle expectation.', 'chapter': 'CPF & Schemes' },
+    63: { 'correct': 'C', 'explanation': 'Greg can buy an IP for higher ward coverage, but it is not guaranteed and subject to underwriting.', 'chapter': 'CPF & Schemes' },
+    64: { 'correct': 'A', 'explanation': 'The existing property for the SHB can be a private property with an AV of ≤S$13,000.', 'chapter': 'CPF & Schemes' },
+    65: { 'correct': 'C', 'explanation': 'Eddie was physically present but not mentally engaged, which is compliant but unethical.', 'chapter': 'Ethics & Professionalism' },
+    66: { 'correct': 'D', 'explanation': 'The financial services industry is built on trust, making ethics paramount.', 'chapter': 'Ethics & Professionalism' },
+    67: { 'correct': 'C', 'explanation': 'The three motivations for good conduct are self-interest, affection (care for others), and moral principles.', 'chapter': 'Ethics & Professionalism' },
+    68: { 'correct': 'B', 'explanation': 'A professional listens, knows their products, and maintains client relationships.', 'chapter': 'Ethics & Professionalism' },
+    69: { 'correct': 'D', 'explanation': 'Being fair is a core value of the LIA Code of Conduct.', 'chapter': 'Ethics & Professionalism' },
+    70: { 'correct': 'A', 'explanation': 'Failing to follow up demonstrates a lack of integrity and diligence.', 'chapter': 'Ethics & Professionalism' },
+    71: { 'correct': 'C', 'explanation': 'Equality in fairness means that any differential treatment must be justified with good reasons.', 'chapter': 'Ethics & Professionalism' },
+    72: { 'correct': 'A', 'explanation': 'The PDPA governs the collection, use, and disclosure of personal data.', 'chapter': 'Conduct & Ethics' },
+    73: { 'correct': 'B', 'explanation': 'Failing to disclose the consequences of replacing a policy is an unethical act of omission.', 'chapter': 'Market Conduct' },
+    74: { 'correct': 'C', 'explanation': 'Twisting is the act of inducing a client to replace a policy with one from another insurer to the client\'s detriment.', 'chapter': 'Market Conduct' },
+    75: { 'correct': 'D', 'explanation': 'The relationship between a client and their financial adviser is a fiduciary one, based on trust.', 'chapter': 'Ethics & Professionalism' },
+    76: { 'correct': 'D', 'explanation': 'Misappropriating client funds is a clear act of fraud.', 'chapter': 'Conduct & Ethics' },
+    77: { 'correct': 'A', 'explanation': 'Transparency standards cover the disclosure of fees and charges.', 'chapter': 'Ethics & Professionalism' },
+    78: { 'correct': 'C', 'explanation': 'An ethical sales process includes explaining both the advantages and disadvantages of a product.', 'chapter': 'Conduct & Ethics' },
+    79: { 'correct': 'D', 'explanation': 'Omission is leaving out an important fact to create a misconception.', 'chapter': 'Conduct & Ethics' },
+    80: { 'correct': 'B', 'explanation': 'The Fairness Rule obligates the seller to inform the buyer of risks they couldn\'t reasonably be expected to know.', 'chapter': 'Ethics & Professionalism' },
+    81: { 'correct': 'A', 'explanation': 'The three main ethical pitfalls are conflict of interest, misrepresentation, and selling unsuitable products.', 'chapter': 'Ethics & Professionalism' },
+    82: { 'correct': 'C', 'explanation': 'Using technical jargon to sound professional can confuse clients and is poor service.', 'chapter': 'Conduct & Ethics' },
+    83: { 'correct': 'B', 'explanation': 'When a client is upset, the first step is to listen actively and empathize before seeking a solution.', 'chapter': 'Conduct & Ethics' },
+    84: { 'correct': 'B', 'explanation': 'A professional approach to complaints involves identifying the problem and its cause before proposing solutions.', 'chapter': 'Conduct & Ethics' },
+    85: { 'correct': 'A', 'explanation': 'Support years: Wife (88-35=53), Son (25-8=17). The age 88 is from the life expectancy table.', 'chapter': 'Financial Planning' },
+    86: { 'correct': 'C', 'explanation': 'A "selected client" is aged 62 or over and is not proficient in spoken or written English.', 'chapter': 'Needs Analysis & Recommendations' },
+    87: { 'correct': 'D', 'explanation': 'Property is not a liquid asset as it cannot be converted to cash quickly.', 'chapter': 'Financial Planning' },
+    88: { 'correct': 'B', 'explanation': 'A whole life policy is suitable for a long-term goal like retirement for someone with a low-risk profile.', 'chapter': 'Financial Planning' },
+    89: { 'correct': 'B', 'explanation': 'Utilities are a necessary, essential expenditure.', 'chapter': 'Financial Planning' },
+    90: { 'correct': 'C', 'explanation': 'A balance sheet provides a snapshot of an individual\'s financial health at a specific point in time.', 'chapter': 'Financial Planning' },
+    91: { 'correct': 'A', 'explanation': 'DSR = Annual Loan Repayment / Annual Take-Home Pay = 22,000 / 50,000 = 44%.', 'chapter': 'Financial Planning' },
+    92: { 'correct': 'D', 'explanation': 'Professional qualifications are not needed to construct a cash flow statement.', 'chapter': 'Financial Planning' },
+    93: { correct: 'C', explanation: 'Singapore Savings Bonds are liquid, low-risk, and suitable for emergency funds.', chapter: 'Financial Planning' },
+    94: { correct: 'C', explanation: 'The guide recommends 9x annual income for death protection, and 4-5x for CI.', chapter: 'Financial Planning' },
+    95: { correct: 'B', explanation: 'The Product Summary must be given at the point of sale.', chapter: 'Needs Analysis & Recommendations' },
+    96: { correct: 'D', explanation: 'An LPA allows you to appoint a donee to make decisions on your behalf if you lose mental capacity.', chapter: 'Financial Planning' },
+    97: { correct: 'A', explanation: 'The birth of a child is a significant change in personal circumstances that warrants a client review.', chapter: 'Needs Analysis & Recommendations' },
+    98: { correct: 'A', explanation: 'A new policy will reset key clauses like the Incontestability and Suicide clauses.', chapter: 'Market Conduct' },
+    99: { correct: 'B', explanation: 'The rule of thumb is to set aside at least 10% of income for retirement and other goals.', chapter: 'Financial Planning' },
+    100: { correct: 'D', explanation: 'The Basic Financial Planning Guide covers rules of thumb, government schemes, and simple product options.', chapter: 'Financial Planning' }
 };
 
-const rawQuestions_Set3: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation'>[] = [
+const rawQuestions_Set3: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
     {
         id: 1,
         part: 'Part I',
@@ -414,441 +504,31 @@ const rawQuestions_Set3: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
         options: [
             'A. Aa', 'B. AA', 'C. AAA', 'D. AB'
         ]
-    },
-    {
-        id: 51,
-        part: 'Part I',
-        questionText: 'The Securities and Futures Act (SFA) lists prohibited market conduct with respect to capital  markets products. This includes',
-        options: [
-            'A. conducting the full financial advisory process.', 'B. providing execution-only activities for clients.', 'C. securities market manipulation.', 'D. assisting clients to determine the amount of insurance coverage needed.'
-        ]
-    },
-    {
-        id: 52,
-        part: 'Part I',
-        questionText: 'Which is an example of a device used to rig trades and create a false market?',
-        options: [
-            'A. Ray sold a portion of his shares in the open market, making a good profit.', 'B. Jake bought shares of a company at the opening market price, adding to his existing lot  of shares of that company.', 'C. Tony placed a sell limit order with his broker.', 'D. Brian transferred his shares to Pete to be held in trust, unknown to the broker. When Pete  sold those shares, the proceeds were handed back to Brian.'
-        ]
-    },
-    {
-        id: 53,
-        part: 'Part I',
-        questionText: '‘X’ has placed an order with a broker to sell 1000 shares of Company ABC at a price higher than  the current price. His friend, ‘Y’ placed an order to buy the exact number of shares of Company  ABC at the same price but with another broker. Both of them repeat their trades, reversing their  roles and for a higher price.  This is an example of',
-        options: [
-            'A a wash trade.', 'B. short selling.', 'C. a matching order.', 'D. insider trading.'
-        ]
-    },
-    {
-        id: 54,
-        part: 'Part I',
-        questionText: 'Section 199 of the SFA prohibits the dissemination of false or misleading information or  statements in a material particular. These could be through',
-        options: [
-            'A. research papers.', 'B. the media.', 'C. word of mouth.', 'D. any of the above.'
-        ]
-    },
-    {
-        id: 55,
-        part: 'Part I',
-        questionText: 'Sources of insider information can be from a ‘connected person’ of a corporation. An example  is',
-        options: [
-            'A. a substantial shareholder of the corporation.', 'B. an employee of another corporation.', 'C. the CEO of another corporation not related to it.', 'D. a public servant who does not invest.'
-        ]
-    },
-    {
-        id: 56,
-        part: 'Part I',
-        questionText: 'Eddie is a relationship manager of ODC Bank. His client, Mr Lee, of many years has discussed  with him the possibility of placing a sell order of all his shares in Company A as he would be  emigrating. Later that day, Eddie had a call from his friend who brought up the topic about  selling her shares in Company A to invest in another company. Eddie mentioned the discussion  he had with Mr Lee. His friend immediately instructed her broker to sell her shares before the  price falls.  Eddie has failed in his duty to',
-        options: [
-            'A. advice on a suitable investment recommendation to Mr Lee.', 'B. present a fair and complete investment performance of Company A shares to Mr Lee.', 'C. preserve the confidentiality of his client’s information.', 'D. help his friend to execute her sale of the shares.'
-        ]
-    },
-    {
-        id: 57,
-        part: 'Part I',
-        questionText: 'Self-employed individuals must contribute to their MediSave accounts if their annual trade  income exceeds',
-        options: [
-            'A. S$4 000.', 'B. S$6 000.', 'C. S$8 000.', 'D. S$10 000'
-        ]
-    },
-    {
-        id: 58,
-        part: 'Part I',
-        questionText: 'CPF members who are age 55 and above receive an extra ___ in interest on the first _______ of  their combined CPF balances.',
-        options: [
-            'A. 1%; S$60 000.', 'B. 1%; S$30 000.', 'C. 2%; S$30 000.', 'D. 2%; S$60 000.'
-        ]
-    },
-    {
-        id: 59,
-        part: 'Part I',
-        questionText: 'Who meets the eligibility requirements to invest under the CPF Investment Scheme (CPFIS)?',
-        options: [
-            'A. Joe, age 40, and has S$ 42 000 in his CPF Special Account (SA).', 'B. Pete, age 18, and has S$ 20 000 in his CPF Ordinary Account (OA).', 'C. Roger, age 58, has S$ 46 000 in his CPF-SA, and is an undischarged bankrupt.', 'D. Kate, age 17, has S$ 23 000 in her CPF-OA.'
-        ]
-    },
-    {
-        id: 60,
-        part: 'Part I',
-        questionText: 'Mr Lim’s Full Retirement Sum (FRS) was S$198 800 when he turned 55 years old in 2023.  The money is now in his Retirement Account (RA). Mr Lim understands that',
-        options: [
-            'A. every year he has to top up to the prevailing FRS.', 'B. he can invest the money in his RA to earn potentially higher returns.', 'C. he can withdraw cash beyond the monthly payout, subject to a limit.', 'D. he will start to receive his monthly payout from the Payout Eligibility Age.'
-        ]
-    },
-    {
-        id: 61,
-        part: 'Part I',
-        questionText: 'The purpose of the Matched Retirement Savings Scheme (MRSS) is to help eligible senior  Singaporeans who have not reached the current Basic Retirement Sum (BRS). Conditions to be  met to be eligible include',
-        options: [
-            'A. age 50-63, inclusive.', 'B. average monthly income not more than S$4000.', 'C. annual value of residence not more than S$ 21 000.', 'D. currently not working.'
-        ]
-    },
-    {
-        id: 62,
-        part: 'Part I',
-        questionText: 'Mrs Woo was deliberating which CPF LIFE plan to opt for. She has always been frugal and  expects to live a modest lifestyle, taking into account rising cost of living, in her retirement  years. Which plan would be suitable for her?',
-        options: [
-            'A. CPF LIFE Basic Plan.', 'B. CPF LIFE Standard Plan.', 'C. CPF LIFE Escalating Plan.', 'D. CPF Investment Plan.'
-        ]
-    },
-    {
-        id: 63,
-        part: 'Part I',
-        questionText: 'Greg was told that the MediShield Life is designed for stay in government restructured hospitals  in the subsidised wards. However, he prefers to stay in the Class A ward. What should the  representative tell Greg?',
-        options: [
-            'A. Greg can still claim from his MediShield Life, subject to the usual policy claim limits.', 'B. Greg can choose to terminate his MediShield Life and buy an Integrated Shield Plan (IP)  from him to cover for stay in the higher wards.', 'C. Greg can buy an IP from him for stay in higher wards but the non-guaranteed premiums  are higher and the insurer has the right to exclude any pre-existing conditions that Greg may have.', 'D. Greg can claim from his MediShield Life, up to the usual claim limits. The balance can all  be paid through his MediSave.'
-        ]
-    },
-    {
-        id: 64,
-        part: 'Part I',
-        questionText: 'To be eligible for the Silver Housing Bonus Scheme,',
-        options: [
-            'A. the existing property can be a private property with an Annual Value of ≤S$13000.', 'B. the CPF member can buy any HDB flat in the resale market that is not in the matured  estate.', 'C. all the proceeds from the sale of the property must be topped-up to their CPF Retirement  Account.', 'D. at least one owner must be a Singaporean, aged 60 or older.'
-        ]
-    },
-    {
-        id: 65,
-        part: 'Part I',
-        questionText: 'Eddie is required to complete the compulsory Continuing Professional Development (CPD) hours  by 31 December. During the course that he signed up for, he was busy working on his laptop to  prepare for the meeting with his clients that evening and the following day. He was also sending  text messages on his phone, and occasionally left the training room to speak to his clients. But  he stayed till the end of the course.',
-        options: [
-            'A. Eddie did not comply with the CPD hours requirement.', 'B. Eddie is dedicated to the service that he gives to his clients.', 'C. Eddie was compliant but not ethical, as a course participant.', 'D. Eddie was compliant and ethical.'
-        ]
-    },
-    {
-        id: 66,
-        part: 'Part I',
-        questionText: 'Ethics in the financial services industry is important because',
-        options: [
-            'A. it is expected.', 'B. it is a very competitive industry.', 'C. customers are better educated and informed.', 'D. customers rely on the representatives for appropriate financial advice and their business  relationship is built on trust.'
-        ]
-    },
-    {
-        id: 67,
-        part: 'Part I',
-        questionText: 'In exercising the duty of care to clients, the ‘good’ state of conduct of a representative is  generally the result of 3 motivations in play, namely',
-        options: [
-            'A. self-interest, affection, and rationalization.', 'B. self-interest, affection, and peer pressure.', 'C. self-interest, affection, and moral.', 'D. self-interest, moral, and monetary incentives.'
-        ]
-    },
-    {
-        id: 68,
-        part: 'Part I',
-        questionText: 'James wants to get some financial planning done for himself. He remembered that his  colleague, Joyce, had mentioned before that she has a professional financial advice  representative with many years of experience. What would James expect of a ‘professional’?',
-        options: [
-            'A. He shares what he knows and goes on to recommend a product he thinks that the client  should purchase.', 'B. He listens to his clients, knows his products well to provide the necessary information for them to make informed decisions. He maintains contact with them on a regular basis.', 'C. He has good academic, and professional qualifications when he started in the business.  But he may not have the time for further upgrading because of the time he spends  servicing his clients.', 'D. He is an all-rounder, advising clients on legal matters related to finance, and also on tax  planning.'
-        ]
-    },
-    {
-        id: 69,
-        part: 'Part I',
-        questionText: 'Which core value of the Life Assurance Association of Singapore (LIA) calls for insurers to strive  to provide favorable outcomes to both their policy owners and shareholders?',
-        options: [
-            'A. Be professional.', 'B. Be proactive.', 'C. Be ethical.', 'D. Be fair.'
-        ]
-    },
-    {
-        id: 70,
-        part: 'Part I',
-        questionText: 'At the annual review with her financial advice representative, Joyce asked him a question about  a policy provision in the product that she had purchased from him. The representative was not sure and said that he would check it out and let her know the following day. After 2 days, Joyce  had still not heard from him. This reflects on the representative’s _________',
-        options: [
-            'A. integrity.', 'B. biasness.', 'C. prioritization.', 'D. competence.'
-        ]
-    },
-    {
-        id: 71,
-        part: 'Part I',
-        questionText: 'In the principle of fairness, one of the concepts is ‘Equality’. This means',
-        options: [
-            'A. treating everyone in exactly the same way all the time.', 'B. treating clients in a manner in which the representative would like to be treated.', 'C. that when differences in treatment are given, there must be justifications with good  reasons.', 'D. the obligation to give each person what is due to him.'
-        ]
-    },
-    {
-        id: 72,
-        part: 'Part I',
-        questionText: 'Financial advice representatives should not misuse or abuse the personal information of clients  for their personal benefit. The law that governs this is the',
-        options: [
-            'A. Personal Data Protection Act (PDPA) 2012.', 'B. MAS Act 1970.', 'C. Insurance Act 1966.', 'D. Financial Advisers Act 2001.'
-        ]
-    },
-    {
-        id: 73,
-        part: 'Part I',
-        questionText: 'Which is an unethical behaviour?',
-        options: [
-            'A. Conducting a comprehensive fact-find and analysis of the client’s situation.', 'B. Amendments made to replace policies without offering full disclosure to the client of the  consequences.', 'C. Assisting client with a hospitalisation claim.', 'D. Explaining to a client the benefits and risks of a product.'
-        ]
-    },
-    {
-        id: 74,
-        part: 'Part I',
-        questionText: 'A representative has asked a client to switch from his current investment product purchased  from another financial adviser to the new investment product from his company. He convinced  the client that the features are better and offers higher potential returns.  The representative has created an activity called _________.',
-        options: [
-            'A. cross-selling', 'B. churning', 'C. twisting', 'D. misleading disclosure'
-        ]
-    },
-    {
-        id: 75,
-        part: 'Part I',
-        questionText: 'When a representative acts on behalf of his client, he has the duty to act in good faith and trust.  There is a ___________ relationship between them.',
-        options: [
-            'A. business', 'B. symbiotic', 'C. legal', 'D. fiduciary'
-        ]
-    },
-    {
-        id: 76,
-        part: 'Part I',
-        questionText: 'When a representative keeps the money that his client has handed to him for a single-premium  policy, he has failed to execute which constitutes ______.',
-        options: [
-            'A. negligence', 'B. selfishness', 'C. lack of care', 'D. fraud'
-        ]
-    },
-    {
-        id: 77,
-        part: 'Part I',
-        questionText: 'The standards for transparency in the 2nd core principle of fair dealing covers 6 key areas. Which  is one of the key areas:',
-        options: [
-            'A. Fees and charges to be paid.', 'B. Credit rating of the financial intermediary.', 'C. Documentation.', 'D. Responsibilities of the representative.'
-        ]
-    },
-    {
-        id: 78,
-        part: 'Part I',
-        questionText: 'One of the steps of an ethically sound sales process is to explain and illustrate downside risk.  The representative should',
-        options: [
-            'A. focus on the explanation of the key components of the product.', 'B. ensure that the client knows the scope of the coverage.', 'C. clearly explain to the client about any disadvantage of the product.', 'D. ensure that the client knows whether he or the financial institution bears the risk on the  performance of the product.'
-        ]
-    },
-    {
-        id: 79,
-        part: 'Part I',
-        questionText: 'An act of omission occurs when',
-        options: [
-            'A. it is unintentional that the information is left out.', 'B. misrepresentation is a result of negligence.', 'C. there is an intention act of deception.', 'D. an important fact is left out in order to foster a misconception.'
-        ]
-    },
-    {
-        id: 80,
-        part: 'Part I',
-        questionText: 'Which of the following disclosure strategies requires that the seller be obligated to inform the  buyer of the risks and other information which the buyer could not reasonably be expected to  know, but needs to know.',
-        options: [
-            'A. Minimal Information Rule.', 'B. Fairness Rule.', 'C. Mutual Benefit Rule.', 'D. Maximal Information Rule.'
-        ]
-    },
-    {
-        id: 81,
-        part: 'Part I',
-        questionText: 'The 3 ethical pitfalls are conflict of interest, misrepresentation and ____________',
-        options: [
-            'A. unethical misstep of selling unsuitable products.', 'B. unethical bias.', 'C. product pushing.', 'D. unfair dealing.'
-        ]
-    },
-    {
-        id: 82,
-        part: 'Part I',
-        questionText: 'Which of the following will diminish clients’ experience?',
-        options: [
-            'A. Being concise when explaining to clients.', 'B. Being proficient and knowledgeable about the products and services.', 'C. Using technical terms when explaining so as to sound more professional.', 'D. Tailor explanation to the client according to his needs or situation.'
-        ]
-    },
-    {
-        id: 83,
-        part: 'Part I',
-        questionText: 'Jane’s policy holder was very upset when he received the letter from the insurance company  informing him of a premium increase on his hospitalisation policy. How should Jane manage his client’s emotional state?',
-        options: [
-            'A. Comment that it is only a small increase for a very good product.', 'B. Actively listen to his concerns and frustrations. Then, find an appropriate solution.', 'C. Suggest that he switches to another policy with a lower premium.', 'D. Apologise, and add that there is nothing that she can do about since it is the company’s  decision.'
-        ]
-    },
-    {
-        id: 84,
-        part: 'Part I',
-        questionText: 'XYZ Financial Wealth received a letter of complaint from a client about a service experience  recently. How can the company handle the complaint?',
-        options: [
-            'A. If it is a misunderstanding, ignore it.', 'B. Identify the problem, and the cause of it, followed by possible solutions.', 'C. If the problem lies with the client, let him know.', 'D. In the process of negotiations, the needs of the client take precedence over those of the company.'
-        ]
-    },
-    {
-        id: 85,
-        part: 'Part I',
-        questionText: 'During the fact-finding interview, Mr Tang told his representative that he needs to provide for his wife, age 35 and his son, age 8 should he die prematurely. How many years of support does  he have to provide for them?',
-        options: [
-            'A. Wife: 53; Son: 17', 'B. Wife: 48; Son: 17', 'C. Wife: 45; Son: 14', 'D. Wife: 40; Son: 14'
-        ]
-    },
-    {
-        id: 86,
-        part: 'Part I',
-        questionText: 'Who is a ‘selected client’?',
-        options: [
-            'A. Mr Tay, age 50; Diploma holder; conversant in English.', 'B. Mr Lim, age 45; GCE ‘’O” level; proficient in English.', 'C. Mr Goh, age 63; “N” level; proficient only in Chinese.', 'D. Mr Low, age 58; GCE “O” level; proficient in spoken English.'
-        ]
-    },
-    {
-        id: 87,
-        part: 'Part I',
-        questionText: 'Which is NOT a liquid asset?',
-        options: [
-            'A. Money in a bank savings account.', 'B. 6-month Treasury bills.', 'C. Ordinary shares.', 'D. Property.'
-        ]
-    },
-    {
-        id: 88,
-        part: 'Part I',
-        questionText: 'Which product is the most appropriate for a 35-year-old individual with a low risk profile, and  who would like to retire in 25 years’ time?',
-        options: [
-            'A. Term insurance policies.', 'B. Whole life insurance policies.', 'C. Universal life insurance.', 'D. Equity investments.'
-        ]
-    },
-    {
-        id: 89,
-        part: 'Part I',
-        questionText: 'Which of the following expenditure is an essential expenditure?',
-        options: [
-            'A. Vacations.', 'B. Utilities.', 'C. Limited edition bag.', 'D. Entertainment.'
-        ]
-    },
-    {
-        id: 90,
-        part: 'Part I',
-        questionText: 'The statement of net worth (balance sheet) of an individual at a specific point in time gives an  indication of',
-        options: [
-            'A. how he got to his current financial state.', 'B. his general physical health.', 'C. his current state of financial health.', 'D. his protection needs.'
-        ]
-    },
-    {
-        id: 91,
-        part: 'Part I',
-        questionText: 'George’s annual loan repayment is S$ 22 000. His annual take-home pay is S$ 50 000 and his  total assets is S$ 220 000. What is his Debt Service ratio?',
-        options: [
-            'A. 44.0%', 'B. 10.0%', 'C. 22.72%', 'D. 52.0%'
-        ]
-    },
-    {
-        id: 92,
-        part: 'Part I',
-        questionText: 'Available supporting documents are good to have when helping a client construct his personal  cash flow statement. Which is NOT one of them?',
-        options: [
-            'A. Investment statements.', 'B. Loan statements.', 'C. Income documents.', 'D. Professional qualification certificates.'
-        ]
-    },
-    {
-        id: 93,
-        part: 'Part I',
-        questionText: 'Clients should aim to set aside enough to cover for emergency liquidity needs. Investment tools  that have liquidity and relatively low risk include',
-        options: [
-            'A. Equity funds.', 'B. Property.', 'C. Singapore Savings Bonds.', 'D. Derivatives instruments.'
-        ]
-    },
-    {
-        id: 94,
-        part: 'Part I',
-        questionText: 'Mr Lim is looking at what insurance products would be suitable to provide for protection needs.  He has a few life insurance policies that were bought over the years. He’s not sure how much  insurance coverage is adequate. MAS’ Basic Financial Planning Guide recommends coverage of',
-        options: [
-            'A. 4 x annual income.', 'B. 5 x annual income.', 'C. 9 x annual income.', 'D. 10 x annual income.'
-        ]
-    },
-    {
-        id: 95,
-        part: 'Part I',
-        questionText: 'At the close of the sale, the prospective buyer must be given some documents. This includes',
-        options: [
-            'A. policy document.', 'B. product summary.', 'C. Customer Knowledge Assessment (CKA).', 'D. Customer Account Review (CAR).'
-        ]
-    },
-    {
-        id: 96,
-        part: 'Part I',
-        questionText: 'What is the purpose of the Lasting Power of Attorney (LPA)?',
-        options: [
-            'A. It sets out an individual’s instructions on how he wants his estate to be distributed after  his death.', 'B. It allows one to decide how his CPF savings will be distributed when he passes on.', 'C. It sets out one’s wishes for future health and personal care.', 'D. It lets one appoint one or more people that he trusts to act and make decisions on his  behalf should he lose mental capacity.'
-        ]
-    },
-    {
-        id: 97,
-        part: 'Part I',
-        questionText: 'Personal circumstances which may require a representative to do a client review include',
-        options: [
-            'A. the birth a child in the family.', 'B. changes in the investment market.', 'C. changes in CPF rules.', 'D. change of address.'
-        ]
-    },
-    {
-        id: 98,
-        part: 'Part I',
-        questionText: 'When Benny was talking to his friend about insurance, he found that the life insurance policy  which his friend has just bought is better than his. There are new features in his friend’s  insurance policy that he finds beneficial. He called up his representative to say that he wants to  replace his policy. What is a disadvantage of doing so?',
-        options: [
-            'A. Some of the conditions like the Incontestability Clause under the new policy will be re set.', 'B. Half of any reversionary bonus accumulated in the replaced policy will be transferred to  his new insurance policy.', 'C. Benny has to seek the approval of his revocable beneficiaries before the replacement can  be carried out.', 'D. The coverage amount of the new policy cannot be higher than his current one.'
-        ]
-    },
-    {
-        id: 99,
-        part: 'Part I',
-        questionText: 'A rule of thumb in planning for investments is that, at least _______ of income should be set  aside for retirement and other goals.',
-        options: [
-            'A. 5%', 'B. 10%', 'C. 15%', 'D. 20%'
-        ]
-    },
-    {
-        id: 100,
-        part: 'Part I',
-        questionText: 'The Basic Financial Planning Guide',
-        options: [
-            'A. provides a comprehensive set of rules of thumb for the key aspects of a holistic financial  plan.', 'B. highlights government schemes that can be useful.', 'C. provides simple product options.', 'D. does all the above.'
-        ]
     }
 ];
 
 export const allQuestions_Set3: QuestionWithAnswer[] = rawQuestions_Set3.map(q => {
-    const correctAnswerLetter = answerKeyPart1_Set3[q.id as keyof typeof answerKeyPart1_Set3];
-    
-    if (!correctAnswerLetter) {
-        // This should not happen if the answer key is complete
-        console.error(`Could not find answer for question id ${q.id} in Set 3`);
-        // Fallback to a default
-        return { ...q, correctAnswer: q.options[0], explanation: "Answer key missing for this question." };
+    const answerInfo = answerKeyPart1_Set3[q.id];
+
+    if (!answerInfo) {
+        // Fallback for missing answer key entry
+        return {
+            ...q,
+            part: q.part as 'Part I' | 'Part II' | 'M9A Exam Mastery',
+            chapter: 'Unknown',
+            correctAnswer: q.options[0],
+            explanation: "No explanation available."
+        };
     }
 
-    const correctOption = q.options.find(opt => opt.startsWith(correctAnswerLetter + '.'));
-
-    if (!correctOption) {
-        // This might happen if there's a typo in the answer key or options
-        console.error(`Could not map answer for question id ${q.id} with letter ${correctAnswerLetter}`);
-        return { ...q, correctAnswer: q.options[0], explanation: "Could not map correct answer." };
-    }
+    const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo.correct}.`));
     
-    let explanation = 'No explanation available.';
-    
-    // Add specific explanations if available, as in the example
-    if (q.id === 85) {
-        explanation = "Wife's support years: 88 – 35 = 53 years. Son's support years: 25 – 8 = 17 years.";
-    }
-    if (q.id === 91) {
-        explanation = "Debt Service Ratio = Total Annual Loan Repayments / Annual Take-Home Pay. S$ 22,000 / S$ 50,000 = 0.44 or 44.0%.";
-    }
-
     return {
         ...q,
-        correctAnswer: correctOption,
-        explanation
+        part: q.part as 'Part I' | 'Part II' | 'M9A Exam Mastery',
+        chapter: answerInfo.chapter,
+        correctAnswer: correctOption || q.options[0],
+        explanation: answerInfo.explanation
     };
 });
 

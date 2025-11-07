@@ -14,7 +14,7 @@ import type { AIGeneratedQuestion } from '@/lib/types';
 
 const GenerateQuestionInputSchema = z.object({
   topic: z.string().describe('The specific topic for the question (e.g., "Fit and Proper Test", "CPF LIFE Escalating Plan").'),
-  textbookContent: z.string().describe('A large excerpt from the relevant textbook to use as the source of truth.'),
+  textbookContent: z.string().describe('A large excerpt from the relevant textbook to use as the source of truth, which may also contain user-selected chapters to focus on.'),
   examId: z.string().describe('The ID of the exam (e.g., "res5", "m9a") to tailor the question style.'),
 });
 export type GenerateQuestionInput = z.infer<typeof GenerateQuestionInputSchema>;
@@ -37,9 +37,11 @@ const prompt = ai.definePrompt({
   name: 'generateQuestionPrompt',
   input: { schema: GenerateQuestionInputSchema },
   output: { schema: AIGeneratedQuestionSchema },
-  prompt: `You are an expert exam creator for Singapore's financial advisory exams (like RES5, M9, M9A). Your task is to generate one challenging, high-quality multiple-choice question based on the provided topic and textbook content.
+  prompt: `You are an expert exam creator for Singapore's financial advisory exams (like RES5, M9, M9A, HI). Your task is to generate one challenging, high-quality multiple-choice question based on the provided topic and textbook content.
 
 The question must be in the style of the specified examId.
+
+If the user has specified weak chapters, prioritize generating a question from those topics.
 
 The most important part is the explanation for EACH option. For the correct answer, explain WHY it is correct. For the three incorrect answers, explain CLEARLY and concisely why they are wrong. The explanations must be educational.
 

@@ -168,7 +168,7 @@ rawQuestions_Set3.forEach(q => {
 
 
 export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set3.map(q => {
-    const answerInfo = answerKey[q.id];
+    const answerInfo = answerKeyPart1_Set3[q.id];
 
     if (!answerInfo) {
         // Fallback for missing answer key entry
@@ -181,13 +181,13 @@ export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set3.map(q =
         };
     }
 
-    const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo.correct}.`));
+    const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo}.`));
     
     return {
         ...q,
         part: q.part as 'Part I' | 'Part II',
-        chapter: answerInfo.chapter,
+        chapter: 'TBD', // Placeholder for now
         correctAnswer: correctOption || q.options[0],
-        explanation: answerInfo.explanation
+        explanation: 'Placeholder explanation.'
     };
 });
