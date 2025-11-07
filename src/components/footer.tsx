@@ -7,7 +7,7 @@ const footerLinks = {
     "Exams & Learning": [
         { href: '/cfmas', text: 'CFMAS Exam Hub' },
         { href: '/learn', text: 'Why Learning is Hard' },
-        { href: '/methodology', text: 'The EXAMULATOR Method' },
+        { href: '/methodology', text: 'Our Method' },
     ],
     "Company": [
         { href: '/for-parents', text: 'For Parents' },

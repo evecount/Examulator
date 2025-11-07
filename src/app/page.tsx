@@ -94,7 +94,7 @@ export default function Home() {
         </div>
       </div>
       
-      <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
+       <div className="mt-16 pt-8 border-t text-center text-muted-foreground">
           <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Learning Architecture?</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
              The Examulator is built on a proprietary multi-AI methodology designed by an AI Architect. We deliver solutions that tailor learning to <strong>age, language, and topic</strong> for maximum LTV and results.
@@ -105,7 +105,7 @@ export default function Home() {
                   Discover Our Research & Methodology →
               </Link>
           </p>
-      </footer>
+      </div>
     </main>
   );
 }

@@ -136,7 +136,7 @@ const slides = [
         description: 'We are not selling a new tool; we are selling auditable, quantifiable defense against the industry\'s biggest regulatory expense. Partner with us to gain an unfair advantage in the war for talent.',
         icon: Home
     },
-]
+];
 
 
 export default function PitchDeckPage() {
@@ -263,5 +263,3 @@ export default function PitchDeckPage() {
     </main>
   );
 }
-
-    

@@ -19,7 +19,7 @@ const architecturePillars = [
     },
     {
         title: '3. Multi-Layered Data Ingestion',
-        description: 'The model ingests three layers of data: a) Explicit diagnostic data (from the survey), b) Performance data (from mock exams and AI quizzes), and c) Behavioral data (time-to-answer, confidence shifts). This creates a rich, high-dimensional dataset for each learner.',
+        description: 'The model ingests three layers of data: a) Explicit diagnostic data (from the survey), b) Performance data (from mock exams and AI quizzes), and c) Behavioral data (time-to-answer, fatigue signals). This creates a rich, high-dimensional dataset for each learner.',
         icon: Database
     },
     {
