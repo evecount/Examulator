@@ -86,7 +86,7 @@ export default function Home() {
                             Try a Mock Exam <ArrowRight className="ml-2 h-5 w-5" />
                         </Button>
                     </Link>
-                    <Link href="/survey" passHref>
+                    <Link href="/diagnostic" passHref>
                         <Button size="lg" variant="outline" className="text-base">
                            Take the AI Diagnostic
                         </Button>

@@ -1,195 +1,220 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
-import { Progress } from '@/components/ui/progress';
-import { ArrowRight, Lightbulb } from 'lucide-react';
-import Link from 'next/link';
-import { getExamData } from '@/lib/exams';
-import QuestionCard from '@/components/question-card';
-import type { QuestionWithAnswer } from '@/lib/types';
-import { useRouter } from 'next/navigation';
-import { cn } from '@/lib/utils';
+import { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import { useUser, useFirestore } from '@/firebase';
-import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp, collection } from 'firebase/firestore';
+import { Brain, Mail, PartyPopper, ArrowLeft, Briefcase, BookDashed, Zap } from "lucide-react";
+import Link from "next/link";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Progress } from '@/components/ui/progress';
 
-const hardQuestions: QuestionWithAnswer[] = [
-    // RES5 Hard Question (Churning/Switching)
-    (getExamData('res5').questionSets['boss-level'] || []).find(q => q.id === 113)!,
-    // M9A Hard Question (Reverse Convertible Bond)
-    (getExamData('m9a').questionSets['boss-level'] || []).find(q => q.id === 4)!,
-    // M9 Hard Question (DB4 Mortality Charge)
-    (getExamData('m9').questionSets['boss-level'] || []).find(q => q.id === 56)!,
-    // HI Hard Question (Pro-ration calculation)
-    (getExamData('hi').questionSets['boss-level'] || []).find(q => q.id === 7)!,
-].filter(Boolean);
-
-
-const selfReflectionQuestions = [
-    {
-        id: 'confidence',
-        question: "On a scale of 1-5, how confident are you about passing your exam right now?",
-        options: ["1 - Not confident at all", "2 - A little nervous", "3 - It's a coin-flip", "4 - Fairly confident", "5 - Very confident, just reviewing"],
-    },
-    {
-        id: 'weakness',
-        question: "What's your biggest weakness when studying for professional exams?",
-        options: ["Memorizing rote facts and numbers", "Understanding complex concepts", "Applying knowledge to tricky questions", "Staying disciplined and motivated"],
-    },
-    {
-        id: 'style',
-        question: "Which best describes your primary study method so far?",
-        options: ["Reading textbooks and notes", "Doing mock exam papers", "Watching video tutorials", "I haven't started studying seriously yet"],
-    },
-    {
-        id: 'feedback',
-        question: "How do you typically react when you get a question wrong?",
-        options: ["I move on to the next question", "I check the right answer and memorize it", "I try to understand why my choice was wrong", "I get frustrated"],
-    }
-];
-
-const goalQuestions = [
-    {
-        id: 'cost',
-        question: "The fee to retake the RES5 exam is over S$200. What does the financial cost of failing mean to you?",
-        options: ["It's a significant financial burden.", "It's an acceptable cost of the process.", "It's an annoying but manageable expense.", "I haven't thought about it."],
-    },
-    {
-        id: 'time',
-        question: "Besides the fee, failing means a 2-3 month delay in your career or qualification. What does this delay mean to you?",
-        options: ["It's a major setback for my career goals.", "It would be very frustrating and demotivating.", "It's a delay I can afford to take.", "It's just part of the journey."],
-    }
-]
-
-const surveyFlow = [
-    { type: 'question', content: hardQuestions[0] },
-    { type: 'info', title: 'The Truth About Why Candidates Fail', text: 'Standard mock papers use recycled, predictable questions. The real exam tests deep conceptual understanding with \'wildcard\' questions—that\'s why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.'},
-    { type: 'question', content: selfReflectionQuestions[0] },
-    { type: 'question', content: selfReflectionQuestions[1] },
-    { type: 'info', title: 'The Science of Error Correction', text: 'When you answer a question incorrectly and don\'t get immediate feedback, your brain reinforces the wrong answer. It\'s like writing corrupted data to a drive. Our system gives you instant, detailed explanations for every option, ensuring you learn correctly—and quickly.'},
-    { type: 'question', content: hardQuestions[1] },
-    { type: 'question', content: hardQuestions[2] },
-    { type: 'info', title: 'Dynamic Questions for Deeper Learning', text: 'Our system shuffles both questions and answers. This prevents pattern recognition and forces you to read, analyze, and truly understand the content, building the mental flexibility needed for the real exam.'},
-    { type: 'question', content: selfReflectionQuestions[2] },
-    { type: 'question', content: selfReflectionQuestions[3] },
-    { type: 'question', content: hardQuestions[3] },
-    { type: 'question', content: goalQuestions[0] },
-    { type: 'question', content: goalQuestions[1] },
-];
+type Step = 'context' | 'persona' | 'email' | 'submitted';
 
 export default function SurveyPage() {
-    const [step, setStep] = useState(0);
-    const [answers, setAnswers] = useState<Record<string, any>>({});
-    const router = useRouter();
-    const { user, loading } = useUser();
+    const [step, setStep] = useState<Step>('context');
+    const [exam, setExam] = useState('');
+    const [role, setRole] = useState('');
+    const [struggle, setStruggle] = useState('');
+    const [email, setEmail] = useState('');
+
+    const { user } = useUser();
     const firestore = useFirestore();
+    const { toast } = useToast();
 
-    const currentItem = surveyFlow[step];
-    const totalSteps = surveyFlow.length;
-
-    const handleAnswer = async (id: string | number, value: any, isCorrect?: boolean) => {
-        setAnswers(prev => ({ ...prev, [id]: { value, isCorrect } }));
-
-        if (user && firestore) {
-            try {
-                const responseRef = doc(collection(firestore, 'survey_responses'), user.uid);
-                await setDoc(responseRef, {
-                    uid: user.uid,
-                    isAnonymous: user.isAnonymous,
-                    responses: {
-                        ...answers,
-                        [id]: { value, isCorrect, timestamp: serverTimestamp() }
-                    },
-                    lastUpdated: serverTimestamp()
-                }, { merge: true });
-            } catch (error) {
-                console.error("Error saving survey response:", error);
-            }
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!email) {
+            toast({
+                variant: 'destructive',
+                title: 'Email required',
+                description: 'Please enter your email address.',
+            });
+            return;
         }
 
-        setTimeout(() => {
-            handleNext();
-        }, isCorrect !== undefined ? 1500 : 200);
-    };
+        if (user && firestore) {
+             try {
+                const leadRef = doc(collection(firestore, 'leads'), email);
+                await setDoc(leadRef, {
+                    email: email,
+                    exam: exam,
+                    role: role,
+                    struggle: struggle,
+                    source: '3-Min Diagnostic Survey',
+                    uid: user.uid,
+                    isAnonymous: user.isAnonymous,
+                    createdAt: serverTimestamp(),
+                }, { merge: true });
 
-    const handleNext = () => {
-        if (step < totalSteps - 1) {
-            setStep(s => s + 1);
+                setStep('submitted');
+                 toast({
+                    title: 'Success!',
+                    description: 'Your diagnostic insights are on their way (not really, this is a demo).',
+                });
+
+            } catch (error) {
+                console.error("Error saving lead:", error);
+                 toast({
+                    variant: 'destructive',
+                    title: 'Submission failed',
+                    description: 'Could not save your information. Please try again.',
+                });
+            }
         } else {
-            router.push('/join');
+             toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: 'Could not connect to the database. Please try again later.',
+            });
         }
     };
     
-    if (loading) {
-        return (
-            <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
-                <p>Loading user state...</p>
-            </main>
-        )
+    const progressValue = step === 'context' ? 25 : step === 'persona' ? 60 : step === 'email' ? 90 : 100;
+
+    const renderStep = () => {
+        switch(step) {
+            case 'context':
+                return (
+                    <CardContent className="px-8 space-y-6">
+                        <div className="space-y-2">
+                            <Label htmlFor="exam" className="text-base">Which exam are you preparing for?</Label>
+                            <Select onValueChange={setExam} value={exam}>
+                                <SelectTrigger id="exam" className="h-12 text-base">
+                                    <SelectValue placeholder="Select an exam..." />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="res5">RES5 / M5</SelectItem>
+                                    <SelectItem value="m9a">M9A</SelectItem>
+                                    <SelectItem value="m9">M9</SelectItem>
+                                    <SelectItem value="hi">HI</SelectItem>
+                                    <SelectItem value="other_pro">Other Professional Exam</SelectItem>
+                                    <SelectItem value="academic">Academic / School Exam</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <Button size="lg" className="w-full text-lg" onClick={() => setStep('persona')} disabled={!exam}>
+                            Next
+                        </Button>
+                    </CardContent>
+                );
+            case 'persona':
+                return (
+                     <CardContent className="px-8 space-y-6">
+                        <Button variant="ghost" onClick={() => setStep('context')} className="mb-2 -ml-4">
+                            <ArrowLeft className="mr-2 h-4 w-4" /> Back
+                        </Button>
+                         <div className="space-y-2">
+                             <Label htmlFor="role" className="text-base flex items-center gap-2"><Briefcase className="h-5 w-5 text-muted-foreground"/>Which of these best describes you?</Label>
+                             <Select onValueChange={setRole} value={role}>
+                                 <SelectTrigger id="role" className="h-12 text-base">
+                                     <SelectValue placeholder="Select your current role..." />
+                                 </SelectTrigger>
+                                 <SelectContent>
+                                     <SelectItem value="student">Student / Fresh Graduate</SelectItem>
+                                     <SelectItem value="career_switcher">Career Switcher</SelectItem>
+                                     <SelectItem value="existing_agent">Existing Professional</SelectItem>
+                                     <SelectItem value="parent">Parent of a Student</SelectItem>
+                                     <SelectItem value="other">Other</SelectItem>
+                                 </SelectContent>
+                             </Select>
+                         </div>
+                         <div className="space-y-3">
+                             <Label className="text-base flex items-center gap-2"><BookDashed className="h-5 w-5 text-muted-foreground"/>What's your biggest challenge when studying?</Label>
+                             <RadioGroup onValueChange={setStruggle} value={struggle} className="grid grid-cols-2 gap-4">
+                                 <RadioGroupItem value="memorization" id="s1" className="peer sr-only" />
+                                 <Label htmlFor="s1" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Memorizing facts
+                                 </Label>
+                                 <RadioGroupItem value="concepts" id="s2" className="peer sr-only" />
+                                 <Label htmlFor="s2" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Understanding concepts
+                                 </Label>
+                                 <RadioGroupItem value="application" id="s3" className="peer sr-only" />
+                                 <Label htmlFor="s3" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Applying to questions
+                                 </Label>
+                                  <RadioGroupItem value="discipline" id="s4" className="peer sr-only" />
+                                 <Label htmlFor="s4" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                     Staying disciplined
+                                 </Label>
+                             </RadioGroup>
+                         </div>
+                         <Button size="lg" className="w-full text-lg" onClick={() => setStep('email')} disabled={!role || !struggle}>
+                             Next
+                         </Button>
+                     </CardContent>
+                );
+            case 'email':
+                return (
+                     <form onSubmit={handleSubmit}>
+                        <CardContent className="px-8 space-y-4">
+                             <Button variant="ghost" onClick={() => setStep('persona')} className="mb-4 -ml-4">
+                                <ArrowLeft className="mr-2 h-4 w-4" /> Back
+                             </Button>
+                            <div className="space-y-2">
+                                <Label htmlFor="email" className="text-base">Your Email Address</Label>
+                                <p className="text-sm text-muted-foreground">Just one last step to get your results.</p>
+                                <Input
+                                    id="email"
+                                    type="email"
+                                    placeholder="your.email@example.com"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    required
+                                    className="h-12 text-base"
+                                />
+                            </div>
+                             <Button size="lg" className="w-full text-lg">
+                                <Mail className="mr-2 h-5 w-5"/>
+                                Get My Diagnostic Results
+                            </Button>
+                        </CardContent>
+                    </form>
+                );
+            case 'submitted':
+                 return (
+                     <CardContent className="px-8 pb-8 text-center">
+                        <PartyPopper className="mx-auto h-12 w-12 text-green-500 mb-4" />
+                        <h3 className="text-2xl font-bold text-gray-900">Thank You!</h3>
+                        <p className="text-muted-foreground mt-2">
+                            We've "sent" the diagnostic results to your email. You'll also be notified about our platform updates and free content.
+                        </p>
+                        <Link href="/" passHref className="mt-6 inline-block">
+                             <Button>Back to Home</Button>
+                        </Link>
+                    </CardContent>
+                );
+        }
     }
 
     return (
         <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
-            <Card className="w-full max-w-2xl shadow-xl transition-all">
-                <CardHeader>
-                    <div className="flex justify-between items-center">
-                        <CardTitle className="font-headline text-2xl">The Bias-Free AI Diagnostic</CardTitle>
-                        <Link href="/" className="text-sm text-muted-foreground hover:text-primary">Exit</Link>
-                    </div>
-                    <CardDescription>Your 3-Minute Assessment to Uncover Hidden Weaknesses.</CardDescription>
-                    <Progress value={((step + 1) / totalSteps) * 100} className="mt-4" />
+            <Card className="w-full max-w-lg shadow-2xl border-amber-500/20">
+                <CardHeader className="text-center p-8">
+                    <Zap className="mx-auto h-12 w-12 text-amber-600" />
+                    <CardTitle className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900 mt-4">
+                        3-Minute AI Diagnostic
+                    </CardTitle>
+                    <CardDescription className="text-lg mt-2">
+                        Discover your learning style. Tell us a bit about yourself so we can help you better.
+                    </CardDescription>
+                     <Progress value={progressValue} className="mt-4" />
                 </CardHeader>
 
-                <CardContent className="min-h-[300px] flex flex-col justify-center">
-                    {currentItem.type === 'question' && 'options' in currentItem.content && (
-                         <div className="space-y-4 animate-in fade-in duration-500">
-                            <p className="font-semibold text-lg">{currentItem.content.question}</p>
-                            <RadioGroup onValueChange={(value) => handleAnswer(currentItem.content.id, value)}>
-                                {currentItem.content.options.map((opt: string, i: number) => (
-                                    <Label key={i} className={cn(
-                                        "flex items-center space-x-3 p-4 border rounded-md hover:bg-muted cursor-pointer transition-colors",
-                                        answers[currentItem.content.id]?.value === opt && "bg-primary/10 border-primary"
-                                    )}>
-                                        <RadioGroupItem value={opt} id={`opt-${i}`} />
-                                        <span>{opt}</span>
-                                    </Label>
-                                ))}
-                            </RadioGroup>
-                        </div>
-                    )}
+                {renderStep()}
 
-                    {currentItem.type === 'question' && 'questionText' in currentItem.content && (
-                         <div className="animate-in fade-in duration-500">
-                           <QuestionCard 
-                                question={currentItem.content as QuestionWithAnswer}
-                                onAnswered={(selected, isCorrect) => handleAnswer(currentItem.content.id, selected, isCorrect)}
-                                userAnswer={answers[currentItem.content.id]?.value}
-                                textbookContent="" 
-                           />
-                         </div>
-                    )}
-                    
-                    {currentItem.type === 'info' && (
-                        <div className="text-center p-4 animate-in fade-in duration-500">
-                            <Lightbulb className="mx-auto h-12 w-12 text-yellow-400 mb-4" />
-                            <h3 className="font-headline text-2xl font-bold">{currentItem.title}</h3>
-                            <p className="text-muted-foreground mt-2 max-w-lg mx-auto">{currentItem.text}</p>
-                            <Button onClick={handleNext} className="mt-6">Continue <ArrowRight className="ml-2" /></Button>
-                        </div>
-                    )}
-                </CardContent>
-
-                 {step === totalSteps -1 && (
-                     <CardFooter>
-                         <Button onClick={handleNext} className="w-full" size="lg">
-                            See Your Solution <ArrowRight className="ml-2" />
-                         </Button>
-                     </CardFooter>
-                 )}
+                <CardFooter className="p-8 justify-center">
+                    <Link href="/" passHref>
+                        <Button variant="link">No thanks, return to home</Button>
+                    </Link>
+                </CardFooter>
             </Card>
         </main>
     );
