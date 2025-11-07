@@ -17,7 +17,7 @@ const examLinks = [
 
 const referenceLinks = [
   { href: '/cpf', name: 'CPF Reference', description: 'Key facts for CPF & related schemes.', icon: FileText },
-  { href: '/ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
+  { href: 'ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
 ]
 
 const valueProps = [
@@ -132,68 +132,79 @@ export default function Home() {
                 </Card>
             </div>
 
-            <div id="exam-hub">
-                <div className="text-center mb-12">
-                     <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
-                     <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
+            <div className="space-y-12">
+                 <div>
+                    <div className="text-center mb-8">
+                         <h2 className="font-headline text-3xl font-bold">Free Study Aids</h2>
+                         <p className="text-muted-foreground mt-2">Get a head start with our free, high-value study materials.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                        <Link href="/free-download" passHref>
+                          <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
+                            <CardHeader>
+                              <CardTitle className="flex items-center gap-3">
+                                <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
+                                Free RES5 Study Aid
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="flex-grow">
+                              <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
+                            </CardContent>
+                          </Card>
+                        </Link>
+                        <Link href="/free-download" passHref>
+                           <Card className="h-full flex flex-col bg-sky-50 hover:border-sky-500 hover:shadow-lg transition-all group border-sky-200">
+                             <CardHeader>
+                               <CardTitle className="flex items-center gap-3">
+                                 <Brain className="w-6 h-6 text-sky-600 group-hover:scale-110 transition-transform" />
+                                 Free 100 Flashcards
+                               </CardTitle>
+                             </CardHeader>
+                             <CardContent className="flex-grow">
+                               <CardDescription>Get a deck of 100 flashcards covering 25 questions from each of the 4 main exams.</CardDescription>
+                             </CardContent>
+                           </Card>
+                         </Link>
+                    </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {examLinks.map((exam) => (
-                    <Link key={exam.id} href={`/exam/${exam.id}`} passHref>
-                      <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-3">
-                            <exam.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                            {exam.name}
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                          <CardDescription>Practice questions and materials for the {exam.name}.</CardDescription>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                  {referenceLinks.map((ref) => (
-                    <Link key={ref.href} href={ref.href} passHref>
-                      <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-3">
-                            <ref.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                            {ref.name}
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                          <CardDescription>{ref.description}</CardDescription>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                   <Link href="/free-download" passHref>
-                      <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-3">
-                            <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
-                            Free RES5 Study Aid
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                          <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                    <Link href="/free-download" passHref>
-                       <Card className="h-full flex flex-col bg-sky-50 hover:border-sky-500 hover:shadow-lg transition-all group border-sky-200">
-                         <CardHeader>
-                           <CardTitle className="flex items-center gap-3">
-                             <Brain className="w-6 h-6 text-sky-600 group-hover:scale-110 transition-transform" />
-                             Free 100 Flashcards
-                           </CardTitle>
-                         </CardHeader>
-                         <CardContent className="flex-grow">
-                           <CardDescription>Get a deck of 100 flashcards covering 25 questions from each of the 4 main exams.</CardDescription>
-                         </CardContent>
-                       </Card>
-                     </Link>
+
+                <div id="exam-hub">
+                    <div className="text-center mb-8">
+                         <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
+                         <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {examLinks.map((exam) => (
+                        <Link key={exam.id} href={`/exam/${exam.id}`} passHref>
+                          <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
+                            <CardHeader>
+                              <CardTitle className="flex items-center gap-3">
+                                <exam.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
+                                {exam.name}
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="flex-grow">
+                              <CardDescription>Practice questions and materials for the {exam.name}.</CardDescription>
+                            </CardContent>
+                          </Card>
+                        </Link>
+                      ))}
+                      {referenceLinks.map((ref) => (
+                        <Link key={ref.href} href={ref.href} passHref>
+                          <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
+                            <CardHeader>
+                              <CardTitle className="flex items-center gap-3">
+                                <ref.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
+                                {ref.name}
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="flex-grow">
+                              <CardDescription>{ref.description}</CardDescription>
+                            </CardContent>
+                          </Card>
+                        </Link>
+                      ))}
+                    </div>
                 </div>
             </div>
         </div>
@@ -216,7 +227,7 @@ export default function Home() {
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
           <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Learning Architecture?</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
-             The Examulator is built on a proprietary multi-AI methodology designed by a former AI Architect. We deliver solutions that tailor learning to <strong>age, language, and topic</strong> for maximum LTV and results.
+             The Examulator is built on a proprietary multi-AI methodology designed by an AI Architect. We deliver solutions that tailor learning to <strong>age, language, and topic</strong> for maximum LTV and results.
           </p>
           <p className="mt-4">
               <Link href="/pitchdeck" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
