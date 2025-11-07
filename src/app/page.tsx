@@ -70,25 +70,81 @@ export default function Home() {
 
       <div className="max-w-5xl mx-auto">
         
-        <Card className="mb-12 bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8">
-            <CardHeader>
-                <CardTitle className="font-headline text-3xl font-bold">The Bias-Free AI Diagnostic</CardTitle>
-                <CardDescription className="text-purple-200 mt-2">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
-            </CardHeader>
-            <CardContent className="p-0">
-                <div className="bg-white/10 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
-                     <p><strong>The Truth About Why Candidates Fail.</strong></p>
-                     <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
+        <div className="relative mb-16">
+            <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
+                <Card className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8 shadow-2xl w-full max-w-2xl bg-white/30 backdrop-blur-md border-white/20">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-3xl font-bold text-white">The Bias-Free AI Diagnostic</CardTitle>
+                        <CardDescription className="text-purple-200 mt-2">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                        <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
+                             <p><strong>The Truth About Why Candidates Fail.</strong></p>
+                             <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
+                        </div>
+                        <Link href="/survey" passHref className="mt-6 inline-block">
+                            <Button size="lg" variant="secondary" className="text-base">
+                              Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
+                        </Link>
+                    </CardContent>
+                </Card>
+            </div>
+
+            <div className="blur-sm">
+                <div className="text-center mb-12">
+                     <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
+                     <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
                 </div>
-                <Link href="/survey" passHref className="mt-6 inline-block">
-                    <Button size="lg" variant="secondary" className="text-base">
-                      Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                </Link>
-            </CardContent>
-        </Card>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {examLinks.map((exam) => (
+                    <Link key={exam.id} href={`/exam/${exam.id}`} passHref>
+                      <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-3">
+                            <exam.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
+                            {exam.name}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                          <CardDescription>Practice questions and materials for the {exam.name}.</CardDescription>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  ))}
+                  {referenceLinks.map((ref) => (
+                    <Link key={ref.href} href={ref.href} passHref>
+                      <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-3">
+                            <ref.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
+                            {ref.name}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                          <CardDescription>{ref.description}</CardDescription>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  ))}
+                   <Link href="/free-download" passHref>
+                      <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-3">
+                            <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
+                            Free RES5 Study Aid
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                          <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                </div>
+            </div>
+        </div>
         
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 mt-24">
              <h2 className="font-headline text-3xl font-bold">Why The Examulator Works: Your Bespoke ML Engine</h2>
         </div>
         
@@ -100,61 +156,6 @@ export default function Home() {
                     <p className="text-sm text-muted-foreground mt-1">{prop.description}</p>
                 </div>
             ))}
-        </div>
-
-
-        <div className="text-center mb-12">
-             <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
-             <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          {examLinks.map((exam) => (
-            <Link key={exam.id} href={`/exam/${exam.id}`} passHref>
-              <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <exam.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                    {exam.name}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription>Practice questions and materials for the {exam.name}.</CardDescription>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-
-          {referenceLinks.map((ref) => (
-            <Link key={ref.href} href={ref.href} passHref>
-              <Card className="h-full flex flex-col hover:border-primary hover:shadow-lg transition-all group">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <ref.icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
-                    {ref.name}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription>{ref.description}</CardDescription>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-
-           <Link href="/free-download" passHref>
-              <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
-                    Free RES5 Study Aid
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
-                </CardContent>
-              </Card>
-            </Link>
         </div>
       </div>
       
