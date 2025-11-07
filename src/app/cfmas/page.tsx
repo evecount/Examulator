@@ -19,7 +19,7 @@ const referenceLinks = [
   { href: '/ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
 ]
 
-export default function CfmasPage() {
+export default function CfmasHubPage() {
   const { user, loading } = useUser();
 
   return (
@@ -36,7 +36,7 @@ export default function CfmasPage() {
                             Try a Mock Exam <ArrowRight className="ml-2 h-5 w-5" />
                         </Button>
                     </Link>
-                    <Link href="/diagnostic" passHref>
+                    <Link href="/methodology/assessment" passHref>
                         <Button size="lg" variant="outline" className="text-base">
                            Take the AI Diagnostic
                         </Button>
