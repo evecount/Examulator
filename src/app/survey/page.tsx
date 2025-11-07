@@ -67,7 +67,7 @@ const goalQuestions = [
 
 const surveyFlow = [
     { type: 'question', content: hardQuestions[0] },
-    { type: 'info', title: 'Why Was That So Hard?', text: 'Standard mock papers often use recycled, predictable questions. The real exams use wildcard questions to test for deep conceptual understanding, which is why many candidates fail despite feeling prepared.'},
+    { type: 'info', title: 'The Truth About Why Candidates Fail', text: 'Standard mock papers use recycled, predictable questions. The real exam tests deep conceptual understanding with \'wildcard\' questions—that\'s why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.'},
     { type: 'question', content: selfReflectionQuestions[0] },
     { type: 'question', content: selfReflectionQuestions[1] },
     { type: 'info', title: 'The Science of Error Correction', text: 'When you answer a question incorrectly and don\'t get immediate feedback, your brain reinforces the wrong answer. It\'s like writing corrupted data to a drive. Our system gives you instant, detailed explanations for every option, ensuring you learn correctly—and quickly.'},
@@ -137,10 +137,10 @@ export default function SurveyPage() {
             <Card className="w-full max-w-2xl shadow-xl transition-all">
                 <CardHeader>
                     <div className="flex justify-between items-center">
-                        <CardTitle className="font-headline text-2xl">Your Path to Mastery</CardTitle>
+                        <CardTitle className="font-headline text-2xl">The Bias-Free AI Diagnostic</CardTitle>
                         <Link href="/" className="text-sm text-muted-foreground hover:text-primary">Exit</Link>
                     </div>
-                    <CardDescription>A quick assessment to reveal your learning style.</CardDescription>
+                    <CardDescription>Your 3-Minute Assessment to Uncover Hidden Weaknesses.</CardDescription>
                     <Progress value={((step + 1) / totalSteps) * 100} className="mt-4" />
                 </CardHeader>
 
