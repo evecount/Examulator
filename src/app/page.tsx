@@ -42,31 +42,38 @@ export default function Home() {
 
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
-      <header className="flex justify-between items-center mb-12 md:mb-16">
-        <div>
-          <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
-            CFMAS Guaranteed: Pass All 4 Exams in 27 Days.
-          </h1>
-          <p className="text-muted-foreground mt-2 text-lg">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
+        <header className="flex justify-between items-center mb-8">
+            <nav className="flex items-center gap-6 text-sm">
+                <Link href="/" className="font-bold text-lg text-primary">EXAMULATOR</Link>
+                <Link href="/learn" className="text-muted-foreground hover:text-primary transition-colors">Why Learning is Hard</Link>
+                <Link href="/methodology" className="text-muted-foreground hover:text-primary transition-colors">Our Method</Link>
+            </nav>
+             <div>
+              {loading ? (
+                 <Button variant="outline" size="icon" disabled>
+                    <User className="h-5 w-5" />
+                 </Button>
+              ) : user && !user.isAnonymous ? (
+                <Link href="/profile" passHref>
+                   <Button variant="outline" size="icon">
+                    <User className="h-5 w-5" />
+                  </Button>
+                </Link>
+              ) : (
+                <Link href="/login" passHref>
+                   <Button>Login / Sign Up</Button>
+                </Link>
+              )}
+            </div>
+        </header>
+
+        <div className="text-center my-16">
+            <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
+                CFMAS Guaranteed: Pass All 4 Exams in 27 Days.
+            </h1>
+            <p className="text-muted-foreground mt-4 text-lg max-w-3xl mx-auto">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
         </div>
-        <div>
-          {loading ? (
-             <Button variant="outline" size="icon" disabled>
-                <User className="h-5 w-5" />
-             </Button>
-          ) : user && !user.isAnonymous ? (
-            <Link href="/profile" passHref>
-               <Button variant="outline" size="icon">
-                <User className="h-5 w-5" />
-              </Button>
-            </Link>
-          ) : (
-            <Link href="/login" passHref>
-               <Button>Login / Sign Up</Button>
-            </Link>
-          )}
-        </div>
-      </header>
+
 
       <div className="max-w-5xl mx-auto">
         
