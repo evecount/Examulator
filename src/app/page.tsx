@@ -17,7 +17,7 @@ const examLinks = [
 
 const referenceLinks = [
   { href: '/cpf', name: 'CPF Reference', description: 'Key facts for CPF & related schemes.', icon: FileText },
-  { href: 'ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
+  { href: '/ratios', name: 'Financial Ratios', description: 'Essential personal finance ratios for client analysis.', icon: Percent },
 ]
 
 const valueProps = [
@@ -43,7 +43,7 @@ export default function Home() {
 
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
-        <header className="flex justify-between items-center mb-8">
+        <header className="flex justify-between items-center mb-12">
             <nav className="flex items-center gap-6 text-sm">
                 <Link href="/" className="font-bold text-lg text-primary">EXAMULATOR</Link>
                 <Link href="/learn" className="text-muted-foreground hover:text-primary transition-colors">Why Learning is Hard</Link>
@@ -73,12 +73,32 @@ export default function Home() {
             </div>
         </header>
 
-        <div className="text-center my-16">
-            <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
-                CFMAS Guaranteed: Pass RES5, M9, M9A & HI in 27 Days.
-            </h1>
-            <p className="text-muted-foreground mt-4 text-lg max-w-3xl mx-auto">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
-        </div>
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center my-16">
+            <div className="text-left">
+                <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+                    CFMAS Guaranteed: Pass RES5, M9, M9A & HI in 27 Days.
+                </h1>
+                <p className="text-muted-foreground mt-4 text-lg max-w-xl">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
+            </div>
+            <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full rounded-2xl">
+                 <CardHeader>
+                    <CardTitle className="font-headline text-3xl font-bold">Try a Mock Exam Now</CardTitle>
+                    <CardDescription className="text-purple-200">Ready to test your knowledge? Jump into a full mock exam for any of the CFMAS modules right now.</CardDescription>
+
+                </CardHeader>
+                <CardContent className="text-center">
+                    <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
+                        <p>Our mock exams are designed to be harder than the real thing, using AI-vetted questions that simulate the actual computer-based test environment.</p>
+                    </div>
+                    <Link href="#exam-hub" passHref className="mt-6 inline-block">
+                        <Button size="lg" className="text-base bg-white text-purple-700 hover:bg-gray-100 font-bold shadow-lg">
+                            Go to Exam Hub <ArrowRight className="ml-2 h-5 w-5" />
+                        </Button>
+                    </Link>
+                </CardContent>
+            </Card>
+        </section>
+
 
         <div className="mb-16">
             <div className="text-center mb-8">
@@ -116,56 +136,6 @@ export default function Home() {
         </div>
 
       <div className="max-w-5xl mx-auto">
-        
-        <div className="mb-16">
-             <Card className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8 shadow-2xl w-full rounded-2xl animate-in fade-in-50 duration-1000">
-               <Tabs defaultValue="diagnostic" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2 bg-purple-900/50 text-purple-200">
-                        <TabsTrigger value="diagnostic" className="data-[state=active]:bg-white/90 data-[state=active]:text-purple-800 data-[state=active]:shadow-lg">AI Diagnostic</TabsTrigger>
-                        <TabsTrigger value="mock" className="data-[state=active]:bg-white/90 data-[state=active]:text-purple-800 data-[state=active]:shadow-lg">Try a Mock Exam</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="diagnostic" className="mt-6">
-                       <Card className="bg-white/10 dark:bg-black/20 text-white border-white/20">
-                           <CardHeader>
-                               <CardTitle className="font-headline text-3xl font-bold">The Bias-Free AI Diagnostic</CardTitle>
-                               <CardDescription className="text-purple-200">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
-                           </CardHeader>
-                           <CardContent className="text-center">
-                               <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
-                                    <p><strong>The Truth About Why Candidates Fail.</strong></p>
-                                    <p className="text-sm mt-1">Standard mock papers use <strong>recycled, predictable questions</strong>. The real exam tests <strong>deep conceptual understanding</strong> with 'wildcard' questions—that's why candidates feel prepared but still fail. Our AI starts by testing your understanding, not your memory.</p>
-                               </div>
-                               <Link href="/survey" passHref className="mt-6 inline-block">
-                                   <Button size="lg" className="text-base bg-white text-purple-700 hover:bg-gray-100 font-bold shadow-lg">
-                                     Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
-                                   </Button>
-                               </Link>
-                           </CardContent>
-                       </Card>
-                    </TabsContent>
-                    <TabsContent value="mock" className="mt-6">
-                         <Card className="bg-white/10 dark:bg-black/20 text-white border-white/20">
-                           <CardHeader>
-                               <CardTitle className="font-headline text-3xl font-bold">Dive Straight In</CardTitle>
-                               <CardDescription className="text-purple-200">Ready to test your knowledge? Jump into a full mock exam for any of the CFMAS modules right now.</CardDescription>
-
-                           </CardHeader>
-                           <CardContent className="text-center">
-                              <div className="bg-black/20 p-4 rounded-lg italic text-purple-100 max-w-2xl mx-auto">
-                                   <p>Our mock exams are designed to be harder than the real thing, using AI-vetted questions that simulate the actual computer-based test environment.</p>
-                              </div>
-                               <Link href="#exam-hub" passHref className="mt-6 inline-block">
-                                   <Button size="lg" variant="secondary" className="text-base font-bold shadow-lg">
-                                     Go to Exam Hub <ArrowRight className="ml-2 h-5 w-5" />
-                                   </Button>
-                               </Link>
-                           </CardContent>
-                         </Card>
-                    </TabsContent>
-                </Tabs>
-            </Card>
-        </div>
-
         <div className="space-y-12">
             <div id="exam-hub">
                 <div className="text-center mb-8">
@@ -237,5 +207,3 @@ export default function Home() {
     </main>
   );
 }
-
-    
