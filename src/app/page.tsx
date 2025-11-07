@@ -79,7 +79,7 @@ export default function Home() {
         
         <div className="relative mb-16">
             <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-                <Card className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8 shadow-2xl w-full max-w-2xl bg-white/30 backdrop-blur-md border-white/20">
+                <Card className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8 shadow-2xl w-full max-w-2xl animate-in fade-in-50 duration-1000">
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl font-bold text-white">The Bias-Free AI Diagnostic</CardTitle>
                         <CardDescription className="text-purple-200 mt-2">Take this 3-Minute Assessment to Uncover the Gaps Static Test Banks Can't See.</CardDescription>
@@ -98,7 +98,7 @@ export default function Home() {
                 </Card>
             </div>
 
-            <div className="blur-sm">
+            <div>
                 <div className="text-center mb-12">
                      <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
                      <p className="text-muted-foreground mt-2">Select an exam or reference guide to begin.</p>
@@ -169,7 +169,7 @@ export default function Home() {
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
           <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Learning Architecture?</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
-             The Examulator is built on a proprietary multi-AI methodology designed by a former AI System Architect. We deliver solutions that tailor learning to <strong>age, language, and topic</strong> for maximum LTV and results.
+             The Examulator is built on a proprietary multi-AI methodology designed by a former AI Architect. We deliver solutions that tailor learning to <strong>age, language, and topic</strong> for maximum LTV and results.
           </p>
           <p className="mt-4">
               <Link href="/pitchdeck" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
