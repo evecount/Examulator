@@ -14,7 +14,7 @@ const learningPillars = [
     },
     {
         title: '2. Harder-Than-Real Mock Exams',
-        description: 'By making practice harder than the actual test, the real exam feels easier. Using AI to generate questions from real exam references and textbook content ensures you cover the full scope while testing for deeper understanding.',
+        description: 'By making practice more demanding than the actual test, the real exam feels easier. Using AI to generate questions from real exam references and textbook content ensures you cover the full scope while testing for deeper understanding.',
         icon: Target
     },
     {

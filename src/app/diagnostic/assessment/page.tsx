@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -157,7 +158,7 @@ export default function DiagnosticAssessmentPage() {
                 <CardHeader>
                     <div className="flex justify-between items-center">
                         <CardTitle className="font-headline text-2xl">The Bias-Free AI Diagnostic</CardTitle>
-                        <Link href="/diagnostic" className="text-sm text-muted-foreground hover:text-primary">Exit</Link>
+                        <Link href="/methodology" className="text-sm text-muted-foreground hover:text-primary">Exit</Link>
                     </div>
                     <CardDescription>Your 10-Minute Assessment to Uncover Hidden Weaknesses.</CardDescription>
                     <Progress value={((step + 1) / totalSteps) * 100} className="mt-4" />
