@@ -32,9 +32,8 @@ export default function ExamSelection({ onStartExam, examId, questionSets, match
     onStartExam(part, questionPoolKey);
   };
   
-  const showPartI = partIQuestionsCount > 0;
-  const showPartII = partIIQuestionsCount > 0 || partIIMatchingCount > 0;
-  const showM9A = m9aQuestionsCount > 0;
+  const isRes5 = examId === 'res5';
+  const isSinglePartExam = !isRes5 && (partIQuestionsCount > 0 || m9aQuestionsCount > 0);
 
   return (
     <Card className="w-full max-w-4xl mx-auto shadow-xl border-primary/20">
@@ -44,39 +43,38 @@ export default function ExamSelection({ onStartExam, examId, questionSets, match
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {showPartI && (
-            <Button onClick={() => handleStart('Part I')} size="lg" variant="outline" className="h-auto py-4 text-left justify-start">
-              <CheckSquare className="mr-4 h-8 w-8 text-primary" />
-              <div>
-                <p className="font-bold text-lg">Full Mock Exam - Part I</p>
-                <p className="text-sm text-muted-foreground">{partIQuestionsCount} Questions</p>
-              </div>
-            </Button>
-          )}
+            {isRes5 && (
+                <>
+                    <Button onClick={() => handleStart('Part I')} size="lg" variant="outline" className="h-auto py-4 text-left justify-start">
+                        <CheckSquare className="mr-4 h-8 w-8 text-primary" />
+                        <div>
+                            <p className="font-bold text-lg">Full Mock Exam - Part I</p>
+                            <p className="text-sm text-muted-foreground">{partIQuestionsCount} Questions</p>
+                        </div>
+                    </Button>
+                    <Button onClick={() => handleStart('Part II')} size="lg" variant="outline" className="h-auto py-4 text-left justify-start">
+                         <Gamepad2 className="mr-4 h-8 w-8 text-accent" />
+                        <div>
+                            <p className="font-bold text-lg">Full Mock Exam - Part II</p>
+                            <p className="text-sm text-muted-foreground">
+                                {partIIQuestionsCount > 0 && `${partIIQuestionsCount} Questions`}
+                                {partIIQuestionsCount > 0 && partIIMatchingCount > 0 && ' & '}
+                                {partIIMatchingCount > 0 && `${partIIMatchingCount}-item Matching`}
+                            </p>
+                        </div>
+                    </Button>
+                </>
+            )}
 
-          {showPartII && (
-            <Button onClick={() => handleStart('Part II')} size="lg" variant="outline" className="h-auto py-4 text-left justify-start">
-              <Gamepad2 className="mr-4 h-8 w-8 text-accent" />
-               <div>
-                <p className="font-bold text-lg">Full Mock Exam - Part II</p>
-                 <p className="text-sm text-muted-foreground">
-                    {partIIQuestionsCount > 0 && `${partIIQuestionsCount} Questions`}
-                    {partIIQuestionsCount > 0 && partIIMatchingCount > 0 && ' & '}
-                    {partIIMatchingCount > 0 && `${partIIMatchingCount}-item Matching`}
-                </p>
-              </div>
-            </Button>
-          )}
-          
-          {showM9A && (
-            <Button onClick={() => handleStart('M9A Exam Mastery')} size="lg" variant="outline" className="h-auto py-4 text-left justify-start md:col-span-2">
-              <CheckSquare className="mr-4 h-8 w-8 text-primary" />
-              <div>
-                <p className="font-bold text-lg">M9A Exam Mastery</p>
-                <p className="text-sm text-muted-foreground">{m9aQuestionsCount} Questions</p>
-              </div>
-            </Button>
-          )}
+            {isSinglePartExam && (
+                 <Button onClick={() => handleStart(examId === 'm9a' ? 'M9A Exam Mastery' : 'Part I')} size="lg" variant="outline" className="h-auto py-4 text-left justify-start md:col-span-2">
+                    <CheckSquare className="mr-4 h-8 w-8 text-primary" />
+                    <div>
+                        <p className="font-bold text-lg">Full Mock Exam</p>
+                        <p className="text-sm text-muted-foreground">{partIQuestionsCount || m9aQuestionsCount} Questions</p>
+                    </div>
+                </Button>
+            )}
           
           {hasAiQuiz && (
             <Button onClick={onStartAiQuiz} size="lg" className="h-auto py-4 text-left justify-start md:col-span-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white">

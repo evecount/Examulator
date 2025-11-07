@@ -1338,7 +1338,19 @@ export default function ExamPage() {
 
   const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
     const allQuestionsForSet = questionSets[questionSet] || [];
-    const partQuestions = allQuestionsForSet.filter(q => q.part === part);
+    let partQuestions: QuestionWithAnswer[] = [];
+    let examDuration = 75; // Default duration
+
+    if (examId === 'res5' || examId === 'm9') {
+        partQuestions = allQuestionsForSet.filter(q => q.part === part);
+        examDuration = 75;
+    } else {
+        partQuestions = allQuestionsForSet; // For single-part exams
+    }
+    
+    if (examId === 'm9a') {
+        examDuration = 90;
+    }
 
     const matchingItems = (matchingQuestionSets && matchingQuestionSets[questionSet]) || [];
     const partIIMatchingItems = matchingItems.filter(item => part === 'Part II');
@@ -1346,8 +1358,7 @@ export default function ExamPage() {
     if (partIIMatchingItems.length > 0) {
         setExamState({ type: 'matching', questions: shuffleArray(partIIMatchingItems), part: 'Part II', questionSet });
     } else {
-        const quizDuration = part === 'Part I' ? 75 : (part === 'Part II' ? 75 : 90);
-        setExamState({ type: 'quiz', questions: shuffleArray(partQuestions), part, questionSet, duration: quizDuration });
+        setExamState({ type: 'quiz', questions: shuffleArray(partQuestions), part, questionSet, duration: examDuration });
     }
   };
 

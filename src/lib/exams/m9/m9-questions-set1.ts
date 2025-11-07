@@ -2,15 +2,12 @@
 import type { QuestionWithAnswer } from '../../types';
 
 // The answer key should map the question id to the correct option letter.
-const answerKeyPart1_Set1: { [key: number]: string } = {
+const answerKey: { [key: number]: string } = {
     1: 'B', 2: 'A', 3: 'B', 4: 'B', 5: 'B', 6: 'B', 7: 'C', 8: 'C', 9: 'C', 10: 'C',
     11: 'C', 12: 'D', 13: 'C', 14: 'B', 15: 'D', 16: 'B', 17: 'A', 18: 'C', 19: 'B', 20: 'D',
     21: 'B', 22: 'C', 23: 'A', 24: 'B', 25: 'A', 26: 'D', 27: 'D', 28: 'A', 29: 'C', 30: 'C',
     31: 'B', 32: 'D', 33: 'A', 34: 'C', 35: 'C', 36: 'A', 37: 'B', 38: 'B', 39: 'C', 40: 'B',
-    41: 'C', 42: 'C', 43: 'C', 44: 'C', 45: 'B', 46: 'B', 47: 'C', 48: 'A', 49: 'C', 50: 'C'
-};
-
-const answerKeyPart2_Set1: { [key: number]: string } = {
+    41: 'C', 42: 'C', 43: 'C', 44: 'C', 45: 'B', 46: 'B', 47: 'C', 48: 'A', 49: 'C', 50: 'C',
     51: 'B', 52: 'B', 53: 'B', 54: 'B', 55: 'C', 56: 'B', 57: 'B', 58: 'B', 59: 'B', 60: 'C',
     61: 'D', 62: 'B', 63: 'C', 64: 'C', 65: 'B', 66: 'B', 67: 'A', 68: 'B', 69: 'C', 70: 'D',
     71: 'C', 72: 'A', 73: 'B', 74: 'A', 75: 'C', 76: 'C', 77: 'B', 78: 'B', 79: 'C', 80: 'B',
@@ -20,7 +17,7 @@ const answerKeyPart2_Set1: { [key: number]: string } = {
 
 
 // Paste the raw questions for Set 1 here.
-const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation'>[] = [
+const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
   {
     id: 1,
     part: 'Part I',
@@ -47,7 +44,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   {
     id: 4,
     part: 'Part I',
-    questionText: 'Which of the following scenarios would be classified as a Moral Hazard in the context of an insurance application?',
+    questionText: "Which of the following scenarios would be classified as a Moral Hazard in the context of an insurance application?",
     options: [
         'A. An applicant for Critical Illness insurance who has a family history of heart disease.',
         'B. An applicant who is a heavy smoker but submits a false medical declaration stating they have never used tobacco.',
@@ -542,7 +539,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 51,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "In the context of the ILP unit allocation, why is the Bid Price used for unit cancellation when administrative or mortality charges are deducted?",
     options: [
         "A. To ensure that the policy owner pays the highest possible price for the unit cancellation.",
@@ -553,7 +550,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 52,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "In the context of the ILP unit pricing, the principle 'Buy at Offer, Sell at Bid' (BOSB) is primarily designed to recover which of the following costs?",
     options: [
         "A. The recurrent mortality and administrative charges.",
@@ -564,7 +561,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 53,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "In a Regular Premium ILP with a front-end loaded structure, what characteristic applies to the percentage of premium allocated to purchase units in the initial policy years?",
     options: [
         "A. It is exactly 100% of the premium from year one, plus bonus units.",
@@ -575,7 +572,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 54,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "If a Regular Premium ILP is structured with a back-end load, what is the primary consequence if the policy owner surrenders the policy in the early years?",
     options: [
         "A. They receive 100% of the premium paid to date, as all premiums were allocated from inception.",
@@ -586,7 +583,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 55,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "What is the primary factor that causes the Insurance Coverage Charges (Mortality Charges) to typically increase year-by-year for an older ILP policy owner?",
     options: [
         "A. The policy owner's decreasing investment returns due to shifting funds into lower-risk assets.",
@@ -597,7 +594,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 56,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "In the calculation of a Regular Premium ILP with DB4 (Higher of Units or Sum Assured), why is the mortality charge typically lower than in a DB3 calculation (Units + Sum Assured)?",
     options: [
         "A. The Sum Assured in DB4 is always set at a lower amount than in a comparable DB3 structure.",
@@ -608,7 +605,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 57,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Under a Regular Premium ILP using forward pricing, how is the exact number of units allocated to the policy owner determined when a premium payment is made?",
     options: [
         "A. By reference to the Bid Price published on the date the premium is received by the insurer.",
@@ -619,7 +616,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 58,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "A Single Premium Investment-Linked Policy (ILP) is typically utilized for which purpose, rather than being a primary driver of the death benefit?",
     options: [
         "A. It is primarily used as a temporary income replacement plan due to its low initial cost.",
@@ -630,7 +627,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 59,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "When switching investments from one ILP sub-fund to another, the transaction is most commonly executed on which price basis?",
     options: [
         "A. Offer-to-Offer, to ensure the full value of the investment is retained during the transfer.",
@@ -641,19 +638,19 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
   },
   {
     id: 60,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which product disclosure document, mandatory for ILPs, is specifically designed to clarify the unbundled fees and charges, and the fact that returns are not guaranteed?",
     options: [ "A. Policy Illustration.", "B. Policy Contract.", "C. Product Highlights Sheet (PHS).", "D. Product Summary." ]
   },
   {
     id: 61,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which type of insurance policy is specifically designed to provide income to hedge against Longevity Risk?",
     options: [ "A. Term Insurance.", "B. Universal Life Insurance.", "C. Endowment Insurance.", "D. Annuities." ]
   },
 {
     id: 62,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which of the following statements regarding an Immediate Annuity is TRUE?",
     options: [
         "A. The annuity owner can make premium payments on a regular basis.",
@@ -664,7 +661,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 63,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "If an annuity owner dies after the payout period has commenced on a Pure Life Annuity, what benefit is the beneficiary entitled to receive?",
     options: [
         "A. The difference between the purchase price and the total annuity payments already made.",
@@ -675,7 +672,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 64,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which annuity payout structure guarantees a lifetime income but eliminates the risk of premature death resulting in a total loss of the remaining initial capital?",
     options: [
         "A. Pure Life Annuity.",
@@ -686,13 +683,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 65,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "The increase in monthly payouts for the CPF LIFE Escalating Plan is designed to mitigate which financial risk?",
     options: [ "A. Investment Risk.", "B. Inflation Risk (Purchasing Power Risk).", "C. Longevity Risk.", "D. Mortality Risk." ]
 },
 {
     id: 66,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "What happens to the policy proceeds of a validly executed Revocable Nomination if the single named nominee dies before the policy owner?",
     options: [
         "A. The policy proceeds go to the nominee's estate.",
@@ -703,7 +700,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 67,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which of the following describes the most accurate difference between Statutory Income and Chargeable Income for a resident individual taxpayer?",
     options: [
         "A. Statutory Income is the income before allowable expenses; Chargeable Income is the amount after personal reliefs are deducted.",
@@ -714,7 +711,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 68,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which of the following statements regarding income tax reliefs in Singapore is TRUE?",
     options: [
         "A. Step-children are not eligible for Qualifying Child Relief.",
@@ -725,13 +722,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 69,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "A self-employed resident individual calculates their total compulsory CPF contribution to be S$3,500 for the previous year. If the statutory limit for Life Insurance Relief is S$5,000, what is the maximum amount of life insurance premium they can claim relief for, assuming they paid S$2,000 in qualifying premiums?",
     options: [ "A. S$5,000", "B. S$2,000", "C. S$1,500", "D. S$0" ]
 },
 {
     id: 70,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which of the following is exempted from income tax in Singapore?",
     options: [
         "A. Gains and profits from employment.",
@@ -742,7 +739,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 71,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Course fees reliefs are NOT eligible for:",
     options: [
         "A. Any course, seminar or conference he attended in the previous year leading to an approved academic, professional or vocation qualification.",
@@ -753,7 +750,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 72,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which of the following is an example of an asset that is creditor-protected by statute in Singapore, even in the event of the individual's bankruptcy?",
     options: [
         "A. The cash value of a Whole Life policy subject to a Revocable Nomination.",
@@ -764,55 +761,55 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 73,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(DB4 Calculation - Verbatim Mock Q98) Under an ILP, the death benefit payable is the higher of the value of units or the sum assured. Samantha's ILP has 27,027 units and the sum assured is S$50,000. Offer price: S$1.91. Bid-offer spread: 5%. What would be the death benefit payable if she were to die?",
     options: [ "A. S$48,919", "B. S$50,000", "C. S$51,622", "D. S$54,324" ]
 },
 {
     id: 74,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(Reverse TVM / FVIF - Verbatim Mock Q95) Calculate the return on gross premium at the end of five years for a single premium ILP. Single premium: S$30,000. Bid price at inception: S$1.50. BOS: 3%. Growth rate of unit values: 6% p.a. Units remaining: 19,104.84. What is the return on gross premium per annum?",
     options: [ "A. 5% p.a.", "B. 6% p.a.", "C. 7% p.a.", "D. 8% p.a." ]
 },
 {
     id: 75,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(Unit Cancellation - Verbatim Mock Q97) Monthly policy fee: S$8. Mortality charge for the month: S$22.69. Bid price of units: S$1.55. How many units will be cancelled? (Round to nearest unit)",
     options: [ "A. 15 units.", "B. 18 units.", "C. 20 units.", "D. 22 units." ]
 },
 {
     id: 76,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(CRB Calculation - Verbatim Image_59817e) Darren purchased a life insurance policy with an initial sum assured of S$250,000. CRB is S$10 per S$1,000 sum assured each year (1% compounding rate). Calculate the total sum assured at the end of Year 3.",
     options: [ "A. S$250,000", "B. S$252,500", "C. S$257,575", "D. S$257,625" ]
 },
 {
     id: 77,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(Effective Interest Rate - Verbatim Image_59729d) A loan amount of S$50,000 has been borrowed from the bank at a 10% nominal annual interest. The bank has stated that the interest is payable twice a year, and that it is compounded. Calculate the effective interest rate of this loan.",
     options: [ "A. 10.00%", "B. 10.25%", "C. 10.38%", "D. 10.45%" ]
 },
 {
     id: 78,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(Net Unit Change - Verbatim Mock Q96) Annual premium: S$1,000. Offer price: S$2.11. BOS: 5%. Allocation rate: 80%. Policy fee and other charges: S$63. By how many units will his total units increase, after the premium is paid and charges have been deducted? (Round to nearest unit)",
     options: [ "A. 344 units.", "B. 348 units.", "C. 354 units.", "D. 442 units." ]
 },
 {
     id: 79,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(CRB Calculation - Verbatim Image_57bba4) Cassandra purchased a Life Insurance policy with an initial sum assured of S$120,000. CRB is S$10 per S$1,000 sum assured each year. Over the last three years, the insurer has declared a compound reversionary bonus of S$10 per S$1,000 sum assured each year. Based on the information above, the total sum assured at the end of the third policy year would be:",
     options: [ "A. S$120,000", "B. S$123,636", "C. S$125,600", "D. S$126,500" ]
 },
 {
     id: 80,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "(DB4 Payout - Verbatim Mock Q98) Samantha's ILP has 27,027 units and the sum assured is S$50,000. Offer price: S$1.91. Bid-offer spread: 5%. What would be the death benefit payable if she were to die?",
     options: [ "A. S$48,919", "B. S$50,000", "C. S$51,622", "D. S$54,324" ]
 },
 {
     id: 81,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which type of life insurance policy pays out the benefit only on the second death?",
     options: [
         "A. A third-party policy.",
@@ -823,7 +820,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 82,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which of the following insurance policies reimburses the in-patient expenses incurred?",
     options: [
         "A. Hospital and Surgical Insurance.",
@@ -834,7 +831,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 83,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which statement about a physical hazard is TRUE?",
     options: [
         "A. Its presence in an intending insured increases the persistency of the policy.",
@@ -845,13 +842,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 84,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "As an insurer relies on the truthfulness and integrity of the proposer when it issues a life insurance contract, the stringent principle of ________ is applied.",
     options: [ "A. caveat emptor", "B. uberrima fides", "C. consistency", "D. non est factum" ]
 },
 {
     id: 85,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "When calculating the mortality rate, the actuary is more concerned about:",
     options: [
         "A. how long a person at each age may continue to live.",
@@ -862,7 +859,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 86,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "For a Limited Premium Payment Whole Life policy,",
     options: [
         "A. the shorter the premium payment period, the lower will each premium amount be.",
@@ -873,7 +870,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 87,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Mr Lim wants to provide for his 10-year-old son's tertiary education through an insurance policy. Which product would be most appropriate?",
     options: [
         "A. Participating Whole Life Insurance.",
@@ -884,7 +881,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 88,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "In a Multiple Pay CI policy, a claim can be made:",
     options: [
         "A. for any number of times as long as premium is paid and the life insured has not reached the maximum age.",
@@ -895,7 +892,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 89,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Less than 100% of the premiums will be used to purchase units in the initial years of:",
     options: [
         "A. a front-end loaded regular premium ILP.",
@@ -906,7 +903,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 90,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "The annual cost of life cover is largely dependent on the:",
     options: [
         "A. single or regular premium invested.",
@@ -917,13 +914,13 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 91,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Calculate the annual mortality charge of a S$10,000 single premium ILP with an initial unit offer price of S$1.50. The sum assured is 120% of the single premium. The death benefit payable is the sum of the value of the units and the sum assured. The annual cost of life cover is S$1.10 per S$1,000.",
     options: [ "A. S$1.32", "B. S$12.30", "C. S$13.20", "D. S$15.00" ]
 },
 {
     id: 92,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which statement about mortality charges is TRUE?",
     options: [
         "A. They are charged periodically and can be different from the frequency of the premium payment.",
@@ -934,7 +931,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 93,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which statement about annuities is TRUE?",
     options: [
         "A. They provide protection against premature death.",
@@ -945,7 +942,7 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 94,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "The CPF LIFE monthly payout is NOT dependent on:",
     options: [
         "A. the amount of savings in the Retirement Account.",
@@ -956,19 +953,19 @@ const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation
 },
 {
     id: 95,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Under Section 150(12) of the Insurance Act 1966, who is a proper claimant?",
     options: [ "A. First cousins.", "B. Uncles and Aunts.", "C. Siblings.", "D. Ex-spouse." ]
 },
 {
     id: 96,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "When an individual was made to sign a contract because of a threat made to his family's safety, the contract is invalid on the basis of:",
     options: [ "A. duress.", "B. misrepresentation.", "C. undue influence.", "D. non est factum." ]
 },
 {
 id: 97,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "A coroner's report is required at the time of claim when the:",
     options: [
         "A. life insured is hospitalised for a coronary by-pass surgery.",
@@ -979,7 +976,7 @@ id: 97,
 },
 {
     id: 98,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "Which one of the following riders will increase the benefit payable on death?",
     options: [
         "A. Term Rider.",
@@ -990,7 +987,7 @@ id: 97,
 },
 {
     id: 99,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "A life insurance policy owner makes a valid Trust Nomination and names a trustee other than themselves. In the event of the policy owner's death, to whom is the death benefit initially paid?",
     options: [
         "A. The policy owner's Executor or Administrator, who then distributes the funds according to the Will.",
@@ -1001,49 +998,32 @@ id: 97,
 },
 {
     id: 100,
-    part: 'Part II',
+    part: 'Part I',
     questionText: "The total amount added to the net premium to cover all of the insurer's expenses (and to provide for a margin of profit) is called the:",
     options: [ "A. consideration.", "B. net premium.", "C. loading.", "D. gross premium." ]
 }
 ];
 
-
-// This function combines the raw questions with the answer key to create the final question set.
 export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q => {
-    let correctAnswerLetter: string | undefined;
-    let questionNumberInPart: number;
+    const answerInfo = answerKey[q.id as keyof typeof answerKey];
 
-    if (q.part === 'Part I') {
-        questionNumberInPart = q.id;
-        correctAnswerLetter = answerKeyPart1_Set1[questionNumberInPart];
-    } else { // Part II
-        questionNumberInPart = q.id;
-        correctAnswerLetter = answerKeyPart2_Set1[questionNumberInPart];
-    }
-
-    if (!correctAnswerLetter) {
-        // Fallback for placeholder questions without an answer key entry
-        correctAnswerLetter = 'A';
-    }
-
-    const correctOption = q.options.find(opt => opt.startsWith(`${correctAnswerLetter}.`));
-
-    // A placeholder explanation
-    const explanation = `This is a placeholder explanation for M9 Set 1, question ${q.id}. The correct option is ${correctAnswerLetter}.`;
-
-    if (!correctOption) {
-        // Fallback if the letter doesn't match any option
+    if (!answerInfo) {
+        // Fallback for missing answer
         return {
             ...q,
+            chapter: 'Unknown',
             correctAnswer: q.options[0],
-            explanation
+            explanation: "No explanation available."
         };
     }
 
+    const correctOption = q.options.find(opt => opt.startsWith(answerInfo + '.'));
+
     return {
         ...q,
-        correctAnswer: correctOption,
-        explanation
+        chapter: 'Unknown', // Placeholder, as chapters are not defined in this set
+        correctAnswer: correctOption || q.options[0],
+        explanation: 'Placeholder explanation.'
     };
 });
 
