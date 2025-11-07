@@ -947,7 +947,7 @@ const disclosureMandates = {
 
 const wrapperDisadvantages = [
     { wrapper: '1. Structured Deposit', issuer: 'Banks', disadvantage: 'Returns are lower (in general) owing to the cost of providing return of capital.', rationale: 'The fixed-income component required to guarantee the principal costs money, which reduces the potential upside return available to the investor.'},
-    { wrapper: '2. Structured Note', issuer: 'Issuers', disadvantage: 'Investors are unsecured creditors of the issuer in the event of liquidation.', rationale: 'Notes are typically unsecured debentures. If the issuer defaults, the noteholder has no collateral backing their claim.'},
+    { wrapper: '2. Structured Note', issuer: 'Issuers', disadvantage: 'Investors are unsecured creditors of the issuer in the event of liquidation.', rationale: 'Notes are typically unsecured debentures. If the noteholder has no collateral backing their claim.'},
     { wrapper: '3. Structured Fund', issuer: 'Fund Managers (CIS)', disadvantage: 'Administrative cost is higher due to operating cost of the fund.', rationale: 'Funds require a prospectus and involve operating costs for the fund structure itself (trustee, administration), leading to higher overall fees.'},
     { wrapper: '4. Structured ILP', issuer: 'Life Insurers', disadvantage: 'Insurers typically outsource the structuring, which adds an additional layer of cost.', rationale: 'The life insurer often relies on a third-party investment bank for the complex derivative structuring, adding an extra layer of cost compared to a simpler Unit Trust.'}
 ];
@@ -1329,443 +1329,211 @@ storCkaCarConcept,
   ]
 };
 
-export default function ExamPage() {
-  const params = useParams();
-  const examId = Array.isArray(params.examId) ? params.examId[0] : params.examId;
-  const { questionSets, matchingQuestionSets, textbookContent, examName } = useMemo(() => getExamData(examId), [examId]);
-  const [examState, setExamState] = useState<ExamState | null>(null);
-  const { isAuthenticated } = useUser();
+export const allQuestions_Set3: QuestionWithAnswer[] = rawQuestions_Set3.map(q => {
+    let correctAnswerLetter: string;
+    let explanation: string;
 
-  const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
-    const allQuestionsForSet = questionSets[questionSet] || [];
-    let partQuestions: QuestionWithAnswer[] = [];
-    let examDuration = 75; // Default duration
+    // Use a placeholder logic if answerKey isn't fully defined yet
+    correctAnswerLetter = answerKeyPart1_Set3[q.id as keyof typeof answerKeyPart1_Set3] || 'A';
+    explanation = `This is a placeholder for question ${q.id}.`;
 
-    if (examId === 'res5' || examId === 'm9') {
-        partQuestions = allQuestionsForSet.filter(q => q.part === part);
-        examDuration = 75;
-    } else {
-        partQuestions = allQuestionsForSet; // For single-part exams
-    }
-    
-    if (examId === 'm9a') {
-        examDuration = 90;
-    }
+    const correctOption = q.options.find(opt => opt.startsWith(correctAnswerLetter + '.'));
 
-    const matchingItems = (matchingQuestionSets && matchingQuestionSets[questionSet]) || [];
-    const partIIMatchingItems = matchingItems.filter(item => part === 'Part II');
+    return {
+        ...q,
+        correctAnswer: correctOption || q.options[0],
+        explanation: explanation,
+        chapter: 'TBD' // Add chapter later if needed
+    };
+});
 
-    if (partIIMatchingItems.length > 0) {
-        setExamState({ type: 'matching', questions: shuffleArray(partIIMatchingItems), part: 'Part II', questionSet });
-    } else {
-        setExamState({ type: 'quiz', questions: shuffleArray(partQuestions), part, questionSet, duration: examDuration });
-    }
-  };
-
-  const handleStartAiQuiz = () => {
-    setExamState({ type: 'ai-quiz', part: 'AI Speed Quiz', questionSet: 'Randomized AI' });
-  };
-
-  const handleGoBack = () => {
-    setExamState(null);
-  };
-
-  const allQuestions = useMemo(() => Object.values(questionSets).flat(), [questionSets]);
-
-  const currentStudyCards = studyCards[examId as keyof typeof studyCards] || [];
-
-  const renderContent = () => {
-    if (examState) {
-      switch (examState.type) {
-        case 'quiz':
-          return (
-            <ExamView
-              partName={`${examState.questionSet} - ${examState.part}`}
-              questions={examState.questions}
-              duration={examState.duration}
-              onGoBack={handleGoBack}
-              textbookContent={textbookContent}
-              examId={examId}
-              isFreeTrial={!isAuthenticated}
-            />
-          );
-        case 'matching':
-          return (
-            <MatchingGame
-              partName={`${examState.questionSet} - ${examState.part} Matching`}
-              items={examState.questions}
-              onGoBack={handleGoBack}
-            />
-          );
-        case 'ai-quiz':
-            return (
-                <AIQuizView 
-                    partName={examState.part}
-                    onGoBack={handleGoBack}
-                    textbookContent={textbookContent}
-                    examId={examId}
-                    allQuestions={allQuestions}
-                />
-            );
-        default:
-          return null;
-      }
-    }
-
-    return (
-      <div className="flex flex-col gap-8 items-center">
-        <ExamSelection 
-          onStartExam={handleStartExam} 
-          examId={examId}
-          questionSets={questionSets}
-          matchingQuestionSets={matchingQuestionSets}
-          onStartAiQuiz={handleStartAiQuiz}
-          hasAiQuiz={!!textbookContent}
-        />
-        
-        {currentStudyCards.map((cardData: any, index) => (
-            <Card key={index} className="w-full max-w-4xl shadow-lg">
-                <CardHeader>
-                    <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                         {cardData.icon && <cardData.icon className="h-7 w-7 text-primary" />}
-                        {cardData.title}
-                    </CardTitle>
-                    {cardData.description && <p className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: (cardData.description || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
-                </CardHeader>
-                <CardContent>
-                    {cardData.definition && !Array.isArray(cardData.definition) && (
-                        <div className="space-y-4">
-                            <p className="text-sm text-muted-foreground">{cardData.definition}</p>
-                             {cardData.zeroRiskMechanism && <p className="text-sm text-muted-foreground">{cardData.zeroRiskMechanism}</p>}
-                             {cardData.comparison && (
-                                <Table>
-                                    <TableBody>
-                                        {cardData.comparison.map((row: any, rIndex: number) => (
-                                            <TableRow key={rIndex}>
-                                                <TableCell className="font-bold w-1/3">{row.type}</TableCell>
-                                                <TableCell>{row.cr}</TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                             )}
-                             {cardData.examTrap && <p className="text-sm p-3 bg-destructive/10 border border-destructive/50 rounded-md">{cardData.examTrap}</p>}
-
-                        </div>
-                    )}
-                    {cardData.definition && Array.isArray(cardData.definition) && (
-                         <div className="space-y-4">
-                            {cardData.definition.map((def: any, dIndex: number) => (
-                                <div key={dIndex}>
-                                    <h3 className="font-semibold" dangerouslySetInnerHTML={{ __html: (def.term || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                    <p className="text-sm text-muted-foreground">{def.definition}</p>
-                                </div>
-                            ))}
-                            {cardData.alternatives && (
-                                <>
-                                    <h4 className="font-headline text-md font-semibold pt-4">Common Incorrect Alternatives</h4>
-                                    <ul className="list-disc pl-5 space-y-2 text-sm">
-                                    {cardData.alternatives.map((alt: any, aIndex: number) => (
-                                        <li key={aIndex}>
-                                            <strong className="text-foreground">{alt.term}:</strong> <span className="text-muted-foreground">{alt.rationale}</span>
-                                        </li>
-                                    ))}
-                                    </ul>
-                                </>
-                            )}
-                            {cardData.rationale && <p className="text-sm mt-4 p-3 bg-secondary/50 rounded-lg" dangerouslySetInnerHTML={{ __html: (cardData.rationale || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />}
-                        </div>
-                    )}
-                    {cardData.links && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {cardData.links.map((link: any, lIndex: number) => (
-                                <Link key={lIndex} href={link.url} target="_blank" rel="noopener noreferrer" className="block p-4 rounded-lg border hover:bg-muted transition-colors">
-                                    <p className="font-semibold text-primary">{link.name}</p>
-                                    <p className="text-xs text-muted-foreground">{link.category}</p>
-                                </Link>
-                            ))}
-                        </div>
-                    )}
-                    {cardData.table && (
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    {cardData.table.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {cardData.table.rows.map((row: any, rIndex: number) => (
-                                     <TableRow key={rIndex}>
-                                        {Object.values(row).map((cell: any, cIndex: number) => (
-                                            <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                        ))}
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    )}
-                     {cardData.analysis && (
-                        <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                             <h3 className="font-headline text-lg font-semibold mb-2">{cardData.analysis.title}</h3>
-                             {cardData.analysis.points && cardData.analysis.points.length > 0 && (
-                                <ul className="list-disc pl-5 space-y-2 text-sm">
-                                    {cardData.analysis.points.map((point: string, pIndex: number) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                    ))}
-                                </ul>
-                             )}
-                        </div>
-                    )}
-
-                    {cardData.headers && cardData.rows && !cardData.table && (
-                         <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    {cardData.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {cardData.rows.map((row: any, rIndex: number) => {
-                                    if (row.type === 'heading') {
-                                        return (
-                                            <TableRow key={rIndex} className="bg-secondary">
-                                                <TableCell colSpan={cardData.headers.length} className="font-bold text-secondary-foreground">{row.title}</TableCell>
-                                            </TableRow>
-                                        );
-                                    }
-                                     return (
-                                        <TableRow key={rIndex}>
-                                            {Object.values(row).map((cell: any, cIndex: number) => (
-                                                <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            ))}
-                                        </TableRow>
-                                    );
-                                })}
-                            </TableBody>
-                        </Table>
-                    )}
-                    {cardData.sections && cardData.sections.map((section: any, sIndex: number) => (
-                        <div key={sIndex} className="mb-6">
-                            <h3 className="font-headline text-lg font-semibold mb-2">{section.title}</h3>
-                            {section.description && <p className="text-sm text-muted-foreground mb-4">{section.description}</p>}
-                            {section.content && <p className="text-sm text-muted-foreground mb-4">{section.content}</p>}
-                            {section.table && Array.isArray(section.table) && (
-                                <Table>
-                                    <TableBody>
-                                        {section.table.map((row: any, rIndex: number) => (
-                                            <TableRow key={rIndex}>
-                                                <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
-                                                 <TableCell dangerouslySetInnerHTML={{ __html: (String(row.calculation || row.fact || row.rule) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                  {row.focus && <TableCell className="text-xs text-muted-foreground">{row.focus}</TableCell>}
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            )}
-                             {section.table && !Array.isArray(section.table) && section.table.headers && section.table.rows && (
-                                <Table>
-                                    <TableHeader>
-                                      <TableRow>
-                                        {section.table.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
-                                      </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {section.table.rows.map((row: any, rIndex: number) => (
-                                            <TableRow key={rIndex}>
-                                                {Object.values(row).map((cell: any, cIndex: number) => (
-                                                  <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                ))}
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            )}
-                            {section.items && (
-                                <Table>
-                                    <TableBody>
-                                        {section.items.map((item: any, iIndex: number) => (
-                                            <TableRow key={iIndex}>
-                                                <TableCell className="font-bold w-1/4">{item.acronym}</TableCell>
-                                                <TableCell>
-                                                    <p className="font-semibold">{item.name}</p>
-                                                    <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: (item.purpose || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                </TableCell>
-                                            </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            )}
-                            {section.points && (
-                                 <ul className="list-disc pl-5 space-y-2 text-sm" dangerouslySetInnerHTML={{ __html: section.points.map((point: string) => `<li>${(point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</li>`).join('') }} />
-                            )}
-                            {section.subSections && section.subSections.map((sub: any, subIndex: number) => (
-                                <div key={subIndex} className="mt-4">
-                                    <h4 className="font-headline text-md font-semibold mb-2">{sub.title}</h4>
-                                    {sub.description && <p className="text-xs text-muted-foreground mb-2">{sub.description}</p>}
-                                     {sub.table && sub.table.rows && !sub.table.headers && (
-                                        <Table>
-                                            <TableBody>
-                                                {sub.table.rows.map((row: any, rIndex: number) => (
-                                                    <TableRow key={rIndex}>
-                                                        <TableCell className="font-bold w-1/3">{row.concept || row.figure}</TableCell>
-                                                        <TableCell dangerouslySetInnerHTML={{ __html: (String(row.calculation || row.fact || row.rule) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                    </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                     )}
-                                     {sub.table && sub.table.headers && (
-                                        <Table>
-                                            <TableHeader>
-                                                <TableRow>
-                                                    {sub.table.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {sub.table.rows.map((row: any, rIndex: number) => (
-                                                    <TableRow key={rIndex}>
-                                                        {Object.values(row).map((cell: any, cIndex: number) => (
-                                                            <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: (String(cell) || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                                        ))}
-                                                    </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                     )}
-                                     {sub.points && (
-                                        <ul className="list-disc pl-5 space-y-2 text-sm">
-                                            {sub.points.map((point: string, pIndex: number) => (
-                                                <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                            ))}
-                                        </ul>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    ))}
-                    {cardData.summary && (
-                        <div>
-                            <h3 className="font-headline text-lg font-semibold mt-6 mb-2">{cardData.summary.title}</h3>
-                            <p className="text-sm text-muted-foreground mb-4">{cardData.summary.description}</p>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Concept</TableHead>
-                                        <TableHead>Purpose</TableHead>
-                                        <TableHead>Formula Reference</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {cardData.summary.table.map((row: any, rIndex: number) => (
-                                        <TableRow key={rIndex}>
-                                            <TableCell className="font-bold">{row.concept}</TableCell>
-                                            <TableCell>{row.purpose}</TableCell>
-                                            <TableCell>{row.formula}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </div>
-                    )}
-                    {cardData.takeaway && (
-                        <div className="mt-6 p-4 bg-secondary/50 rounded-lg">
-                             <h3 className="font-headline text-lg font-semibold mb-2">{cardData.takeaway.title}</h3>
-                             {cardData.takeaway.description && <p className="text-sm text-muted-foreground mb-3">{cardData.takeaway.description}</p>}
-                             {cardData.takeaway.points && cardData.takeaway.points.length > 0 && (
-                                <ul className="list-disc pl-5 space-y-2 text-sm">
-                                    {cardData.takeaway.points.map((point: string, pIndex: number) => (
-                                        <li key={pIndex} dangerouslySetInnerHTML={{ __html: (point || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                    ))}
-                                </ul>
-                             )}
-                        </div>
-                    )}
-                     {cardData.methods && cardData.methods.map((method: any, mIndex: number) => (
-                        <div key={mIndex} className="mb-4">
-                            <h3 className="font-headline text-lg font-semibold mb-1" dangerouslySetInnerHTML={{ __html: (method.method || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                            <p className="text-sm text-muted-foreground"><strong className="text-foreground">Focus:</strong> <span dangerouslySetInnerHTML={{ __html: (method.focus || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
-                            <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Purpose:</strong> <span dangerouslySetInnerHTML={{ __html: (method.purpose || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} /></p>
-                        </div>
-                    ))}
-                     
-
-                     {cardData.stor && (
-                        <div className="space-y-6">
-                            <div>
-                                <h3 className="font-headline text-lg font-semibold">{cardData.stor.title}</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{cardData.stor.description}</p>
-                                <Table>
-                                    <TableBody>
-                                        {cardData.stor.table.map((row: any, rIndex: number) => (
-                                        <TableRow key={rIndex}>
-                                            <TableCell className="font-bold w-1/5">{row.acronym}</TableCell>
-                                            <TableCell>
-                                                <p className="font-semibold">{row.name}</p>
-                                                <p className="text-sm text-muted-foreground mt-1">{row.purpose}</p>
-                                                <p className="text-sm text-primary font-medium mt-2">{row.figure}</p>
-                                            </TableCell>
-                                        </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                             <div>
-                                <h3 className="font-headline text-lg font-semibold">{cardData.ckaCar.title}</h3>
-                                <p className="text-sm text-muted-foreground mb-2">{cardData.ckaCar.description}</p>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                                    <div className="p-4 bg-muted/50 rounded-lg">
-                                        <h4 className="font-bold">CKA (Client Knowledge Assessment)</h4>
-                                        <p className="text-sm text-muted-foreground mt-1">{cardData.ckaCar.cka}</p>
-                                    </div>
-                                    <div className="p-4 bg-muted/50 rounded-lg">
-                                        <h4 className="font-bold">CAR (Customer Account Review)</h4>
-                                        <p className="text-sm text-muted-foreground mt-1">{cardData.ckaCar.car}</p>
-                                    </div>
-                                </div>
-                                <Table className="mt-4">
-                                     <TableBody>
-                                        {cardData.ckaCar.summaryTable.map((row: any, rIndex: number) => (
-                                        <TableRow key={rIndex}>
-                                            <TableCell className="font-bold w-1/5">{row.acronym}</TableCell>
-                                            <TableCell className="w-2/5 font-semibold">{row.type}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{row.action}</TableCell>
-                                        </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </div>
-                     )}
-
-                </CardContent>
-            </Card>
-        ))}
-      </div>
-    );
-  };
-  
-    if (!examId || !examName) {
-    return <div>Loading...</div>;
+export const matchingQuestions_Set3: MatchingQuestion[] = [
+  {
+    id: 'FAA-N03',
+    notice: 'FAA-N03',
+    content: 'Disclosure | Requires disclosure documents to be kept up-to-date and reviewed **at least annually** (Chapter 3).',
+    chapter: 'Disclosure'
+  },
+  {
+    id: 'FAA-N05',
+    notice: 'FAA-N05',
+    content: 'Switching | Mandatory disclosure and supervisor review required for **Replacement of Life Policies** (Chapter 9).',
+    chapter: 'Switching'
+  },
+  {
+    id: 'FAA-N06',
+    notice: 'FAA-N06',
+    content: 'Financial Integrity | **AML/CFT** rules. Requires CDD and transaction records to be retained for **5 years** following termination/completion (Chapter 5).',
+    chapter: 'Financial Integrity'
+  },
+  {
+    id: 'FAA-N10',
+    notice: 'FAA-N10',
+    content: 'Exempt Persons | Prohibits exempt persons (e.g., advising ≤ **30** AIs) from representing themselves as licensed (Chapter 7).',
+    chapter: 'Exempt Persons'
+  },
+  {
+    id: 'FAA-N11',
+    notice: 'FAA-N11',
+    content: 'High-Risk Products | Rules prohibiting the use of the term "**deposit**" for **Dual Currency Investments (DCI)** (Chapter 9).',
+    chapter: 'High-Risk Products'
+  },
+  {
+    id: 'FAA-N12',
+    notice: 'FAA-N12',
+    content: 'Provisional Reps | Sets the temporary period for a provisional representative appointment (**up to 3 months**) (Chapter 7).',
+    chapter: 'Provisional Reps'
+  },
+  {
+    id: 'FAA-N13',
+    notice: 'FAA-N13',
+    content: "Fit & Proper / Competency | Sets the minimum academic standard (**3 'O' Levels**) and the criteria for honesty, integrity, and financial soundness (Chapter 3).",
+    chapter: 'Fit & Proper / Competency'
+  },
+  {
+    id: 'FAA-N14',
+    notice: 'FAA-N14',
+    content: 'Misconduct | Sets the deadline for reporting misconduct to MAS (**14 days**) and requires submitting a copy of the **Police Report** for fraud (Chapter 4).',
+    chapter: 'Misconduct'
+  },
+  {
+    id: 'FAA-N16',
+    notice: 'FAA-N16',
+    content: 'Suitability | The **CKA/CAR** rule. Sets the transaction threshold (at least **6 times in 3 years**) and work experience rules for complex products (Chapter 3).',
+    chapter: 'Suitability'
+  },
+  {
+    id: 'FAA-N20',
+    notice: 'FAA-N20',
+    content: 'Remuneration | The **Balanced Scorecard (BSC)** rule. Links **60% (or 100%)** of variable income to non-sales KPIs. Sets the recovery period (**2 calendar quarters**) (Chapter 4).',
+    chapter: 'Remuneration'
+  },
+  {
+    id: 'FAA-N26',
+    notice: 'FAA-N26',
+    content: 'CPD | Sets the annual training requirement (**6 hours Core CPD** + Supplementary hours) and the exam validity period (**3 years**) (Chapter 4).',
+    chapter: 'CPD'
   }
+];
+
+```
+- src/lib/types.ts:
+```ts
+
+export type QuestionWithAnswer = {
+    id: number;
+    questionText: string;
+    options: string[];
+    correctAnswer: string;
+    explanation: string;
+    part: 'Part I' | 'Part II' | 'M9A Exam Mastery';
+    chapter?: string;
+};
+
+export type AIGeneratedQuestion = {
+    questionText: string;
+    options: {
+        text: string;
+        isCorrect: boolean;
+        explanation: string;
+    }[];
+}
+
+export type MatchingQuestion = {
+    id: string;
+    notice: string;
+    content: string;
+    chapter: string;
+};
+
+```
+- src/components/chapter-selection.tsx:
+```tsx
+
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+import { ArrowLeft, Brain, Sparkles } from 'lucide-react';
+import { ScrollArea } from './ui/scroll-area';
+
+interface ChapterSelectionProps {
+  availableChapters: string[];
+  selectedChapters: string[];
+  onSelectionChange: (chapters: string[]) => void;
+  onStartQuiz: () => void;
+  onGoBack: () => void;
+}
+
+export default function ChapterSelection({
+  availableChapters,
+  selectedChapters,
+  onSelectionChange,
+  onStartQuiz,
+  onGoBack,
+}: ChapterSelectionProps) {
+  const handleChapterToggle = (chapter: string) => {
+    const newSelection = selectedChapters.includes(chapter)
+      ? selectedChapters.filter((c) => c !== chapter)
+      : [...selectedChapters, chapter];
+    onSelectionChange(newSelection);
+  };
+
+  const handleSelectAll = () => {
+    if (selectedChapters.length === availableChapters.length) {
+      onSelectionChange([]);
+    } else {
+      onSelectionChange(availableChapters);
+    }
+  };
 
   return (
-    <main className="container mx-auto px-4 py-8">
-      <header className="flex items-center justify-between mb-8 md:mb-12">
-        <div className="flex items-center gap-4">
-            <Link href="/" passHref>
-                <Button variant="outline" size="icon">
-                    <Home className="h-5 w-5" />
-                </Button>
-            </Link>
-            <div>
-                 <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
-                    {examName} Exam
-                </h1>
-                <p className="text-muted-foreground">Practice exams and study materials.</p>
-            </div>
+    <Card className="w-full max-w-2xl mx-auto shadow-xl border-primary/20">
+      <CardHeader className="text-center">
+        <Brain className="mx-auto h-12 w-12 text-primary" />
+        <CardTitle className="font-headline text-2xl mt-4">AI Speed Quiz Setup</CardTitle>
+        <CardDescription className="text-muted-foreground pt-2">
+          Focus the AI on your weak spots. Select the chapters you struggled with, or leave blank to get questions from all topics.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="flex justify-end">
+            <Button variant="link" onClick={handleSelectAll}>
+                {selectedChapters.length === availableChapters.length ? 'Deselect All' : 'Select All'}
+            </Button>
         </div>
-      </header>
-      {renderContent()}
-    </main>
+        <ScrollArea className="h-72 w-full rounded-md border p-4">
+            <div className="space-y-4">
+            {availableChapters.map((chapter) => (
+                <div key={chapter} className="flex items-center space-x-3">
+                <Checkbox
+                    id={`chapter-${chapter}`}
+                    checked={selectedChapters.includes(chapter)}
+                    onCheckedChange={() => handleChapterToggle(chapter)}
+                />
+                <Label
+                    htmlFor={`chapter-${chapter}`}
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex-1 cursor-pointer"
+                >
+                    {chapter}
+                </Label>
+                </div>
+            ))}
+            </div>
+        </ScrollArea>
+      </CardContent>
+      <CardFooter className="flex flex-col sm:flex-row gap-4">
+        <Button onClick={onGoBack} variant="outline" className="w-full sm:w-auto">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Selection
+        </Button>
+        <Button onClick={onStartQuiz} className="w-full sm:w-auto flex-grow bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
+          <Sparkles className="mr-2 h-4 w-4" />
+          Start Focused AI Quiz
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }
