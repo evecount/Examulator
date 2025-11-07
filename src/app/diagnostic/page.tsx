@@ -10,7 +10,7 @@ const diagnosticOptions = [
     {
         icon: Zap,
         title: "10-Minute AI Diagnostic",
-        description: "Our core automated assessment to quickly identify your key learning biases and cognitive style. Ideal for individual learners.",
+        description: "The first step in our Adaptive Knowledge Gap Training. This automated assessment identifies your learning biases to build your personalized success path.",
         cta: "Start 10-Min Diagnostic",
         href: "/diagnostic/assessment",
         variant: 'default'
