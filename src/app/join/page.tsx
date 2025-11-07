@@ -3,9 +3,10 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, CreditCard, Repeat, TrendingDown, ArrowRight, Building, ShieldCheck } from "lucide-react";
+import { Check, CreditCard, Repeat, TrendingDown, ArrowRight, Building, ShieldCheck, HelpCircle } from "lucide-react";
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const features = [
     "Full access to all mock exams (RES5, M9, M9A, HI)",
@@ -14,9 +15,28 @@ const features = [
     "Fully mobile-friendly to study on your personal devices during your commute, not just on a work computer."
 ];
 
+const faqItems = [
+    {
+        question: "What does the 'Pass Guarantee' mean?",
+        answer: "It's our commitment to your success. If you complete our 27-day challenge—which involves finishing all mock exams and adaptive quizzes—and you still do not pass your official CFMAS exam, we will provide a 100% no-questions-asked refund of your purchase."
+    },
+    {
+        question: "Is this a one-time payment or a subscription?",
+        answer: "This is a one-time payment for lifetime access. You pay once and get access to all current and future materials for the RES5, M9, M9A, and HI exams forever. No subscriptions, no hidden fees."
+    },
+    {
+        question: "How is this different from just reading the textbook or using other mock exams?",
+        answer: "Textbooks provide information, but our system teaches you how to *think* and *apply* that information under pressure. Unlike static mock exams that use predictable questions, our AI generates dynamic 'wildcard' questions that test deep conceptual understanding, simulating the real computer-based exam environment."
+    },
+    {
+        question: "Can I use this for my entire agency or team?",
+        answer: "Yes. We offer corporate packages for agencies and financial institutions. Please use the 'PayNow for Corporate' tab for manual payment instructions, or contact us directly via LinkedIn for bespoke solutions and volume pricing."
+    }
+]
+
 export default function JoinPage() {
     return (
-        <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
+        <main className="flex items-center justify-center min-h-screen bg-gray-50 p-4 py-12">
             <Card className="w-full max-w-lg shadow-2xl border-primary/20">
                 <CardHeader className="text-center p-8">
                     <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
@@ -91,6 +111,23 @@ export default function JoinPage() {
                             </div>
                         </TabsContent>
                     </Tabs>
+                    
+                    <div className="pt-8">
+                        <h3 className="font-headline text-xl font-semibold mb-4 text-center flex items-center justify-center gap-2">
+                            <HelpCircle className="h-6 w-6 text-muted-foreground" />
+                            Frequently Asked Questions
+                        </h3>
+                        <Accordion type="single" collapsible className="w-full">
+                            {faqItems.map((item, index) => (
+                                <AccordionItem key={index} value={`item-${index}`}>
+                                    <AccordionTrigger className="text-left font-semibold">{item.question}</AccordionTrigger>
+                                    <AccordionContent className="text-muted-foreground">
+                                        {item.answer}
+                                    </AccordionContent>
+                                </AccordionItem>
+                            ))}
+                        </Accordion>
+                    </div>
 
                 </CardContent>
                 <CardFooter className="p-8 justify-center">
