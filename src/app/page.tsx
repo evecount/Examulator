@@ -47,7 +47,7 @@ export default function Home() {
           <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
             CFMAS Guaranteed: Pass All 4 Exams in 27 Days.
           </h1>
-          <p className="text-muted-foreground mt-2 text-lg">Built by an AI Architect: The Bias-Free Study Fellow That Eliminates Rote Learning.</p>
+          <p className="text-muted-foreground mt-2 text-lg">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
         </div>
         <div>
           {loading ? (
