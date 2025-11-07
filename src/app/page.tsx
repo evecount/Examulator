@@ -80,6 +80,40 @@ export default function Home() {
             <p className="text-muted-foreground mt-4 text-lg max-w-3xl mx-auto">Your Personal AI Study Fellow That Adapts to You and Eliminates Rote Learning.</p>
         </div>
 
+        <div className="mb-16">
+            <div className="text-center mb-8">
+                <h2 className="font-headline text-3xl font-bold">Free Study Aids</h2>
+                <p className="text-muted-foreground mt-2">Get a head start with our free, high-value study materials.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <Link href="/free-download" passHref>
+                    <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-3">
+                        <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
+                        Free RES5 Study Aid
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
+                    </CardContent>
+                    </Card>
+                </Link>
+                <Link href="/free-download" passHref>
+                    <Card className="h-full flex flex-col bg-sky-50 hover:border-sky-500 hover:shadow-lg transition-all group border-sky-200">
+                        <CardHeader>
+                        <CardTitle className="flex items-center gap-3">
+                            <Brain className="w-6 h-6 text-sky-600 group-hover:scale-110 transition-transform" />
+                            Free 100 Flashcards
+                        </CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                        <CardDescription>Get a deck of 100 flashcards covering 25 questions from each of the 4 main exams.</CardDescription>
+                        </CardContent>
+                    </Card>
+                </Link>
+            </div>
+        </div>
 
       <div className="max-w-5xl mx-auto">
         
@@ -133,41 +167,6 @@ export default function Home() {
             </div>
 
             <div className="space-y-12">
-                 <div>
-                    <div className="text-center mb-8">
-                         <h2 className="font-headline text-3xl font-bold">Free Study Aids</h2>
-                         <p className="text-muted-foreground mt-2">Get a head start with our free, high-value study materials.</p>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-                        <Link href="/free-download" passHref>
-                          <Card className="h-full flex flex-col bg-amber-50 hover:border-amber-500 hover:shadow-lg transition-all group border-amber-200">
-                            <CardHeader>
-                              <CardTitle className="flex items-center gap-3">
-                                <Download className="w-6 h-6 text-amber-600 group-hover:scale-110 transition-transform" />
-                                Free RES5 Study Aid
-                              </CardTitle>
-                            </CardHeader>
-                            <CardContent className="flex-grow">
-                              <CardDescription>Get our "dynamite" numerical list for the RES5 exam in exchange for your email.</CardDescription>
-                            </CardContent>
-                          </Card>
-                        </Link>
-                        <Link href="/free-download" passHref>
-                           <Card className="h-full flex flex-col bg-sky-50 hover:border-sky-500 hover:shadow-lg transition-all group border-sky-200">
-                             <CardHeader>
-                               <CardTitle className="flex items-center gap-3">
-                                 <Brain className="w-6 h-6 text-sky-600 group-hover:scale-110 transition-transform" />
-                                 Free 100 Flashcards
-                               </CardTitle>
-                             </CardHeader>
-                             <CardContent className="flex-grow">
-                               <CardDescription>Get a deck of 100 flashcards covering 25 questions from each of the 4 main exams.</CardDescription>
-                             </CardContent>
-                           </Card>
-                         </Link>
-                    </div>
-                </div>
-
                 <div id="exam-hub">
                     <div className="text-center mb-8">
                          <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
