@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, CreditCard, Repeat, TrendingDown, ArrowRight, Building } from "lucide-react";
+import { Check, CreditCard, Repeat, TrendingDown, ArrowRight, Building, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -43,6 +43,16 @@ export default function JoinPage() {
                         <p className="text-4xl font-bold font-headline tracking-tight">S$99</p>
                         <p className="text-muted-foreground text-sm">One-time payment for full lifetime access</p>
                     </div>
+                    
+                    <Card className="bg-green-50 border-green-200 text-green-900 p-4">
+                        <CardHeader className="p-2 flex-row items-center gap-3">
+                           <ShieldCheck className="h-8 w-8 text-green-600"/>
+                            <CardTitle className="text-lg font-headline">The Pass Guarantee</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-2 text-sm">
+                            <p>We are confident in our system. If you complete the 27-day challenge (all mock exams and adaptive quizzes) and still do not pass your official CFMAS exam, we will provide a **100% no-questions-asked refund**.</p>
+                        </CardContent>
+                    </Card>
 
                     <Tabs defaultValue="individual" className="w-full">
                         <TabsList className="grid w-full grid-cols-2">
