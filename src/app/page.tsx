@@ -27,9 +27,9 @@ export default function Home() {
       <header className="flex justify-between items-center mb-12 md:mb-16">
         <div>
           <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900">
-            The EXAMULATOR
+            CFMAS Guaranteed: Pass All 4 Exams in 27 Days.
           </h1>
-          <p className="text-muted-foreground mt-2 text-lg">Pass the CFMAS RES5, M9, M9A and HI exams in one month.</p>
+          <p className="text-muted-foreground mt-2 text-lg">Built by a Quantum AI Architect: The Bias-Free Study Fellow That Eliminates Rote Learning.</p>
         </div>
         <div>
           {loading ? (
@@ -52,19 +52,17 @@ export default function Home() {
 
       <div className="max-w-5xl mx-auto">
         
-        {!user || (user.isAnonymous && !loading) ? (
-            <Card className="mb-12 bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8">
-                <CardContent className="p-0">
-                    <h2 className="font-headline text-3xl font-bold">Find Your Weakness</h2>
-                    <p className="mt-2 text-purple-200">Take our free 3-minute assessment to diagnose your learning style and see how the EXAMULATOR can help you pass.</p>
-                    <Link href="/survey" passHref className="mt-6 inline-block">
-                        <Button size="lg" variant="secondary" className="text-base">
-                          Start Your Free Preview <ArrowRight className="ml-2 h-5 w-5" />
-                        </Button>
-                    </Link>
-                </CardContent>
-            </Card>
-        ) : null}
+        <Card className="mb-12 bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-center p-8">
+            <CardContent className="p-0">
+                <h2 className="font-headline text-3xl font-bold">Find Your Weakness</h2>
+                <p className="mt-2 text-purple-200">Take our 3-minute diagnostic to reveal your learning style and see how our AI can build your personalized path to success.</p>
+                <Link href="/survey" passHref className="mt-6 inline-block">
+                    <Button size="lg" variant="secondary" className="text-base">
+                      Take the Bias-Free Diagnostic: Start Your 27-Day Challenge Now <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                </Link>
+            </CardContent>
+        </Card>
 
         <div className="text-center mb-12">
              <h2 className="font-headline text-3xl font-bold">Exam Hub</h2>
@@ -122,14 +120,14 @@ export default function Home() {
       </div>
       
       <footer className="mt-16 pt-8 border-t text-center text-muted-foreground">
-          <h3 className="font-headline text-lg font-semibold text-foreground">Need a Custom Study System?</h3>
+          <h3 className="font-headline text-lg font-semibold text-foreground">Why We Guarantee Success: The Bespoke ML Engine</h3>
           <p className="mt-2 max-w-2xl mx-auto text-sm">
-              The EXAMULATOR system is dynamic because it adapts to YOU. We build bespoke systems by tailoring the learning journey to the individual, not just the subject matter, for both academic and professional contexts.
+              Your learning is unique. Our <strong>Bias-Free AI Study Fellow</strong> creates a <strong>personalized learning profile</strong> that tracks focus, fatigue, and knowledge gaps (ADHD/ESL aware). We tailor your path to maximize results, not just subject matter—<em>eliminating the frustration of static test banks.</em>
           </p>
           <p className="mt-4">
-              <Link href="/methodology" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
+              <Link href="/pitchdeck" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
                   <Brain className="w-4 h-4" />
-                  Discover the Methodology & Our Custom Solutions
+                  Partner with Our AI Architects: Discover Custom ML Solutions for Your Training Needs →
               </Link>
           </p>
       </footer>
