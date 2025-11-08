@@ -1,0 +1,132 @@
+
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Home, Zap, Shield, BrainCircuit, SlidersHorizontal, GitCompare, CheckCircle, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import plmData from '@/lib/data/founder-plm-profile.json';
+
+export default function PlmProfilePage() {
+
+  return (
+    <main className="container mx-auto px-4 py-8 md:py-12 bg-slate-50 min-h-screen">
+      <header className="text-center mb-12 relative">
+        <Link href="/" passHref className="absolute top-0 left-0">
+          <Button variant="outline">
+            <Home className="mr-2 h-4 w-4" /> Hub
+          </Button>
+        </Link>
+        <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
+          Portable Learning Model (PLM)
+        </h1>
+        <p className="text-primary mt-2 text-lg">
+          Your Validated Cognitive Fingerprint
+        </p>
+      </header>
+
+      <div className="max-w-4xl mx-auto space-y-12">
+        <Card className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white border-primary shadow-2xl overflow-hidden">
+            <CardHeader className="p-6">
+                <div className="flex justify-between items-start">
+                    <div>
+                        <CardTitle className="font-headline text-2xl text-amber-400">Portable Learning Model</CardTitle>
+                        <CardDescription className="text-gray-400 font-mono text-sm mt-1">{plmData.learner_token}</CardDescription>
+                    </div>
+                    <div className="text-right">
+                        <p className="text-sm text-gray-400">Last Validated (UTC)</p>
+                        <p className="font-mono text-xs">{plmData.last_validated_utc}</p>
+                    </div>
+                </div>
+            </CardHeader>
+            <CardContent className="p-6 space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                    <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                        <p className="text-sm text-gray-300 uppercase tracking-wider font-semibold">Validated Acceleration</p>
+                        <p className="text-4xl font-bold text-white mt-1">{plmData.validated_acceleration_rate}x</p>
+                         <p className="text-xs text-gray-400">vs. Industry Baseline</p>
+                    </div>
+                     <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                        <p className="text-sm text-gray-300 uppercase tracking-wider font-semibold">Recommended Cadence</p>
+                        <p className="text-4xl font-bold text-white mt-1">{plmData.recommended_study_cadence_hours} <span className="text-2xl">hrs</span></p>
+                         <p className="text-xs text-gray-400">Between Sessions</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 className="font-headline text-lg font-semibold text-gray-300 mb-3 flex items-center gap-2"><BrainCircuit className="h-5 w-5 text-cyan-400"/> Primary Cognitive Profile</h4>
+                    <div className="space-y-3 text-sm">
+                        {(plmData.cognitive_biases as {bias_type: string, intervention_strategy: string}[]).map(bias => (
+                             <div key={bias.bias_type} className="p-4 bg-white/5 rounded-lg border border-white/10">
+                                <p className="font-semibold text-cyan-300 font-mono">{bias.bias_type}</p>
+                                <p className="text-gray-400 mt-1">{bias.intervention_strategy}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                 <div>
+                    <h4 className="font-headline text-lg font-semibold text-gray-300 mb-3 flex items-center gap-2"><GitCompare className="h-5 w-5 text-green-400"/> Mastered High-Dissonance Concepts</h4>
+                     <Table>
+                        <TableHeader>
+                            <TableRow className="border-white/20">
+                                <TableHead className="text-white/80">Conflicting Concept Pair (CTID)</TableHead>
+                                <TableHead className="text-white/80 text-right">Final CDS Score</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {Object.entries(plmData.validated_conceptual_distance_map).map(([key, value]) => (
+                                 <TableRow key={key} className="border-white/10">
+                                    <TableCell className="font-mono text-sm">{key}</TableCell>
+                                    <TableCell className="text-right font-mono text-green-300">{value}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
+                 <div>
+                    <h4 className="font-headline text-lg font-semibold text-gray-300 mb-3 flex items-center gap-2"><Zap className="h-5 w-5 text-purple-400"/> Validated Optimal Interventions</h4>
+                     <Table>
+                        <TableHeader>
+                            <TableRow className="border-white/20">
+                                <TableHead className="text-white/80">Concept ID</TableHead>
+                                <TableHead className="text-white/80">Optimal Action</TableHead>
+                                <TableHead className="text-white/80 text-right">Effectiveness</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {(plmData.validated_interventions as {concept_id: string, optimal_intervention: string, effectiveness_score: number}[]).map(item => (
+                                 <TableRow key={item.concept_id} className="border-white/10">
+                                    <TableCell className="font-mono text-xs">{item.concept_id}</TableCell>
+                                    <TableCell className="font-mono text-sm text-purple-300">{item.optimal_intervention}</TableCell>
+                                    <TableCell className="text-right font-mono text-green-300">{item.effectiveness_score}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
+
+            </CardContent>
+        </Card>
+        
+        <Card>
+            <CardHeader>
+                <CardTitle>What is a Portable Learning Model (PLM)?</CardTitle>
+                <CardDescription>
+                    The PLM is your cognitive fingerprint—an empirical, transferable data asset that maps your unique path to mastery. It's built by our ML engine, which reverse-engineers your unique learning model by tracking thousands of behavioral data points like hesitation, fatigue, and conceptual error patterns in real-time.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                 <Link href="/research" passHref>
+                    <Button variant="secondary">
+                        Learn More About Our Research <ArrowRight className="ml-2 h-4 w-4"/>
+                    </Button>
+                </Link>
+            </CardContent>
+        </Card>
+
+      </div>
+    </main>
+  );
+}

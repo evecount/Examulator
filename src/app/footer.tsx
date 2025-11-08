@@ -15,6 +15,7 @@ const footerLinks = {
         { href: '/research', text: 'Our Research' },
         { href: '/whitepaper', text: 'Manifesto' },
         { href: '/empirical-inputs', text: 'Empirical Inputs' },
+        { href: '/plm-profile', text: 'PLM Profile' },
     ],
     "Free Resources": [
         { href: '/diagnostic/assessment', text: 'AI Diagnostic' },
