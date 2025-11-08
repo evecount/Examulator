@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay, UploadCloud, CheckCircle, Star } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay, UploadCloud, CheckCircle, Star, Calculator, BrainCircuit, ListOrdered } from 'lucide-react';
 import Link from 'next/link';
 
 const pillars = [
@@ -68,6 +68,33 @@ const offerings = [
         variant: "secondary"
     }
 ];
+
+const freeResources = [
+    {
+        title: "CPF Reference Guide",
+        description: "A consolidated guide to key CPF facts, figures, and related schemes.",
+        href: "/cpf",
+        icon: BrainCircuit
+    },
+    {
+        title: "Financial Ratios Guide",
+        description: "The four essential ratios for conducting financial health analysis.",
+        href: "/ratios",
+        icon: Percent
+    },
+     {
+        title: "RES5 Numerics List",
+        description: "A rote-learning list of the must-know numbers and timeframes for the RES5 exam.",
+        href: "/res5-numerics",
+        icon: ListOrdered
+    },
+    {
+        title: "Free Flashcard Deck",
+        description: "A selection of key questions to jumpstart your revision across all exams.",
+        href: "/flashcards",
+        icon: BookOpen
+    }
+]
 
 export default function CfmasHubPage() {
 
@@ -147,7 +174,7 @@ export default function CfmasHubPage() {
             </div>
         </section>
 
-        <section className="bg-muted py-16 rounded-lg">
+        <section className="bg-muted py-16 rounded-lg mb-16">
             <div className="text-center mb-12 px-4">
                 <h2 className="font-headline text-4xl font-bold">Choose Your Path to Mastery</h2>
             </div>
@@ -184,6 +211,26 @@ export default function CfmasHubPage() {
             </div>
         </section>
 
+        <section className="py-16">
+            <div className="text-center mb-12">
+                <h2 className="font-headline text-4xl font-bold">Free Study Tools & Resources</h2>
+                <p className="text-muted-foreground mt-2 text-lg">A selection of high-value reference guides to get you started.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                 {freeResources.map((resource) => (
+                    <Link href={resource.href} key={resource.title} passHref>
+                        <Card className="h-full flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-primary/50">
+                            <resource.icon className="h-10 w-10 text-primary mb-3"/>
+                            <CardTitle className="font-headline text-lg">{resource.title}</CardTitle>
+                            <CardDescription className="text-sm mt-1">{resource.description}</CardDescription>
+                        </Card>
+                    </Link>
+                 ))}
+            </div>
+        </section>
+
     </main>
   );
 }
+
+    
