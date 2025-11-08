@@ -67,7 +67,7 @@
     {
       "type": "pipeline_solution",
       "title": "The Empirical Pipeline: The App Automates the PLM",
-      "iconPath": "M17 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2",
+      "iconPath": "M17 11h2a2 2_0_0_1_2_2v6a2 2_0_0_1-2_2H5a2 2_0_0_1-2-2v-6a2 2_0_0_1_2-2h2",
       "points": [
         "This app is my 27-day method, codified. It automates the manual process I used to build my own PLM.",
         "Track A (The App): The CFMAS app is our capital-efficient proof-of-concept, making data acquisition (PLM creation) profitable from day one.",
@@ -91,17 +91,17 @@
     },
     {
       "type": "data_moat",
-      "title": "The Data Moat: 16^4 vs. Binary",
+      "title": "The Data Moat: 2^4 vs. 2^1",
       "subtitle": "Our competitive advantage is the dimensionality of our data. We operate in an irrefutably larger state space.",
       "iconPath": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
       "points": [
         {
-          "title": "Traditional EdTech",
-          "description": "Operates on a binary. **Correct/Incorrect.** A single bit of information per question. Limited, low-fidelity, and incapable of understanding *why* a student fails."
+          "title": "Traditional EdTech (2^1 = 2 States)",
+          "description": "Operates on a binary: **Correct/Incorrect.** A single bit of information per question. This is low-fidelity data, incapable of understanding *why* a student fails."
         },
         {
-          "title": "Our Empirical Pipeline",
-          "description": "Operates on a 16-dimensional vector per interaction, capturing **65,536 (16^4)** potential states of cognitive effort, dissonance, and resilience. **This is our irrefutable data moat.**"
+          "title": "Our Empirical Pipeline (2^4 = 16+ States)",
+          "description": "Operates on a multi-dimensional vector per interaction, capturing **cognitive effort, dissonance, and resilience.** This is our irrefutable data moat."
         }
       ]
     },
