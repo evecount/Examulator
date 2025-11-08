@@ -3,9 +3,10 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle, Lightbulb } from 'lucide-react';
+import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle, Lightbulb, User } from 'lucide-react';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import plmData from '@/lib/data/founder-plm-profile.json';
 
 
 const architecturePillars = [
@@ -135,6 +136,45 @@ const universalDissonance = {
     ]
 };
 
+const plmSchema = `
+export interface PLMOutputProfile {
+    profileId: string;
+    learner_token: string;
+    last_validated_utc: string;
+    final_q_matrix_summary_id: string;
+    validated_conceptual_distance_map: { [key: string]: number };
+    validated_interventions: {
+        concept_id: string;
+        optimal_intervention: ActionType;
+        effectiveness_score: number;
+    }[];
+    cognitive_biases: {
+        bias_type: 'ADHD_Focus_Drop' | 'Confirmation_Bias' | 'Overconfidence';
+        intervention_strategy: string;
+    }[];
+    validated_acceleration_rate: number;
+    recommended_study_cadence_hours: number;
+}
+`;
+
+const actionVectorSchema = `
+export type ActionType = 
+    | 'SHOW_CONCEPT_CARD'
+    | 'GENERATE_AI_QUESTION'
+    | 'INITIATE_CONFLICT_QUIZ'
+    | 'TRIGGER_BEHAVIORAL_SCAFFOLDING'
+    | 'RECOMMEND_BREAK';
+
+export interface ActionVector {
+    event_id: string;
+    content_target_id: string;
+    action_type: ActionType;
+    action_payload: any; // Simplified for display
+    confidence_score: number;
+}
+`;
+
+
 export default function ResearchPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
@@ -179,43 +219,56 @@ export default function ResearchPage() {
 
         <Card>
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Lightbulb className="h-6 w-6 text-yellow-500" /> {universalDissonance.title}</CardTitle>
-                <CardDescription dangerouslySetInnerHTML={{ __html: universalDissonance.description }} />
-            </CardHeader>
-            <CardContent className="space-y-4">
-                {universalDissonance.systems.map((system, index) => (
-                    <div key={index} className="p-4 border rounded-lg">
-                        <h4 className="font-headline font-semibold">{system.title}</h4>
-                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Source:</strong> {system.source}</p>
-                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Metric:</strong> <span dangerouslySetInnerHTML={{ __html: system.metric }} /></p>
-                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Goal:</strong> <span dangerouslySetInnerHTML={{ __html: system.goal }} /></p>
-                    </div>
-                ))}
-            </CardContent>
-        </Card>
-
-        <Card>
-            <CardHeader>
-                <CardTitle>{dissonanceAlgorithm.title}</CardTitle>
-                <CardDescription>
-                    {dissonanceAlgorithm.description}
+                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <User className="h-7 w-7 text-primary" />
+                    Case Study Proof: The Founder's PLM
+                </CardTitle>
+                 <CardDescription>
+                    This is the validated output from our ML pipeline for the CMFAS case study—the empirical proof of a 3.1x learning acceleration.
                 </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-                {dissonanceAlgorithm.steps.map((step, index) => (
-                    <div key={index} className="p-4 border rounded-lg">
-                        <h4 className="font-headline font-semibold" dangerouslySetInnerHTML={{ __html: step.title.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                        <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: step.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
-                        {step.subPoints && (
-                             <ul className="list-disc pl-5 mt-2 space-y-2">
-                                {step.subPoints.map((sub, sIndex) => (
-                                    <li key={sIndex} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: sub.replace(/`([^`]+)`/g, '<code class="bg-muted text-foreground font-mono p-1 rounded-sm text-xs">$1</code>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+             <CardContent>
+                 <Card className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white border-primary shadow-2xl overflow-hidden">
+                    <CardHeader className="p-6">
+                        <div className="flex justify-between items-start">
+                            <div>
+                                <CardTitle className="font-headline text-2xl text-amber-400">Portable Learning Model</CardTitle>
+                                <CardDescription className="text-gray-400 font-mono text-sm mt-1">{plmData.learner_token}</CardDescription>
+                            </div>
+                            <div className="text-right">
+                                <p className="text-sm text-gray-400">Last Validated (UTC)</p>
+                                <p className="font-mono text-xs">{plmData.last_validated_utc}</p>
+                            </div>
+                        </div>
+                    </CardHeader>
+                    <CardContent className="p-6 space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                            <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                                <p className="text-sm text-gray-300 uppercase tracking-wider font-semibold">Validated Acceleration</p>
+                                <p className="text-4xl font-bold text-white mt-1">{plmData.validated_acceleration_rate}x</p>
+                                <p className="text-xs text-gray-400">vs. Industry Baseline</p>
+                            </div>
+                            <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                                <p className="text-sm text-gray-300 uppercase tracking-wider font-semibold">Recommended Cadence</p>
+                                <p className="text-4xl font-bold text-white mt-1">{plmData.recommended_study_cadence_hours} <span className="text-2xl">hrs</span></p>
+                                <p className="text-xs text-gray-400">Between Sessions</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 className="font-headline text-lg font-semibold text-gray-300 mb-3 flex items-center gap-2"><BrainCircuit className="h-5 w-5 text-cyan-400"/> Primary Cognitive Profile</h4>
+                            <div className="space-y-3 text-sm">
+                                {(plmData.cognitive_biases as {bias_type: string, intervention_strategy: string}[]).map(bias => (
+                                    <div key={bias.bias_type} className="p-4 bg-white/5 rounded-lg border border-white/10">
+                                        <p className="font-semibold text-cyan-300 font-mono">{bias.bias_type}</p>
+                                        <p className="text-gray-400 mt-1">{bias.intervention_strategy}</p>
+                                    </div>
                                 ))}
-                            </ul>
-                        )}
-                    </div>
-                ))}
-            </CardContent>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+             </CardContent>
         </Card>
 
 
@@ -288,6 +341,66 @@ export default function ResearchPage() {
             </CardContent>
         </Card>
 
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Lightbulb className="h-6 w-6 text-yellow-500" /> {universalDissonance.title}</CardTitle>
+                <CardDescription dangerouslySetInnerHTML={{ __html: universalDissonance.description }} />
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {universalDissonance.systems.map((system, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <h4 className="font-headline font-semibold">{system.title}</h4>
+                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Source:</strong> {system.source}</p>
+                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Metric:</strong> <span dangerouslySetInnerHTML={{ __html: system.metric }} /></p>
+                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Goal:</strong> <span dangerouslySetInnerHTML={{ __html: system.goal }} /></p>
+                    </div>
+                ))}
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>{dissonanceAlgorithm.title}</CardTitle>
+                <CardDescription>
+                    {dissonanceAlgorithm.description}
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {dissonanceAlgorithm.steps.map((step, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <h4 className="font-headline font-semibold" dangerouslySetInnerHTML={{ __html: step.title.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                        <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: step.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                        {step.subPoints && (
+                             <ul className="list-disc pl-5 mt-2 space-y-2">
+                                {step.subPoints.map((sub, sIndex) => (
+                                    <li key={sIndex} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: sub.replace(/`([^`]+)`/g, '<code class="bg-muted text-foreground font-mono p-1 rounded-sm text-xs">$1</code>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                ))}
+            </CardContent>
+        </Card>
+        
+        <Card>
+            <CardHeader>
+                <CardTitle>Data Structure Definitions</CardTitle>
+                <CardDescription>
+                    The core TypeScript interfaces that define our data pipeline.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div>
+                    <h3 className="font-headline text-lg font-semibold mb-2">PLM Output Profile</h3>
+                    <pre className="bg-gray-900 text-white p-4 rounded-md text-xs overflow-x-auto"><code>{plmSchema}</code></pre>
+                </div>
+                 <div>
+                    <h3 className="font-headline text-lg font-semibold mb-2">Action Vector</h3>
+                    <pre className="bg-gray-900 text-white p-4 rounded-md text-xs overflow-x-auto"><code>{actionVectorSchema}</code></pre>
+                </div>
+            </CardContent>
+        </Card>
+
         <Card className="text-center p-8">
             <CardHeader>
                 <CardTitle className="font-headline text-2xl">Invest in the Future of Learning</CardTitle>
@@ -309,3 +422,5 @@ export default function ResearchPage() {
     </main>
   );
 }
+
+    
