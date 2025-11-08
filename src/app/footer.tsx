@@ -16,6 +16,7 @@ const footerLinks = {
         { href: '/whitepaper', text: 'Manifesto' },
         { href: '/empirical-inputs', text: 'Empirical Inputs' },
         { href: '/plm-profile', text: 'PLM Profile' },
+        { href: '/mandate', text: 'Agentic Mandate' },
     ],
     "Free Resources": [
         { href: '/diagnostic/assessment', text: 'AI Diagnostic' },
