@@ -39,10 +39,10 @@ const advancedBehavioralMetrics = [
 
 
 const bridgeMetrics = [
-    { input: 'TTA & ACF', metric: 'Friction Score (Fs)', purpose: 'High fixation means high cognitive friction. It identifies why the struggle occurred, allowing the Agentic M3 to generate highly targeted ambiguity-based new questions.', teacherObservation: 'Measures how much the student struggled with a question.' },
-    { input: 'Error Correction Vector', metric: 'Coherence Latency (CL)', purpose: 'Determines the most efficient Recovery Path. If you ask for a new, related question, the AI knows to test for synthesis, not just specific error explanation.', teacherObservation: 'Finds the fastest way to help the student "get it" after a mistake.' },
-    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies the "gradient" of the user\'s knowledge map. A high CDS means the path between two concepts is inefficient, requiring a specific AI intervention (like a "Conflict Quiz") to create a more efficient mental link.', teacherObservation: 'Measures how related two concepts are in the student\'s mind.' },
-    { input: 'Session Interruption Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).', teacherObservation: 'Shows if the student is engaged or getting bored.' },
+    { input: 'TTA & ACF', metric: 'Friction Score (Fs)', purpose: 'High fixation means high cognitive friction. It identifies why the struggle occurred, allowing the Agentic M3 to generate highly targeted ambiguity-based new questions.', mlPurpose: 'This is the primary **loss signal** for the RL agent. A high Fs is a negative reward, prompting the agent to take a corrective action (e.g., generate a different style of question).', teacherObservation: 'Measures how much the student struggled with a question.' },
+    { input: 'Error Correction Vector', metric: 'Coherence Latency (CL)', purpose: 'Determines the most efficient Recovery Path. If you ask for a new, related question, the AI knows to test for synthesis, not just specific error explanation.', mlPurpose: 'Acts as a **feature vector** for the intervention model. The user\'s choice determines which class of intervention (e.g., "show analogy," "give simpler example") is most likely to succeed.', teacherObservation: 'Finds the fastest way to help the student "get it" after a mistake.' },
+    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies the "gradient" of the user\'s knowledge map. A high CDS means the path between two concepts is inefficient, requiring a specific AI intervention (like a "Conflict Quiz") to create a more efficient mental link.', mlPurpose: 'Defines the **gradient** of the user\'s knowledge map. The AI\'s goal is to perform **gradient descent** on this map by generating interventions that minimize the CDS between related concepts.', teacherObservation: 'Measures how related two concepts are in the student\'s mind.' },
+    { input: 'Session Interruption Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).', mlPurpose: 'This is a **state-based reward signal**. It rewards the AI for maintaining user engagement over a session, influencing the agent to select interventions that are not just correct but also engaging.', teacherObservation: 'Shows if the student is engaged or getting bored.' },
 ];
 
 const pcmMetrics = [
@@ -199,10 +199,10 @@ export default function EmpiricalInputsPage() {
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead className="w-[20%]">Your Empirical Input</TableHead>
-                                    <TableHead className="w-[20%]">Universal Metric It Feeds</TableHead>
+                                    <TableHead className="w-[15%]">Your Empirical Input</TableHead>
+                                    <TableHead className="w-[15%]">Universal Metric</TableHead>
                                     <TableHead className="w-[30%]">Purpose in the ML Pipeline</TableHead>
-                                    <TableHead className="w-[30%]">Teacher's Observation</TableHead>
+                                    <TableHead className="w-[40%]">Teacher's Observation (Translated)</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -210,7 +210,7 @@ export default function EmpiricalInputsPage() {
                                     <TableRow key={item.input}>
                                         <TableCell className="font-bold font-mono text-amber-700">{item.input}</TableCell>
                                         <TableCell className="font-semibold">{item.metric}</TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.mlPurpose}</TableCell>
                                         <TableCell className="text-sm italic text-amber-800">{item.teacherObservation}</TableCell>
                                     </TableRow>
                                 ))}
