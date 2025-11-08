@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button';
 import { Clock, ShieldCheck, ArrowLeft, ChevronsRight, ChevronsLeft, Timer } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 import ConversionBanner from './conversion-banner';
-import { useSearchParams } from 'next/navigation';
 
 interface ExamViewProps {
   partName: string;
@@ -19,14 +18,13 @@ interface ExamViewProps {
   onGoBack: () => void;
   textbookContent: string;
   examId: string;
+  isTrial?: boolean;
 }
 
-export default function ExamView({ partName, questions, duration, onGoBack, textbookContent, examId }: ExamViewProps) {
-  const searchParams = useSearchParams();
-  const isTrial = searchParams.get('trial') === 'true';
-
-  const totalQuestions = isTrial ? Math.min(questions.length, 5) : questions.length;
+export default function ExamView({ partName, questions, duration, onGoBack, textbookContent, examId, isTrial = false }: ExamViewProps) {
+  
   const examQuestions = isTrial ? questions.slice(0, 5) : questions;
+  const totalQuestions = examQuestions.length;
   
   const [timeLeft, setTimeLeft] = useState(duration * 60);
   const [score, setScore] = useState(0);

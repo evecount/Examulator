@@ -36,7 +36,7 @@ const offerings = [
         price: "Free",
         features: ["See your #1 conceptual flaw."],
         cta: "Start My Free Diagnostic",
-        href: "/methodology/assessment",
+        href: "/diagnostic/assessment",
         variant: "outline"
     },
     {
@@ -91,14 +91,14 @@ export default function CfmasHubPage() {
                 <CardHeader className="p-2 flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                     <Star className="h-12 w-12 text-amber-500 flex-shrink-0"/>
                     <div>
-                        <CardTitle className="text-xl font-headline">Prove It to Yourself: Take the Free Trial Exam</CardTitle>
-                        <CardDescription className="text-amber-800 mt-1">This is the first step to building your Personalized Learning Profile (PLP). Experience the difference in our method with a 5-question mock exam.</CardDescription>
+                        <CardTitle className="text-xl font-headline">The First Step: The Bias-Free AI Diagnostic</CardTitle>
+                        <CardDescription className="text-amber-800 mt-1">This isn't a mock exam. This is a 10-minute assessment to uncover your hidden cognitive biases and build your unique Personalized Learning Profile (PLP).</CardDescription>
                     </div>
                 </CardHeader>
                 <CardContent className="p-2 text-center">
-                    <Link href="/exam/res5?trial=true" passHref>
+                    <Link href="/diagnostic/assessment" passHref>
                         <Button size="lg" className="text-base bg-amber-600 hover:bg-amber-700 text-white">
-                            Start Free RES5 Trial Exam <ArrowRight className="ml-2 h-5 w-5"/>
+                            Start My Free Diagnostic <ArrowRight className="ml-2 h-5 w-5"/>
                         </Button>
                     </Link>
                 </CardContent>

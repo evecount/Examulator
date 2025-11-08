@@ -6,7 +6,7 @@ import React, { useState, useMemo, Suspense } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
-import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2, Building, PiggyBank, University, Users, Globe2 } from 'lucide-react';
+import { BrainCircuit, Loader2, Home, Calculator, Star, Clock, Scale, BookText, ClipboardCheck, AlertTriangle, Shield, Handshake, Repeat, Repeat1, FileText, Award, UserCheck, Globe, ShoppingCart, Library, Ban, Eye, ShieldBan, FileCheck, Package, ListTree, Zap, ShieldCheck as ShieldCheckIcon, DollarSign, BarChart, Heart, ScrollText, Link as LinkIcon, TrendingUp, Key, MinusCircle, Waypoints, ShieldAlert, GitCompare, Landmark, BookLock, Link2, TrendingDown, BookOpen, Share2, Building, PiggyBank, University, Users, Globe2, ArrowRight } from 'lucide-react';
 import ExamSelection from '@/components/exam-selection';
 import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
@@ -23,6 +23,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import ConversionBanner from '@/components/conversion-banner';
+
 
 type ExamState = {
   questions: QuestionWithAnswer[];
@@ -1332,15 +1334,13 @@ storCkaCarConcept,
 const PageContent = ({ examId }: { examId: string }) => {
     const { user, loading } = useUser();
     const [currentExamState, setCurrentExamState] = useState<ExamState | null>(null);
+    const searchParams = useSearchParams();
+    const isTrial = searchParams.get('trial') === 'true';
 
     const { examName, questionSets, matchingQuestionSets, textbookContent } = useMemo(() => getExamData(examId), [examId]);
     
-    const { isFreeTrial } = useMemo(() => {
-        // In a real app, you'd check user's subscription status.
-        // For now, we simulate this based on a URL param or some other logic.
-        // Let's use anonymous status for a simple trial logic
-        return user ? user.isAnonymous : true;
-    }, [user]);
+    // For free trial, only allow anonymous users.
+    const isAllowedTrial = isTrial && user?.isAnonymous;
 
     const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
         const set = questionSets[questionSet];
@@ -1403,7 +1403,7 @@ const PageContent = ({ examId }: { examId: string }) => {
                 onGoBack={handleGoBack}
                 textbookContent={textbookContent}
                 examId={examId}
-                isFreeTrial={isFreeTrial}
+                isTrial={isAllowedTrial}
             />;
         }
         if (currentExamState.type === 'matching' && currentExamState.questions) {
@@ -1414,6 +1414,9 @@ const PageContent = ({ examId }: { examId: string }) => {
             />
         }
         if (currentExamState.type === 'ai-quiz') {
+             if (user?.isAnonymous) {
+                return <ConversionBanner />;
+             }
             const allQuestions = Object.values(questionSets).flat();
             return <AIQuizView 
                 partName={`${examName} - ${currentExamState.part}`} 
@@ -1445,11 +1448,11 @@ const PageContent = ({ examId }: { examId: string }) => {
                 questionSets={questionSets}
                 matchingQuestionSets={matchingQuestionSets}
                 onStartAiQuiz={handleStartAiQuiz}
-                hasAiQuiz={!isFreeTrial}
+                hasAiQuiz={!user?.isAnonymous}
                />
             </div>
             
-            {isFreeTrial && (
+            {user?.isAnonymous && (
                 <div className="my-12 max-w-4xl mx-auto">
                     <Card className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg border-0">
                         <CardHeader>
@@ -1479,7 +1482,7 @@ const PageContent = ({ examId }: { examId: string }) => {
                                 {card.icon && <card.icon className="h-7 w-7 text-primary"/>}
                                 {card.title}
                             </CardTitle>
-                           {card.description && <CardDescription className="pt-2">{card.description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</CardDescription>}
+                           {card.description && <CardDescription className="pt-2" dangerouslySetInnerHTML={{ __html: card.description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}} />}
                         </CardHeader>
                         <CardContent>
                             {card.rows && (
@@ -1508,10 +1511,16 @@ const PageContent = ({ examId }: { examId: string }) => {
                                 </Table>
                             )}
                             {card.sections && card.sections.map((section: any, sIndex: number) => (
-                                <div key={sIndex} className="mb-6">
+                                <div key={sIndex} className="mb-6 last:mb-0">
                                     <h3 className="font-headline text-xl font-semibold mb-2">{section.title}</h3>
                                      {section.content && <p className="text-muted-foreground mb-3 text-sm">{section.content}</p>}
+                                     {section.points && <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">{section.points.map((p:string, pi:number) => <li key={pi} dangerouslySetInnerHTML={{ __html: p.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')}} />)}</ul>}
                                     {section.table && <Table>
+                                        {section.table.headers && <TableHeader>
+                                            <TableRow>
+                                                {section.table.headers.map((h:string, hi:number) => <TableHead key={hi}>{h}</TableHead>)}
+                                            </TableRow>
+                                        </TableHeader>}
                                         <TableBody>
                                         {section.table.map((row: any, rIndex: number) => (
                                             <TableRow key={rIndex}>
