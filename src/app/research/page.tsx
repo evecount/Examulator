@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle } from 'lucide-react';
+import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
@@ -102,6 +102,39 @@ const methodologyValidation = {
     }
 }
 
+const dissonanceAlgorithm = {
+    title: 'Core Dissonance Learning Mechanism',
+    description: 'This is the recalibrated algorithm for case studies, designed to trigger specific AI interventions when high cognitive dissonance is detected at critical decision points.',
+    steps: [
+        {
+            title: '1. Core State Trigger: High Friction at a Decision Point',
+            content: 'The algorithm activates when the learner\'s **Friction Score (Fs)** surpasses a set threshold while they are at a **Decision Point Tag (DPT)** within a case study. This indicates significant struggle.',
+        },
+        {
+            title: '2. Inputs: Quantifying Dissonance',
+            content: 'The Friction Score is calculated primarily from two raw inputs: **Answer Change Frequency (ACF)**, which measures doubt, and **Time-to-Answer (TTA)**, which measures cognitive latency.',
+        },
+        {
+            title: '3. Action: AI-Powered Interventions',
+            content: 'Based on the context of the dissonance, the RL Agent issues a targeted command:',
+            subPoints: [
+                '**`INITIATE_SCENARIO_DISTINCTION_DRILL`**: Triggered by a high Conceptual Distance Score (CDS) between two conflicting decision points. The AI presents a side-by-side comparison of the confusing facts.',
+                '**`INITIATE_DECISION_TREE_REPLAY`**: Triggered by high friction on a single decision point. The AI presents a simplified replay of the logical path for that specific decision.'
+            ]
+        }
+    ]
+}
+
+const universalDissonance = {
+    title: "Dissonance as a Universal Metric",
+    description: "The EXAMULATOR framework is built on a universal principle: **Dissonance is the universal signal of unresolved complexity.** In every system—whether human cognition, classical computation, or quantum mechanics—the measurement of dissonance is the measurement of the cost required to maintain structural integrity and coherence.",
+    systems: [
+        { title: "The Human/Cognitive System (The PLM)", source: "Internal conceptual conflict (e.g., CSHL vs. ElderShield).", metric: "High **Friction Score (Fs)** due to high **Answer Change Frequency (ACF)**.", goal: "The RL Agent's action must resolve the *conceptual* ambiguity." },
+        { title: "The Computational System (NP-Hard Engine)", source: "Algorithmic failure (e.g., a specific heuristic gets stuck in a local optimum).", metric: "High **Friction Score (Fs)** due to high CPU Cycles/Iteration Count before failure.", goal: "The engine's action must resolve the *structural* ambiguity, leading to better problem classification." },
+        { title: "The Human-AI System (The PCM)", source: "Contextual gaps and ambiguity between the human's intent and the AI's interpretation.", metric: "A high **AI Dissonance Score (DAI)**, measured by Prediction Entropy and Classification Jitter.", goal: "Create a Portable Collaboration Model (PCM) that minimizes AI Dissonance by learning the human's unique patterns." }
+    ]
+};
+
 export default function ResearchPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
@@ -143,6 +176,48 @@ export default function ResearchPage() {
                 ))}
             </CardContent>
         </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Lightbulb className="h-6 w-6 text-yellow-500" /> {universalDissonance.title}</CardTitle>
+                <CardDescription dangerouslySetInnerHTML={{ __html: universalDissonance.description }} />
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {universalDissonance.systems.map((system, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <h4 className="font-headline font-semibold">{system.title}</h4>
+                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Source:</strong> {system.source}</p>
+                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Metric:</strong> <span dangerouslySetInnerHTML={{ __html: system.metric }} /></p>
+                        <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Goal:</strong> <span dangerouslySetInnerHTML={{ __html: system.goal }} /></p>
+                    </div>
+                ))}
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>{dissonanceAlgorithm.title}</CardTitle>
+                <CardDescription>
+                    {dissonanceAlgorithm.description}
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {dissonanceAlgorithm.steps.map((step, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <h4 className="font-headline font-semibold" dangerouslySetInnerHTML={{ __html: step.title.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                        <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: step.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                        {step.subPoints && (
+                             <ul className="list-disc pl-5 mt-2 space-y-2">
+                                {step.subPoints.map((sub, sIndex) => (
+                                    <li key={sIndex} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: sub.replace(/`([^`]+)`/g, '<code class="bg-muted text-foreground font-mono p-1 rounded-sm text-xs">$1</code>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                ))}
+            </CardContent>
+        </Card>
+
 
         <Card>
             <CardHeader>
