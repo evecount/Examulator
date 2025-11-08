@@ -32,7 +32,7 @@ export default function Header() {
     <header className="bg-card text-card-foreground shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4">
         {/* Top Utility Bar */}
-        <div className="flex justify-end items-center h-10 text-xs text-muted-foreground">
+        <div className="flex justify-end items-center h-8 text-xs text-muted-foreground">
             {utilityNavLinks.map(link => (
                  <Link key={link.href} href={link.href} className="hover:text-primary transition-colors px-3 py-1">
                     {link.text}
@@ -42,10 +42,10 @@ export default function Header() {
             <Separator orientation="vertical" className="h-4 mx-2" />
 
              {loading ? (
-                <div className="h-8 w-16 bg-muted rounded-md animate-pulse" />
+                <div className="h-6 w-16 bg-muted rounded-md animate-pulse" />
             ) : user && !user.isAnonymous ? (
               <Link href="/profile" passHref>
-                <Button variant="ghost" size="sm" className="text-xs">
+                <Button variant="ghost" size="sm" className="text-xs h-7">
                   <User className="mr-1.5 h-4 w-4" />
                   My Profile
                 </Button>
@@ -53,16 +53,16 @@ export default function Header() {
             ) : (
               <div className="flex items-center gap-1">
                 <Link href="/login" passHref>
-                  <Button variant="ghost" size="sm" className="text-xs">Login</Button>
+                  <Button variant="ghost" size="sm" className="text-xs h-7">Login</Button>
                 </Link>
                  <Separator orientation="vertical" className="h-4" />
                 <Link href="/join" passHref>
-                  <Button variant="ghost" size="sm" className="text-xs">Sign Up</Button>
+                  <Button variant="ghost" size="sm" className="text-xs h-7">Sign Up</Button>
                 </Link>
               </div>
             )}
              <Separator orientation="vertical" className="h-4 mx-2" />
-             <Button variant="ghost" size="sm" className="text-xs">
+             <Button variant="ghost" size="sm" className="text-xs h-7">
                 <Search className="mr-1.5 h-4 w-4" />
                 Search
              </Button>
@@ -71,7 +71,7 @@ export default function Header() {
         <Separator />
 
         {/* Bottom Main Nav */}
-        <div className="flex justify-between items-center h-14">
+        <div className="flex justify-between items-center h-12">
           <Link href="/" className="flex items-center gap-2 text-foreground">
               <BrainCircuit className="h-8 w-8 text-primary" />
               <span className="font-headline text-2xl font-bold tracking-tight">EXAMULATOR</span>
