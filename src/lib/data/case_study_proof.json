@@ -75,12 +75,6 @@
       ]
     },
     {
-      "type": "vision",
-      "title": "The Vision: The Market is Not EdTech. The Market is Data.",
-      "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
-      "description": "EdTech is just our first, most profitable data source. The proprietary dataset we're building—a map of how humans learn, think, and communicate—has massive applications in Enterprise, Defense, Healthcare, and Foundational AI model development."
-    },
-    {
       "type": "business_model",
       "title": "The Business Model: Utility & Data",
       "iconPath": "M12 2L2 7l10 5 10-5-10-5z",
@@ -172,6 +166,12 @@
       "title": "The Ask: We Are Seeking Partners to Build the Empirical Pipeline",
       "iconPath": "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z",
       "description": "We are seeking pre-seed funding. More than just capital, we are looking for strategic partners with the vision and contacts to help us build this category-defining company. We have the founder, the proven methodology, and a capital-efficient GTM plan. Let's build the empirical future of learning."
+    },
+    {
+      "type": "vision",
+      "title": "The Vision: An Empirical Learning Engine",
+      "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
+      "description": "This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject. It learns how you learn by observing your actions, and it learns how to be a better partner by studying its own documentation and our collaborative feedback."
     }
   ]
 }
