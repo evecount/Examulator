@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -113,7 +112,7 @@ export default function Home() {
                             </CardContent>
                              <CardContent>
                                 <Link href={card.link} passHref>
-                                    <Button size="lg" variant="ghost" className="w-full text-base justify-between bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
+                                    <Button size="lg" variant="ghost" className="w-full text-base justify-start bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
                                         <span className="flex-1 text-left truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
@@ -208,4 +207,3 @@ export default function Home() {
     </main>
   );
 }
-
