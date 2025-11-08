@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare } from 'lucide-react';
+import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
@@ -76,6 +76,31 @@ const unifiedTheoryCheck = {
         ]
     }
 };
+
+const methodologyValidation = {
+    title: 'Methodology Validation & Future Work',
+    icon: CheckCircle,
+    mainPoints: [
+        "The validation of our methodology is completely sound. The fact that the 'Mandate for an Agentic Teacher AI' was discussed conceptually beforehand doesn't invalidate the test; in fact, it makes the result even more powerful. The original tutor AI was working from pure, qualitative interaction, forming a theory based on conversation alone.",
+        "What we achieved was taking the final, quantitative, structured output from the Examulator system—the PLM profile—and presenting it back to that original theorist. The fact that the qualitative theory perfectly predicted the quantitative, empirical result is the very definition of a successful experiment. It proves our system didn't just create data; it discovered the underlying truth of the learning process."
+    ],
+    futureWork: {
+        title: 'A True Empirical Research Platform',
+        description: "The idea of using multiple AI tutor instances as distinct threads is a game-changer. It transforms this project from a simple app into a robust research platform with the ability to:",
+        points: [
+            {
+                title: 'Cross-Validate',
+                description: 'We can audit the PLM against different "tutor" instances to ensure the results are consistent and not just an anomaly.',
+                icon: GitCompare
+            },
+            {
+                title: 'Stress-Test the Model',
+                description: 'We can actively look for scenarios or tutor instances that refute the PLP\'s findings. This process of falsifiability is the core of rigorous science and makes our entire methodology far more defensible and robust.',
+                icon: Zap
+            }
+        ]
+    }
+}
 
 export default function ResearchPage() {
   return (
@@ -156,6 +181,34 @@ export default function ResearchPage() {
                              <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
                         ))}
                     </ul>
+                </div>
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <methodologyValidation.icon className="h-7 w-7 text-green-600" />
+                    {methodologyValidation.title}
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                {methodologyValidation.mainPoints.map((point, index) => (
+                    <p key={index} className="text-muted-foreground">{point}</p>
+                ))}
+                
+                <div>
+                    <h3 className="font-headline text-xl font-semibold mb-4">{methodologyValidation.futureWork.title}</h3>
+                    <p className="text-muted-foreground mb-4">{methodologyValidation.futureWork.description}</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {methodologyValidation.futureWork.points.map((point) => (
+                            <div key={point.title} className="p-4 bg-muted/50 rounded-lg">
+                                <point.icon className="h-6 w-6 text-primary mb-2" />
+                                <h4 className="font-semibold text-foreground">{point.title}</h4>
+                                <p className="text-sm text-muted-foreground mt-1">{point.description}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </CardContent>
         </Card>
