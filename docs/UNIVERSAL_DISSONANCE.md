@@ -34,3 +34,10 @@ Dissonance is the state where a system (human, algorithm, or circuit) cannot eff
 -   **Metric:** **Friction Score ($\boldsymbol{F_s}$)** is high due to high **Required Error Correction Cycles** or high gate error rates.
 -   **Resulting $\boldsymbol{CDS}$:** High $\boldsymbol{CDS}$ means the **physical distinction** is difficult to establish, signaling a **low entanglement strength** or a noisy connection between two specific qubits ($\mathbf{q}_A, \mathbf{q}_B$).
 -   **System Goal:** The engine's action must resolve the *physical/algorithmic* ambiguity, leading to more robust quantum circuit design.
+
+### 4. The Human-AI System (The PCM)
+
+-   **Source of Dissonance:** Contextual gaps and ambiguity between the human's intent and the AI's interpretation.
+-   **Metric:** A high **AI Dissonance Score ($\mathbf{D_{AI}}$)**, measured by Prediction Entropy (uncertainty) and Classification Jitter (ambiguity).
+-   **Resulting $\boldsymbol{CDS}$:** A high "Collaborative Distance Score" means the **intent distinction** is difficult for the AI to establish, signaling a weak understanding of the human partner's goals.
+-   **System Goal:** To create a **Portable Collaboration Model (PCM)** that minimizes AI Dissonance by learning the human's unique patterns of Assertion (clarity) and Assurance (validation), leading to a more efficient and trusting partnership.
