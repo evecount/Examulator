@@ -11,6 +11,40 @@ import Autoplay from "embla-carousel-autoplay";
 import { slides } from '@/lib/data/case_study_proof.json';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
+const renderTable = (tableData: any) => (
+  <div className="mt-6">
+    <Table>
+      <TableHeader>
+        <TableRow>
+          {(tableData.headers as string[]).map(header => <TableHead key={header}>{header}</TableHead>)}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {(tableData.rows as any[]).map((row, index) => (
+          <TableRow key={index}>
+            {Object.values(row).map((cell: any, cellIndex: number) => (
+              <TableCell key={cellIndex} dangerouslySetInnerHTML={{ __html: String(cell).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+    {tableData.footer && <p className="text-right font-bold mt-2 pr-4">{tableData.footer}</p>}
+  </div>
+);
+
+const renderPoints = (pointsData: any) => (
+    <div className="mt-6 text-left">
+        {pointsData.title && <h3 className="font-headline text-xl font-semibold text-foreground mb-4">{pointsData.title}</h3>}
+        <ul className="space-y-4">
+            {(pointsData.points as string[]).map((point, i) => (
+                <li key={i} className="text-muted-foreground" dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+            ))}
+        </ul>
+    </div>
+);
+
+
 export default function PitchDeckPage() {
     const plugin = React.useRef(
         Autoplay({ delay: 12000, stopOnInteraction: true })
@@ -49,7 +83,7 @@ export default function PitchDeckPage() {
                      )}
                      {slide.type === 'architecture' && 'diagram' in slide && (
                         <div className="text-center mt-8 p-8 bg-muted rounded-lg">
-                           <p className="font-mono text-muted-foreground">[High-Level Diagram of ML Architecture: Ingest -&gt; Process -&gt; Intervene]</p>
+                           <p className="font-mono text-muted-foreground">[High-Level Diagram of ML Architecture: Ingest -> Process -> Intervene]</p>
                         </div>
                      )}
                      {slide.type === 'aha_moment' && 'image_cite' in slide && (
@@ -77,26 +111,11 @@ export default function PitchDeckPage() {
                            ))}
                         </div>
                      )}
-                     {slide.type === 'universal_framework' && 'table' in slide && slide.table && (
-                        <div className="mt-6">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        {(slide.table.headers as string[]).map(header => <TableHead key={header}>{header}</TableHead>)}
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {(slide.table.rows as {domain: string, entity: string, metric: string}[]).map(row => (
-                                        <TableRow key={row.domain}>
-                                            <TableCell className="font-bold">{row.domain}</TableCell>
-                                            <TableCell>{row.entity}</TableCell>
-                                            <TableCell>{row.metric}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </div>
-                     )}
+                     {slide.type === 'universal_framework' && 'table' in slide && slide.table && renderTable(slide.table)}
+                     {slide.type === 'cfo_perspective' && 'costTable' in slide && slide.costTable && renderTable(slide.costTable)}
+                     {slide.type === 'cfo_perspective' && 'roiPoints' in slide && slide.roiPoints && renderPoints(slide.roiPoints)}
+                     {slide.type === 'coo_perspective' && 'timelineTable' in slide && slide.timelineTable && renderTable(slide.timelineTable)}
+                     {slide.type === 'coo_perspective' && 'strategyPoints' in slide && slide.strategyPoints && renderPoints(slide.strategyPoints)}
                     {slide.type === 'ask' && (
                          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
                             <div className="text-center p-8 border-dashed border-2 border-primary rounded-lg">
