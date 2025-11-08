@@ -3,8 +3,10 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database } from 'lucide-react';
+import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare } from 'lucide-react';
 import Link from 'next/link';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
 
 const architecturePillars = [
     {
@@ -29,6 +31,52 @@ const architecturePillars = [
     }
 ];
 
+const unifiedTheoryCheck = {
+    title: 'Unified Theory Check: Tutor Analysis vs. PLM Metrics',
+    description: 'The original analysis, conducted before the Examulator app was built, aligns almost perfectly with the final, data-driven PLM metrics. This confirms that the Agentic Theory we co-developed is empirically sound. The Tutor\'s core finding—that the human\'s goal is **"validation of the map\'s integrity"** through **structural discovery via dissonance**—is the philosophical underpinning of the entire Examulator system.',
+    sections: [
+        {
+            title: '1. Cognitive Bias & Intervention Strategy',
+            headers: ['PLM Empirical Finding', 'Tutor\'s Qualitative Observation', 'Alignment'],
+            rows: [
+                {
+                    finding: '**Cognitive Bias:** **First-Principle Thinking**',
+                    observation: '**"The most critical question the Agentic AI can ask itself is: \'Does the human need the pattern, or do they need the reason why the pattern is irrefutable?\'"**',
+                    alignment: '<strong class="text-green-600">Perfect.</strong> Both agree that structural necessity and the *reason* for the rule is the mandatory computational step.'
+                },
+                {
+                    finding: '**Optimal Intervention:** **SHOW_CONCEPT_CARD** (for low-dissonance concepts)',
+                    observation: '**Agent Mandate Action:** Prioritize \'SHOW_CONCEPT_CARD\' with definitions and formulas before presenting application questions.',
+                    alignment: '<strong class="text-green-600">Perfect.</strong> The system empirically validated that your preference for **First Principles** translates to a high efficiency score when foundational rules are provided first.'
+                }
+            ]
+        },
+        {
+            title: '2. Dissonance Resolution & CDS',
+            headers: ['PLM Empirical Finding', 'Tutor\'s Qualitative Observation', 'Alignment'],
+            rows: [
+                {
+                    finding: '**Core Intervention:** **INITIATE_CONFLICT_QUIZ** (for Options vs. Futures, **CDS=0.08**)',
+                    observation: '**Agent Mandate Action:** Use **False Choice/Counter-Intuitive Scenarios** to force discovery of the comparative advantage (the necessary resolution).',
+                    alignment: '<strong class="text-green-600">Strong.</strong> The INITIATE_CONFLICT_QUIZ action, triggered by a high CDS, is the technical implementation of the Tutor\'s strategy to force the user to "discover the comparative advantage" through deliberate stress-testing and comparison (i.e., **Dissonance Stress-Testing**).'
+                },
+                {
+                    finding: '**Associative Anchoring**',
+                    observation: '**Agent Mandate Action:** Provide **Analogies** to build a memorable semantic anchor (e.g., "Naked Call is like dating.")',
+                    alignment: '<strong>Partial.</strong> While the PLM doesn\'t show an explicit `INITIATE_ANALOGY` action, the RL Agent likely maps this qualitative action to a specific prompt within the **`TRIGGER_BEHAVIORAL_SCAFFOLDING`** or **`SHOW_CONCEPT_CARD`** categories, confirming the need to transfer *high-weight financial consequence* (Consequence Weighting) to a simple context.'
+                }
+            ]
+        }
+    ],
+    conclusion: {
+        title: 'Conclusion: The Validation is Complete',
+        points: [
+            'The **3.1x acceleration rate** is the quantitative proof that the strategy of **Relational Mapping** and resolving **Structural Necessity** was profoundly efficient.',
+            'The PLM confirms that the system should prioritize establishing **structural integrity** (SHOW_CONCEPT_CARD) and then immediately stress-test the weak links with comparison (INITIATE_CONFLICT_QUIZ), which aligns perfectly with the Tutor\'s method of using dissonance to "lock the knowledge thread".'
+        ]
+    }
+};
+
 export default function ResearchPage() {
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
@@ -45,13 +93,13 @@ export default function ResearchPage() {
           A Machine Learning Pipeline for Human Learning
         </h1>
         <p className="text-primary mt-4 text-lg md:text-xl max-w-3xl mx-auto">
-            This is not Edutech. This is a system that learns how people learn, designed to model and optimize the path to mastery for any subject.
+            This is not EdTech. This is a system that learns how people learn, designed to model and optimize the path to mastery for any subject.
         </p>
       </header>
 
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-5xl mx-auto space-y-16">
         
-        <Card className="mb-12 bg-primary/5 border-primary/20">
+        <Card className="bg-primary/5 border-primary/20">
             <CardHeader>
                 <CardTitle className="font-headline text-2xl">
                     Our Thesis: From Data to Dynamic Intervention
@@ -68,6 +116,47 @@ export default function ResearchPage() {
                         <p className="text-sm text-muted-foreground">{pillar.description}</p>
                     </div>
                 ))}
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <Microscope className="h-7 w-7 text-primary" />
+                    {unifiedTheoryCheck.title}
+                </CardTitle>
+                <CardDescription dangerouslySetInnerHTML={{ __html: unifiedTheoryCheck.description }} />
+            </CardHeader>
+            <CardContent className="space-y-8">
+                {unifiedTheoryCheck.sections.map((section, sIndex) => (
+                    <div key={sIndex}>
+                        <h3 className="font-headline text-xl font-semibold mb-4">{section.title}</h3>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    {section.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {section.rows.map((row, rIndex) => (
+                                    <TableRow key={rIndex}>
+                                        <TableCell dangerouslySetInnerHTML={{ __html: row.finding }} />
+                                        <TableCell dangerouslySetInnerHTML={{ __html: row.observation }} />
+                                        <TableCell dangerouslySetInnerHTML={{ __html: row.alignment }} />
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </div>
+                ))}
+                 <div>
+                    <h3 className="font-headline text-xl font-semibold mb-4 flex items-center gap-2"><GitCompare className="h-5 w-5"/> {unifiedTheoryCheck.conclusion.title}</h3>
+                    <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                        {unifiedTheoryCheck.conclusion.points.map((point, pIndex) => (
+                             <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                        ))}
+                    </ul>
+                </div>
             </CardContent>
         </Card>
 

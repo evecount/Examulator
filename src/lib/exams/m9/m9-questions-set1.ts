@@ -98,775 +98,637 @@ const answerKey: { [key: number]: { correct: string, explanation: string, chapte
     93: { correct: 'C', explanation: 'Annuities provide a regular stream of income for as long as the annuitant lives.', chapter: 'Insurance Concepts' },
     94: { correct: 'D', explanation: 'CPF LIFE payouts are based on RA savings, interest rates, and the chosen plan, not the member\'s individual health risk.', chapter: 'CPF & Schemes' },
     95: { correct: 'C', explanation: 'Siblings are considered proper claimants under Section 150(12) of the Insurance Act.', chapter: 'Insurance Concepts' },
-    96: { correct: 'A', explanation: 'A contract signed under duress (threats to safety) is invalid.', chapter: 'Insurance Concepts' },
-    97: { correct: 'D', explanation: 'A coroner\'s report is required when the death is due to unnatural causes to rule out foul play.', chapter: 'Insurance Concepts' },
-    98: { correct: 'A', explanation: 'A Term Rider adds an additional death benefit to the basic policy.', chapter: 'Insurance Concepts' },
+    96: { correct: 'C', explanation: 'The contract is invalid due to a lack of insurable interest, a key component of a valid insurance contract.', chapter: 'Insurance Concepts' },
+    97: { correct: 'B', explanation: 'The coroner\'s report is required for unnatural deaths, which an accident would be considered.', chapter: 'Insurance Concepts' },
+    98: { correct: 'D', explanation: 'This is a standard exclusion in most life insurance policies for public policy reasons.', chapter: 'Insurance Concepts' },
     99: { correct: 'B', explanation: 'With a Trust Nomination, the death benefit is paid to the named trustee to hold for the beneficiaries.', chapter: 'Insurance Concepts' },
     100: { correct: 'C', explanation: 'Loading is the amount added to the net premium to cover expenses and profit margin.', chapter: 'Insurance Concepts' }
 };
 
-export const allQuestions_Set1: QuestionWithAnswer[] = [
-  {
-    id: 1,
-    part: 'Part I',
-    questionText: 'An event that pays out insurance benefits for a small loss will drive up the cost for such insurance protection in relation to the potential loss. Which of the following requirements of insurable risks addresses this issue?',
-    options: [
-        'A. The loss must be definite.',
-        'B. The loss must be significant in financial terms.',
-        'C. The loss must not be catastrophic to the insurer.',
-        'D. The loss must occur by chance.'
-    ],
-    correctAnswer: 'B. The loss must be significant in financial terms.',
-    explanation: 'An insurable risk must be significant enough financially to warrant insurance.',
-    chapter: 'Risk & Insurance'
-  },
-  {
-    id: 2,
-    part: 'Part I',
-    questionText: 'When an individual applies for a sum assured that is way in excess of others who are in the same financial situation would buy, there may be the presence of ________ hazard.',
-    options: [ 'A. moral', 'B. health', 'C. physical', 'D. economic' ],
-    correctAnswer: 'A. moral',
-    explanation: 'Applying for an excessive sum assured is a classic sign of moral hazard, suggesting potential fraudulent intent.',
-    chapter: 'Risk & Insurance'
-  },
-  {
-    id: 3,
-    part: 'Part I',
-    questionText: 'Insurers use which one of the following methods to address the issue of anti-selection in Life Insurance?',
-    options: [ 'A. Averaging.', 'B. Underwriting.', 'C. Claims reserving.', 'D. Offering policies with extensions.' ],
-    correctAnswer: 'B. Underwriting.',
-    explanation: 'Underwriting is the process insurers use to assess and classify risk to guard against anti-selection.',
-    chapter: 'Underwriting'
-  },
-  {
-    id: 4,
-    part: 'Part I',
-    questionText: "Which of the following scenarios would be classified as a Moral Hazard in the context of an insurance application?",
-    options: [
-        'A. An applicant for Critical Illness insurance who has a family history of heart disease.',
-        'B. An applicant who is a heavy smoker but submits a false medical declaration stating they have never used tobacco.',
-        'C. A professional skydiver applying for a Whole Life policy, requiring the insurer to charge an extra premium due to their occupation.',
-        'D. A person applying for a policy with a sum assured that is marginally less than their Human Capital value.'
-    ],
-    correctAnswer: 'B. An applicant who is a heavy smoker but submits a false medical declaration stating they have never used tobacco.',
-    explanation: 'Submitting a false declaration is a direct act of dishonesty, which is a moral hazard.',
-    chapter: 'Risk & Insurance'
-  },
-  {
-    id: 5,
-    part: 'Part I',
-    questionText: "Which product disclosure document, mandatory for participating policies, is specifically designed to clarify how the insurer manages the fund and allocates profits between policy owners and shareholders according to the 90:10 rule?",
-    options: [
-        "A. The Policy Illustration, showing only projected guaranteed and non-guaranteed values.",
-        "B. The Product Summary, detailing the plan's investment mix, risk sharing, and bonus smoothing practices.",
-        "C. The 'Your Guide to Life Insurance' document, providing generic product definitions.",
-        "D. The Policy Contract's General Provisions, outlining premium payment and non-forfeiture terms."
-    ],
-    correctAnswer: "B. The Product Summary, detailing the plan's investment mix, risk sharing, and bonus smoothing practices.",
-    explanation: 'The Product Summary for participating policies must detail how the fund is managed and how profits are shared.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 6,
-    part: 'Part I',
-    questionText: "For a pure risk to be considered insurable by a private insurer, one of the fundamental requirements is that the loss must be quantifiable in what terms?",
-    options: [
-        "A. It must be based on a large number of insureds to satisfy the Law of Large Numbers.",
-        "B. It must be measurable in monetary terms to assess the premium accurately.",
-        "C. It must not be catastrophic to the insured, to encourage moral hazard.",
-        "D. It must occur only by chance (unexpectedly) and never by intentional human action."
-    ],
-    correctAnswer: "B. It must be measurable in monetary terms to assess the premium accurately.",
-    explanation: 'For a loss to be insurable, it must be financially quantifiable so a premium can be calculated.',
-    chapter: 'Risk & Insurance'
-  },
-  {
-    id: 7,
-    part: 'Part I',
-    questionText: "Which one of the following statements regarding the pricing of life insurance is TRUE?",
-    options: [
-        "A. Generally, the premium rates for females are higher than those for males.",
-        "B. The morbidity rate is primarily used to determine the premiums for Life Insurance.",
-        "C. The frequency of premium payments is one of the factors affecting Life Insurance premiums.",
-        "D. The only difference between gross and net premiums is the insurer’s expenses."
-    ],
-    correctAnswer: "C. The frequency of premium payments is one of the factors affecting Life Insurance premiums.",
-    explanation: 'More frequent premium payments (e.g., monthly) result in higher administrative costs and loss of investment income for the insurer, leading to higher overall premiums.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 8,
-    part: 'Part I',
-    questionText: "The increase in premium rates for a Yearly Renewable Term Insurance policy upon renewal is most directly attributed to which factor?",
-    options: [
-        "A. Increased administrative costs for processing the annual renewal application.",
-        "B. The compounding effect of the original premium's interest earnings over the prior year.",
-        "C. The insured's increased age and the associated higher mortality risk for the subsequent year.",
-        "D. The policy owner's reduced need for coverage as their financial responsibilities decrease over time."
-    ],
-    correctAnswer: "C. The insured's increased age and the associated higher mortality risk for the subsequent year.",
-    explanation: 'Yearly Renewable Term premiums increase each year because the mortality risk increases as the insured gets older.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 9,
-    part: 'Part I',
-    questionText: "Paying a single premium is likely to be lower than the sum of all future regular premiums because:",
-    options: [
-        "A. of size discount.",
-        "B. the policy will not be terminated early.",
-        "C. the insurer has the full premium amount upfront for investment.",
-        "D. the insurer does not have to pay bonus on the policy."
-    ],
-    correctAnswer: "C. the insurer has the full premium amount upfront for investment.",
-    explanation: 'A single premium gives the insurer the full amount upfront to invest over the long term, generating higher returns to offset the cost of insurance.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 10,
-    part: 'Part I',
-    questionText: 'Which one of the following is a form of "interest sensitive" Whole Life Insurance that offers a death benefit and has a flexible premium feature that allows cash values to be built up?',
-    options: [
-        'A. An annuity.',
-        'B. Term Insurance.',
-        'C. Universal Life Insurance.',
-        'D. Investment-Linked Life Insurance.'
-    ],
-    correctAnswer: 'C. Universal Life Insurance.',
-    explanation: 'Universal Life is an interest-sensitive policy with flexible premiums and a cash value component.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 11,
-    part: 'Part I',
-    questionText: "A Joint Mortgage Decreasing Term Insurance policy is an example of a:",
-    options: [
-        "A. Third-Party Policy.",
-        "B. Joint Life Policy.",
-        "C. Joint Mortgage Decreasing Term Insurance policy is an example of a First-to-Die Life Insurance policy.",
-        "D. The Last Survivor Life Insurance policy pays out the death benefit if either of the life insured dies."
-    ],
-    correctAnswer: "C. Joint Mortgage Decreasing Term Insurance policy is an example of a First-to-Die Life Insurance policy.",
-    explanation: 'A Joint Mortgage Decreasing Term policy is a form of First-to-Die policy, where the benefit is paid on the first death to clear the mortgage.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 12,
-    part: 'Part I',
-    questionText: "A policy owner wants to surrender his participating Endowment Insurance policy that has been in force for 15 years. Which action is NOT an available alternative to prevent the termination of the policy?",
-    options: [
-        "A. Change the policy to a Reduced Paid-up Insurance option.",
-        "B. Convert the policy into an Extended Term Insurance option.",
-        "C. Apply for a Policy Loan using the accumulated cash value as collateral.",
-        "D. Convert the policy to a Single Premium Investment-Linked Policy (ILP)."
-    ],
-    correctAnswer: "D. Convert the policy to a Single Premium Investment-Linked Policy (ILP).",
-    explanation: 'Converting to an ILP is not a standard non-forfeiture option for a traditional policy. Reduced Paid-up, Extended Term, and Policy Loans are the standard options.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 13,
-    part: 'Part I',
-    questionText: "Which type of Whole Life policy requires the largest premium per unit of coverage in the early years due to the accelerated premium payment structure?",
-    options: [
-        "A. Ordinary Whole Life Insurance.",
-        "B. Participating Whole Life Insurance.",
-        "C. Limited Premium Payment Whole Life Insurance.",
-        "D. Investment-Linked Whole Life Insurance."
-    ],
-    correctAnswer: "C. Limited Premium Payment Whole Life Insurance.",
-    explanation: 'Limited Premium Payment policies concentrate the premium payments over a shorter period, requiring higher individual premium amounts.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 14,
-    part: 'Part I',
-    questionText: "If a traditional Whole Life policy is placed under the Extended Term Insurance non-forfeiture option, which of the following remains the same as the original policy?",
-    options: [
-        "A. The cash value accumulation rate.",
-        "B. The amount of the original Sum Assured.",
-        "C. The duration of the coverage (whole of life).",
-        "D. The premium payment obligation."
-    ],
-    correctAnswer: "B. The amount of the original Sum Assured.",
-    explanation: 'Under Extended Term Insurance, the original Sum Assured is maintained, but the coverage lasts for a reduced, fixed term, not the whole of life.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 15,
-    part: 'Part I',
-    questionText: "The conversion of a traditional Whole Life policy to a Reduced Paid-up Policy is characterized by which of the following actions?",
-    options: [
-        "A. The original Sum Assured is maintained, but the term of coverage is reduced.",
-        "B. The annual premium payments must continue for a reduced duration.",
-        "C. The policy retains its original Sum Assured and original premium.",
-        "D. The policy stops requiring premium payments, and the Sum Assured is reduced to reflect a new paid-up level for life."
-    ],
-    correctAnswer: "D. The policy stops requiring premium payments, and the Sum Assured is reduced to reflect a new paid-up level for life.",
-    explanation: 'Reduced Paid-up stops future premiums and reduces the Sum Assured to a new, fully paid-up level for life.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 16,
-    part: 'Part I',
-    questionText: "A policy owner has a Whole Life policy. What is the consequence if the total amount of a policy loan, including accrued interest, exceeds the cash value of the policy?",
-    options: [
-        "A. The insurer will reduce the policy's Sum Assured to maintain the cash value-to-loan ratio.",
-        "B. The policy is immediately terminated, and all premiums paid will be forfeited without refund.",
-        "C. The policy owner must pay the difference to the insurer within the 30-day grace period.",
-        "D. The loan will be automatically converted into a Fixed-Period Annuity."
-    ],
-    correctAnswer: "B. The policy is immediately terminated, and all premiums paid will be forfeited without refund.",
-    explanation: 'If the policy loan plus interest exceeds the cash value, the policy will lapse and be terminated.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 17,
-    part: 'Part I',
-    questionText: "A life insurance policy that has been in force for four years suddenly lapses due to non-payment of premiums. Under Section 60(2) of the Insurance Act (Cap. 142), what non-forfeiture action must have occurred for the policy not to have automatically lapsed/been forfeited?",
-    options: [
-        "A. The policy must have accumulated sufficient cash value to activate a non-forfeiture option, such as APL or Extended Term Insurance.",
-        "B. The policy must have been subject to a revocable nomination.",
-        "C. The policy must be a Term Insurance policy, as they are legally exempt from the automatic lapse rule.",
-        "D. The insurer must voluntarily extend the grace period beyond the standard 30 or 31 days."
-    ],
-    correctAnswer: "A. The policy must have accumulated sufficient cash value to activate a non-forfeiture option, such as APL or Extended Term Insurance.",
-    explanation: 'If a policy has sufficient cash value, a non-forfeiture option like Automatic Premium Loan (APL) can be activated to prevent immediate lapse.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 18,
-    part: 'Part I',
-    questionText: "Which one of the following statements regarding the waiver of premium rider is TRUE?",
-    options: [
-        "A. The waiver of premium rider has no expiry date.",
-        "B. The waiver of premium rider keeps the policy in force, but the cash value, if any, will not be increased.",
-        "C. The waiver of premium rider can be issued automatically to the policy owner who has been granted a Life Insurance policy.",
-        "D. If the policy owner is unable to pay the premiums on his policy owing to losing his job, the premiums will be waived as long as he is unemployed."
-    ],
-    correctAnswer: "C. The waiver of premium rider can be issued automatically to the policy owner who has been granted a Life Insurance policy.",
-    explanation: 'The waiver of premium rider is an optional benefit that is subject to underwriting and is not issued automatically.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 19,
-    part: 'Part I',
-    questionText: "What is the key difference between an Acceleration Benefit Critical Illness Rider and an Additional Benefit Critical Illness Rider?",
-    options: [
-        "A. Acceleration Benefit pays in addition to the basic sum assured, while Additional Benefit accelerates a portion of the basic sum assured.",
-        "B. Acceleration Benefit reduces the basic policy's sum assured upon claim, while Additional Benefit leaves the basic sum assured intact.",
-        "C. Acceleration Benefit can be attached only to Term policies, while Additional Benefit can be attached only to Whole Life policies.",
-        "D. Acceleration Benefit is paid only if the CI is at an early stage, while Additional Benefit is paid only if the CI is at a severe stage."
-    ],
-    correctAnswer: "B. Acceleration Benefit reduces the basic policy's sum assured upon claim, while Additional Benefit leaves the basic sum assured intact.",
-    explanation: 'An Acceleration Benefit is an advance payment of the basic sum assured, reducing it. An Additional Benefit pays on top of the basic sum assured, leaving it intact.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 20,
-    part: 'Part I',
-    questionText: "What is the key difference in the definition of Total and Permanent Disability (TPD) between the definition used for a basic Death/TPD benefit and the definition used for the Waiver of Premium rider?",
-    options: [
-        "A. The Death/TPD benefit definition usually includes loss of sight, but the Waiver of Premium definition only covers loss of limbs.",
-        "B. The Waiver of Premium TPD definition must be met for six continuous months, while the Death/TPD benefit is payable immediately upon diagnosis.",
-        "C. The Waiver of Premium TPD must relate to an accident, whereas the Death/TPD benefit covers sickness or accident.",
-        "D. There is no functional difference; both must meet the 'unable to work in any occupation or profession' standard after the waiting period."
-    ],
-    correctAnswer: "D. There is no functional difference; both must meet the 'unable to work in any occupation or profession' standard after the waiting period.",
-    explanation: 'Functionally, both TPD definitions require the inability to work and have a waiting period. The key difference is the benefit type (lump sum vs. premium waiver).',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 21,
-    part: 'Part I',
-    questionText: "A participating policy owner wants to surrender their Reversionary Bonus for cash, while keeping the underlying Whole Life policy in force. What is the key financial implication of this action?",
-    options: [
-        "A. The guaranteed cash surrender value of the basic policy will be immediately and permanently reduced.",
-        "B. The policy will lose the future compounding effect on the withdrawn bonuses and potentially forfeit the Terminal Bonus.",
-        "C. The policy will be immediately converted to a Reduced Paid-up Policy due to the cash value withdrawal.",
-        "D. The annual premium payable for the basic policy will increase to compensate for the reduction in policy value."
-    ],
-    correctAnswer: "B. The policy will lose the future compounding effect on the withdrawn bonuses and potentially forfeit the Terminal Bonus.",
-    explanation: 'Withdrawing bonuses means that cash is no longer in the fund to grow, thus losing the future compounding effect. It may also lead to the forfeiture of the non-guaranteed Terminal Bonus.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 22,
-    part: 'Part I',
-    questionText: "What is the primary purpose of smoothing of bonuses in a Participating Fund?",
-    options: [
-        "A. To guarantee that the annual return never falls below the actuarial assumption rate.",
-        "B. To ensure that 90% of the surplus goes to the policy owners.",
-        "C. To provide competitive and stable medium- to long-term returns to participating policy owners by holding back funds in good years.",
-        "D. To eliminate the policy owner's exposure to investment risk."
-    ],
-    correctAnswer: "C. To provide competitive and stable medium- to long-term returns to participating policy owners by holding back funds in good years.",
-    explanation: 'Bonus smoothing involves holding back some returns in good years to subsidize bonuses in bad years, creating more stable returns for policy owners.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 23,
-    part: 'Part I',
-    questionText: "Terminal Bonus is a lump sum payment added only when the policy terminates (e.g., on death, maturity, or surrender after a minimum period).",
-    options: [ "A. True", "B. False" ],
-    correctAnswer: 'A. True',
-    explanation: 'Terminal Bonus is a non-guaranteed, one-time bonus added only at the point of policy termination (death, maturity, or surrender).',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 24,
-    part: 'Part I',
-    questionText: "When an insurer issues a policy with an exclusion on a specific health impairment, what is the primary risk mitigation technique being applied to the policy?",
-    options: [
-        "A. Risk Retention, where the insurer keeps the premium but accepts the risk of the impairment.",
-        "B. Risk Avoidance, by eliminating the insurer's liability for a claim arising from that specific cause of loss.",
-        "C. Risk Transfer, by shifting the liability for that specific impairment back to the policy owner.",
-        "D. Risk Control, by financially incentivizing the insured to mitigate the excluded impairment."
-    ],
-    correctAnswer: "B. Risk Avoidance, by eliminating the insurer's liability for a claim arising from that specific cause of loss.",
-    explanation: 'An exclusion is a form of risk avoidance, where the insurer refuses to accept liability for a specific risk.',
-    chapter: 'Underwriting'
-  },
-  {
-    id: 25,
-    part: 'Part I',
-    questionText: "If an insurer provides a life policy at an ordinary rate but subject to an extra premium, which of the following is the most likely reason for imposing the extra charge?",
-    options: [
-        "A. The proposed insured has a hazardous occupation that increases their short-term accident risk.",
-        "B. The proposed Sum Assured exceeds the statutory maximum limit for that age group.",
-        "C. The proposed insured has not yet provided the required proof of age and identity.",
-        "D. The policy is a Limited Premium Payment Whole Life policy, which carries inherent extra cost."
-    ],
-    correctAnswer: "A. The proposed insured has a hazardous occupation that increases their short-term accident risk.",
-    explanation: 'A hazardous occupation increases the risk, so the insurer charges an extra premium (premium loading) to compensate for it.',
-    chapter: 'Underwriting'
-  },
-  {
-    id: 26,
-    part: 'Part I',
-    questionText: "For risks that are accepted at ordinary premium rates, they must be:",
-    options: [
-        "A. accepted only with a lien imposed.",
-        "B. subject to an extra premium for occupational hazards.",
-        "C. sub-standard risks to the life insurer.",
-        "D. standard risks to the life insurer."
-    ],
-    correctAnswer: "D. standard risks to the life insurer.",
-    explanation: 'Risks accepted at ordinary rates without any special conditions are classified as standard risks.',
-    chapter: 'Underwriting'
-  },
-  {
-    id: 27,
-    part: 'Part I',
-    questionText: "When an insurer provides insurance coverage with an additional lien imposed, which factor is the insurer most directly trying to mitigate?",
-    options: [
-        "A. Financial Risk, by restricting the maximum premium the policy owner is allowed to pay.",
-        "B. Lapse Risk, by penalizing the policy owner for terminating the contract prematurely.",
-        "C. Adverse Selection, by forcing the policy owner to undergo a full medical examination.",
-        "D. Mortality Risk, by limiting the payout in the early, high-risk years of the policy."
-    ],
-    correctAnswer: "D. Mortality Risk, by limiting the payout in the early, high-risk years of the policy.",
-    explanation: 'A lien reduces the death benefit payable in the early years of the policy, directly mitigating the insurer\'s mortality risk for a sub-standard life.',
-    chapter: 'Underwriting'
-  },
-  {
-    id: 28,
-    part: 'Part I',
-    questionText: "The insurer will allow a proposed insured who is a deep-sea saturation diver to be accepted at an ordinary rate but subject to an exclusion on a specific hazard or impairment because:",
-    options: [
-        "A. The risk can be safely separated from the rest of the standard risk.",
-        "B. The lien is too complicated to calculate for occupational hazards.",
-        "C. Exclusion is only allowed for Term Insurance policies.",
-        "D. This would violate the Utmost Good Faith principle."
-    ],
-    correctAnswer: "A. The risk can be safely separated from the rest of the standard risk.",
-    explanation: 'If the specific occupational hazard (like diving) can be separated from the general health risk, the insurer can exclude the specific hazard and accept the general risk at a standard rate.',
-    chapter: 'Underwriting'
-  },
-  {
-    id: 29,
-    part: 'Part I',
-    questionText: "An agent falsely informs an insurer that an applicant is a non-smoker, despite knowing the applicant smokes heavily. If the insurer issues the policy, which action is the most significant breach of the agent's Fiduciary Duties to the principal (the insurer)?",
-    options: [
-        "A. Breach of the duty not to accept any bribes or secret commission from the client.",
-        "B. Breach of the common law duty to exercise due care and skill in handling the application.",
-        "C. Breach of the common law duty to inform the principal of all material facts.",
-        "D. Breach of the duty not to put himself in a conflict of interest situation with the client."
-    ],
-    correctAnswer: "C. Breach of the common law duty to inform the principal of all material facts.",
-    explanation: 'The agent has a fiduciary duty to inform the principal (insurer) of all material facts, such as the applicant being a smoker.',
-    chapter: 'Conduct & Ethics'
-  },
-  {
-    id: 30,
-    part: 'Part I',
-    questionText: "When a principal allows another person to appear as if he is his agent, when in fact he is not, this is an example of:",
-    options: [ "A. ratification.", "B. express consent.", "C. apparent authority.", "D. usual authority." ],
-    correctAnswer: 'C. apparent authority.',
-    explanation: 'Apparent authority arises when the principal\'s actions lead a third party to believe someone is their agent, even if there is no formal agreement.',
-    chapter: 'Conduct & Ethics'
-  },
-  {
-    id: 31,
-    part: 'Part I',
-    questionText: "Which of the following statements regarding the ratification of contracts is TRUE?",
-    options: [
-        "A. Ratification cannot be implied from conduct.",
-        "B. An effective ratification binds the principal to the same extent as if the agent has express authority to act.",
-        "C. There are no conditions to be met before an insurer can ratify an unauthorised act.",
-        "D. After the principal ratifies the contract, the agent is still liable to the principal for acting outside his authority."
-    ],
-    correctAnswer: "B. An effective ratification binds the principal to the same extent as if the agent has express authority to act.",
-    explanation: 'Ratification binds the principal as if the agent had express authority from the beginning.',
-    chapter: 'Conduct & Ethics'
-  },
-  {
-    id: 32,
-    part: 'Part I',
-    questionText: "A life insurance agent is deemed to be acting as the agent of the insured when performing which specific activity?",
-    options: [
-        "A. Receiving and passing on the client's first premium payment to the insurer.",
-        "B. Issuing a conditional premium deposit receipt for the initial premium.",
-        "C. Explaining the terms and conditions of the final policy contract.",
-        "D. Advising the client on the appropriate quantum and type of insurance cover needed."
-    ],
-    correctAnswer: "D. Advising the client on the appropriate quantum and type of insurance cover needed.",
-    explanation: 'When providing financial advice, the agent is acting on behalf of the client (the insured). When collecting premiums, they are acting as an agent for the insurer.',
-    chapter: 'Conduct & Ethics'
-  },
-  {
-    id: 33,
-    part: 'Part I',
-    questionText: "Which is the most direct fiduciary duty an agent owes to the insurer under Common Law?",
-    options: [
-        "A. The duty to inform the principal (insurer) of all material facts related to the proposed risk.",
-        "B. The right to remuneration and indemnity.",
-        "C. The duty not to delegate their authority to another party.",
-        "D. The duty to maintain confidentiality of all client policy information."
-    ],
-    correctAnswer: "A. The duty to inform the principal (insurer) of all material facts related to the proposed risk.",
-    explanation: 'The primary fiduciary duty is to inform the principal of all material facts that could affect the underwriting decision.',
-    chapter: 'Conduct & Ethics'
-  },
-  {
-    id: 34,
-    part: 'Part I',
-    questionText: "Policy anniversary refers to the anniversary of the date on which:",
-    options: [
-        "A. a claim on the policy was made.",
-        "B. benefits under the policy ceased.",
-        "C. coverage under the policy became effective.",
-        "D. the policy owner signed on the proposal form."
-    ],
-    correctAnswer: "C. coverage under the policy became effective.",
-    explanation: 'The policy anniversary is the anniversary of the date the coverage became effective.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 35,
-    part: 'Part I',
-    questionText: "Which is NOT a required element for the formation of a valid insurance contract?",
-    options: [
-        "A. Consideration (the premium paid and the promise of the benefit).",
-        "B. Insurable Interest (at the time the policy is issued).",
-        "C. A Grant of Probate or Letter of Administration.",
-        "D. Capacity to Contract (the parties must be of legal age and sound mind)."
-    ],
-    correctAnswer: "C. A Grant of Probate or Letter of Administration.",
-    explanation: 'A Grant of Probate is needed to execute a claim under a Will, but it is not a required element for the formation of the insurance contract itself.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 36,
-    part: 'Part I',
-    questionText: "Which document must an insurer provide to a prospective client when selling a life policy that explicitly outlines the consequences of non-disclosure, potentially resulting in the client receiving nothing from the policy?",
-    options: [
-        "A. The warning statement prominently displayed in the Proposal Form.",
-        "B. The summary of the Policy Contract's General Provisions.",
-        "C. The Product Summary, outlining the plan's investment mix and fee structure.",
-        "D. The Letter of Acceptance, which is signed by the underwriter upon approving the risk."
-    ],
-    correctAnswer: "A. The warning statement prominently displayed in the Proposal Form.",
-    explanation: 'The Proposal Form contains a prominent warning statement about the consequences of non-disclosure.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 37,
-    part: 'Part I',
-    questionText: "The duty of disclosure is one of the insurance principles that applies to life insurance. Which of the following statements relating to the principle is TRUE?",
-    options: [
-        "A. It is the insurer's duty to ensure all questions asked are valid.",
-        "B. The test of the 'prudent insurer' entails that the opinion of the insured is irrelevant.",
-        "C. The proposer has a right not to disclose facts that are material to the risk if there was no specific question in the proposal form concerning that fact.",
-        "D. Even if the proposer intentionally withheld a fact that is material, the insurer has no right to avoid the contract once the premiums have been paid."
-    ],
-    correctAnswer: "B. The test of the 'prudent insurer' entails that the opinion of the insured is irrelevant.",
-    explanation: 'The test of materiality is whether a "prudent insurer" would have been influenced by the fact. The proposer\'s opinion is not relevant.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 38,
-    part: 'Part I',
-    questionText: "As a Financial Adviser Representative, you are:",
-    options: [
-        "A. to highlight to your client that the proposal form is the policy contract.",
-        "B. to advise your client to counter-sign against changes that he makes on the proposal form.",
-        "C. allowed to sign the proposal form on behalf of the proposer if he gives you permission to do so.",
-        "D. allowed to make changes to your client’s proposal form if you discover an error therein provided that his verbal consent to do so has been obtained."
-    ],
-    correctAnswer: "B. to advise your client to counter-sign against changes that he makes on the proposal form.",
-    explanation: 'Any changes made on the proposal form must be counter-signed by the proposer to be valid.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 39,
-    part: 'Part I',
-    questionText: "Which of the following are amendments to an insurance policy that become a part of the insurance contract, and they expand or limit the benefits payable?",
-    options: [ "A. Warranties.", "B. Cover notes.", "C. Endorsements.", "D. Policy schedules." ],
-    correctAnswer: 'C. Endorsements.',
-    explanation: 'Endorsements are written additions to a policy that modify its terms, expanding or limiting benefits.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 40,
-    part: 'Part I',
-    questionText: "What is the consequence if a life insured commits suicide 18 months after the policy's issue date, assuming the policy has not been reinstated?",
-    options: [
-        "A. The policy is void, and the insurer must refund all premiums paid without interest.",
-        "B. The insurer is fully liable to pay the claim, as the suicide clause is no longer operative.",
-        "C. The claim is paid, but the insurer is only liable for the amount of premium paid up to the date of death.",
-        "D. The claim is rejected due to a breach of the Utmost Good Faith principle."
-    ],
-    correctAnswer: "B. The insurer is fully liable to pay the claim, as the suicide clause is no longer operative.",
-    explanation: 'The standard suicide clause is valid for 1 year. If suicide occurs after this period, the insurer is fully liable to pay the claim.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 41,
-    part: 'Part I',
-    questionText: "What is the maximum prescribed amount that an insurer is permitted to advance to a Proper Claimant (e.g., spouse or sibling) upon the death of the life insured, without requiring the production of a Grant of Probate or Letter of Administration?",
-    options: [
-        "A. S50,000,perinsurancecompany.B.S100,000, across all policies and all insurance companies.",
-        "C. S$150,000, per insurance company, across all policies issued by that company on the life of the deceased.",
-        "D. The full sum assured, provided a Revocable Nomination was in force at the time of death."
-    ],
-    correctAnswer: "C. S$150,000, per insurance company, across all policies issued by that company on the life of the deceased.",
-    explanation: 'The maximum advance payment without probate is S$150,000 per insurer.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 42,
-    part: 'Part I',
-    questionText: 'Proper claimants under Section 150(12) of the Insurance Act refer to persons who are entitled to the policy monies. Which one of the following falls within the category of "proper claimants"?',
-    options: [
-        "A. The deceased's uncles.",
-        "B. The deceased's cousins.",
-        "C. The deceased's nephews.",
-        "D. The deceased's grandparents."
-    ],
-    correctAnswer: "C. The deceased's nephews.",
-    explanation: 'Proper claimants include spouse, parents, children, and siblings. Nephews are included in the list.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 43,
-    part: 'Part I',
-    questionText: "The advantage of a trust nomination over a revocable nomination is that:",
-    options: [
-        "A. the policy owner retains his rights to the life policy.",
-        "B. the policy owner need not continue with the premium payment.",
-        "C. the proceeds are protected against claims from creditors in the event of bankruptcy.",
-        "D. the trust nominees get the death benefits."
-    ],
-    correctAnswer: "C. the proceeds are protected against claims from creditors in the event of bankruptcy.",
-    explanation: 'A valid Trust Nomination creates a statutory trust over the policy proceeds, protecting them from the policy owner\'s creditors.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 44,
-    part: 'Part I',
-    questionText: "Which of the following statements regarding revocable nominations is TRUE?",
-    options: [
-        "A. Nominees can be animals.",
-        "B. All living benefits will be paid to the nominees.",
-        "C. The policy owner retains full rights and ownership over the policy.",
-        "D. Only a policy owner who is at least 21 years old can make a revocable nomination."
-    ],
-    correctAnswer: "C. The policy owner retains full rights and ownership over the policy.",
-    explanation: 'Under a Revocable Nomination, the policy owner retains full rights and ownership of the policy.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 45,
-    part: 'Part I',
-    questionText: "Which type of nomination is permissible for a life insurance policy that is funded entirely by a policy owner's CPF Ordinary Account savings?",
-    options: [
-        "A. Only a Trust Nomination, provided the beneficiaries are the policy owner's spouse and/or children.",
-        "B. Only a Revocable Nomination, as the policy proceeds must potentially be refunded to the CPF account during the policy owner's lifetime.",
-        "C. Both Trust and Revocable Nominations.",
-        "D. No nomination is permitted, as all CPF-funded insurance policies must be distributed according to the CPF nomination rules."
-    ],
-    correctAnswer: "B. Only a Revocable Nomination, as the policy proceeds must potentially be refunded to the CPF account during the policy owner's lifetime.",
-    explanation: 'For CPF-funded policies, only a Revocable Nomination is allowed as the funds may need to be returned to the CPF account.',
-    chapter: 'CPF & Schemes'
-  },
-  {
-    id: 46,
-    part: 'Part I',
-    questionText: "What happens to the policy proceeds of a validly executed Revocable Nomination if the single named nominee dies before the policy owner?",
-    options: [
-        "A. The policy proceeds go to the nominee's estate, as the nomination is irrevocable and cannot be overridden.",
-        "B. The nomination is automatically revoked, and the policy proceeds are distributed according to the policy owner's Will or Intestacy laws.",
-        "C. The nomination remains in force, and the deceased nominee's share is transferred equally to all surviving secondary nominees.",
-        "D. The policy proceeds revert to the policy owner's CPF Ordinary Account for retirement savings."
-    ],
-    correctAnswer: "B. The nomination is automatically revoked, and the policy proceeds are distributed according to the policy owner's Will or Intestacy laws.",
-    explanation: 'If the nominee dies before the policy owner, a Revocable Nomination is automatically revoked.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 47,
-    part: 'Part I',
-    questionText: "Under a trust nomination, the policy owner is NOT required to update the nominee of any change in his address, because:",
-    options: [
-        "A. the nominee's address is irrelevant for claims.",
-        "B. this is an administrative function that does not affect the trust asset.",
-        "C. this is a fiduciary duty of the policy owner, not a legal requirement.",
-        "D. this is only required under a Revocable Nomination."
-    ],
-    correctAnswer: "C. this is a fiduciary duty of the policy owner, not a legal requirement.",
-    explanation: 'This is a fiduciary duty of the policy owner, not a legal requirement.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 48,
-    part: 'Part I',
-    questionText: "Under a trust nomination, the policy owner must give written notice to the nominee within how many days of the nomination?",
-    options: [ "A. 7 days.", "B. 14 days.", "C. 30 days.", "D. 90 days." ],
-    correctAnswer: 'A. 7 days.',
-    explanation: 'Written notice must be given to the trustee and nominee within 7 days of a trust nomination.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 49,
-    part: 'Part I',
-    questionText: "Which statement accurately describes the treatment of a Revocable Nomination on a life insurance policy in the event of the policy owner's bankruptcy?",
-    options: [
-        "A. The policy proceeds are fully protected from the Official Assignee and creditors.",
-        "B. The nomination is immediately revoked, and the policy's cash value is paid to the beneficiaries.",
-        "C. The policy's cash surrender value or death proceeds are vested in the Official Assignee for distribution to creditors.",
-        "D. The nomination is converted to an Irrevocable Trust Nomination to preserve the family's financial security."
-    ],
-    correctAnswer: "C. The policy's cash surrender value or death proceeds are vested in the Official Assignee for distribution to creditors.",
-    explanation: 'With a Revocable Nomination, the policy is not protected from creditors, and its value vests in the Official Assignee upon bankruptcy.',
-    chapter: 'Insurance Concepts'
-  },
-  {
-    id: 50,
-    part: 'Part I',
-    questionText: "The conversion of a traditional Whole Life policy to an Extended Term Insurance option is funded by liquidating which policy element?",
-    options: [
-        "A. The accumulated, non-guaranteed Reversionary Bonus.",
-        "B. The policy owner's outstanding policy loan amount.",
-        "C. The accumulated cash value (including cash value of bonuses).",
-        "D. The balance of the original premium that exceeded the cost of insurance (net premium)."
-    ],
-    correctAnswer: "C. The accumulated cash value (including cash value of bonuses).",
-    explanation: 'The Extended Term option is funded by using the policy\'s total cash surrender value as a single premium.',
-    chapter: 'Insurance Concepts'
-  }
-];
-
-export const allQuestions_Set3: QuestionWithAnswer[] = rawQuestions_Set3.map(q => {
-    const answerInfo = answerKeyPart1_Set3[q.id];
-
-    if (!answerInfo) {
-        return {
-            ...q,
-            part: q.part as 'Part I' | 'Part II' | 'M9A Exam Mastery',
-            chapter: 'Unknown',
-            correctAnswer: q.options[0],
-            explanation: "No explanation available."
-        };
+const rawQuestions_Set1: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
+    {
+        id: 1,
+        part: 'Part I',
+        questionText: 'For a risk to be insurable, there must be a sufficiently large number of similar exposures to enable the insurer to predict losses with some degree of statistical accuracy. This is based on',
+        options: ['A. the law of averages.', 'B. the law of large numbers.', 'C. the law of probability.', 'D. the law of diminishing returns.']
+    },
+    {
+        id: 2,
+        part: 'Part I',
+        questionText: 'Moral hazard is a human factor which can affect the occurrence of an insured event. Which of the following is an example of moral hazard?',
+        options: ['A. Applying for an excessive sum assured.', 'B. Drink driving.', 'C. Careless attitude.', 'D. Bad driving habits.']
+    },
+    {
+        id: 3,
+        part: 'Part I',
+        questionText: 'The process used by life insurers to assess and classify the degree of risk is known as',
+        options: ['A. risk selection.', 'B. underwriting.', 'C. risk assessment.', 'D. risk classification.']
+    },
+    {
+        id: 4,
+        part: 'Part I',
+        questionText: 'When a prospective insured person submits false and misleading information in the proposal form, he has created a ____________ for the insurer.',
+        options: ['A. morale hazard', 'B. moral hazard', 'C. physical hazard', 'D. financial hazard']
+    },
+    {
+        id: 5,
+        part: 'Part I',
+        questionText: 'A Product Summary is required for a participating policy. Which one of the following is TRUE about the contents of the Product Summary?',
+        options: ['A. It has to state clearly that the policy owner of a participating policy must be a Singaporean.', 'B. It should state clearly how the fund is managed and how the profits are shared.', 'C. It must guarantee a minimum terminal bonus to be paid upon maturity of the policy.', 'D. It has to state clearly that no bonus will be declared if the insurer did not perform well in its investments.']
+    },
+    {
+        id: 6,
+        part: 'Part I',
+        questionText: 'For a loss to be insurable, one of the elements is that it must be definite and financially measurable. Why is this so?',
+        options: ['A. It would enable the insured to determine the sum assured.', 'B. A premium can be calculated and a monetary value can be assigned to the loss.', 'C. A policy can then be issued by the insurer.', 'D. It is easier to assess the amount of claims to be paid.']
+    },
+    {
+        id: 7,
+        part: 'Part I',
+        questionText: 'The premium for a life policy can be paid on a monthly, quarterly, semi-annual, annual or single premium basis. The total premiums paid will be highest if the premium is paid on a __________ basis.',
+        options: ['A. semi-annual', 'B. annual', 'C. monthly', 'D. quarterly']
+    },
+    {
+        id: 8,
+        part: 'Part I',
+        questionText: 'Which one of the following statements about a Yearly Renewable Term Insurance is FALSE?',
+        options: ['A. It provides only death benefits.', 'B. The insurer may increase the premium for the whole class of policy owners.', 'C. The premium will increase when the policy is renewed each year.', 'D. The policy can be renewed without any evidence of insurability.']
+    },
+    {
+        id: 9,
+        part: 'Part I',
+        questionText: 'The total premium paid for a single premium policy is lower than for a regular premium policy because',
+        options: ['A. a single premium policy does not participate in the profits of the fund.', 'B. a single premium policy has a lower sum assured.', 'C. the insurer will have the premium to invest over a long period.', 'D. the insurer saves on administrative costs.']
+    },
+    {
+        id: 10,
+        part: 'Part I',
+        questionText: 'A _________ policy is an interest-sensitive life insurance policy which offers the policyowner the flexibility of varying the premium payments.',
+        options: ['A. whole life', 'B. term', 'C. universal life', 'D. endowment']
+    },
+    {
+        id: 11,
+        part: 'Part I',
+        questionText: 'A term insurance is taken to cover the outstanding mortgage loan of a married couple. What is this plan known as?',
+        options: ['A. Joint Life Decreasing Term', 'B. Joint Life Increasing Term', 'C. Joint Life Mortgage Decreasing Term', 'D. Joint Life Mortgage Increasing Term']
+    },
+    {
+        id: 12,
+        part: 'Part I',
+        questionText: 'Which one of the following is NOT an example of a non-forfeiture option?',
+        options: ['A. A reduced paid-up policy.', 'B. Extended term insurance.', 'C. Policy loan.', 'D. Converting the policy to an investment-linked policy.']
+    },
+    {
+        id: 13,
+        part: 'Part I',
+        questionText: 'A limited premium payment policy',
+        options: ['A. has a lower cash value as compared to an ordinary whole life policy.', 'B. does not participate in the profits of the fund.', 'C. has a higher premium than an ordinary whole life policy.', 'D. does not acquire any surrender value.']
+    },
+    {
+        id: 14,
+        part: 'Part I',
+        questionText: 'If a policyowner decides to convert his policy to an extended term insurance, which one of the following statements is TRUE?',
+        options: ['A. Premiums are still payable.', 'B. The sum assured remains the same.', 'C. The policy will not have any cash value.', 'D. It is for a specified term, usually for the whole of life.']
+    },
+    {
+        id: 15,
+        part: 'Part I',
+        questionText: 'When a policyowner exercises the reduced paid-up option under the non-forfeiture provision,',
+        options: ['A. a new policy is issued by the insurer.', 'B. the policy will remain in force for a specific term.', 'C. the policy will continue to participate in the surplus of the fund.', 'D. future premiums will cease and the sum assured will be reduced.']
+    },
+    {
+        id: 16,
+        part: 'Part I',
+        questionText: 'If the total amount of a policy loan and any accumulated interest on it exceeds the cash surrender value of a policy, the policy will',
+        options: ['A. be cancelled by the insurer.', 'B. be terminated.', 'C. have to be reinstated.', 'D. have to be assigned to another person.']
+    },
+    {
+        id: 17,
+        part: 'Part I',
+        questionText: 'When a premium is not paid within the grace period, the policy',
+        options: ['A. may not lapse if there are sufficient cash values.', 'B. will automatically lapse.', 'C. will automatically be converted to a reduced paid-up policy.', 'D. will automatically be converted to an extended term policy.']
+    },
+    {
+        id: 18,
+        part: 'Part I',
+        questionText: 'A Waiver of Premium is a rider that can be attached to a basic life insurance policy. Which one of the following statements about the rider is FALSE?',
+        options: ['A. The rider can only be attached to a basic policy.', 'B. The rider will be in force so long as the premiums of the basic policy are paid.', 'C. The rider will be issued automatically to all policyowners.', 'D. It waives premiums of the basic policy if the policyowner or the life insured (depending on contract provisions) becomes totally and permanently disabled before a certain age.']
+    },
+    {
+        id: 19,
+        part: 'Part I',
+        questionText: 'The main difference between an ‘Acceleration Benefit’ Rider and an ‘Additional Benefit’ Rider attached to a life policy is',
+        options: ['A. the number of critical illnesses covered.', 'B. whether the basic sum assured is affected.', 'C. whether the sum assured is paid in a lump sum.', 'D. the premium charged for the rider.']
+    },
+    {
+        id: 20,
+        part: 'Part I',
+        questionText: 'One of the following is NOT a difference between the Total and Permanent Disability (TPD) benefit provided under a basic life policy and the TPD provided under a Disability Income policy:',
+        options: ['A. waiting period.', 'B. benefit payable.', 'C. definition of TPD.', 'D. None of the above.']
+    },
+    {
+        id: 21,
+        part: 'Part I',
+        questionText: 'A key disadvantage of withdrawing cash bonuses is the ________ of future bonuses that the withdrawn cash bonuses could have earned for the policyowner.',
+        options: ['A. suspension', 'B. loss', 'C. postponement', 'D. waiver']
+    },
+    {
+        id: 22,
+        part: 'Part I',
+        questionText: 'A life insurer will hold back some of the investment returns in good years so that the bonuses declared will not fluctuate widely during bad years. This practice is known as',
+        options: ['A. cash bonus.', 'B. reversionary bonus.', 'C. bonus smoothing.', 'D. terminal bonus.']
+    },
+    {
+        id: 23,
+        part: 'Part I',
+        questionText: 'Which one of the following is a one-time bonus and is added to a policy only when it becomes a claim on death, maturity or surrender?',
+        options: ['A. Terminal bonus.', 'B. Cash bonus.', 'C. Reversionary bonus.', 'D. Interim bonus.']
+    },
+    {
+        id: 24,
+        part: 'Part I',
+        questionText: 'One of the options an underwriter may take to deal with a sub-standard risk is by',
+        options: ['A. reducing the premium.', 'B. adding an exclusion clause.', 'C. extending the policy term.', 'D. increasing the sum assured.']
+    },
+    {
+        id: 25,
+        part: 'Part I',
+        questionText: 'John is a professional diver and would like to buy a life policy. An underwriter would probably',
+        options: ['A. charge an extra premium.', 'B. impose a lien.', 'C. insert an exclusion clause.', 'D. decline the proposal.']
+    },
+    {
+        id: 26,
+        part: 'Part I',
+        questionText: 'Which one of the following describes a standard risk?',
+        options: ['A. The proposed life can be insured with a premium loading.', 'B. The proposed life can be insured with some restrictions.', 'C. The proposed life cannot be insured at all.', 'D. The proposed life can be insured at ordinary rates without any special conditions.']
+    },
+    {
+        id: 27,
+        part: 'Part I',
+        questionText: 'Imposing a lien on a policy for a certain period is to reduce the',
+        options: ['A. acquisition costs.', 'B. administrative costs.', 'C. surrender costs.', 'D. mortality risk.']
+    },
+    {
+        id: 28,
+        part: 'Part I',
+        questionText: 'When an insurer is able to separate the extra risk of an occupational hazard from the general health of a proposed insured, what action would it most likely take?',
+        options: ['A. Charge a standard premium but with an exclusion of the specific occupational hazard.', 'B. Charge a standard premium.', 'C. Charge an extra premium but with no exclusion.', 'D. Decline the proposal.']
+    },
+    {
+        id: 29,
+        part: 'Part I',
+        questionText: 'An agent who learns during the course of a sales interview with a potential client that he is a smoker has a duty to',
+        options: ['A. inform his manager of the matter.', 'B. ask his client to stop smoking.', 'C. inform the life insurer about it.', 'D. ignore the matter.']
+    },
+    {
+        id: 30,
+        part: 'Part I',
+        questionText: '_____________ authority arises when the actions of the principal at all material times would have led any reasonable person to believe that someone is his agent.',
+        options: ['A. Express', 'B. Implied', 'C. Apparent', 'D. Inherent']
+    },
+    {
+        id: 31,
+        part: 'Part I',
+        questionText: 'When a principal approves of an agent’s unauthorized act, this act of approval is called',
+        options: ['A. an agency by estoppel.', 'B. ratification.', 'C. an apparent authority.', 'D. an agency by necessity.']
+    },
+    {
+        id: 32,
+        part: 'Part I',
+        questionText: 'When is a representative considered an agent of the insured?',
+        options: ['A. When assisting the insured in his claim.', 'B. When giving advice on the type of policies to buy.', 'C. When assisting the insured to complete the proposal form.', 'D. When providing financial advice to the insured.']
+    },
+    {
+        id: 33,
+        part: 'Part I',
+        questionText: 'Which one of the following is a primary fiduciary duty of an agent?',
+        options: ['A. Informing his principal of all material facts that come to his notice during the course of the agency.', 'B. Not to allow any conflict of interest to arise between his duty and his personal interest.', 'C. To exercise reasonable skill and care in the performance of his duty.', 'D. To be accountable to his principal for all moneys and property received on behalf of his principal.']
+    },
+    {
+        id: 34,
+        part: 'Part I',
+        questionText: 'Policy anniversary refers to the anniversary of the date',
+        options: ['A. of the proposal form.', 'B. of issue of the policy.', 'C. the policy becomes effective.', 'D. of the medical examination.']
+    },
+    {
+        id: 35,
+        part: 'Part I',
+        questionText: 'Which one of the following is NOT an element in the formation of a contract?',
+        options: ['A. An intention to create a legal relationship.', 'B. Capacity to contract.', 'C. Grant of Probate.', 'D. Consideration.']
+    },
+    {
+        id: 36,
+        part: 'Part I',
+        questionText: 'A prominent statement warning the proposer of the consequences of non-disclosure and the importance of full and frank disclosure can be found in the',
+        options: ['A. Proposal Form.', 'B. Policy Document.', 'C. Product Summary.', 'D. Benefit Illustration.']
+    },
+    {
+        id: 37,
+        part: 'Part I',
+        questionText: 'The test of materiality lies in whether the information would have influenced the mind of a ____________.',
+        options: ['A. layperson', 'B. prudent insurer', 'C. reasonable man', 'D. judge']
+    },
+    {
+        id: 38,
+        part: 'Part I',
+        questionText: 'If any alteration is made on a proposal form, the proposed insured must ____________ the alteration.',
+        options: ['A. highlight', 'B. counter-sign', 'C. initial', 'D. re-write']
+    },
+    {
+        id: 39,
+        part: 'Part I',
+        questionText: '___________ are written additions to a policy that vary the terms of the policy.',
+        options: ['A. Conditions', 'B. Clauses', 'C. Endorsements', 'D. Attachments']
+    },
+    {
+        id: 40,
+        part: 'Part I',
+        questionText: 'If an insured commits suicide two years after his policy has been in force, the life insurer is liable to pay the',
+        options: ['A. cash value only.', 'B. full policy proceeds.', 'C. surrender value only.', 'D. refund of premiums without interest.']
+    },
+    {
+        id: 41,
+        part: 'Part I',
+        questionText: 'If there is no nomination, the Insurance Act allows an insurer to make payment of a specified amount (known as a payment without probate) to a proper claimant. How much is this amount?',
+        options: ['A. S$50,000.', 'B. S$100,000.', 'C. S$150,000.', 'D. S$200,000.']
+    },
+    {
+        id: 42,
+        part: 'Part I',
+        questionText: 'Under Section 150(12) of the Insurance Act 2021, all of the following are considered to be “proper claimants”, EXCEPT:',
+        options: ['A. Spouse.', 'B. Parents.', 'C. Nephews.', 'D. Siblings.']
+    },
+    {
+        id: 43,
+        part: 'Part I',
+        questionText: 'Which type of nomination will protect the policy proceeds from the policyowner’s creditors?',
+        options: ['A. Revocable Nomination.', 'B. Section 73 Nomination.', 'C. Trust Nomination.', 'D. CPF Nomination.']
+    },
+    {
+        id: 44,
+        part: 'Part I',
+        questionText: 'Which one of the following statements about a revocable nomination is TRUE?',
+        options: ['A. The nominee must be a spouse or child.', 'B. The nomination will be automatically revoked upon marriage.', 'C. The policyowner retains all rights and ownership of the policy.', 'D. The policy proceeds are protected from the policyowner’s creditors.']
+    },
+    {
+        id: 45,
+        part: 'Part I',
+        questionText: 'The nomination for a policy bought with funds from the CPF Investment Scheme (CPFIS) must be made under a',
+        options: ['A. Trust Nomination.', 'B. Revocable Nomination.', 'C. Section 73 Nomination.', 'D. CPF Nomination.']
+    },
+    {
+        id: 46,
+        part: 'Part I',
+        questionText: 'Which one of the following is NOT a way of revoking a revocable nomination?',
+        options: ['A. The policyowner makes a new revocable nomination.', 'B. The nominee dies before the policyowner.', 'C. The policyowner assigns all his rights and interests under the policy.', 'D. The policyowner gets married after making the nomination.']
+    },
+    {
+        id: 47,
+        part: 'Part I',
+        questionText: 'Which of the following is NOT a requirement of Section 132(2) of the Insurance Act?',
+        options: ['A. A trust is created in favour of the nominees.', 'B. The policy is for the benefit of his spouse or children or both.', 'C. It is the duty of the policyowner to inform his nominees that they have been so named.', 'D. The policyowner cannot deal with the policy in any way, e.g. surrendering or assigning the policy.']
+    },
+    {
+        id: 48,
+        part: 'Part I',
+        questionText: 'A written notice must be given to the insurer, the trustee and the nominee within _______ of making a trust nomination.',
+        options: ['A. 7 days', 'B. 14 days', 'C. 21 days', 'D. 30 days']
+    },
+    {
+        id: 49,
+        part: 'Part I',
+        questionText: 'Upon bankruptcy, a life insurance policy taken on a policyowner’s own life',
+        options: ['A. will terminate.', 'B. will be protected from his creditors.', 'C. which does not have a Trust Nomination will form part of his assets.', 'D. which has a Revocable Nomination will be protected from his creditors.']
+    },
+    {
+        id: 50,
+        part: 'Part I',
+        questionText: 'The total cash surrender value of a life policy can be used as a single premium to pay for a/an',
+        options: ['A. endowment insurance.', 'B. reduced paid-up insurance.', 'C. extended term insurance.', 'D. investment-linked insurance.']
+    },
+    {
+        id: 51,
+        part: 'Part I',
+        questionText: 'When a policyowner exercises the top-up option of his ILP, his top-up premium will be used to buy units at the',
+        options: ['A. bid price.', 'B. offer price.', 'C. single price.', 'D. average price.']
+    },
+    {
+        id: 52,
+        part: 'Part I',
+        questionText: 'The difference between the offer price and the bid price is called the __________.',
+        options: ['A. bid-bid spread', 'B. bid-offer spread', 'C. offer-offer spread', 'D. bid-offer difference']
+    },
+    {
+        id: 53,
+        part: 'Part I',
+        questionText: 'In a front-end loaded ILP, the percentage of premium used to purchase units',
+        options: ['A. increases over the policy years.', 'B. is less than 100% in the early policy years.', 'C. is 100% throughout the policy years.', 'D. is level for all the policy years.']
+    },
+    {
+        id: 54,
+        part: 'Part I',
+        questionText: 'Why is there a surrender charge when a back-end loaded policy is surrendered in its early years?',
+        options: ['A. The insurer needs the fund to invest.', 'B. To recover the un-amortised acquisition costs.', 'C. The administrative costs of surrendering a policy is high.', 'D. It is to deter the policyowner from surrendering the policy early.']
+    },
+    {
+        id: 55,
+        part: 'Part I',
+        questionText: 'Mortality charges of an ILP',
+        options: ['A. are guaranteed.', 'B. are level for the whole policy term.', 'C. increase with age.', 'D. do not depend on the sex of the life insured.']
+    },
+    {
+        id: 56,
+        part: 'Part I',
+        questionText: 'When the value of units of a Death Benefit 4 ILP increases over time, the mortality charge',
+        options: ['A. increases.', 'B. decreases.', 'C. remains level.', 'D. increases and decreases.']
+    },
+    {
+        id: 57,
+        part: 'Part I',
+        questionText: 'The buying and selling of units in an ILP sub-fund will be effected at a price determined on the ________ valuation day.',
+        options: ['A. previous', 'B. next', 'C. same', 'D. agreed']
+    },
+    {
+        id: 58,
+        part: 'Part I',
+        questionText: 'Single premium investment-linked policies appeal mainly to people who',
+        options: ['A. want to leave behind a legacy for their loved ones.', 'B. are looking for investment opportunities.', 'C. need temporary protection.', 'D. have a long-term savings objective.']
+    },
+    {
+        id: 59,
+        part: 'Part I',
+        questionText: 'When switching units from one ILP sub-fund to another, the transaction is on a _______ basis.',
+        options: ['A. offer-to-bid', 'B. bid-to-bid', 'C. bid-to-offer', 'D. offer-to-offer']
+    },
+    {
+        id: 60,
+        part: 'Part I',
+        questionText: 'In making a recommendation for an ILP, the representative needs to provide the client with a copy of the',
+        options: ['A. Policy Illustration.', 'B. Product Summary.', 'C. Product Highlights Sheet.', 'D. All of the above.']
+    },
+    {
+        id: 61,
+        part: 'Part I',
+        questionText: 'To guard against the risk of outliving one’s financial resources during retirement, it is advisable to consider buying a/an',
+        options: ['A. whole life policy.', 'B. term policy.', 'C. endowment policy.', 'D. annuity.']
+    },
+    {
+        id: 62,
+        part: 'Part I',
+        questionText: 'Which type of annuity pays a regular income to the annuitant soon after the purchase of the annuity?',
+        options: ['A. Deferred Annuity.', 'B. Immediate Annuity.', 'C. Temporary Annuity.', 'D. Annuity Certain.']
+    },
+    {
+        id: 63,
+        part: 'Part I',
+        questionText: 'Under a ________ annuity, all payments cease upon the death of the annuitant.',
+        options: ['A. Guaranteed', 'B. Refund', 'C. Pure Life', 'D. Joint Life']
+    },
+    {
+        id: 64,
+        part: 'Part I',
+        questionText: 'Which one of the following annuities guarantees that upon the death of the annuitant, the beneficiary will be paid a lump sum, which is the purchase price of the annuity less the total of annuity payments already made?',
+        options: ['A. Life Income with Period Certain Annuity.', 'B. Instalment Refund Annuity.', 'C. Life Income With Refund Annuity.', 'D. Joint and Last Survivor Annuity.']
+    },
+    {
+        id: 65,
+        part: 'Part I',
+        questionText: 'Which one of the following risks does the CPF LIFE Escalating Plan help to reduce?',
+        options: ['A. Reinvestment risk.', 'B. Inflation risk.', 'C. Interest rate risk.', 'D. Liquidity risk.']
+    },
+    {
+        id: 66,
+        part: 'Part I',
+        questionText: 'Mr Tan had named his daughter under a revocable nomination for his life policy. Before he could inform his daughter of the nomination, she passed away in an accident. What will happen to the nomination?',
+        options: ['A. It continues to be in force.', 'B. It is automatically revoked.', 'C. The policy proceeds will be paid to his daughter’s estate.', 'D. He can replace his daughter with another nominee.']
+    },
+    {
+        id: 67,
+        part: 'Part I',
+        questionText: 'Which statement about statutory income and chargeable income is TRUE?',
+        options: ['A. Chargeable income is the total income less personal reliefs.', 'B. Statutory income is the total income after deducting allowable expenses.', 'C. Statutory income is the same as accessible income.', 'D. Chargeable income is the total income less allowable expenses.']
+    },
+    {
+        id: 68,
+        part: 'Part I',
+        questionText: 'Tax reliefs are only given to',
+        options: ['A. Singapore citizens.', 'B. tax residents in Singapore.', 'C. foreigners working in Singapore.', 'D. Singapore Permanent Residents.']
+    },
+    {
+        id: 69,
+        part: 'Part I',
+        questionText: 'Mary contributed S$3,500 to her CPF account in 2022. She also paid S$2,000 in premium for her life insurance policy. How much tax relief can she claim in the Year of Assessment 2023?',
+        options: ['A. S$2,000.', 'B. S$5,000.', 'C. S$1,500.', 'D. S$5,500.']
+    },
+    {
+        id: 70,
+        part: 'Part I',
+        questionText: 'Dividends received from a company under the one-tier system is ____________.',
+        options: ['A. taxable at the corporate tax rate', 'B. taxable in the hands of the individual', 'C. subject to withholding tax', 'D. tax exempt']
+    },
+    {
+        id: 71,
+        part: 'Part I',
+        questionText: 'Course fee relief may be claimed for a course that',
+        options: ['A. is a government-approved course.', 'B. leads to a vocational qualification.', 'C. is relevant to the individual’s current employment, trade, business or profession.', 'D. is for general skills or knowledge.']
+    },
+    {
+        id: 72,
+        part: 'Part I',
+        questionText: 'Which one of the following assets CANNOT be claimed by creditors upon bankruptcy?',
+        options: ['A. Motor vehicle.', 'B. Assets held in trust for another person.', 'C. Private residential property.', 'D. Jewellery.']
+    },
+    {
+        id: 73,
+        part: 'Part I',
+        questionText: 'Using the information provided below, what is the death benefit payable from an ILP with a Death Benefit Option 4? Sum assured: S$50,000, Number of units: 27,027, Offer price: S$1.91, Bid-offer spread: 5%.',
+        options: ['A. S$51,621.57', 'B. S$50,000.00', 'C. S$49,040.48', 'D. S$46,588.46']
+    },
+    {
+        id: 74,
+        part: 'Part I',
+        questionText: 'A single premium of S$30,000 was used to purchase units of a unit trust at S$1.50 per unit. An initial sales charge of 3% was levied on the units purchased. What is the effective annual compounded rate of return earned by the investor if he held on to the investment for 5 years and sold the units at S$2.30 per unit?',
+        options: ['A. 5.0%', 'B. 6.5%', 'C. 8.0%', 'D. 9.5%']
+    },
+    {
+        id: 75,
+        part: 'Part I',
+        questionText: 'From the information below, calculate the number of units cancelled to pay for the monthly charges: Monthly charges: Policy fee: S$8.00; Cost of life insurance cover: S$22.69; Bid price: S$1.55; Offer price: S$1.60.',
+        options: ['A. 15', 'B. 19', 'C. 20', 'D. 25']
+    },
+    {
+        id: 76,
+        part: 'Part I',
+        questionText: 'John has a S$250,000 whole life policy that accumulates cash bonuses at the rate of 1% per annum, compounded yearly. What is the total sum assured at the end of the third policy year?',
+        options: ['A. S$252,500.00', 'B. S$255,025.00', 'C. S$257,575.25', 'D. S$260,150.00']
+    },
+    {
+        id: 77,
+        part: 'Part I',
+        questionText: 'A bank quotes a nominal interest rate of 10% compounded semi-annually. What is the effective interest rate?',
+        options: ['A. 10.00%', 'B. 10.25%', 'C. 10.50%', 'D. 11.00%']
+    },
+    {
+        id: 78,
+        part: 'Part I',
+        questionText: 'A policyowner of a front-end loaded ILP pays a regular annual premium of S$1,000. 80% of the premium is used to purchase units. The offer price of the units is S$2.11 and bid-offer spread is 5%. Cost of insurance and policy fee for the year amounts to S$63. What is the net number of units credited to the policyowner’s account?',
+        options: ['A. 346.22', 'B. 347.71', 'C. 352.00', 'D. 360.25']
+    },
+    {
+        id: 79,
+        part: 'Part I',
+        questionText: 'Tom’s S$120,000 whole life policy accumulates cash bonuses at the rate of 1% per annum, compounded yearly. What is the total sum assured at the end of the third policy year?',
+        options: ['A. S$121,200.00', 'B. S$122,412.00', 'C. S$123,636.12', 'D. S$124,860.00']
+    },
+    {
+        id: 80,
+        part: 'Part I',
+        questionText: 'Using the information provided below, what is the death benefit payable from an ILP with a Death Benefit Option 4? Sum assured: S$50,000; Number of units: 27,027; Offer price: S$1.91; Bid-offer spread: 5%.',
+        options: ['A. S$51,621.57', 'B. S$50,000.00', 'C. S$49,040.48', 'D. S$46,588.46']
+    },
+    {
+        id: 81,
+        part: 'Part I',
+        questionText: 'A joint life-last survivor policy pays the sum assured',
+        options: ['A. on the death of the first insured person.', 'B. on the death of either one of the insured persons.', 'C. on the death of the second insured person.', 'D. on total and permanent disability of both the insured persons.']
+    },
+    {
+        id: 82,
+        part: 'Part I',
+        questionText: 'Which one of the following is NOT a benefit-based policy?',
+        options: ['A. Hospital and Surgical Insurance.', 'B. Critical Illness Insurance.', 'C. Disability Income Insurance.', 'D. Hospital Cash Insurance.']
+    },
+    {
+        id: 83,
+        part: 'Part I',
+        questionText: 'A physical hazard in life insurance means a physical condition of a person that increases',
+        options: ['A. his chances of suffering from an economic loss.', 'B. his chances of getting into an accident.', 'C. the likelihood and severity of an economic loss.', 'D. the likelihood of an economic loss.']
+    },
+    {
+        id: 84,
+        part: 'Part I',
+        questionText: 'Which one of the following legal doctrines is unique to insurance contracts?',
+        options: ['A. Insurable Interest.', 'B. Utmost Good Faith.', 'C. Proximate Cause.', 'D. Subrogation.']
+    },
+    {
+        id: 85,
+        part: 'Part I',
+        questionText: '____________ is concerned with the number of deaths that will occur in a large group of people within a given period.',
+        options: ['A. The law of large numbers', 'B. Morbidity rate', 'C. Mortality rate', 'D. Risk pooling']
+    },
+    {
+        id: 86,
+        part: 'Part I',
+        questionText: 'A limited premium payment policy can be a better option than an ordinary whole life policy for a person who wishes to have a lump sum of money for emergency needs because it',
+        options: ['A. provides a higher sum assured.', 'B. pays a higher bonus.', 'C. has a shorter premium payment period.', 'D. builds up a larger cash value.']
+    },
+    {
+        id: 87,
+        part: 'Part I',
+        questionText: 'Which one of the following policies is suitable for a person who wishes to provide for his child’s university education?',
+        options: ['A. A term policy.', 'B. An investment-linked policy.', 'C. An ordinary endowment insurance policy.', 'D. A yearly renewable term policy.']
+    },
+    {
+        id: 88,
+        part: 'Part I',
+        questionText: 'An investor who wants to be able to claim more than once for a critical illness should consider buying a _____________ policy.',
+        options: ['A. Severity-Based CI', 'B. Dread Disease', 'C. Major Illness', 'D. Multiple Pay CI']
+    },
+    {
+        id: 89,
+        part: 'Part I',
+        questionText: 'In a front-end loaded ILP, the percentage of premium used to purchase units',
+        options: ['A. is less than 100% in the early policy years.', 'B. increases over the policy years.', 'C. is 100% throughout the policy years.', 'D. is level for all the policy years.']
+    },
+    {
+        id: 90,
+        part: 'Part I',
+        questionText: 'The cost of life insurance cover is deducted from the value of the units of the ILP sub-fund. It is NOT dependent on the',
+        options: ['A. sum assured.', 'B. sex of the life insured.', 'C. age of the life insured.', 'D. type of sub-fund.']
+    },
+    {
+        id: 91,
+        part: 'Part I',
+        questionText: 'Based on the following information, calculate the mortality charge: Sum Assured: S$10,000, Death Benefit Option: DB3, Mortality rate for age last birthday: 1.10 per 1,000 sum assured, Value of Units: S$1,500.',
+        options: ['A. S$11.00', 'B. S$12.50', 'C. S$13.20', 'D. S$15.00']
+    },
+    {
+        id: 92,
+        part: 'Part I',
+        questionText: 'The frequency of deduction of the mortality charge',
+        options: ['A. may be different from the premium payment frequency.', 'B. is the same as the premium payment frequency.', 'C. is determined by the policyowner.', 'D. is determined by the fund manager.']
+    },
+    {
+        id: 93,
+        part: 'Part I',
+        questionText: 'An annuity is a contract that provides a regular income',
+        options: ['A. during the annuitant’s working life.', 'B. for a specified period of time.', 'C. for as long as the annuitant lives.', 'D. for the joint lives of the annuitant and his spouse.']
+    },
+    {
+        id: 94,
+        part: 'Part I',
+        questionText: 'The CPF LIFE monthly payout that a member receives is NOT dependent on',
+        options: ['A. the amount of RA savings.', 'B. the interest rates earned on the RA savings.', 'C. the CPF LIFE plan he chooses.', 'D. the health of the member.']
+    },
+    {
+        id: 95,
+        part: 'Part I',
+        questionText: 'Upon the death of a life insured, if there is no will or nomination, the insurer can pay a maximum amount to a “proper claimant”. Which one of the following is NOT a “proper claimant”?',
+        options: ['A. Spouse.', 'B. Child.', 'C. Brother-in-law.', 'D. Parent.']
+    },
+    {
+        id: 96,
+        part: 'Part I',
+        questionText: 'A life insurance policy is NOT a valid contract if',
+        options: ['A. one of the parties is a minor.', 'B. there is an element of fraud.', 'C. there is no insurable interest.', 'D. the policyowner is an undischarged bankrupt.']
+    },
+    {
+        id: 97,
+        part: 'Part I',
+        questionText: 'The insurer will need a coroner’s report for a death claim if',
+        options: ['A. the cause of death is due to a pre-existing illness.', 'B. the death is due to an accident.', 'C. the death occurred overseas.', 'D. there is a trust nomination.']
+    },
+    {
+        id: 98,
+        part: 'Part I',
+        questionText: 'Which one of the following is NOT a general exclusion for the payment of the sum assured under a life policy?',
+        options: ['A. Death as a result of an illegal act.', 'B. Death resulting from self-inflicted injury.', 'C. Death as a result of a pre-existing illness.', 'D. Death as a result of active participation in war.']
+    },
+    {
+        id: 99,
+        part: 'Part I',
+        questionText: 'Where a life policy has a Trust Nomination and a death claim arises, the policy proceeds will be paid to the',
+        options: ['A. beneficiary.', 'B. trustee.', 'C. estate.', 'D. policyowner.']
+    },
+    {
+        id: 100,
+        part: 'Part I',
+        questionText: 'The amount of money that is added to the net premium of a life policy to cover the operating expenses of the insurer is known as',
+        options: ['A. gross premium.', 'B. net premium.', 'C. loading.', 'D. contingency fund.']
     }
-
-    const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo.correct}.`));
-    
-    return {
-        ...q,
-        part: q.part as 'Part I' | 'Part II' | 'M9A Exam Mastery',
-        chapter: answerInfo.chapter,
-        correctAnswer: correctOption || q.options[0],
-        explanation: answerInfo.explanation
-    };
-});
-
-
-export const matchingQuestions_Set3: MatchingQuestion[] = [
-  {
-    id: 'FAA-N03',
-    notice: 'FAA-N03',
-    content: 'Disclosure | Requires disclosure documents to be kept up-to-date and reviewed **at least annually** (Chapter 3).',
-    chapter: 'Disclosure'
-  },
-  {
-    id: 'FAA-N05',
-    notice: 'FAA-N05',
-    content: 'Switching | Mandatory disclosure and supervisor review required for **Replacement of Life Policies** (Chapter 9).',
-    chapter: 'Switching'
-  },
-  {
-    id: 'FAA-N06',
-    notice: 'FAA-N06',
-    content: 'Financial Integrity | **AML/CFT** rules. Requires CDD and transaction records to be retained for **5 years** following termination/completion (Chapter 5).',
-    chapter: 'Financial Integrity'
-  },
-  {
-    id: 'FAA-N10',
-    notice: 'FAA-N10',
-    content: 'Exempt Persons | Prohibits exempt persons (e.g., advising ≤ **30** AIs) from representing themselves as licensed (Chapter 7).',
-    chapter: 'Exempt Persons'
-  },
-  {
-    id: 'FAA-N11',
-    notice: 'FAA-N11',
-    content: 'High-Risk Products | Rules prohibiting the use of the term "**deposit**" for **Dual Currency Investments (DCI)** (Chapter 9).',
-    chapter: 'High-Risk Products'
-  },
-  {
-    id: 'FAA-N12',
-    notice: 'FAA-N12',
-    content: 'Provisional Reps | Sets the temporary period for a provisional representative appointment (**up to 3 months**) (Chapter 7).',
-    chapter: 'Provisional Reps'
-  },
-  {
-    id: 'FAA-N13',
-    notice: 'FAA-N13',
-    content: "Fit & Proper / Competency | Sets the minimum academic standard (**3 'O' Levels**) and the criteria for honesty, integrity, and financial soundness (Chapter 3).",
-    chapter: 'Fit & Proper / Competency'
-  },
-  {
-    id: 'FAA-N14',
-    notice: 'FAA-N14',
-    content: 'Misconduct | Sets the deadline for reporting misconduct to MAS (**14 days**) and requires submitting a copy of the **Police Report** for fraud (Chapter 4).',
-    chapter: 'Misconduct'
-  },
-  {
-    id: 'FAA-N16',
-    notice: 'FAA-N16',
-    content: 'Suitability | The **CKA/CAR** rule. Sets the transaction threshold (at least **6 times in 3 years**) and work experience rules for complex products (Chapter 3).',
-    chapter: 'Suitability'
-  },
-  {
-    id: 'FAA-N20',
-    notice: 'FAA-N20',
-    content: 'Remuneration | The **Balanced Scorecard (BSC)** rule. Links **60% (or 100%)** of variable income to non-sales KPIs. Sets the recovery period (**2 calendar quarters**) (Chapter 4).',
-    chapter: 'Remuneration'
-  },
-  {
-    id: 'FAA-N26',
-    notice: 'FAA-N26',
-    content: 'CPD | Sets the annual training requirement (**6 hours Core CPD** + Supplementary hours) and the exam validity period (**3 years**) (Chapter 4).',
-    chapter: 'CPD'
-  }
 ];
+
+export const allQuestions_Set1: QuestionWithAnswer[] = rawQuestions_Set1.map(q => {
+  const answerInfo = answerKey[q.id as keyof typeof answerKey];
+
+  if (!answerInfo) {
+      // Fallback for missing answer key entry
+      return {
+          ...q,
+          part: 'Part I',
+          chapter: 'TBD', // Placeholder for now
+          correctAnswer: q.options[0],
+          explanation: "Placeholder explanation."
+      };
+  }
+
+  const correctOption = q.options.find(opt => opt.startsWith(`${answerInfo.correct}.`));
+  
+  return {
+      ...q,
+      part: 'Part I',
+      chapter: answerInfo.chapter,
+      correctAnswer: correctOption || q.options[0],
+      explanation: answerInfo.explanation
+  };
+});
