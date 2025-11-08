@@ -1,0 +1,131 @@
+
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary } from 'lucide-react';
+import Link from 'next/link';
+
+const cognitiveDissonanceMetrics = [
+    { name: 'Mapping Latency', dataPoint: 'Time between viewing Concept A and seeking Concept B.', purpose: 'Measures need for comparison; validates need for comparison tables.' },
+    { name: 'Error Correction Vector', dataPoint: 'Immediate next action after a wrong answer (re-read, reveal explanation, new question).', purpose: 'Maps the user\'s cognitive recovery path to break a faulty model.' },
+    { name: 'Distractor Fixation Score', dataPoint: 'Time spent fixated on a specific incorrect answer option before choosing the correct one.', purpose: 'Identifies "plausible distractors" to target conceptual ambiguity.' }
+];
+
+const synthesisMetrics = [
+    { name: 'Content Distillation Rate', dataPoint: 'Time taken to summarize dense text or ask the AI to do it (e.g., create a table).', purpose: 'Measures the user\'s need for structured synthesis vs. passive reading.' },
+    { name: 'Tool Invocation Frequency', dataPoint: 'How often a user clicks "show formula", "related concept", etc.', purpose: 'Empirically proves preference for specific learning tools over self-reported styles.' },
+    { name: 'Fatigue-Exit Correlation', dataPoint: 'Correlating session interruption with the type of content being displayed just before exit.', purpose: 'Finds the user\'s "Cognitive Kryptonite" to preemptively adapt content format.' }
+];
+
+const anchoringBiasMetrics = [
+    { name: 'Conceptual Return Rate', dataPoint: 'Frequency and speed of returning to review the same incorrect option on a previously answered question.', purpose: 'Strongest signal of being "anchored" to a flawed mental model.' },
+    { name: 'Explanation Escape Velocity', dataPoint: 'Time until user clicks "Next" after an explanation is given for a wrong answer.', purpose: 'Measures the effectiveness of the "Why" explanation. Too fast or too slow suggests the explanation failed.' },
+    { name: 'Semantic Query Drift', dataPoint: 'Analyzing chatbot/search queries. Is the user asking "What is X?" (Information) or "Why isn\'t Y the answer?" (Dissonance Resolution).', purpose: 'Directly detects when the user is trying to debug their own mental model.' },
+    { name: 'Cross-Concept Error Propagation', dataPoint: 'Tracking if a failure on Concept A leads to subsequent errors on conceptually adjacent Concept B.', purpose: 'Maps the "blast radius" of a faulty mental model, showing a foundational flaw.' }
+];
+
+export default function EmpiricalInputsPage() {
+    return (
+        <main className="container mx-auto px-4 py-8 md:py-12 bg-slate-50">
+            <header className="text-center mb-8 md:mb-12 relative">
+                <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900 flex items-center justify-center gap-3">
+                    <Binary className="w-8 h-8 text-primary" />
+                    Empirical Input Schema
+                </h1>
+                <p className="text-indigo-600 mt-2 text-lg">
+                    A live visualization of the data points powering the Examulator Learning Engine.
+                </p>
+                <Link href="/" passHref className="absolute top-0 left-0">
+                    <Button variant="outline">
+                        <Home className="mr-2 h-4 w-4" />
+                        Hub
+                    </Button>
+                </Link>
+            </header>
+            <div className="w-full max-w-7xl mx-auto space-y-12">
+                <Card className="border-purple-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><BrainCircuit className="text-purple-600"/>Cognitive Dissonance & Resolution</CardTitle>
+                        <CardDescription>Metrics that measure the user's need to resolve conceptual conflict.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-1/4">Variable Name</TableHead>
+                                    <TableHead className="w-1/3">Data Point to Capture</TableHead>
+                                    <TableHead>Purpose (What the AI Learns)</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {cognitiveDissonanceMetrics.map((item) => (
+                                    <TableRow key={item.name}>
+                                        <TableCell className="font-bold font-mono text-purple-700">{item.name}</TableCell>
+                                        <TableCell className="text-sm">{item.dataPoint}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+
+                 <Card className="border-teal-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><SlidersHorizontal className="text-teal-600"/>Synthesis & Efficiency</CardTitle>
+                        <CardDescription>Metrics that measure the user's drive to distill complex information into high-density knowledge.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                           <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-1/4">Variable Name</TableHead>
+                                    <TableHead className="w-1/3">Data Point to Capture</TableHead>
+                                    <TableHead>Purpose (What the AI Learns)</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {synthesisMetrics.map((item) => (
+                                    <TableRow key={item.name}>
+                                        <TableCell className="font-bold font-mono text-teal-700">{item.name}</TableCell>
+                                        <TableCell className="text-sm">{item.dataPoint}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+                
+                <Card className="border-rose-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Anchor className="text-rose-600"/>Anchoring Bias & "Why" Failures</CardTitle>
+                        <CardDescription>Advanced metrics to detect when a user is "stuck" on an incorrect assumption because the core "Why" has not been addressed.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <Table>
+                           <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-1/4">Variable Name</TableHead>
+                                    <TableHead className="w-1/3">Data Point to Capture</TableHead>
+                                    <TableHead>Purpose (What the AI Learns)</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {anchoringBiasMetrics.map((item) => (
+                                    <TableRow key={item.name}>
+                                        <TableCell className="font-bold font-mono text-rose-700">{item.name}</TableCell>
+                                        <TableCell className="text-sm">{item.dataPoint}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+            </div>
+        </main>
+    );
+}
