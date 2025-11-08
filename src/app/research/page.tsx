@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle, Lightbulb, User } from 'lucide-react';
+import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle, Lightbulb, User, Book } from 'lucide-react';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import plmData from '@/lib/data/founder-plm-profile.json';
@@ -156,6 +156,33 @@ const agenticTheory = {
     }
 };
 
+const keyDefinitions = {
+    title: "Key Definitions: From ML Concepts to Our Framework",
+    description: "To ensure clarity for our GTM specialists and partners, this section distinguishes between standard machine learning concepts and our proprietary terminology.",
+    definitions: [
+        {
+            term: "Pattern Weighting (Standard ML)",
+            definition: "The fundamental process in neural networks where connections between neurons are assigned numerical weights. The network 'learns' by adjusting these weights to recognize patterns in data.",
+            type: "Industry Standard"
+        },
+        {
+            term: "Dissonance (Our Metric)",
+            definition: "Our proprietary, quantifiable metric for unresolved complexity in a learning system. We calculate it from behavioral signals like hesitation (Time-to-Answer) and self-doubt (Answer Change Frequency). It is the primary signal that triggers an AI intervention.",
+            type: "Proprietary Metric"
+        },
+        {
+            term: "Structural Necessity (Our Application)",
+            definition: "Our conceptual label for the **score** our agentic model assigns to a rule's logical irrefutability. A high score signifies a foundational, non-negotiable principle (e.g., the 'Obligation' rule in a futures contract) that must be mastered.",
+            type: "Proprietary Application"
+        },
+        {
+            term: "Consequence Weighting (Our Application)",
+            definition: "Our conceptual label for the **score** our model assigns to the financial or logical impact of a concept or risk. It allows the AI to prioritize teaching concepts that carry the most significant negative consequences if misunderstood (e.g., unlimited loss in a short call option).",
+            type: "Proprietary Application"
+        }
+    ]
+};
+
 const plmSchema = `
 export interface PLPOutputProfile {
     profileId: string;
@@ -282,6 +309,29 @@ export default function ResearchPage() {
                         ))}
                     </TableBody>
                 </Table>
+             </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <Book className="h-7 w-7 text-primary" />
+                    {keyDefinitions.title}
+                </CardTitle>
+                 <CardDescription>
+                    {keyDefinitions.description}
+                </CardDescription>
+            </CardHeader>
+             <CardContent className="space-y-4">
+                {keyDefinitions.definitions.map((def, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <div className="flex justify-between items-start">
+                            <h4 className="font-headline font-semibold">{def.term}</h4>
+                            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${def.type === 'Industry Standard' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'}`}>{def.type}</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-1">{def.definition}</p>
+                    </div>
+                ))}
              </CardContent>
         </Card>
 
@@ -523,7 +573,3 @@ export default function ResearchPage() {
     </main>
   );
 }
-
-    
-
-    
