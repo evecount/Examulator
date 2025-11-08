@@ -41,7 +41,7 @@ export default function Home() {
   return (
     <main className="bg-background">
         {/* Hero Section */}
-        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-center">
+        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-center py-16 md:py-24">
             <div className="absolute inset-0 bg-black/60 z-10" />
             {heroImage && (
                  <Image
@@ -53,29 +53,16 @@ export default function Home() {
                     data-ai-hint={heroImage.imageHint}
                 />
             )}
-            <div className="relative z-20 container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                 <div className="text-left text-white">
-                    <h1 className="font-headline text-4xl md:text-6xl font-extrabold tracking-tight leading-tight shadow-lg">
-                        An Education System That Learns While You Learn.
-                    </h1>
-                    <p className="mt-6 text-lg md:text-xl max-w-2xl shadow-md text-gray-200">
-                        This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.
-                    </p>
-                </div>
-                <div className="flex flex-col gap-4">
+            <div className="relative z-20 container mx-auto px-4">
+                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
                         <CardHeader>
-                            <CardTitle className="font-headline text-lg tracking-tight">An Empirical Learning Engine</CardTitle>
+                            <CardTitle className="font-headline text-3xl tracking-tight leading-tight">An Education System That Learns While You Learn.</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="text-gray-300">
-                                This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
+                                This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.
                             </p>
-                             <Link href="/cfmas-hub" passHref>
-                                <Button variant="secondary" className="mt-4 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
-                                    Take the 27-Day Challenge <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                                </Button>
-                            </Link>
                         </CardContent>
                     </Card>
                      <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
@@ -88,6 +75,21 @@ export default function Home() {
                             </p>
                             <Link href="/methodology" className="mt-4 inline-block text-accent font-semibold group">
                                 Discover Our Methodology <ArrowRight className="inline-block ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            </Link>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
+                        <CardHeader>
+                            <CardTitle className="font-headline text-lg tracking-tight">An Empirical Learning Engine</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-gray-300">
+                                This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
+                            </p>
+                             <Link href="/cfmas-hub" passHref>
+                                <Button variant="secondary" className="mt-4 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
+                                    Take the 27-Day Challenge <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                </Button>
                             </Link>
                         </CardContent>
                     </Card>
@@ -111,7 +113,7 @@ export default function Home() {
                             </CardContent>
                              <CardContent>
                                 <Link href={card.link} passHref>
-                                    <Button size="lg" variant="ghost" className="w-full text-base justify-start items-center bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
+                                    <Button size="lg" variant="ghost" className="w-full justify-between items-center bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
                                         <span className="flex-1 text-left truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
@@ -205,5 +207,3 @@ export default function Home() {
     </main>
   );
 }
-
-    
