@@ -3,26 +3,9 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Mail, Home, BrainCircuit, Target, Zap } from 'lucide-react';
+import { Mail, Home } from 'lucide-react';
 import Link from 'next/link';
-
-const institutionalPillars = [
-    {
-        title: 'Solve the 80% Churn Rate',
-        description: "The high failure rate in licensing exams leads to massive talent churn. Our 3X accelerated learning model gets your candidates certified faster, increasing retention and reducing recruitment costs.",
-        icon: BrainCircuit
-    },
-    {
-        title: 'Mitigate S$150k Claim Risk',
-        description: "FIDReC data shows that bad advice is a significant financial risk. Our system provides an auditable, empirical record of adviser competency, moving beyond simple certification to prove true understanding.",
-        icon: Target
-    },
-    {
-        title: 'Build a Bias-Free Talent Pipeline',
-        description: "Our AI-driven assessment is purely data-driven, evaluating candidates on their cognitive abilities and learning velocity, not on their background. This allows you to identify and nurture top-tier talent that traditional methods might overlook.",
-        icon: Zap
-    },
-]
+import { institutionalPillars } from '@/lib/data/case_study_proof.json';
 
 export default function PartnerPage() {
   return (
@@ -58,7 +41,11 @@ export default function PartnerPage() {
             <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {institutionalPillars.map((pillar) => (
                     <div key={pillar.title} className="p-4 rounded-lg text-center">
-                        <pillar.icon className="w-10 h-10 text-primary mb-3 mx-auto"/>
+                        <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-primary text-primary-foreground mb-4">
+                            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={pillar.iconPath} />
+                            </svg>
+                        </div>
                         <h3 className="font-headline text-lg font-semibold mb-2">{pillar.title}</h3>
                         <p className="text-sm text-muted-foreground">{pillar.description}</p>
                     </div>

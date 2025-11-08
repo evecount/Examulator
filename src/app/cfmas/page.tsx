@@ -109,9 +109,9 @@ export default function CfmasHubPage() {
             <div className="text-center">
                 <h2 className="font-headline text-3xl font-bold text-gray-900">The Solution is a Better Engine</h2>
                 <div className="mt-4 text-muted-foreground text-lg space-y-4">
-                    <p>My name is [Founder's Name]. I'm a Quantum AI System Architect, and I was in your exact spot. I built this engine while I was studying for the exams because I was so frustrated with the broken tools.</p>
-                    <p>I didn't know I was supposed to fail. So I built a system that learns how you learn, and I passed all 4 exams in 27 days.</p>
-                    <p className="font-bold text-primary">This is not another test bank. This is my 3X accelerated, empirical learning engine.</p>
+                    <p>The "27-Day Challenge" is the real-world proof that our learning engine works. We validated our methodology in the high-stakes, high-failure environment of Singapore's CFMAS financial exams.</p>
+                    <p>As a Quantum AI Architect with no finance background, our founder passed 4 of these exams in just 27 days—a 300% acceleration over the industry standard.</p>
+                    <p className="font-bold text-primary">This is not another test bank. This is our empirical learning engine, and this is our proof.</p>
                 </div>
             </div>
         </section>

@@ -1,0 +1,114 @@
+
+{
+  "institutionalPillars": [
+    {
+      "title": "Solve the 80% Churn Rate",
+      "description": "The high failure rate in licensing exams leads to massive talent churn. Our 3X accelerated learning model gets your candidates certified faster, increasing retention and reducing recruitment costs.",
+      "iconPath": "M3 18v-6a9 9 0 0 1 18 0v6"
+    },
+    {
+      "title": "Mitigate S$150k Claim Risk",
+      "description": "FIDReC data shows that bad advice is a significant financial risk. Our system provides an auditable, empirical record of adviser competency, moving beyond simple certification to prove true understanding.",
+      "iconPath": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+    },
+    {
+      "title": "Build a Bias-Free Talent Pipeline",
+      "description": "Our AI-driven assessment is purely data-driven, evaluating candidates on their cognitive abilities and learning velocity, not on their background. This allows you to identify and nurture top-tier talent that traditional methods might overlook.",
+      "iconPath": "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"
+    }
+  ],
+  "slides": [
+    {
+      "type": "intro",
+      "title": "The Empirical Learning Pipeline",
+      "subtitle": "Building the 'Google' for Human Cognition.",
+      "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
+      "points": [
+        "The $60B EdTech market is built on a scientific 'neuromyth': the idea of 'learning styles.'",
+        "This industry fails to improve outcomes and, in high-stakes markets, creates catastrophic risk.",
+        "Why? Because no one has built the empirical pipeline to understand how humans actually learn. That's the company we are building."
+      ]
+    },
+    {
+      "type": "solution_holy_grail",
+      "title": "The Solution: Reverse-Engineering the Human Learning Model",
+      "iconPath": "M13 10h5l-4 7h-5l4-7z",
+      "points": [
+        "We are a Data & Architecture company, not an EdTech company.",
+        "Our system is built on empirical, behavioral data—tracking fatigue, error patterns, and cognitive biases in real-time, not on flawed self-reported surveys.",
+        "Our proprietary '3-Phase ML Mandate' effectively 'programs a neural network in a human, backwards,' discovering each user's unique, optimal learning path."
+      ]
+    },
+    {
+      "type": "architecture",
+      "title": "The Product: A Subject-Agnostic Utility Layer",
+      "iconPath": "M17 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2",
+      "description": "Our core IP is a scalable ML engine. The Personalized Learning Profile (PLP) is the user's key asset, creating a 'Client for Life' and forming the foundation of our proprietary Data Moat.",
+      "diagram": true
+    },
+    {
+      "type": "origin",
+      "title": "The Origin: An Outsider's Advantage",
+      "iconPath": "M13 10h5l-4 7h-5l4-7z",
+      "points": [
+        "As the founder, I was an outlier—the kid who aced tests without conventional studying.",
+        "While switching careers into Quantum AI and Finance simultaneously, I had to rediscover my own high-speed learning 'tricks' to survive.",
+        "The result? I passed 4 complex financial exams in just 27 days."
+      ]
+    },
+    {
+      "type": "aha_moment",
+      "title": "The 'Aha' Moment: I Didn't Know I Was Supposed to Fail",
+      "iconPath": "m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z",
+      "description": "I only discovered later that the industry expects failure, with 80% churn rates and candidates taking the same exam up to 9 times. I realized the problem wasn't the people; it was the terrible, outdated tools. So, during those 27 days, I coded the solution.",
+      "image_cite": "image_8fbf6e.jpg"
+    },
+    {
+      "type": "pipeline_solution",
+      "title": "The Empirical Pipeline: My 'Trick' Is The Engine",
+      "iconPath": "M17 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2",
+      "points": [
+        "This app is my 27-day method, codified. It is our '3-Phase Mandate' to reverse-engineer the human learning model.",
+        "Track A (The App): The CFMAS app is our capital-efficient proof-of-concept, making data acquisition profitable from day one.",
+        "Track B (The Pipeline): We are simultaneously pitching our ML engine to a pre-vetted list of 80+ SCI Donors, offering a pilot program to solve their recruitment bottleneck."
+      ]
+    },
+    {
+      "type": "vision",
+      "title": "The Vision: The Market is Not EdTech. The Market is Data.",
+      "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
+      "description": "EdTech is just our first, most profitable data source. The proprietary dataset we're building—a map of how humans learn, think, and communicate—has massive applications in Enterprise, Defense, Healthcare, and Foundational AI model development."
+    },
+    {
+      "type": "business_model",
+      "title": "The Business Model: Utility & Data",
+      "iconPath": "M12 2L2 7l10 5 10-5-10-5z",
+      "points": [
+        {
+          "title": "SaaS (The Utility)",
+          "description": "The 'Pay-When-You-Need' Lifetime Engine. Users (B2C and B2B) subscribe to access our ML engine and their 'Personalized Learning Profile' for life."
+        },
+        {
+          "title": "DaaS (The Data)",
+          "description": "We will license our anonymized, high-fidelity dataset on learning interventions to institutional partners, researchers, and AI labs."
+        }
+      ]
+    },
+    {
+      "type": "milestones",
+      "title": "The Milestones: Our 18-Month Path to Building the Pipeline",
+      "iconPath": "M22 11.08V12a10 10 0 1 1-5.93-9.14",
+      "timeline": [
+        { "time": "Next 3 Months", "action": "Launch CFMAS app, secure first 5 B2B pilots, and validate the 3X acceleration claim." },
+        { "time": "Next 12 Months", "action": "Convert pilots to paying contracts and launch our 'Track C' (International School) program to enrich our dataset." },
+        { "time": "Next 18 Months", "action": "Begin licensing our anonymized dataset and raise our Series A to scale the ML architecture globally." }
+      ]
+    },
+    {
+      "type": "ask",
+      "title": "The Ask: We Are Seeking Partners to Build the Empirical Pipeline",
+      "iconPath": "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z",
+      "description": "We are seeking pre-seed funding. More than just capital, we are looking for strategic partners with the vision and contacts to help us build this category-defining company. We have the founder, the proven methodology, and a capital-efficient GTM plan. Let's build the empirical future of learning."
+    }
+  ]
+}
