@@ -52,7 +52,7 @@ const heroSlides = [
     {
         title: "An Empirical Learning Engine",
         description: "This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.",
-        cta: "Take the 27-Day Challenge",
+        cta: "Start the 27-Day Challenge",
         href: "/cfmas",
     }
 ];
