@@ -71,16 +71,16 @@ export default function Header() {
         <Separator />
 
         {/* Bottom Main Nav */}
-        <div className="flex justify-between items-center h-12">
+        <div className="flex justify-between items-center py-2">
           <Link href="/" className="flex items-center gap-2 text-foreground">
               <BrainCircuit className="h-8 w-8 text-primary" />
               <span className="font-headline text-2xl font-bold tracking-tight">EXAMULATOR</span>
           </Link>
           
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+          <nav className="hidden md:flex items-center gap-1">
              {mainNavLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="text-foreground hover:text-primary transition-colors">
+              <Link key={link.href} href={link.href} className="text-foreground hover:text-primary transition-colors px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">
                 {link.text}
               </Link>
             ))}
