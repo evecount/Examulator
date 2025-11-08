@@ -24,7 +24,7 @@
       "subtitle": "Building the 'Google' for Human Cognition.",
       "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
       "points": [
-        "The $60B EdTech market is built on a scientific 'neuromyth': the idea of 'learning styles.'",
+        "The $60B EdTech market is built on a scientific 'neuromyth': self-reported surveys like Myers-Briggs or 'learning styles.'",
         "This industry fails to improve outcomes and, in high-stakes markets, creates catastrophic risk.",
         "Why? Because no one has built the empirical pipeline to understand how humans actually learn. That's the company we are building."
       ]
@@ -38,6 +38,37 @@
         "Our system is built on empirical, behavioral data—tracking fatigue, error patterns, and cognitive biases in real-time.",
         "It is not built on flawed, self-reported surveys.",
         "Our proprietary ML Mandate reverse-engineers each user's unique learning model, creating their PLM as a tangible, ownable asset."
+      ]
+    },
+    {
+      "type": "business_model",
+      "title": "The Business Model: Utility & Data",
+      "iconPath": "M12 2L2 7l10 5 10-5-10-5z",
+      "points": [
+        {
+          "title": "SaaS (The Utility)",
+          "description": "The 'Pay-When-You-Need' Lifetime Engine. Users (B2C and B2B) subscribe to access our ML engine and their 'Portable Learning Model' for life."
+        },
+        {
+          "title": "DaaS (The Data)",
+          "description": "We will license our anonymized, high-fidelity dataset on learning interventions to institutional partners, researchers, and AI labs."
+        }
+      ]
+    },
+    {
+      "type": "data_moat",
+      "title": "The Data Moat: Compressing Variance from 2^4 vs. 2^1 Dimensions",
+      "subtitle": "Our competitive advantage is not just collecting more data, but extracting higher-quality signals from it.",
+      "iconPath": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
+      "points": [
+        {
+          "title": "Traditional EdTech (Low-Dimensional Data)",
+          "description": "Operates on a binary state space of **2^1**: **Correct/Incorrect**. This is a single, low-fidelity bit of information that cannot explain *why* a student fails."
+        },
+        {
+          "title": "Our Empirical Pipeline (High-Fidelity Signals)",
+          "description": "We capture a multi-dimensional vector per interaction (TTA, ACF, etc.), a state space of at least **2^4**. Our models then **compress the variance** in this data to create a single, powerful signal: **Cognitive Dissonance**. This is our irrefutable data moat."
+        }
       ]
     },
     {
@@ -72,37 +103,6 @@
         "This app is my 27-day method, codified. It automates the manual process I used to build my own PLM.",
         "Track A (The App): The CFMAS app is our capital-efficient proof-of-concept, making data acquisition (PLM creation) profitable from day one.",
         "Track B (The Pipeline): We are simultaneously pitching our ML engine to a pre-vetted list of 80+ SCI Donors, offering a pilot program to solve their recruitment bottleneck."
-      ]
-    },
-    {
-      "type": "business_model",
-      "title": "The Business Model: Utility & Data",
-      "iconPath": "M12 2L2 7l10 5 10-5-10-5z",
-      "points": [
-        {
-          "title": "SaaS (The Utility)",
-          "description": "The 'Pay-When-You-Need' Lifetime Engine. Users (B2C and B2B) subscribe to access our ML engine and their 'Portable Learning Model' for life."
-        },
-        {
-          "title": "DaaS (The Data)",
-          "description": "We will license our anonymized, high-fidelity dataset on learning interventions to institutional partners, researchers, and AI labs."
-        }
-      ]
-    },
-    {
-      "type": "data_moat",
-      "title": "The Data Moat: Compressing Variance from High-Dimensional Data",
-      "subtitle": "Our competitive advantage is not just collecting more data, but extracting higher-quality signals from it.",
-      "iconPath": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
-      "points": [
-        {
-          "title": "Traditional EdTech (Low-Dimensional Data)",
-          "description": "Operates on a binary: **Correct/Incorrect**. This is a state space of **2^1**. It's a single, low-fidelity bit of information that cannot explain *why* a student fails."
-        },
-        {
-          "title": "Our Empirical Pipeline (High-Fidelity Signals)",
-          "description": "We capture a high-dimensional vector per interaction (TTA, ACF, Accuracy) — a state space of at least **2^4**. Our ML models then **compress the variance** in this data to create a single, powerful signal: **Cognitive Dissonance**. This is our irrefutable data moat."
-        }
       ]
     },
     {
