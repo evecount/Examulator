@@ -4,7 +4,7 @@
 import * as React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home } from 'lucide-react';
+import { Home, Zap, Shield, BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
@@ -41,6 +41,52 @@ const renderPoints = (pointsData: any) => (
                 <li key={i} className="text-muted-foreground" dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
             ))}
         </ul>
+    </div>
+);
+
+const renderPlmCard = (plmData: any) => (
+    <div className="mt-6 max-w-2xl mx-auto">
+        <Card className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white border-primary shadow-2xl">
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl text-amber-400">Portable Learning Model</CardTitle>
+                <CardDescription className="text-gray-400 font-mono text-sm">{plmData.learner_token}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="grid grid-cols-2 gap-4 text-center">
+                    <div className="bg-white/10 p-4 rounded-lg">
+                        <p className="text-sm text-gray-300">Validated Acceleration</p>
+                        <p className="text-3xl font-bold text-white">{plmData.acceleration_rate}x</p>
+                    </div>
+                    <div className="bg-white/10 p-4 rounded-lg">
+                        <p className="text-sm text-gray-300">Primary Cognitive Bias</p>
+                        <p className="text-lg font-semibold text-white mt-2">{plmData.primary_cognitive_bias}</p>
+                    </div>
+                </div>
+                 <div>
+                    <h4 className="font-semibold text-gray-300 mb-2">Key Mastery Metrics</h4>
+                    <div className="space-y-2 text-sm">
+                        <div className="flex items-center gap-2 p-3 bg-white/5 rounded">
+                            <Zap className="h-5 w-5 text-green-400"/>
+                            <div>
+                                <span className="text-gray-400">Optimal Intervention:</span>
+                                <strong className="ml-2 font-mono text-green-300">{plmData.optimal_intervention}</strong>
+                            </div>
+                        </div>
+                         <div className="flex items-start gap-2 p-3 bg-white/5 rounded">
+                            <BrainCircuit className="h-5 w-5 text-cyan-400 mt-1"/>
+                            <div>
+                                <span className="text-gray-400">Mastered High-Dissonance Concepts:</span>
+                                <ul className="list-disc pl-5 mt-1">
+                                    {(plmData.mastered_concepts as string[]).map(concept => (
+                                        <li key={concept} className="font-mono text-cyan-300">{concept}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
     </div>
 );
 
@@ -116,6 +162,7 @@ export default function PitchDeckPage() {
                      {slide.type === 'cfo_perspective' && 'roiPoints' in slide && slide.roiPoints && renderPoints(slide.roiPoints)}
                      {slide.type === 'coo_perspective' && 'timelineTable' in slide && slide.timelineTable && renderTable(slide.timelineTable)}
                      {slide.type === 'coo_perspective' && 'strategyPoints' in slide && slide.strategyPoints && renderPoints(slide.strategyPoints)}
+                    {slide.type === 'founder_plm_card' && 'plm' in slide && slide.plm && renderPlmCard(slide.plm)}
                     {slide.type === 'ask' && (
                          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
                             <div className="text-center p-8 border-dashed border-2 border-primary rounded-lg">

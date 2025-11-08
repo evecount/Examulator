@@ -41,6 +41,22 @@
       ]
     },
     {
+      "type": "founder_plm_card",
+      "title": "The Proof: The Founder's Portable Learning Model (PLM)",
+      "subtitle": "This is the validated output from our ML pipeline—the empirical proof of the 27-day case study.",
+      "iconPath": "M12 2L2 7l10 5 10-5-10-5z",
+      "plm": {
+        "learner_token": "PLM-01-FOUNDER-ALPHA-7B",
+        "acceleration_rate": 3.1,
+        "primary_cognitive_bias": "First_Principle_Thinking",
+        "mastered_concepts": [
+          "RES5_C01_Ethics_vs_Regulations",
+          "M9A_C04_Options_vs_Futures"
+        ],
+        "optimal_intervention": "INITIATE_CONFLICT_QUIZ"
+      }
+    },
+    {
       "type": "business_model",
       "title": "The Business Model: Utility & Data",
       "iconPath": "M12 2L2 7l10 5 10-5-10-5z",
