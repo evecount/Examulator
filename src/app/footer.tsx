@@ -1,7 +1,7 @@
 
 import Link from 'next/link';
 import { BrainCircuit, BookOpen } from 'lucide-react';
-import { Button } from './ui/button';
+import { Button } from '@/components/ui/button';
 
 const footerLinks = {
     "Exams & Learning": [
@@ -12,7 +12,6 @@ const footerLinks = {
     "Company": [
         { href: '/for-parents', text: 'For Parents' },
         { href: '/partner', text: 'For Institutions' },
-        { href: 'https://www.linkedin.com/company/examulator/', text: 'Contact Us (LinkedIn)' },
         { href: '/research', text: 'Our Research' },
         { href: '/whitepaper', text: 'Manifesto' },
     ],
@@ -24,16 +23,16 @@ const footerLinks = {
         { href: '/cpf', text: 'CPF Reference Guide' },
         { href: '/ratios', text: 'Financial Ratios' },
     ],
-    "Account": [
-        { href: '/login', text: 'Login' },
-        { href: '/join', text: 'Sign Up / Join' },
+    "Account & Legal": [
         { href: '/profile', text: 'My Profile' },
+        { href: '/join', text: 'Join' },
+        { href: 'https://www.linkedin.com/company/examulator/', text: 'Contact Us (LinkedIn)' },
     ]
 }
 
 export default function Footer() {
     return (
-        <footer className="bg-gray-900 text-gray-300">
+        <footer className="bg-primary text-primary-foreground">
             <div className="container mx-auto px-4 py-12">
                 <div className="border-b border-gray-700 pb-8 mb-8">
                     <div className="flex flex-col sm:flex-row justify-between items-center gap-6">

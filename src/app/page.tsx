@@ -41,8 +41,8 @@ export default function Home() {
   return (
     <main className="bg-background">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] w-full flex items-center justify-center text-white text-center py-20">
-            <div className="absolute inset-0 bg-black/50 z-10" />
+        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-white text-center py-20">
+            <div className="absolute inset-0 bg-black/60 z-10" />
             {heroImage && (
                  <Image
                     src={heroImage.imageUrl}
@@ -55,40 +55,56 @@ export default function Home() {
             )}
             <div className="relative z-20 container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                  <div className="text-left">
-                    <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight shadow-lg">
+                    <h1 className="font-headline text-4xl md:text-6xl font-extrabold tracking-tight leading-tight shadow-lg">
                         An Education System That Learns While You Learn.
                     </h1>
-                    <p className="mt-4 text-lg md:text-xl max-w-2xl shadow-md text-gray-200">
+                    <p className="mt-6 text-lg md:text-xl max-w-2xl shadow-md text-gray-200">
                         This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.
                     </p>
                 </div>
-                <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-lg">Inspired by Nobel-Winning Science</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-gray-300">
-                            Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
-                        </p>
-                        <Link href="/methodology" className="text-accent hover:underline font-semibold flex items-center gap-2 mt-4">
-                            <BrainCircuit className="w-4 h-4" />
-                            Discover Our Methodology →
-                        </Link>
-                    </CardContent>
-                </Card>
+                <div className="flex flex-col gap-4">
+                    <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
+                        <CardHeader>
+                            <CardTitle className="font-headline text-lg tracking-tight">An Empirical Learning Engine</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-gray-300">
+                                This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
+                            </p>
+                            <Link href="/cfmas-hub" className="text-accent hover:underline font-semibold flex items-center gap-2 mt-4 text-sm">
+                                <Zap className="w-4 h-4" />
+                                Take the 27-Day Challenge →
+                            </Link>
+                        </CardContent>
+                    </Card>
+                     <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
+                        <CardHeader>
+                            <CardTitle className="font-headline text-lg tracking-tight">Inspired by Nobel-Winning Science</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-gray-300">
+                                Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
+                            </p>
+                            <Link href="/methodology" className="text-accent hover:underline font-semibold flex items-center gap-2 mt-4 text-sm">
+                                <BrainCircuit className="w-4 h-4" />
+                                Discover Our Methodology →
+                            </Link>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
         </section>
 
         {/* Grey Band Section */}
-        <section className="bg-primary text-primary-foreground py-16">
+        <section className="bg-primary text-primary-foreground py-20">
             <div className="container mx-auto text-center">
-                 <h2 className="font-headline text-3xl font-bold">Choose Your Path:</h2>
+                 <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Choose Your Path</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
                     {audienceFunnel.map((card, index) => (
                         <Card key={index} className="bg-secondary text-secondary-foreground text-left flex flex-col transition-colors duration-300 hover:bg-card hover:text-card-foreground group">
                             <CardHeader>
                                 <card.icon className="h-10 w-10 text-primary group-hover:text-accent mb-4" />
-                                <CardTitle className="font-headline text-2xl font-bold">{card.title}</CardTitle>
+                                <CardTitle className="font-headline text-2xl font-bold tracking-tight">{card.title}</CardTitle>
                             </CardHeader>
                             <CardContent className="flex-grow">
                                 <CardDescription className="text-base text-muted-foreground group-hover:text-card-foreground/80">{card.description}</CardDescription>
@@ -96,7 +112,7 @@ export default function Home() {
                              <CardContent>
                                  <Link href={card.link} passHref>
                                     <Button size="lg" variant="ghost" className="w-full text-base justify-between bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
-                                        <span className="truncate">{card.cta}</span>
+                                        <span className="flex-1 text-left truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
                                 </Link>
@@ -110,7 +126,7 @@ export default function Home() {
         {/* Alternating Content Section */}
         <section className="py-20">
             <div className="container mx-auto">
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {methodImage && (
                         <div className={`relative w-full h-96 overflow-hidden shadow-2xl`}>
                             <Image
@@ -124,12 +140,12 @@ export default function Home() {
                     )}
                     <div className={`text-left`}>
                         <Card className="bg-transparent border-none shadow-none">
-                            <CardHeader>
+                            <CardHeader className="p-0">
                                 <Target className="h-10 w-10 text-primary mb-4" />
-                                <CardTitle className="font-headline text-3xl font-bold text-foreground">The EXAMULATOR Method</CardTitle>
+                                <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">The EXAMULATOR Method</CardTitle>
                             </CardHeader>
                             <CardContent className="p-0">
-                                <CardDescription className="text-lg text-muted-foreground mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
+                                <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
                                  <Link href="/methodology" passHref>
                                     <Button size="lg" variant="secondary" className="text-base group">
                                         Discover the Four Pillars <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -154,12 +170,12 @@ export default function Home() {
                     </div>
                     <div className={`text-left md:order-first`}>
                         <Card className="bg-transparent border-none shadow-none">
-                            <CardHeader>
+                            <CardHeader className="p-0">
                                 <Zap className="h-10 w-10 text-primary mb-4" />
-                                <CardTitle className="font-headline text-3xl font-bold text-foreground">What The AI Can Do</CardTitle>
+                                <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">What The AI Can Do</CardTitle>
                             </CardHeader>
                             <CardContent className="p-0">
-                                <CardDescription className="text-lg text-muted-foreground mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</CardDescription>
+                                <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</CardDescription>
                                  <Link href="/custom-exam" passHref>
                                     <Button size="lg" variant="secondary" className="text-base group">
                                         Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -175,12 +191,12 @@ export default function Home() {
       
        <div className="py-16 border-t border-border text-center text-muted-foreground">
           <div className="container mx-auto">
-            <h3 className="font-headline text-lg font-semibold text-foreground">Inspired by Nobel-Winning Science</h3>
+            <h3 className="font-headline text-lg font-semibold text-foreground tracking-tight">An Empirical Learning Engine</h3>
             <p className="mt-2 max-w-2xl mx-auto text-sm">
-                Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
+                This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
             </p>
             <p className="mt-4">
-                <Link href="/methodology" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2">
+                <Link href="/methodology" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2 text-sm">
                     <BrainCircuit className="w-4 h-4" />
                     Discover Our Methodology →
                 </Link>
