@@ -111,7 +111,7 @@ export default function Home() {
                     <CarouselContent className="h-full">
                         {heroSlides.map((slide, index) => (
                             <CarouselItem key={index} className="h-full flex items-center justify-center">
-                                <div className="text-center p-4">
+                                <div className="text-center p-4 flex flex-col justify-center">
                                      <h1 className="font-headline text-3xl md:text-5xl font-bold max-w-3xl mx-auto">{slide.title}</h1>
                                      <p className="mt-4 text-base md:text-lg text-gray-300 max-w-2xl mx-auto">{slide.description}</p>
                                      {slide.cta && slide.href && (
