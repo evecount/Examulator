@@ -31,45 +31,46 @@
     },
     {
       "type": "solution_holy_grail",
-      "title": "The Solution: Reverse-Engineering the Human Learning Model",
+      "title": "The Solution: The Portable Learning Model (PLM)",
+      "subtitle": "The PLM is the user's cognitive fingerprint—an empirical, transferable data asset that maps their unique path to mastery.",
       "iconPath": "M13 10h5l-4 7h-5l4-7z",
       "points": [
-        "We are a Data & Architecture company, not an EdTech company.",
-        "Our system is built on empirical, behavioral data—tracking fatigue, error patterns, and cognitive biases in real-time, not on flawed self-reported surveys.",
-        "Our proprietary '3-Phase ML Mandate' effectively 'programs a neural network in a human, backwards,' discovering each user's unique, optimal learning path."
+        "Our system is built on empirical, behavioral data—tracking fatigue, error patterns, and cognitive biases in real-time.",
+        "It is not built on flawed, self-reported surveys.",
+        "Our proprietary ML Mandate reverse-engineers each user's unique learning model, creating their PLM as a tangible, ownable asset."
       ]
     },
     {
       "type": "architecture",
       "title": "The Product: A Subject-Agnostic Utility Layer",
       "iconPath": "M17 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2",
-      "description": "Our core IP is a scalable ML engine. The Personalized Learning Profile (PLP) is the user's key asset, creating a 'Client for Life' and forming the foundation of our proprietary Data Moat.",
+      "description": "Our core IP is a scalable ML engine. The Portable Learning Model (PLM) is the user's key asset, creating a 'Client for Life' and forming the foundation of our proprietary Data Moat.",
       "diagram": true
     },
     {
       "type": "origin",
-      "title": "The Origin: An Outsider's Advantage",
+      "title": "The Origin: Manually Building the First PLM",
       "iconPath": "M13 10h5l-4 7h-5l4-7z",
       "points": [
-        "As the founder, I was an outlier—the kid who aced tests without conventional studying.",
         "While switching careers into Quantum AI and Finance simultaneously, I had to rediscover my own high-speed learning 'tricks' to survive.",
-        "The result? I passed 4 complex financial exams in just 27 days."
+        "To pass 4 complex financial exams in just 27 days, I was unknowingly building my own **Portable Learning Model (PLM)** manually—by tracking my own dissonance, friction points, and 'aha' moments.",
+        "The result was the first, human-driven proof-of-concept for our entire methodology."
       ]
     },
     {
       "type": "aha_moment",
       "title": "The 'Aha' Moment: I Didn't Know I Was Supposed to Fail",
       "iconPath": "m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z",
-      "description": "I only discovered later that the industry expects failure, with 80% churn rates and candidates taking the same exam up to 9 times. I realized the problem wasn't the people; it was the terrible, outdated tools. So, during those 27 days, I coded the solution.",
+      "description": "I only discovered later that the industry expects failure, with 80% churn rates and candidates taking the same exam up to 9 times. I realized my 'trick' wasn't a trick; it was a better system. So, during those 27 days, I coded the Examulator—the tool to automate the creation of a PLM for anyone.",
       "image_cite": "image_8fbf6e.jpg"
     },
     {
       "type": "pipeline_solution",
-      "title": "The Empirical Pipeline: My 'Trick' Is The Engine",
+      "title": "The Empirical Pipeline: The App Automates the PLM",
       "iconPath": "M17 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2",
       "points": [
-        "This app is my 27-day method, codified. It is our '3-Phase Mandate' to reverse-engineer the human learning model.",
-        "Track A (The App): The CFMAS app is our capital-efficient proof-of-concept, making data acquisition profitable from day one.",
+        "This app is my 27-day method, codified. It automates the manual process I used to build my own PLM.",
+        "Track A (The App): The CFMAS app is our capital-efficient proof-of-concept, making data acquisition (PLM creation) profitable from day one.",
         "Track B (The Pipeline): We are simultaneously pitching our ML engine to a pre-vetted list of 80+ SCI Donors, offering a pilot program to solve their recruitment bottleneck."
       ]
     },
@@ -86,7 +87,7 @@
       "points": [
         {
           "title": "SaaS (The Utility)",
-          "description": "The 'Pay-When-You-Need' Lifetime Engine. Users (B2C and B2B) subscribe to access our ML engine and their 'Personalized Learning Profile' for life."
+          "description": "The 'Pay-When-You-Need' Lifetime Engine. Users (B2C and B2B) subscribe to access our ML engine and their 'Portable Learning Model' for life."
         },
         {
           "title": "DaaS (The Data)",
@@ -112,7 +113,7 @@
       "table": {
         "headers": ["Domain", "Entity Being Indexed", "Metric for Structural Difficulty (CDS)"],
         "rows": [
-          { "domain": "Cognitive (Examulator)", "entity": "Human Awareness / PLN", "metric": "Conceptual Distance (Cognitive Effort to Distinguish Concepts)." },
+          { "domain": "Cognitive (Examulator)", "entity": "Human Awareness / PLM", "metric": "Conceptual Distance (Cognitive Effort to Distinguish Concepts)." },
           { "domain": "Classical Computing", "entity": "NP-Hard Problem Instances", "metric": "Algorithmic Distance (Shared Failure Rate across solutions)." },
           { "domain": "Quantum Physics", "entity": "Quantum Problem Instances", "metric": "Inverse Entanglement Strength (Cost of Decoherence/Unstable Link between Qubits)." }
         ]
