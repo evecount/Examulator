@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Briefcase, Users, BrainCircuit, Zap } from 'lucide-react';
+import { ArrowRight, GraduationCap, Briefcase, Users, BrainCircuit, Zap, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
@@ -54,15 +54,27 @@ const heroSlides = [
         cta: "Take the 27-Day Challenge",
         href: "/cfmas-hub",
     }
-]
+];
+
+const rotatingBenefits = [
+    'AI-Powered Dynamic Questions',
+    'Adaptive Knowledge Gap Training',
+    'Concept Bottleneck Identification',
+    'Harder-Than-Real Mock Exams',
+    'Empirical, Bias-Free Learning',
+];
 
 export default function Home() {
     const heroImage = PlaceHolderImages.find(img => img.id === 'homepage-hero');
     const methodImage = PlaceHolderImages.find(img => img.id === 'method-image');
     const aiImage = PlaceHolderImages.find(img => img.id === 'ai-image');
 
-    const plugin = React.useRef(
+    const heroPlugin = React.useRef(
         Autoplay({ delay: 5000, stopOnInteraction: true })
+    );
+
+    const benefitsPlugin = React.useRef(
+        Autoplay({ delay: 3000, stopOnInteraction: true })
     )
 
   return (
@@ -84,10 +96,10 @@ export default function Home() {
 
             <div className="relative z-20 container mx-auto px-4 min-h-[60vh] flex items-center justify-center">
                  <Carousel 
-                    plugins={[plugin.current]}
+                    plugins={[heroPlugin.current]}
                     className="w-full max-w-4xl"
-                    onMouseEnter={plugin.current.stop}
-                    onMouseLeave={plugin.current.reset}
+                    onMouseEnter={heroPlugin.current.stop}
+                    onMouseLeave={heroPlugin.current.reset}
                 >
                     <CarouselContent>
                         {heroSlides.map((slide, index) => (
@@ -110,23 +122,52 @@ export default function Home() {
             </div>
         </section>
 
-        {/* Grey Band Section */}
-        <section className="bg-primary text-primary-foreground py-20">
+        {/* Rotating Benefits Section */}
+         <section className="bg-primary text-primary-foreground py-6">
+            <div className="container mx-auto">
+                 <Carousel
+                    plugins={[benefitsPlugin.current]}
+                    className="w-full max-w-4xl mx-auto"
+                    opts={{
+                        align: "start",
+                        loop: true,
+                    }}
+                    onMouseEnter={benefitsPlugin.current.stop}
+                    onMouseLeave={benefitsPlugin.current.reset}
+                >
+                    <CarouselContent className="-ml-2 md:-ml-4">
+                        {rotatingBenefits.map((benefit, index) => (
+                            <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/3">
+                                <div className="p-1">
+                                    <div className="flex items-center justify-center gap-2 text-center p-4">
+                                        <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                                        <span className="font-semibold truncate">{benefit}</span>
+                                    </div>
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                </Carousel>
+            </div>
+        </section>
+
+        {/* Audience Funnel Section */}
+        <section className="bg-secondary py-20">
             <div className="container mx-auto text-center">
                  <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Choose Your Path</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
                     {audienceFunnel.map((card, index) => (
-                        <Card key={index} className="bg-secondary text-secondary-foreground text-left flex flex-col transition-colors duration-300 hover:bg-card hover:text-card-foreground group">
+                        <Card key={index} className="bg-card text-card-foreground text-left flex flex-col transition-colors duration-300 hover:bg-card hover:text-card-foreground group border-border hover:border-primary/50 hover:shadow-xl">
                             <CardHeader>
                                 <card.icon className="h-10 w-10 text-primary group-hover:text-accent mb-4" />
                                 <CardTitle className="font-headline text-2xl font-bold tracking-tight">{card.title}</CardTitle>
                             </CardHeader>
                             <CardContent className="flex-grow">
-                                <CardDescription className="text-base text-muted-foreground group-hover:text-card-foreground/80">{card.description}</CardDescription>
+                                <CardDescription className="text-base text-muted-foreground">{card.description}</CardDescription>
                             </CardContent>
                              <CardContent>
                                 <Link href={card.link} passHref>
-                                    <Button size="lg" variant="ghost" className="w-full justify-start items-center bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground text-left">
+                                    <Button size="lg" variant="secondary" className="w-full justify-start items-center text-left group-hover:bg-accent group-hover:text-accent-foreground">
                                         <span className="flex-1 truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
@@ -139,8 +180,8 @@ export default function Home() {
         </section>
 
         {/* Alternating Content Section */}
-        <section className="py-16">
-            <div className="container mx-auto space-y-16">
+        <section className="py-20">
+            <div className="container mx-auto space-y-20">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {methodImage && (
                         <div className={`relative w-full h-96 overflow-hidden shadow-2xl`}>
