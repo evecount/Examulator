@@ -10,6 +10,8 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
+import type { EmblaCarouselType } from 'embla-carousel-react';
+
 
 const audienceFunnel = [
     {
