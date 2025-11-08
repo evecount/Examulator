@@ -8,6 +8,29 @@ import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import plmData from '@/lib/data/founder-plm-profile.json';
 
+const dissonanceAlgorithm = {
+    title: 'Core Dissonance Learning Mechanism',
+    description: 'This is the recalibrated algorithm for case studies, designed to trigger specific AI interventions when high cognitive dissonance is detected at critical decision points.',
+    steps: [
+        {
+            title: '1. Core State Trigger: High Friction at a Decision Point',
+            content: 'The algorithm activates when the learner\'s **Friction Score (Fs)** surpasses a set threshold while they are at a **Decision Point Tag (DPT)** within a case study. This indicates significant struggle.',
+        },
+        {
+            title: '2. Inputs: Quantifying Dissonance',
+            content: 'The Friction Score is calculated primarily from two raw inputs: **Answer Change Frequency (ACF)**, which measures doubt, and **Time-to-Answer (TTA)**, which measures cognitive latency.',
+        },
+        {
+            title: '3. Action: AI-Powered Interventions',
+            content: 'Based on the context of the dissonance, the RL Agent issues a targeted command:',
+            subPoints: [
+                '**`INITIATE_SCENARIO_DISTINCTION_DRILL`**: Triggered by a high Conceptual Distance Score (CDS) between two conflicting decision points. The AI presents a side-by-side comparison of the confusing facts.',
+                '**`INITIATE_DECISION_TREE_REPLAY`**: Triggered by high friction on a single decision point. The AI presents a simplified replay of the logical path for that specific decision.'
+            ]
+        }
+    ]
+}
+
 export default function PlmProfilePage() {
 
   return (
@@ -107,6 +130,30 @@ export default function PlmProfilePage() {
                     </Table>
                 </div>
 
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>{dissonanceAlgorithm.title}</CardTitle>
+                <CardDescription>
+                    {dissonanceAlgorithm.description}
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {dissonanceAlgorithm.steps.map((step, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <h4 className="font-headline font-semibold" dangerouslySetInnerHTML={{ __html: step.title.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                        <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: step.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                        {step.subPoints && (
+                             <ul className="list-disc pl-5 mt-2 space-y-2">
+                                {step.subPoints.map((sub, sIndex) => (
+                                    <li key={sIndex} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: sub.replace(/`([^`]+)`/g, '<code class="bg-muted text-foreground font-mono p-1 rounded-sm text-xs">$1</code>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                ))}
             </CardContent>
         </Card>
         
