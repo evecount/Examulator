@@ -16,7 +16,7 @@ const audienceFunnel = [
         icon: GraduationCap,
         title: "For the CFMAS Student",
         description: "Our '27-Day Challenge' proves our ML engine works. We offer a 3X accelerated, guaranteed pass for the high-stakes CFMAS exams.",
-        link: "/cfmas-hub",
+        link: "/cfmas",
         cta: "Start the 27-Day Challenge",
     },
     {
@@ -52,7 +52,7 @@ const heroSlides = [
         title: "An Empirical Learning Engine",
         description: "This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.",
         cta: "Take the 27-Day Challenge",
-        href: "/cfmas-hub",
+        href: "/cfmas",
     }
 ];
 
@@ -135,9 +135,9 @@ export default function Home() {
                     onMouseEnter={benefitsPlugin.current.stop}
                     onMouseLeave={benefitsPlugin.current.reset}
                 >
-                    <CarouselContent className="-ml-2 md:-ml-4">
+                    <CarouselContent>
                         {rotatingBenefits.map((benefit, index) => (
-                            <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/3">
+                            <CarouselItem key={index}>
                                 <div className="p-1">
                                     <div className="flex items-center justify-center gap-2 text-center p-4">
                                         <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
