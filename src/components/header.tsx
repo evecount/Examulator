@@ -29,7 +29,7 @@ export default function Header() {
   const { user, loading } = useUser();
 
   return (
-    <header className="bg-card text-foreground shadow-md sticky top-0 z-50">
+    <header className="bg-card text-card-foreground shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4">
         {/* Top Utility Bar */}
         <div className="flex justify-end items-center h-10 text-xs text-muted-foreground">

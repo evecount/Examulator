@@ -64,7 +64,7 @@ export default function Home() {
         </section>
 
         {/* Grey Band Section */}
-        <section className="bg-card text-foreground py-16 text-center">
+        <section className="bg-primary text-primary-foreground py-16 text-center">
             <div className="container mx-auto">
                  <h2 className="font-headline text-3xl font-bold">Choose Your Path:</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
@@ -92,7 +92,7 @@ export default function Home() {
 
         {/* Alternating Content Section */}
         <section className="py-20">
-            <div className="container mx-auto space-y-20">
+            <div className="container mx-auto">
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {methodImage && (
                         <div className={`relative w-full h-96 overflow-hidden shadow-2xl`}>
@@ -123,7 +123,7 @@ export default function Home() {
                     </div>
                 </div>
 
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mt-20">
                      <div className={`relative w-full h-96 overflow-hidden shadow-2xl md:order-last`}>
                         {aiImage && (
                             <Image
