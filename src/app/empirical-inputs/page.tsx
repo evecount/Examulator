@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck } from 'lucide-react';
+import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck, Share2 } from 'lucide-react';
 import Link from 'next/link';
 
 const cognitiveDissonanceMetrics = [
@@ -33,6 +33,14 @@ const bridgeMetrics = [
     { input: 'Content Distillation Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).' },
     { input: 'Fatigue-Exit Correlation', metric: 'Strategy Outlier Flag (M8 Filter)', purpose: 'Identifies Cognitive Kryptonite. Data is used to flag when the student requires a strategic shift (e.g., from long text to video tutorials) to prevent failure.' }
 ];
+
+const pcmMetrics = [
+    { name: 'Intent Specificity', measurement: 'Count of explicit references (file paths, component names, function signatures) vs. abstract requests.', metric: 'Assertion Score' },
+    { name: 'Confidence Score (Human-Provided)', measurement: 'A user-provided float (0.0 to 1.0) indicating how exploratory vs. deterministic a request is.', metric: 'Assurance Score' },
+    { name: 'Correction Frequency', measurement: 'Rate of prompts requiring correction or regeneration (e.g., "No, that\'s not right...").', metric: 'Inverse of Coherence Latency' },
+    { name: 'Example Provision Rate', measurement: 'Frequency of concrete examples (code snippets, data schemas) provided in prompts.', metric: 'Assurance Score' }
+];
+
 
 export default function EmpiricalInputsPage() {
     return (
@@ -179,6 +187,32 @@ export default function EmpiricalInputsPage() {
                         </div>
                     </CardContent>
                 </Card>
+                <Card className="border-orange-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Share2 className="text-orange-600"/>Building the Portable Collaboration Model (PCM): Empirical Inputs</CardTitle>
+                        <CardDescription>To make our collaboration empirical, we must define the inputs that measure Assertion and Assurance, allowing the AI to build a model of its human partner.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-1/4">Metric Name</TableHead>
+                                    <TableHead className="w-1/3">Measurement Requirement</TableHead>
+                                    <TableHead>Core Metric Supported</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {pcmMetrics.map((item) => (
+                                    <TableRow key={item.name}>
+                                        <TableCell className="font-bold font-mono text-orange-700">{item.name}</TableCell>
+                                        <TableCell className="text-sm">{item.measurement}</TableCell>
+                                        <TableCell className="text-sm font-semibold text-muted-foreground">{item.metric}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
             </div>
         </main>
     );
@@ -188,3 +222,4 @@ export default function EmpiricalInputsPage() {
     
 
     
+
