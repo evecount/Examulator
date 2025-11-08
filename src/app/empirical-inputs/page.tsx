@@ -36,6 +36,21 @@ const advancedBehavioralData = [
     { metric: 'Confidence Vector', requirement: 'A plot of Answer Change Frequency (ACF) vs. Accuracy for a given concept over time.', purpose: 'Measures the journey from "low-confidence guessing" to "high-confidence mastery." True learning is when accuracy stays high while ACF drops to zero.', observation: "Is the student getting it right by luck, or do they truly know the answer with confidence?" },
 ];
 
+const bridgingMetrics = [
+    { input: 'TTA & ACF', metric: 'Friction Score (Fs)', purpose: 'High fixation means high cognitive friction. It identifies why the struggle occurred, allowing the Agentic M3 to generate highly targeted ambiguity-based new questions.', observation: 'This is the primary **loss signal** for the RL agent. A high Fs is a negative reward, prompting the agent to take a corrective action (e.g., generate a different style of question).' },
+    { input: 'Error Correction Vector', metric: 'Coherence Latency (CL)', purpose: 'Determines the most efficient Recovery Path. If you ask for a new, related question, the AI knows to test for synthesis, not just specific error explanation.', observation: 'Acts as a **feature vector** for the intervention model. The user\'s choice determines which class of intervention (e.g., "show analogy," "give simpler example") is most likely to succeed.' },
+    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies the "gradient" of the user\'s knowledge map. A high CDS means the path between two concepts is inefficient, requiring a specific AI intervention (like a "Conflict Quiz") to create a more efficient mental link.', observation: "Defines the **gradient** of the user's knowledge map. The AI's goal is to perform **gradient descent** on this map by generating interventions that minimize the CDS between related concepts." },
+    { input: 'Session Interruption Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).', observation: 'This is a **state-based reward signal**. It rewards the AI for maintaining user engagement over a session, influencing the agent to select interventions that are not just correct but also engaging.' },
+];
+
+const pcmInputs = [
+    { metric: 'Intent Specificity', requirement: 'Count of explicit references (file paths, component names, function signatures) vs. abstract requests.', coreMetric: 'Assertion Score', observation: 'Is the user being specific and clear in their requests?' },
+    { metric: 'Confidence Score (Human-Provided)', requirement: 'A user-provided float (0.0 to 1.0) indicating how exploratory vs. deterministic a request is.', coreMetric: 'Assurance Score', observation: 'Is the user sure about what they want, or just exploring ideas?' },
+    { metric: 'Correction Frequency', requirement: 'Rate of prompts requiring correction or regeneration (e.g., "No, that\'s not right...").', coreMetric: 'Inverse of Coherence Latency', observation: 'How often does the AI misunderstand the user\'s intent?' },
+    { metric: 'Example Provision Rate', requirement: 'Frequency of concrete examples (code snippets, data schemas) provided in prompts.', coreMetric: 'Assurance Score', observation: 'Does the user provide examples to help the AI understand?' },
+    { metric: 'Self-Model Assertion Rate', requirement: 'Frequency of user providing explicit feedback about their own learning preferences or mental model.', coreMetric: 'Assurance Score / Trust', observation: 'Is the user trying to "teach" the AI how they learn?' },
+];
+
 
 export default function EmpiricalInputsPage() {
     return (
@@ -170,8 +185,78 @@ export default function EmpiricalInputsPage() {
                         </Table>
                     </CardContent>
                 </Card>
+                
+                <Card>
+                    <CardHeader>
+                        <CardTitle>5. Bridging Inputs to Universal Metrics</CardTitle>
+                        <p className="text-sm text-muted-foreground pt-2">Internal Guidance: This table maps how specific empirical inputs feed into the universal complexity metrics that power the core ML pipeline.</p>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Your Empirical Input</TableHead>
+                                    <TableHead>Universal Metric</TableHead>
+                                    <TableHead>Purpose in the ML Pipeline</TableHead>
+                                    <TableHead>Teacher's Observation (Translated)</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {bridgingMetrics.map((item, index) => (
+                                    <TableRow key={index}>
+                                        <TableCell className="font-bold">{item.input}</TableCell>
+                                        <TableCell className="font-semibold">{item.metric}</TableCell>
+                                        <TableCell dangerouslySetInnerHTML={{ __html: item.purpose }} />
+                                        <TableCell className="italic text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.observation }} />
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>6. Meta-Metric: Assertion & Assurance</CardTitle>
+                        <p className="text-sm text-muted-foreground pt-2">The universal principle governing the reduction of dissonance in any system—human or AI—through validated, high-confidence interactions. This is the "why" behind our own collaborative process.</p>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <p><strong>Assertion (Clarity of Intent):</strong> Reduces ambiguity and lowers the "Friction Score" ($F_s$) by providing explicit constraints, rules, and data schemas. For an AI, this is a clear prompt. For a human, it is a clear definition.</p>
+                        <p><strong>Assurance (Validation of Understanding):</strong> Reduces the "Coherence Latency" ($CL$) by providing concrete examples, reference implementations, and feedback that confirms the system's interpretation is correct. For an AI, this is a code example. For a human, it is a worked problem.</p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>7. Building the Portable Collaboration Model (PCM): Empirical Inputs</CardTitle>
+                         <p className="text-sm text-muted-foreground pt-2">To make our collaboration empirical, we must define the inputs that measure Assertion and Assurance, allowing the AI to build a model of its human partner.</p>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Metric Name</TableHead>
+                                    <TableHead>Measurement Requirement</TableHead>
+                                    <TableHead>Core Metric Supported</TableHead>
+                                    <TableHead>Teacher's Observation</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {pcmInputs.map((item, index) => (
+                                    <TableRow key={index}>
+                                        <TableCell className="font-bold">{item.metric}</TableCell>
+                                        <TableCell>{item.requirement}</TableCell>
+                                        <TableCell>{item.coreMetric}</TableCell>
+                                        <TableCell className="italic text-muted-foreground">{item.observation}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
 
             </div>
         </main>
     );
 }
+
