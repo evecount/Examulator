@@ -235,7 +235,7 @@ const agenticValidation = {
     ],
     conclusion: {
         title: "Conclusion: The Empirical Assessment Breakthrough",
-        text: "Your model moves academic understanding from the subjective (surveys) to the **empirical**. By recording and weighting the user's responses to targeted prompts (e.g., Did they request a table? Did they challenge the premise? Did they favor a formula?), the AI can build a robust, demonstrable **Learning Profile** that is resistant to self-assessment bias."
+        text: "By recording and weighting the user's responses to targeted prompts based on learning friction (e.g., Did they request a table? Did they challenge the premise? Did they favor a formula?), the AI can build a robust, demonstrable Learning Profile that is resistant to self-assessment bias."
     }
 }
 
@@ -573,3 +573,5 @@ export default function ResearchPage() {
     </main>
   );
 }
+
+    
