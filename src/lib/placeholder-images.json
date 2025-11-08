@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "homepage-hero",
-      "description": "Abstract background image representing data and learning networks.",
-      "imageUrl": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzE2NDkxNTE2fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "abstract technology"
+      "description": "A dark, dramatic aerial view of ocean waves, conveying depth and complexity.",
+      "imageUrl": "https://images.unsplash.com/photo-1590299627258-19b381504944?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYXJrJTIwb2NlYW58ZW58MHx8fHwxNzE2NDkxNTE2fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "ocean waves"
     },
     {
       "id": "method-image",
