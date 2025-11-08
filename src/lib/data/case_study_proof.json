@@ -25,7 +25,7 @@
       "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
       "points": [
         "For decades, we've been told to find our 'learning style.' But as countless scientific reviews state: **'Robust scientific evidence does not support the idea that tailoring instruction to self-reported styles improves learning outcomes.'**",
-        "The industry is selling a promise it cannot keep.",
+        "The harm is a self-fulfilling prophecy. When a student is told they are 'bad at math,' they believe it. We replace harmful labels with actionable data.",
         "We are here today because we are building the empirical, bias-free learning engine that the entire market lacks."
       ]
     },
@@ -80,12 +80,12 @@
     },
     {
       "type": "origin",
-      "title": "The Origin: Manually Building the First PLM",
+      "title": "The Origin: The Student vs. The System",
       "iconPath": "M13 10h5l-4 7h-5l4-7z",
       "points": [
-        "While switching careers into Quantum AI and Finance simultaneously, I had to rediscover my own high-speed learning 'tricks' to survive.",
-        "To pass 4 complex financial exams in just 27 days, I was unknowingly building my own **Portable Learning Model (PLM)** manually—by tracking my own dissonance, friction points, and 'aha' moments.",
-        "The result was the first, human-driven proof-of-concept for our entire methodology."
+        "Our founder was once a student who, when faced with a failing grade in one subject despite excelling in all others, told the teacher: **'If I am an A student in every class but yours, I don't think it's my fault anymore.'**",
+        "That moment defined our mission: When the system fails the student, the system is what needs to change.",
+        "The Examulator is the codification of that principle—a tool built not to grade students, but to adapt to how they learn."
       ]
     },
     {

@@ -8,7 +8,7 @@
 "Good morning. The entire EdTech industry, a $60 billion market, is built on a neuromyth.
 For decades, we've been told to find our 'learning style.' We're asked, 'Are you a visual, auditory, or kinesthetic learner?'
 But as countless scientific reviews state: **'Robust scientific evidence does not support the idea that tailoring instruction to self-reported styles improves learning outcomes.'**
-The industry is selling a promise it cannot keep. We are here today because we are building the empirical proof that the entire market lacks."
+This myth doesn't just fail; it's harmful. When a student is told they are 'bad at math,' it creates a fixed mindset—a self-fulfilling prophecy. We replace these harmful labels with actionable, empirical data. We are here today because we are building the empirical proof that the entire market lacks."
 
 ### (Slide 2: The Solution)
 **(Slide Title: The Solution: An Empirical Learning Engine)**
@@ -41,13 +41,13 @@ The Personalized Learning Profile (PLP): This is the user's permanent, transfera
 The "Pay-When-You-Need" Engine: This is our key innovation. The user loads their own content—textbooks, notes, PDFs—which solves all copyright risk. They then pay a subscription to 'activate' our ML engine on that content.
 B2B Architecture License: Finally, enterprise partners (like schools and banks) will pay a recurring license fee for our ML architecture to power their internal training systems."
 
-### (Slide 6: Case Study - The 3X Acceleration)
-**(Slide Title: Case Study: The 3X Acceleration)**
+### (Slide 6: Case Study - The Origin Story)
+**(Slide Title: The Origin: The Student vs. The System)**
 
-"So, does our engine work? Absolutely. We validated it in a high-stakes, high-failure environment: the Singapore CFMAS financial exams.
-The industry norm, confirmed by forum data, is over 12 weeks, with some candidates—as we found—failing a single exam 7 or even 9 times.
-I personally validated our methodology. As a Quantum AI Architect with no finance background, I passed 4 of these exams in just 27 days.
-That is a 300% acceleration over the industry standard, and it's the hard data we are taking to our partners."
+"The conviction behind this company comes from a real-world story.
+I was once a student who, after acing every other subject, was failing one class. I told the teacher, 'If I am an A student in every class but yours, I don't think it's my fault anymore.'
+That defines our mission: When the system fails the student, you change the system. The Examulator is the codification of that principle.
+As a Quantum AI Architect with no finance background, I validated this by passing 4 high-stakes financial exams in just 27 days—a 300% acceleration over the industry standard. This is not a theory; it's proven."
 
 ### (Slide 7: GTM Strategy)
 **(Slide Title: GTM: From Case Study to Pipeline ($0 Ad Spend))**
@@ -83,7 +83,10 @@ Partnerships: To onboard our first 5 Enterprise (SCI) and 5 Education (School) p
 Data: To acquire our first 1,000 'Personalized Learning Profiles' and build our proprietary, empirical data moat."
 
 ### (Slide 11: The Vision - Q&A)
-**(Slide Title: The Future)**
+**(Slide Title: The Vision: A System for Indexing Complexity)**
 
-"The future we are building is not just another EdTech app. It is an empirical, bias-free utility for human learning.
+"What we are building is not just another EdTech app. It is a system for indexing and resolving complexity across multiple domains.
+For the student, it resolves the complexity of a difficult curriculum.
+For the AI researcher, it provides a new way to index the complexity of computational problems.
+For the cognitive scientist, it offers an empirical model of human learning and self-awareness.
 Thank you. I'm happy to answer any questions."
