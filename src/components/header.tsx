@@ -71,7 +71,7 @@ export default function Header() {
         <Separator />
 
         {/* Bottom Main Nav */}
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-14">
           <Link href="/" className="flex items-center gap-2 text-foreground">
               <BrainCircuit className="h-8 w-8 text-primary" />
               <span className="font-headline text-2xl font-bold tracking-tight">EXAMULATOR</span>
