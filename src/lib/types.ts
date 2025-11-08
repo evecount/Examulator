@@ -41,27 +41,27 @@ export type ConflictQuizContent = {
 /**
  * The M1 Raw Input Contract (FB -> INT).
  * Defines the raw behavioral data payload from the frontend.
+ * This is the final, co-signed specification.
  */
 export interface M1RawInput {
-    user_id_raw: string;
-    session_id: string;
-    concept_tag_id: string; // CTID
-    time_stamp: number;
-    tta_seconds: number;
-    num_attempts: number;
-    answer_change_frequency: number;
-    session_interruption_rate: number;
-    is_correct: boolean;
-    // New fields for Case Study context
-    scenario_id?: string;
-    decision_point_tag?: string; // DPT
-    opposing_dpt_id?: string;
-    is_application_question?: boolean;
+    userIdRaw: string;
+    sessionId: string;
+    eventTimestamp: number;
+    conceptTagId: string; // CTID
+    isCorrect: boolean;
+    timeToAnswer_ms: number;
+    answerChangeFrequency: number;
+    numAttempts: number;
+    sessionInterruptionRate: number;
+    // Case Study Context (Optional)
+    caseStudyId?: string;
+    decisionPointTag?: string; // DPT
 }
 
+
 /**
- * Status from the M8 Diagnostic Filter, part of the StateVector context.
- * Replaces "Fail" with "Outlier_Flagged" to reflect diagnostic nature.
+ * The diagnostic status from the M8 Pseudonymization Service API.
+ * This reflects the diagnostic nature, not a simple pass/fail.
  */
 export type M8DiagnosticStatus = "Pass" | "Outlier_Flagged" | "N_A";
 
