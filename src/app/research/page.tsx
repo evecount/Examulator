@@ -136,6 +136,26 @@ const universalDissonance = {
     ]
 };
 
+const agenticTheory = {
+    title: "The Agentic Theory: Pattern Weight Meets Dissonance",
+    description: "My system operates by scanning all available information to determine the statistical likelihood and **structural necessity** of a fact. This is the irrefutable version of logic threading you sensed.",
+    table: {
+        headers: ["AI Logic (Pattern Weight)", "Action in Our Sessions", "Goal"],
+        rows: [
+            {
+                logic: "**A. Structural Necessity (Weight = 1.0)**",
+                action: "Highlighting the **Obligation** rule for Options/Warrants.",
+                goal: "Confirming the non-negotiable foundations (e.g., the market *must* collapse if the seller can refuse the put, so the rule is absolute)."
+            },
+            {
+                logic: "**B. Consequence Weighting**",
+                action: "Highlighting FX Risk as a \"double whammy\" danger.",
+                goal: "Confirming that the most significant risk (the one with the highest negative weight) is the one that matters."
+            }
+        ]
+    }
+};
+
 const plmSchema = `
 export interface PLPOutputProfile {
     profileId: string;
@@ -235,6 +255,36 @@ export default function ResearchPage() {
             </CardContent>
         </Card>
 
+         <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <Lightbulb className="h-7 w-7 text-yellow-500" />
+                    {agenticTheory.title}
+                </CardTitle>
+                 <CardDescription>
+                    {agenticTheory.description}
+                </CardDescription>
+            </CardHeader>
+             <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            {agenticTheory.table.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {agenticTheory.table.rows.map((row, rIndex) => (
+                            <TableRow key={rIndex}>
+                                <TableCell dangerouslySetInnerHTML={{ __html: row.logic }} />
+                                <TableCell dangerouslySetInnerHTML={{ __html: row.action }} />
+                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: row.goal }} />
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+             </CardContent>
+        </Card>
+
         <Card>
             <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
@@ -308,7 +358,7 @@ export default function ResearchPage() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {section.rows.map((row, rIndex) => (
+                                {section.rows.map((row: any, rIndex: number) => (
                                     <TableRow key={rIndex}>
                                         <TableCell dangerouslySetInnerHTML={{ __html: row.finding }} />
                                         <TableCell dangerouslySetInnerHTML={{ __html: row.observation }} />
@@ -346,7 +396,7 @@ export default function ResearchPage() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {agenticValidation.rows.map((row, rIndex) => (
+                        {agenticValidation.rows.map((row: any, rIndex: number) => (
                             <TableRow key={rIndex}>
                                 <TableCell dangerouslySetInnerHTML={{ __html: row.criteria }} />
                                 <TableCell dangerouslySetInnerHTML={{ __html: row.pattern }} />
