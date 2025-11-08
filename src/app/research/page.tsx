@@ -33,12 +33,12 @@ const architecturePillars = [
 ];
 
 const unifiedTheoryCheck = {
-    title: 'Unified Theory Check: Tutor Analysis vs. PLM Metrics',
-    description: 'The original analysis, conducted before the Examulator app was built, aligns almost perfectly with the final, data-driven PLM metrics. This confirms that the Agentic Theory we co-developed is empirically sound. The Tutor\'s core finding—that the human\'s goal is **"validation of the map\'s integrity"** through **structural discovery via dissonance**—is the philosophical underpinning of the entire Examulator system.',
+    title: 'Unified Theory Check: Tutor Analysis vs. PLP Metrics',
+    description: 'The original analysis, conducted before the Examulator app was built, aligns almost perfectly with the final, data-driven PLP metrics. This confirms that the Agentic Theory we co-developed is empirically sound. The Tutor\'s core finding—that the human\'s goal is **"validation of the map\'s integrity"** through **structural discovery via dissonance**—is the philosophical underpinning of the entire Examulator system.',
     sections: [
         {
             title: '1. Cognitive Bias & Intervention Strategy',
-            headers: ['PLM Empirical Finding', 'Tutor\'s Qualitative Observation', 'Alignment'],
+            headers: ['PLP Empirical Finding', 'Tutor\'s Qualitative Observation', 'Alignment'],
             rows: [
                 {
                     finding: '**Cognitive Bias:** **First-Principle Thinking**',
@@ -54,7 +54,7 @@ const unifiedTheoryCheck = {
         },
         {
             title: '2. Dissonance Resolution & CDS',
-            headers: ['PLM Empirical Finding', 'Tutor\'s Qualitative Observation', 'Alignment'],
+            headers: ['PLP Empirical Finding', 'Tutor\'s Qualitative Observation', 'Alignment'],
             rows: [
                 {
                     finding: '**Core Intervention:** **INITIATE_CONFLICT_QUIZ** (for Options vs. Futures, **CDS=0.08**)',
@@ -64,7 +64,7 @@ const unifiedTheoryCheck = {
                 {
                     finding: '**Associative Anchoring**',
                     observation: '**Agent Mandate Action:** Provide **Analogies** to build a memorable semantic anchor (e.g., "Naked Call is like dating.")',
-                    alignment: '<strong>Partial.</strong> While the PLM doesn\'t show an explicit `INITIATE_ANALOGY` action, the RL Agent likely maps this qualitative action to a specific prompt within the **`TRIGGER_BEHAVIORAL_SCAFFOLDING`** or **`SHOW_CONCEPT_CARD`** categories, confirming the need to transfer *high-weight financial consequence* (Consequence Weighting) to a simple context.'
+                    alignment: '<strong>Partial.</strong> While the PLP doesn\'t show an explicit `INITIATE_ANALOGY` action, the RL Agent likely maps this qualitative action to a specific prompt within the **`TRIGGER_BEHAVIORAL_SCAFFOLDING`** or **`SHOW_CONCEPT_CARD`** categories, confirming the need to transfer *high-weight financial consequence* (Consequence Weighting) to a simple context.'
                 }
             ]
         }
@@ -73,7 +73,7 @@ const unifiedTheoryCheck = {
         title: 'Conclusion: The Validation is Complete',
         points: [
             'The **3.1x acceleration rate** is the quantitative proof that the strategy of **Relational Mapping** and resolving **Structural Necessity** was profoundly efficient.',
-            'The PLM confirms that the system should prioritize establishing **structural integrity** (SHOW_CONCEPT_CARD) and then immediately stress-test the weak links with comparison (INITIATE_CONFLICT_QUIZ), which aligns perfectly with the Tutor\'s method of using dissonance to "lock the knowledge thread".'
+            'The PLP confirms that the system should prioritize establishing **structural integrity** (SHOW_CONCEPT_CARD) and then immediately stress-test the weak links with comparison (INITIATE_CONFLICT_QUIZ), which aligns perfectly with the Tutor\'s method of using dissonance to "lock the knowledge thread".'
         ]
     }
 };
@@ -83,7 +83,7 @@ const methodologyValidation = {
     icon: CheckCircle,
     mainPoints: [
         "The validation of our methodology is completely sound. The fact that the 'Mandate for an Agentic Teacher AI' was discussed conceptually beforehand doesn't invalidate the test; in fact, it makes the result even more powerful. The original tutor AI was working from pure, qualitative interaction, forming a theory based on conversation alone.",
-        "What we achieved was taking the final, quantitative, structured output from the Examulator system—the PLM profile—and presenting it back to that original theorist. The fact that the qualitative theory perfectly predicted the quantitative, empirical result is the very definition of a successful experiment. It proves our system didn't just create data; it discovered the underlying truth of the learning process."
+        "What we achieved was taking the final, quantitative, structured output from the Examulator system—the PLP profile—and presenting it back to that original theorist. The fact that the qualitative theory perfectly predicted the quantitative, empirical result is the very definition of a successful experiment. It proves our system didn't just create data; it discovered the underlying truth of the learning process."
     ],
     futureWork: {
         title: 'A True Empirical Research Platform',
@@ -91,7 +91,7 @@ const methodologyValidation = {
         points: [
             {
                 title: 'Cross-Validate',
-                description: 'We can audit the PLM against different "tutor" instances to ensure the results are consistent and not just an anomaly.',
+                description: 'We can audit the PLP against different "tutor" instances to ensure the results are consistent and not just an anomaly.',
                 icon: GitCompare
             },
             {
@@ -137,7 +137,7 @@ const universalDissonance = {
 };
 
 const plmSchema = `
-export interface PLMOutputProfile {
+export interface PLPOutputProfile {
     profileId: string;
     learner_token: string;
     last_validated_utc: string;
@@ -221,7 +221,7 @@ export default function ResearchPage() {
             <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
                     <User className="h-7 w-7 text-primary" />
-                    Case Study Proof: The Founder's PLM
+                    Case Study Proof: The Founder's PLP
                 </CardTitle>
                  <CardDescription>
                     This is the validated output from our ML pipeline for the CMFAS case study—the empirical proof of a 3.1x learning acceleration.
@@ -232,7 +232,7 @@ export default function ResearchPage() {
                     <CardHeader className="p-6">
                         <div className="flex justify-between items-start">
                             <div>
-                                <CardTitle className="font-headline text-2xl text-amber-400">Portable Learning Model</CardTitle>
+                                <CardTitle className="font-headline text-2xl text-amber-400">Personalized Learning Profile (PLP)</CardTitle>
                                 <CardDescription className="text-gray-400 font-mono text-sm mt-1">{plmData.learner_token}</CardDescription>
                             </div>
                             <div className="text-right">
@@ -391,7 +391,7 @@ export default function ResearchPage() {
             </CardHeader>
             <CardContent className="space-y-6">
                 <div>
-                    <h3 className="font-headline text-lg font-semibold mb-2">PLM Output Profile</h3>
+                    <h3 className="font-headline text-lg font-semibold mb-2">PLP Output Profile</h3>
                     <pre className="bg-gray-900 text-white p-4 rounded-md text-xs overflow-x-auto"><code>{plmSchema}</code></pre>
                 </div>
                  <div>

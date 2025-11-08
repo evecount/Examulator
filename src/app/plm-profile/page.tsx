@@ -42,7 +42,7 @@ export default function PlmProfilePage() {
           </Button>
         </Link>
         <h1 className="font-headline text-3xl md:text-4xl font-extrabold text-gray-900">
-          Portable Learning Model (PLM)
+          Personalized Learning Profile (PLP)
         </h1>
         <p className="text-primary mt-2 text-lg">
           Your Validated Cognitive Fingerprint
@@ -54,7 +54,7 @@ export default function PlmProfilePage() {
             <CardHeader className="p-6">
                 <div className="flex justify-between items-start">
                     <div>
-                        <CardTitle className="font-headline text-2xl text-amber-400">Portable Learning Model</CardTitle>
+                        <CardTitle className="font-headline text-2xl text-amber-400">Personalized Learning Profile (PLP)</CardTitle>
                         <CardDescription className="text-gray-400 font-mono text-sm mt-1">{plmData.learner_token}</CardDescription>
                     </div>
                     <div className="text-right">
@@ -159,9 +159,9 @@ export default function PlmProfilePage() {
         
         <Card>
             <CardHeader>
-                <CardTitle>What is a Portable Learning Model (PLM)?</CardTitle>
+                <CardTitle>What is a Personalized Learning Profile (PLP)?</CardTitle>
                 <CardDescription>
-                    The PLM is your cognitive fingerprint—an empirical, transferable data asset that maps your unique path to mastery. It's built by our ML engine, which reverse-engineers your unique learning model by tracking thousands of behavioral data points like hesitation, fatigue, and conceptual error patterns in real-time.
+                    The PLP is your cognitive fingerprint—an empirical, transferable data asset that maps your unique path to mastery. It's built by our Personalized Learning Model (PLM), which reverse-engineers your unique learning model by tracking thousands of behavioral data points like hesitation, fatigue, and conceptual error patterns in real-time.
                 </CardDescription>
             </CardHeader>
             <CardContent>
