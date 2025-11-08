@@ -73,7 +73,7 @@ export default function Footer() {
 
                 <div className="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
                     <p>&copy; {new Date().getFullYear()} The EXAMULATOR. All rights reserved.</p>
-                    <p className="mt-2">An AI Architecture Project.</p>
+                    <Link href="https://evecount.com" target="_blank" rel="noopener noreferrer" className="mt-2 hover:text-white transition-colors">An EveCount Project.</Link>
                 </div>
             </div>
         </footer>
