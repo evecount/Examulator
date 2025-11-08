@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Briefcase, Users, BrainCircuit, Zap, Target } from 'lucide-react';
+import { ArrowRight, GraduationCap, Briefcase, Users, BrainCircuit, Zap } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
@@ -110,7 +110,7 @@ export default function Home() {
                                 <CardDescription className="text-base text-muted-foreground group-hover:text-card-foreground/80">{card.description}</CardDescription>
                             </CardContent>
                              <CardContent>
-                                 <Link href={card.link} passHref>
+                                <Link href={card.link} passHref>
                                     <Button size="lg" variant="ghost" className="w-full text-base justify-between bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
                                         <span className="flex-1 text-left truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
@@ -141,7 +141,7 @@ export default function Home() {
                     <div className={`text-left`}>
                         <Card className="bg-transparent border-none shadow-none">
                             <CardHeader className="p-0">
-                                <Target className="h-10 w-10 text-primary mb-4" />
+                                <BrainCircuit className="h-10 w-10 text-primary mb-4" />
                                 <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">The EXAMULATOR Method</CardTitle>
                             </CardHeader>
                             <CardContent className="p-0">
