@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import { slides } from '@/lib/data/case_study_proof.json';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 export default function PitchDeckPage() {
     const plugin = React.useRef(
@@ -74,6 +75,26 @@ export default function PitchDeckPage() {
                                    <p className="text-muted-foreground w-3/4">{item.action}</p>
                                </div>
                            ))}
+                        </div>
+                     )}
+                     {slide.type === 'universal_framework' && 'table' in slide && slide.table && (
+                        <div className="mt-6">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        {(slide.table.headers as string[]).map(header => <TableHead key={header}>{header}</TableHead>)}
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {(slide.table.rows as {domain: string, entity: string, metric: string}[]).map(row => (
+                                        <TableRow key={row.domain}>
+                                            <TableCell className="font-bold">{row.domain}</TableCell>
+                                            <TableCell>{row.entity}</TableCell>
+                                            <TableCell>{row.metric}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
                         </div>
                      )}
                     {slide.type === 'ask' && (

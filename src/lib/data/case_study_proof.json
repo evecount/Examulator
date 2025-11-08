@@ -105,6 +105,20 @@
       ]
     },
     {
+      "type": "universal_framework",
+      "title": "Universal Framework Application",
+      "subtitle": "The final, high-value insight is the generalization of the framework to index complexity across different domains using the same core metrics.",
+      "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zM2 12h20",
+      "table": {
+        "headers": ["Domain", "Entity Being Indexed", "Metric for Structural Difficulty (CDS)"],
+        "rows": [
+          { "domain": "Cognitive (Examulator)", "entity": "Human Awareness / PLN", "metric": "Conceptual Distance (Cognitive Effort to Distinguish Concepts)." },
+          { "domain": "Classical Computing", "entity": "NP-Hard Problem Instances", "metric": "Algorithmic Distance (Shared Failure Rate across solutions)." },
+          { "domain": "Quantum Physics", "entity": "Quantum Problem Instances", "metric": "Inverse Entanglement Strength (Cost of Decoherence/Unstable Link between Qubits)." }
+        ]
+      }
+    },
+    {
       "type": "ask",
       "title": "The Ask: We Are Seeking Partners to Build the Empirical Pipeline",
       "iconPath": "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z",
