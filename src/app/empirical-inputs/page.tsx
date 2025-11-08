@@ -4,34 +4,38 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck, Share2 } from 'lucide-react';
+import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck, Share2, User, CheckSquare, Server } from 'lucide-react';
 import Link from 'next/link';
 
-const cognitiveDissonanceMetrics = [
-    { name: 'Mapping Latency', dataPoint: 'Time between viewing Concept A and seeking Concept B.', purpose: 'Measures need for comparison; validates need for comparison tables.', teacherObservation: 'Student is "flicking back and forth" between two related ideas.' },
-    { name: 'Error Correction Vector', dataPoint: 'Immediate next action after a wrong answer (re-read, reveal explanation, new question).', purpose: 'Maps the user\'s cognitive recovery path to break a faulty model.', teacherObservation: 'What the student does right after they get a question wrong.' },
-    { name: 'Distractor Fixation Score', dataPoint: 'Time spent fixated on a specific incorrect answer option before choosing the correct one.', purpose: 'Identifies "plausible distractors" to target conceptual ambiguity.', teacherObservation: 'Student hesitates on a tempting but incorrect answer.' }
+
+const explicitUserData = [
+    { name: 'Self-Reported Confidence', dataPoint: 'User\'s 1-5 rating on exam confidence.', purpose: 'Establishes a baseline for the user\'s initial psychological state.', teacherObservation: 'Is the student confident or anxious at the start?' },
+    { name: 'Perceived Weakness', dataPoint: 'User selects their biggest weakness (e.g., memorization, complex concepts).', purpose: 'Provides the initial seed for the AI to prioritize certain question types.', teacherObservation: 'What does the student *think* they are bad at?' },
+    { name: 'Stated Study Method', dataPoint: 'User\'s primary study method so far (e.g., reading, mock exams).', purpose: 'Helps the system understand the user\'s current (and likely flawed) learning strategy.', teacherObservation: 'How has the student been studying until now?' },
+    { name: 'Goal Motivation (Cost/Time)', dataPoint: 'User\'s response to the financial and career cost of failing.', purpose: 'Gauges the extrinsic motivation level of the user.', teacherObservation: 'What is at stake for the student if they fail?' }
 ];
 
-const synthesisMetrics = [
-    { name: 'Content Distillation Rate', dataPoint: 'Time taken to summarize dense text or ask the AI to do it (e.g., create a table).', purpose: 'Measures the user\'s need for structured synthesis vs. passive reading.', teacherObservation: 'Student prefers summaries and tables over long paragraphs.' },
-    { name: 'Tool Invocation Frequency', dataPoint: 'How often a user clicks "show formula", "related concept", etc.', purpose: 'Empirically proves preference for specific learning tools over self-reported styles.', teacherObservation: 'How often the student uses help features like "show formula".' },
-    { name: 'Fatigue-Exit Correlation', dataPoint: 'Correlating session interruption with the type of content being displayed just before exit.', purpose: 'Finds the user\'s "Cognitive Kryptonite" to preemptively adapt content format.', teacherObservation: 'The student gets tired or quits when faced with a specific topic.' }
+const performanceResultsData = [
+    { name: 'Question Accuracy', dataPoint: 'Boolean (Correct/Incorrect) for each question attempt.', purpose: 'The most basic measure of knowledge. The primary input for scoring.', teacherObservation: 'Did they get the answer right or wrong?' },
+    { name: 'Score per Chapter/Concept', dataPoint: 'Aggregated accuracy for all questions tagged with a specific CTID.', purpose: 'Pinpoints specific areas of conceptual weakness for targeted review.', teacherObservation: 'Which specific topics or chapters are they struggling with?' },
+    { name: 'Exam Pass/Fail Rate', dataPoint: 'Final score vs. the official passing grade (e.g., 75%).', purpose: 'The ultimate summative metric of success or failure for a given mock exam.', teacherObservation: 'Did they pass the mock exam?' },
+    { name: 'Time to Completion', dataPoint: 'Total time taken to complete a quiz or exam.', purpose: 'Measures overall speed and fluency. Can indicate hesitation or confidence.', teacherObservation: 'How long did it take them to finish the test?' }
 ];
 
-const anchoringBiasMetrics = [
-    { name: 'Conceptual Return Rate', dataPoint: 'Frequency and speed of returning to review the same incorrect option on a previously answered question.', purpose: 'Strongest signal of being "anchored" to a flawed mental model.', teacherObservation: 'Student keeps going back to the same wrong answer they chose before.' },
-    { name: 'Explanation Escape Velocity', dataPoint: 'Time until user clicks "Next" after an explanation is given for a wrong answer.', purpose: 'Measures the effectiveness of the "Why" explanation. Too fast or too slow suggests the explanation failed.', teacherObservation: 'How long the student spends reading the explanation for a wrong answer.' },
-    { name: 'Semantic Query Drift', dataPoint: 'Analyzing chatbot/search queries. Is the user asking "What is X?" (Information) or "Why isn\'t Y the answer?" (Dissonance Resolution).', purpose: 'Directly detects when the user is trying to debug their own mental model.', teacherObservation: 'The student starts asking "why" questions instead of "what" questions.' },
-    { name: 'Cross-Concept Error Propagation', dataPoint: 'Tracking if a failure on Concept A leads to subsequent errors on conceptually adjacent Concept B.', purpose: 'Maps the "blast radius" of a faulty mental model, showing a foundational flaw.', teacherObservation: 'Getting one topic wrong causes the student to start failing at related topics.' }
+const implicitBehavioralData = [
+    { name: 'TTA (Time-to-Answer)', dataPoint: 'High-resolution seconds from question display to final answer submission.', purpose: 'Measures cognitive latency. A long TTA indicates struggle, even if the answer is correct.', teacherObservation: 'How long did the student hesitate before answering?' },
+    { name: 'ACF (Answer Change Frequency)', dataPoint: 'Count of how many times a user changes their selection before submitting.', purpose: 'Directly measures dissonance and self-doubt. High ACF is a strong signal of low confidence.', teacherObservation: 'How many times did they change their mind?' },
+    { name: 'Distractor Fixation Score', dataPoint: 'Time spent hovering over a specific incorrect answer option.', purpose: 'Identifies "plausible distractors" and helps the AI understand *why* a concept is confusing.', teacherObservation: 'Which specific wrong answer was most tempting to them?' },
+    { name: 'Session Interruption Rate', dataPoint: 'Frequency of browser window focus/blur events during a session.', purpose: 'Measures system engagement and fatigue. A high rate suggests the content is too hard or not engaging.', teacherObservation: 'Is the student getting distracted or losing focus?' },
+    { name: 'Error Correction Vector', dataPoint: 'User\'s immediate action after getting an answer wrong (e.g., read explanation, try new question).', purpose: 'Reveals the user\'s preferred method for resolving cognitive dissonance.', teacherObservation: 'What do they do right after they get a question wrong?' }
 ];
+
 
 const bridgeMetrics = [
-    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies Need for Comparison. A short latency suggests the concepts are weak nodes if studied alone, requiring a Conflict Quiz intervention.', teacherObservation: 'Measures how related two concepts are in the student\'s mind.' },
+    { input: 'TTA & ACF', metric: 'Friction Score (Fs)', purpose: 'High fixation means high cognitive friction. It identifies why the struggle occurred, allowing the Agentic M3 to generate highly targeted ambiguity-based new questions.', teacherObservation: 'Measures how much the student struggled with a question.' },
     { input: 'Error Correction Vector', metric: 'Coherence Latency (CL)', purpose: 'Determines the most efficient Recovery Path. If you ask for a new, related question, the AI knows to test for synthesis, not just specific error explanation.', teacherObservation: 'Finds the fastest way to help the student "get it" after a mistake.' },
-    { input: 'Distractor Fixation Score', metric: 'Friction Score (Fs)', purpose: 'High fixation means high cognitive friction. It identifies why the struggle occurred, allowing the Agentic M3 to generate highly targeted ambiguity-based new questions.', teacherObservation: 'Measures how much the student struggled with a question.' },
-    { input: 'Content Distillation Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).', teacherObservation: 'Shows if the student is engaged or getting bored.' },
-    { input: 'Fatigue-Exit Correlation', metric: 'Strategy Outlier Flag (M8 Filter)', purpose: 'Identifies Cognitive Kryptonite. Data is used to flag when the student requires a strategic shift (e.g., from long text to video tutorials) to prevent failure.', teacherObservation: 'Identifies the exact topic or format that makes the student give up.' }
+    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies Need for Comparison. A short latency suggests the concepts are weak nodes if studied alone, requiring a Conflict Quiz intervention.', teacherObservation: 'Measures how related two concepts are in the student\'s mind.' },
+    { input: 'Session Interruption Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).', teacherObservation: 'Shows if the student is engaged or getting bored.' },
 ];
 
 const pcmMetrics = [
@@ -61,10 +65,69 @@ export default function EmpiricalInputsPage() {
                 </Link>
             </header>
             <div className="w-full max-w-7xl mx-auto space-y-12">
+                
+                <Card className="border-blue-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><User className="text-blue-600"/>Explicit User Data (Basic Info)</CardTitle>
+                        <CardDescription>Direct inputs from the user, primarily from the diagnostic assessment. This is what the user *tells* us.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                             <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[15%]">Variable Name</TableHead>
+                                    <TableHead className="w-[25%]">Data Point to Capture</TableHead>
+                                    <TableHead className="w-[30%]">Purpose (What the AI Learns)</TableHead>
+                                    <TableHead className="w-[30%]">Teacher's Observation</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {explicitUserData.map((item) => (
+                                    <TableRow key={item.name}>
+                                        <TableCell className="font-bold font-mono text-blue-700">{item.name}</TableCell>
+                                        <TableCell className="text-sm">{item.dataPoint}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                        <TableCell className="text-sm italic text-blue-800">{item.teacherObservation}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+
+                <Card className="border-green-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><CheckSquare className="text-green-600"/>User Performance Data (Results)</CardTitle>
+                        <CardDescription>Summative metrics that measure the outcome of the user's learning activities. This is what the user *achieves*.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                             <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[15%]">Variable Name</TableHead>
+                                    <TableHead className="w-[25%]">Data Point to Capture</TableHead>
+                                    <TableHead className="w-[30%]">Purpose (What the AI Learns)</TableHead>
+                                    <TableHead className="w-[30%]">Teacher's Observation</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {performanceResultsData.map((item) => (
+                                    <TableRow key={item.name}>
+                                        <TableCell className="font-bold font-mono text-green-700">{item.name}</TableCell>
+                                        <TableCell className="text-sm">{item.dataPoint}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                        <TableCell className="text-sm italic text-green-800">{item.teacherObservation}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+
                 <Card className="border-purple-200 border-2 shadow-lg">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><BrainCircuit className="text-purple-600"/>Cognitive Dissonance & Resolution</CardTitle>
-                        <CardDescription>Metrics that measure the user's need to resolve conceptual conflict.</CardDescription>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Server className="text-purple-600"/>Implicit Behavioral Data (System Logs)</CardTitle>
+                        <CardDescription>High-resolution data captured from user interactions, measuring the cognitive process. This is *how* the user learns.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Table>
@@ -77,7 +140,7 @@ export default function EmpiricalInputsPage() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {cognitiveDissonanceMetrics.map((item) => (
+                                {implicitBehavioralData.map((item) => (
                                     <TableRow key={item.name}>
                                         <TableCell className="font-bold font-mono text-purple-700">{item.name}</TableCell>
                                         <TableCell className="text-sm">{item.dataPoint}</TableCell>
@@ -90,67 +153,9 @@ export default function EmpiricalInputsPage() {
                     </CardContent>
                 </Card>
 
-                 <Card className="border-teal-200 border-2 shadow-lg">
+                 <Card className="border-amber-200 border-2 shadow-lg">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><SlidersHorizontal className="text-teal-600"/>Synthesis & Efficiency</CardTitle>
-                        <CardDescription>Metrics that measure the user's drive to distill complex information into high-density knowledge.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <Table>
-                           <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-[15%]">Variable Name</TableHead>
-                                    <TableHead className="w-[25%]">Data Point to Capture</TableHead>
-                                    <TableHead className="w-[30%]">Purpose (What the AI Learns)</TableHead>
-                                    <TableHead className="w-[30%]">Teacher's Observation</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {synthesisMetrics.map((item) => (
-                                    <TableRow key={item.name}>
-                                        <TableCell className="font-bold font-mono text-teal-700">{item.name}</TableCell>
-                                        <TableCell className="text-sm">{item.dataPoint}</TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                         <TableCell className="text-sm italic text-teal-800">{item.teacherObservation}</TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
-                
-                <Card className="border-rose-200 border-2 shadow-lg">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Anchor className="text-rose-600"/>Anchoring Bias & "Why" Failures</CardTitle>
-                        <CardDescription>Advanced metrics to detect when a user is "stuck" on an incorrect assumption because the core "Why" has not been addressed.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                         <Table>
-                           <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-[15%]">Variable Name</TableHead>
-                                    <TableHead className="w-[25%]">Data Point to Capture</TableHead>
-                                    <TableHead className="w-[30%]">Purpose (What the AI Learns)</TableHead>
-                                    <TableHead className="w-[30%]">Teacher's Observation</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {anchoringBiasMetrics.map((item) => (
-                                    <TableRow key={item.name}>
-                                        <TableCell className="font-bold font-mono text-rose-700">{item.name}</TableCell>
-                                        <TableCell className="text-sm">{item.dataPoint}</TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                        <TableCell className="text-sm italic text-rose-800">{item.teacherObservation}</TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
-
-                 <Card className="border-blue-200 border-2 shadow-lg">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Activity className="text-blue-600"/>Bridging Empirical Inputs to Universal Metrics</CardTitle>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Activity className="text-amber-600"/>Bridging Inputs to Universal Metrics</CardTitle>
                         <CardDescription>Internal Guidance: This table maps how specific empirical inputs feed into the universal complexity metrics that power the core ML pipeline.</CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -166,19 +171,19 @@ export default function EmpiricalInputsPage() {
                             <TableBody>
                                 {bridgeMetrics.map((item) => (
                                     <TableRow key={item.input}>
-                                        <TableCell className="font-bold font-mono text-blue-700">{item.input}</TableCell>
+                                        <TableCell className="font-bold font-mono text-amber-700">{item.input}</TableCell>
                                         <TableCell className="font-semibold">{item.metric}</TableCell>
                                         <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
-                                        <TableCell className="text-sm italic text-blue-800">{item.teacherObservation}</TableCell>
+                                        <TableCell className="text-sm italic text-amber-800">{item.teacherObservation}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
                     </CardContent>
                 </Card>
-                <Card className="border-green-200 border-2 shadow-lg">
+                <Card className="border-rose-200 border-2 shadow-lg">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><ShieldCheck className="text-green-600"/>Meta-Metric: Assertion & Assurance</CardTitle>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><ShieldCheck className="text-rose-600"/>Meta-Metric: Assertion & Assurance</CardTitle>
                         <CardDescription>The universal principle governing the reduction of dissonance in any system—human or AI—through validated, high-confidence interactions.</CardDescription>
                     </CardHeader>
                     <CardContent className="text-sm text-muted-foreground space-y-4">
@@ -234,3 +239,6 @@ export default function EmpiricalInputsPage() {
     
 
 
+
+
+    
