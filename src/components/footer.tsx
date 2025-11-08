@@ -5,14 +5,13 @@ import { Button } from './ui/button';
 
 const footerLinks = {
     "Exams & Learning": [
-        { href: '/cfmas', text: 'CFMAS Exam Hub' },
+        { href: '/cfmas-hub', text: 'CFMAS Exam Hub' },
         { href: '/learn', text: 'Why Learning is Hard' },
         { href: '/methodology', text: 'Our Method' },
     ],
     "Company": [
         { href: '/for-parents', text: 'For Parents' },
-        { href: '/pitchdeck', text: 'For Institutions' },
-        { href: 'https://www.linkedin.com/company/examulator/', text: 'Contact Us (LinkedIn)' },
+        { href: '/partner', text: 'For Institutions' },
         { href: '/research', text: 'Our Research' },
         { href: '/whitepaper', text: 'Manifesto' },
     ],
@@ -24,10 +23,10 @@ const footerLinks = {
         { href: '/cpf', text: 'CPF Reference Guide' },
         { href: '/ratios', text: 'Financial Ratios' },
     ],
-    "Account": [
-        { href: '/login', text: 'Login' },
-        { href: '/join', text: 'Sign Up / Join' },
+    "Account & Legal": [
         { href: '/profile', text: 'My Profile' },
+        { href: '/join', text: 'Join' },
+        { href: 'https://www.linkedin.com/company/examulator/', text: 'Contact Us (LinkedIn)' },
     ]
 }
 

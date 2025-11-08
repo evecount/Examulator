@@ -3,47 +3,108 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { User, BrainCircuit } from 'lucide-react';
+import { User, BrainCircuit, Search, Menu } from 'lucide-react';
 import { useUser } from '@/firebase';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Separator } from './ui/separator';
+
+const mainNavLinks = [
+  { href: '/methodology', text: 'Our Method' },
+  { href: '/learn', text: 'Why Learning is Hard' },
+  { href: '/for-parents', text: 'For Parents' },
+  { href: '/partner', text: 'For Institutions' },
+];
+
+const utilityNavLinks = [
+    { href: 'https://www.linkedin.com/company/examulator/', text: 'Contact Us' },
+];
+
 
 export default function Header() {
   const { user, loading } = useUser();
 
   return (
     <header className="bg-card text-foreground shadow-md sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-3">
-        <div className="flex justify-between items-center">
-          <nav className="flex items-center gap-6 text-sm">
-            <Link href="/" className="flex items-center gap-2 text-foreground">
-                <BrainCircuit className="h-7 w-7 text-primary" />
-                <span className="font-headline text-xl font-bold">EXAMULATOR</span>
-            </Link>
-            <Link href="/learn" className="text-muted-foreground hover:text-primary transition-colors">Why Learning is Hard</Link>
-            <Link href="/methodology" className="text-muted-foreground hover:text-primary transition-colors">Our Method</Link>
-            <Link href="/for-parents" className="text-muted-foreground hover:text-primary transition-colors">For Parents</Link>
-          </nav>
-          <div>
-            {loading ? (
-              <Button variant="outline" size="icon" disabled>
-                <User className="h-5 w-5" />
-              </Button>
+      <div className="container mx-auto px-4">
+        {/* Top Utility Bar */}
+        <div className="flex justify-end items-center h-10 text-xs text-muted-foreground">
+            {utilityNavLinks.map(link => (
+                 <Link key={link.href} href={link.href} className="hover:text-primary transition-colors px-3 py-1">
+                    {link.text}
+                 </Link>
+            ))}
+
+            <Separator orientation="vertical" className="h-4 mx-2" />
+
+             {loading ? (
+                <div className="h-8 w-16 bg-muted rounded-md animate-pulse" />
             ) : user && !user.isAnonymous ? (
               <Link href="/profile" passHref>
-                <Button variant="outline" size="icon">
-                  <User className="h-5 w-5" />
+                <Button variant="ghost" size="sm" className="text-xs">
+                  <User className="mr-1.5 h-4 w-4" />
+                  My Profile
                 </Button>
               </Link>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <Link href="/login" passHref>
-                  <Button variant="ghost" className="text-muted-foreground hover:text-primary">Login</Button>
+                  <Button variant="ghost" size="sm" className="text-xs">Login</Button>
                 </Link>
+                 <Separator orientation="vertical" className="h-4" />
                 <Link href="/join" passHref>
-                  <Button variant="default">Sign Up</Button>
+                  <Button variant="ghost" size="sm" className="text-xs">Sign Up</Button>
                 </Link>
               </div>
             )}
+             <Separator orientation="vertical" className="h-4 mx-2" />
+             <Button variant="ghost" size="sm" className="text-xs">
+                <Search className="mr-1.5 h-4 w-4" />
+                Search
+             </Button>
+        </div>
+
+        <Separator />
+
+        {/* Bottom Main Nav */}
+        <div className="flex justify-between items-center h-16">
+          <Link href="/" className="flex items-center gap-2 text-foreground">
+              <BrainCircuit className="h-8 w-8 text-primary" />
+              <span className="font-headline text-2xl font-bold tracking-tight">EXAMULATOR</span>
+          </Link>
+          
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+             {mainNavLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="text-foreground hover:text-primary transition-colors py-2">
+                {link.text}
+              </Link>
+            ))}
+          </nav>
+
+           {/* Mobile Nav */}
+          <div className="md:hidden">
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                 {mainNavLinks.map((link) => (
+                    <DropdownMenuItem key={link.href} asChild>
+                        <Link href={link.href}>{link.text}</Link>
+                    </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
+
         </div>
       </div>
     </header>
