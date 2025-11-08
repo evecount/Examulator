@@ -73,7 +73,7 @@ export default function CfmasHubPage() {
 
   return (
     <main className="container mx-auto">
-        <section className="text-center py-20 md:py-28">
+        <section className="text-center py-16 md:py-20">
             <h1 className="font-headline text-4xl md:text-6xl font-black text-gray-900 tracking-tight leading-tight">
                 Stop Failing. Start Accelerating.
             </h1>

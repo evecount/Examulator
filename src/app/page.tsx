@@ -94,7 +94,7 @@ export default function Home() {
             )}
             <div className="absolute inset-0 bg-black/60 z-10" />
 
-            <div className="relative z-20 container mx-auto px-4 min-h-[60vh] flex items-center justify-center">
+            <div className="relative z-20 container mx-auto px-4 min-h-[50vh] flex items-center justify-center">
                  <Carousel 
                     plugins={[heroPlugin.current]}
                     className="w-full max-w-4xl"
@@ -152,7 +152,7 @@ export default function Home() {
         </section>
 
         {/* Audience Funnel Section */}
-        <section className="bg-background py-20">
+        <section className="bg-background py-16">
             <div className="container mx-auto text-center">
                  <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Choose Your Path</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
@@ -180,11 +180,11 @@ export default function Home() {
         </section>
 
         {/* Alternating Content Section */}
-        <section className="py-20">
-            <div className="container mx-auto space-y-20">
+        <section className="py-16">
+            <div className="container mx-auto space-y-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {methodImage && (
-                        <div className={`relative w-full h-96 overflow-hidden shadow-2xl`}>
+                        <div className={`relative w-full h-80 overflow-hidden shadow-2xl`}>
                             <Image
                                 src={methodImage.imageUrl}
                                 alt={methodImage.description}
@@ -213,7 +213,7 @@ export default function Home() {
                 </div>
 
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                     <div className={`relative w-full h-96 overflow-hidden shadow-2xl md:order-last`}>
+                     <div className={`relative w-full h-80 overflow-hidden shadow-2xl md:order-last`}>
                         {aiImage && (
                             <Image
                                 src={aiImage.imageUrl}
