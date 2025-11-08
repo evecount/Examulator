@@ -10,7 +10,6 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
-import type { EmblaCarouselType } from 'embla-carousel-react';
 
 
 const audienceFunnel = [
@@ -105,13 +104,13 @@ export default function Home() {
             <div className="relative z-20 container mx-auto px-4 min-h-[50vh] flex items-center justify-center">
                  <Carousel 
                     plugins={[heroPlugin.current]}
-                    className="w-full max-w-4xl"
+                    className="w-full max-w-4xl h-full"
                     onMouseEnter={heroPlugin.current.stop}
                     onMouseLeave={heroPlugin.current.reset}
                 >
-                    <CarouselContent>
+                    <CarouselContent className="h-full">
                         {heroSlides.map((slide, index) => (
-                            <CarouselItem key={index}>
+                            <CarouselItem key={index} className="flex items-center justify-center">
                                 <div className="text-center p-4">
                                      <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight leading-tight max-w-3xl mx-auto">{slide.title}</h1>
                                      <p className="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">{slide.description}</p>
@@ -220,7 +219,7 @@ export default function Home() {
                         <h2 className="font-headline text-3xl font-bold tracking-tight">What The AI Can Do</h2>
                         <p className="text-lg text-primary-foreground/80 mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</p>
                          <Link href="/custom-exam" passHref>
-                            <Button size="lg" variant="outline" className="text-base group bg-transparent border-primary-foreground/50 hover:bg-accent hover:text-accent-foreground hover:border-accent">
+                            <Button size="lg" variant="outline" className="text-base group bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent">
                                 Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                             </Button>
                         </Link>
