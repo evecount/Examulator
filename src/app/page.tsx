@@ -41,7 +41,7 @@ export default function Home() {
   return (
     <main className="bg-background">
         {/* Hero Section */}
-        <section className="relative h-[60vh] min-h-[500px] w-full flex items-center justify-center text-white text-center">
+        <section className="relative min-h-[60vh] w-full flex items-center justify-center text-white text-center py-20">
             <div className="absolute inset-0 bg-black/50 z-10" />
             {heroImage && (
                  <Image
@@ -53,13 +53,29 @@ export default function Home() {
                     data-ai-hint={heroImage.imageHint}
                 />
             )}
-            <div className="relative z-20 max-w-4xl px-4">
-                 <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight shadow-lg">
-                    An Education System That Learns While You Learn.
-                </h1>
-                <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto shadow-md">
-                    This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.
-                </p>
+            <div className="relative z-20 container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                 <div className="text-left">
+                    <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight shadow-lg">
+                        An Education System That Learns While You Learn.
+                    </h1>
+                    <p className="mt-4 text-lg md:text-xl max-w-2xl shadow-md text-gray-200">
+                        This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.
+                    </p>
+                </div>
+                <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-lg">Inspired by Nobel-Winning Science</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-gray-300">
+                            Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
+                        </p>
+                        <Link href="/methodology" className="text-accent hover:underline font-semibold flex items-center gap-2 mt-4">
+                            <BrainCircuit className="w-4 h-4" />
+                            Discover Our Methodology →
+                        </Link>
+                    </CardContent>
+                </Card>
             </div>
         </section>
 
