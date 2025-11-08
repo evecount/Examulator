@@ -40,8 +40,8 @@ const heroSlides = [
     {
         title: "An Education System That Learns While You Learn.",
         description: "This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.",
-        cta: "Discover the Methodology",
-        href: "/methodology",
+        cta: "Learn Why It Works",
+        href: "/learn",
     },
     {
         title: "Inspired by Nobel-Winning Science",
@@ -112,7 +112,7 @@ export default function Home() {
                         {heroSlides.map((slide, index) => (
                             <CarouselItem key={index} className="h-full flex items-center justify-center">
                                 <div className="text-center p-4">
-                                     <h1 className="font-headline text-3xl md:text-5xl font-bold leading-tight max-w-3xl mx-auto">{slide.title}</h1>
+                                     <h1 className="font-headline text-3xl md:text-5xl font-bold max-w-3xl mx-auto">{slide.title}</h1>
                                      <p className="mt-4 text-base md:text-lg text-gray-300 max-w-2xl mx-auto">{slide.description}</p>
                                      {slide.cta && slide.href && (
                                         <Link href={slide.href} className="mt-6 inline-block text-accent font-semibold group text-lg">
