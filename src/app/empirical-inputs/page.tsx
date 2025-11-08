@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary } from 'lucide-react';
+import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 const cognitiveDissonanceMetrics = [
@@ -158,6 +158,25 @@ export default function EmpiricalInputsPage() {
                                 ))}
                             </TableBody>
                         </Table>
+                    </CardContent>
+                </Card>
+                <Card className="border-green-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><ShieldCheck className="text-green-600"/>Meta-Metric: Assertion & Assurance</CardTitle>
+                        <CardDescription>The universal principle governing the reduction of dissonance in any system—human or AI—through validated, high-confidence interactions.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground space-y-4">
+                       <p>This metric formalizes the insight that the confidence of any system (whether a human student or a code-generating AI) is a direct function of the clarity and validation it receives. It is the "why" behind our own collaborative process.</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="p-4 bg-muted/50 rounded-lg">
+                                <h4 className="font-semibold text-foreground">Assertion (Clarity of Intent)</h4>
+                                <p className="mt-1">Reduces ambiguity and lowers the "Friction Score" ($F_s$) by providing explicit constraints, rules, and data schemas. For an AI, this is a clear prompt. For a human, it is a clear definition.</p>
+                            </div>
+                             <div className="p-4 bg-muted/50 rounded-lg">
+                                <h4 className="font-semibold text-foreground">Assurance (Validation of Understanding)</h4>
+                                <p className="mt-1">Reduces the "Coherence Latency" ($CL$) by providing concrete examples, reference implementations, and feedback that confirms the system's interpretation is correct. For an AI, this is a code example. For a human, it is a worked problem.</p>
+                            </div>
+                        </div>
                     </CardContent>
                 </Card>
             </div>
