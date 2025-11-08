@@ -40,8 +40,8 @@ const heroSlides = [
     {
         title: "An Education System That Learns While You Learn.",
         description: "This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.",
-        cta: null,
-        href: null,
+        cta: "Discover the Methodology",
+        href: "/methodology",
     },
     {
         title: "Inspired by Nobel-Winning Science",
@@ -153,7 +153,7 @@ export default function Home() {
         {/* Audience Funnel Section */}
         <section className="bg-background py-16">
             <div className="container mx-auto text-center">
-                 <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Choose Your Path</h2>
+                 <h2 className="font-headline text-3xl md:text-4xl font-bold">Choose Your Path</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
                     {audienceFunnel.map((card, index) => (
                         <Card key={index} className="bg-secondary text-card-foreground text-left flex flex-col transition-colors duration-300 hover:bg-primary hover:text-primary-foreground group border-border hover:border-primary/50 hover:shadow-xl">
