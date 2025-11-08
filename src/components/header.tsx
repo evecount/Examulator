@@ -32,7 +32,7 @@ export default function Header() {
     <header className="bg-card text-card-foreground shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4">
         {/* Top Utility Bar */}
-        <div className="flex justify-end items-center h-8 text-xs text-muted-foreground">
+        <div className="flex justify-end items-center text-xs text-muted-foreground">
             {utilityNavLinks.map(link => (
                  <Link key={link.href} href={link.href} className="hover:text-primary transition-colors px-3 py-1">
                     {link.text}
@@ -80,7 +80,7 @@ export default function Header() {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
              {mainNavLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="text-foreground hover:text-primary transition-colors py-2">
+              <Link key={link.href} href={link.href} className="text-foreground hover:text-primary transition-colors">
                 {link.text}
               </Link>
             ))}
