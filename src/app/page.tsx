@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { ArrowRight, GraduationCap, Briefcase, Users, BrainCircuit, Zap, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
@@ -75,9 +75,15 @@ export default function Home() {
         Autoplay({ delay: 5000, stopOnInteraction: true })
     );
 
-    const benefitsPlugin = React.useRef(
-        Autoplay({ delay: 3000, stopOnInteraction: true })
-    )
+    const [currentBenefitIndex, setCurrentBenefitIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentBenefitIndex(prevIndex => (prevIndex + 1) % rotatingBenefits.length);
+        }, 3000); // Change text every 3 seconds
+        return () => clearInterval(interval);
+    }, []);
+
 
   return (
     <main className="bg-background">
@@ -126,30 +132,22 @@ export default function Home() {
 
         {/* Rotating Benefits Section */}
          <section className="bg-primary text-primary-foreground py-6">
-            <div className="container mx-auto">
-                 <Carousel
-                    plugins={[benefitsPlugin.current]}
-                    className="w-full max-w-4xl mx-auto"
-                    opts={{
-                        align: "start",
-                        loop: true,
-                    }}
-                    onMouseEnter={benefitsPlugin.current.stop}
-                    onMouseLeave={benefitsPlugin.current.reset}
-                >
-                    <CarouselContent>
-                        {rotatingBenefits.map((benefit, index) => (
-                            <CarouselItem key={index}>
-                                <div className="p-1">
-                                    <div className="flex items-center justify-center gap-2 text-center p-4">
-                                        <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
-                                        <span className="font-semibold truncate">{benefit}</span>
-                                    </div>
-                                </div>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                </Carousel>
+            <div className="container mx-auto text-center h-8 flex items-center justify-center">
+                 <div className="relative h-full w-full max-w-4xl">
+                     {rotatingBenefits.map((benefit, index) => (
+                        <div
+                            key={index}
+                            className={`absolute w-full transition-opacity duration-1000 ease-in-out ${
+                            index === currentBenefitIndex ? 'opacity-100' : 'opacity-0'
+                            }`}
+                        >
+                            <div className="flex items-center justify-center gap-2 text-center p-1">
+                                <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                                <span className="font-semibold truncate">{benefit}</span>
+                            </div>
+                        </div>
+                    ))}
+                 </div>
             </div>
         </section>
 
