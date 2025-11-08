@@ -157,13 +157,13 @@ export default function Home() {
                  <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Choose Your Path</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
                     {audienceFunnel.map((card, index) => (
-                        <Card key={index} className="bg-card text-card-foreground text-left flex flex-col transition-colors duration-300 hover:bg-card hover:text-card-foreground group border-border hover:border-primary/50 hover:shadow-xl">
+                        <Card key={index} className="bg-card text-card-foreground text-left flex flex-col transition-colors duration-300 hover:bg-primary hover:text-primary-foreground group border-border hover:border-primary/50 hover:shadow-xl">
                             <CardHeader>
                                 <card.icon className="h-10 w-10 text-primary group-hover:text-accent mb-4" />
                                 <CardTitle className="font-headline text-2xl font-bold tracking-tight">{card.title}</CardTitle>
                             </CardHeader>
                             <CardContent className="flex-grow">
-                                <CardDescription className="text-base text-muted-foreground">{card.description}</CardDescription>
+                                <CardDescription className="text-base text-muted-foreground group-hover:text-primary-foreground/80">{card.description}</CardDescription>
                             </CardContent>
                              <CardContent>
                                 <Link href={card.link} passHref>
