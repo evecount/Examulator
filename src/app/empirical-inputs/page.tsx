@@ -26,6 +26,14 @@ const anchoringBiasMetrics = [
     { name: 'Cross-Concept Error Propagation', dataPoint: 'Tracking if a failure on Concept A leads to subsequent errors on conceptually adjacent Concept B.', purpose: 'Maps the "blast radius" of a faulty mental model, showing a foundational flaw.' }
 ];
 
+const bridgeMetrics = [
+    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies Need for Comparison. A short latency suggests the concepts are weak nodes if studied alone, requiring a Conflict Quiz intervention.' },
+    { input: 'Error Correction Vector', metric: 'Coherence Latency (CL)', purpose: 'Determines the most efficient Recovery Path. If you ask for a new, related question, the AI knows to test for synthesis, not just specific error explanation.' },
+    { input: 'Distractor Fixation Score', metric: 'Friction Score (Fs)', purpose: 'High fixation means high cognitive friction. It identifies why the struggle occurred, allowing the Agentic M3 to generate highly targeted ambiguity-based new questions.' },
+    { input: 'Content Distillation Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).' },
+    { input: 'Fatigue-Exit Correlation', metric: 'Strategy Outlier Flag (M8 Filter)', purpose: 'Identifies Cognitive Kryptonite. Data is used to flag when the student requires a strategic shift (e.g., from long text to video tutorials) to prevent failure.' }
+];
+
 export default function EmpiricalInputsPage() {
     return (
         <main className="container mx-auto px-4 py-8 md:py-12 bg-slate-50">
@@ -125,6 +133,35 @@ export default function EmpiricalInputsPage() {
                         </Table>
                     </CardContent>
                 </Card>
+
+                 <Card className="border-blue-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Activity className="text-blue-600"/>Bridging Empirical Inputs to Universal Metrics</CardTitle>
+                        <CardDescription>Internal Guidance: This table maps how specific empirical inputs feed into the universal complexity metrics that power the core ML pipeline.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-1/4">Your Empirical Input</TableHead>
+                                    <TableHead className="w-1/4">Universal Metric It Feeds</TableHead>
+                                    <TableHead>Purpose in the ML Pipeline</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {bridgeMetrics.map((item) => (
+                                    <TableRow key={item.input}>
+                                        <TableCell className="font-bold font-mono text-blue-700">{item.input}</TableCell>
+                                        <TableCell className="font-semibold">{item.metric}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
             </div>
         </main>
     );
+}
+    
