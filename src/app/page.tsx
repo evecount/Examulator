@@ -112,7 +112,7 @@ export default function Home() {
                         {heroSlides.map((slide, index) => (
                             <CarouselItem key={index} className="h-full flex items-center justify-center">
                                 <div className="text-center p-4">
-                                     <h1 className="font-headline text-3xl md:text-5xl font-bold tracking-tight leading-tight max-w-3xl mx-auto">{slide.title}</h1>
+                                     <h1 className="font-headline text-3xl md:text-5xl font-bold leading-tight max-w-3xl mx-auto">{slide.title}</h1>
                                      <p className="mt-4 text-base md:text-lg text-gray-300 max-w-2xl mx-auto">{slide.description}</p>
                                      {slide.cta && slide.href && (
                                         <Link href={slide.href} className="mt-6 inline-block text-accent font-semibold group text-lg">
@@ -159,7 +159,7 @@ export default function Home() {
                         <Card key={index} className="bg-secondary text-card-foreground text-left flex flex-col transition-colors duration-300 hover:bg-primary hover:text-primary-foreground group border-border hover:border-primary/50 hover:shadow-xl">
                             <CardHeader>
                                 <card.icon className="h-10 w-10 text-primary group-hover:text-accent mb-4" />
-                                <CardTitle className="font-headline text-2xl font-bold tracking-tight">{card.title}</CardTitle>
+                                <CardTitle className="font-headline text-2xl font-bold">{card.title}</CardTitle>
                             </CardHeader>
                             <CardContent className="flex-grow">
                                 <CardDescription className="text-base text-muted-foreground group-hover:text-primary-foreground/80">{card.description}</CardDescription>
@@ -185,7 +185,7 @@ export default function Home() {
                     <Card className="bg-transparent border-none shadow-none p-0">
                         <CardHeader className="p-0">
                             <BrainCircuit className="h-10 w-10 text-primary mb-4" />
-                            <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">The EXAMULATOR Method</CardTitle>
+                            <CardTitle className="font-headline text-3xl font-bold text-foreground">The EXAMULATOR Method</CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
                             <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
@@ -215,7 +215,7 @@ export default function Home() {
             <div className="bg-primary text-primary-foreground flex flex-col justify-center h-full order-last md:order-first">
                 <div className="max-w-md mx-auto p-8 md:p-16">
                      <Zap className="h-10 w-10 text-accent mb-4" />
-                    <h2 className="font-headline text-3xl font-bold tracking-tight">What The AI Can Do</h2>
+                    <h2 className="font-headline text-3xl font-bold">What The AI Can Do</h2>
                     <p className="text-lg text-primary-foreground/80 mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</p>
                      <Link href="/custom-exam" passHref>
                         <Button size="lg" variant="outline" className="text-base group bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent">
@@ -239,7 +239,7 @@ export default function Home() {
       
        <div className="py-16 border-t border-border text-center text-muted-foreground">
           <div className="container mx-auto">
-            <h3 className="font-headline text-lg font-semibold text-foreground tracking-tight">An Empirical Learning Engine</h3>
+            <h3 className="font-headline text-lg font-semibold text-foreground">An Empirical Learning Engine</h3>
             <p className="mt-2 max-w-2xl mx-auto text-sm">
                 This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
             </p>

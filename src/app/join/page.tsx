@@ -60,7 +60,7 @@ export default function JoinPage() {
                     </div>
 
                     <div className="text-center pt-4">
-                        <p className="text-4xl font-bold font-headline tracking-tight">S$99</p>
+                        <p className="text-4xl font-bold font-headline">S$99</p>
                         <p className="text-muted-foreground text-sm">One-time payment for full lifetime access</p>
                     </div>
                     

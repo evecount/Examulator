@@ -74,7 +74,7 @@ export default function CfmasHubPage() {
   return (
     <main className="container mx-auto">
         <section className="text-center py-16 md:py-20">
-            <h1 className="font-headline text-4xl md:text-6xl font-black text-gray-900 tracking-tight leading-tight">
+            <h1 className="font-headline text-4xl md:text-6xl font-black text-gray-900 leading-tight">
                 Stop Failing. Start Accelerating.
             </h1>
             <p className="text-primary mt-4 text-xl md:text-2xl font-semibold">Pass All 4 CFMAS Exams (RES5, M9, M9A, HI) in 27 Days. Guaranteed.</p>
@@ -88,7 +88,7 @@ export default function CfmasHubPage() {
 
          <section className="max-w-4xl mx-auto bg-primary/5 p-8 rounded-lg mb-16 border border-primary/20">
             <div className="text-center">
-                <h2 className="font-headline text-3xl font-bold text-gray-900 tracking-tight">The Solution is a Better Engine</h2>
+                <h2 className="font-headline text-3xl font-bold text-gray-900">The Solution is a Better Engine</h2>
                 <div className="mt-4 text-muted-foreground text-lg space-y-4">
                     <p>My name is [Founder's Name]. I'm a Quantum AI System Architect, and I was in your exact spot. I built this engine while I was studying for the exams because I was so frustrated with the broken tools.</p>
                     <p>I didn't know I was supposed to fail. So I built a system that learns how you learn, and I passed all 4 exams in 27 days.</p>
@@ -99,7 +99,7 @@ export default function CfmasHubPage() {
 
         <section className="mb-16">
             <div className="text-center mb-12">
-                <h2 className="font-headline text-4xl font-bold tracking-tight">How Our AI Makes You Pass</h2>
+                <h2 className="font-headline text-4xl font-bold">How Our AI Makes You Pass</h2>
                 <p className="text-muted-foreground mt-2 text-lg">This is why we can offer a guarantee that our competitors (who just sell "unlimited extensions") can't.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
@@ -107,7 +107,7 @@ export default function CfmasHubPage() {
                     <Card key={pillar.title} className="text-center border-0 shadow-lg">
                         <CardHeader>
                             <pillar.icon className="w-10 h-10 text-primary mb-3 mx-auto"/>
-                            <CardTitle className="font-headline text-xl tracking-tight">{pillar.title}</CardTitle>
+                            <CardTitle className="font-headline text-xl">{pillar.title}</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="text-sm text-muted-foreground">{pillar.description}</p>
@@ -119,7 +119,7 @@ export default function CfmasHubPage() {
                 <Card className="max-w-3xl mx-auto bg-green-50 border-green-200 text-green-900 p-4">
                     <CardHeader className="p-2 flex-row items-center gap-3 justify-center">
                         <ShieldCheck className="h-8 w-8 text-green-600"/>
-                        <CardTitle className="text-lg font-headline tracking-tight">The 27-Day Challenge (Our Guarantee)</CardTitle>
+                        <CardTitle className="text-lg font-headline">The 27-Day Challenge (Our Guarantee)</CardTitle>
                     </CardHeader>
                     <CardContent className="p-2 text-sm">
                         <p>We are so confident in our ML-driven method that we offer a simple guarantee: Pass your exam in 27 days, or your money back. (Terms and conditions apply: Must complete 90% of the AI-driven diagnostic path.)</p>
@@ -130,18 +130,18 @@ export default function CfmasHubPage() {
 
         <section className="bg-muted py-16 rounded-lg">
             <div className="text-center mb-12 px-4">
-                <h2 className="font-headline text-4xl font-bold tracking-tight">Choose Your Path to Mastery</h2>
+                <h2 className="font-headline text-4xl font-bold">Choose Your Path to Mastery</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
                 {offerings.map((offer) => (
                     <Card key={offer.title} className={`shadow-xl flex flex-col ${offer.variant === 'default' ? 'border-primary border-2' : ''}`}>
                         <CardHeader className="text-center">
-                            <CardTitle className="font-headline text-2xl tracking-tight">{offer.title}</CardTitle>
+                            <CardTitle className="font-headline text-2xl">{offer.title}</CardTitle>
                             <CardDescription>{offer.subtitle}</CardDescription>
                         </CardHeader>
                         <CardContent className="flex-grow space-y-4">
                             <div className="text-center">
-                                <p className="text-4xl font-bold font-headline tracking-tight">{offer.price}</p>
+                                <p className="text-4xl font-bold font-headline">{offer.price}</p>
                                 {offer.price_desc && <p className="text-xs text-muted-foreground">{offer.price_desc}</p>}
                             </div>
                             <ul className="space-y-3 text-sm">

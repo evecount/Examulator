@@ -15,6 +15,9 @@ export default {
         headline: ['Montserrat', 'sans-serif'],
         code: ['monospace'],
       },
+      letterSpacing: {
+        headline: 'normal',
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
