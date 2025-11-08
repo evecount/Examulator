@@ -64,8 +64,8 @@ export default function Home() {
         </section>
 
         {/* Grey Band Section */}
-        <section className="bg-primary text-primary-foreground py-16 text-center">
-            <div className="container mx-auto">
+        <section className="bg-primary text-primary-foreground py-16">
+            <div className="container mx-auto text-center">
                  <h2 className="font-headline text-3xl font-bold">Choose Your Path:</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
                     {audienceFunnel.map((card, index) => (
@@ -80,7 +80,8 @@ export default function Home() {
                              <CardContent>
                                  <Link href={card.link} passHref>
                                     <Button size="lg" variant="ghost" className="w-full text-base justify-between bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
-                                        {card.cta} <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                                        <span className="truncate">{card.cta}</span>
+                                        <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
                                 </Link>
                             </CardContent>
