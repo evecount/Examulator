@@ -41,7 +41,7 @@ export default function Home() {
   return (
     <main className="bg-background">
         {/* Hero Section */}
-        <section className="relative h-[60vh] min-h-[500px] w-full flex items-center justify-center text-white text-center px-4">
+        <section className="relative h-[60vh] min-h-[500px] w-full flex items-center justify-center text-white text-center">
             <div className="absolute inset-0 bg-black/50 z-10" />
             {heroImage && (
                  <Image
@@ -53,7 +53,7 @@ export default function Home() {
                     data-ai-hint={heroImage.imageHint}
                 />
             )}
-            <div className="relative z-20 max-w-4xl">
+            <div className="relative z-20 max-w-4xl px-4">
                  <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight shadow-lg">
                     An Education System That Learns While You Learn.
                 </h1>
@@ -69,17 +69,17 @@ export default function Home() {
                  <h2 className="font-headline text-3xl font-bold">Choose Your Path:</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
                     {audienceFunnel.map((card, index) => (
-                        <Card key={index} className="bg-background text-foreground text-left flex flex-col">
+                        <Card key={index} className="bg-secondary text-secondary-foreground text-left flex flex-col transition-colors duration-300 hover:bg-card hover:text-card-foreground group">
                             <CardHeader>
-                                <card.icon className="h-10 w-10 text-primary mb-4" />
+                                <card.icon className="h-10 w-10 text-primary group-hover:text-accent mb-4" />
                                 <CardTitle className="font-headline text-2xl font-bold">{card.title}</CardTitle>
                             </CardHeader>
                             <CardContent className="flex-grow">
-                                <CardDescription className="text-base text-muted-foreground">{card.description}</CardDescription>
+                                <CardDescription className="text-base text-muted-foreground group-hover:text-card-foreground/80">{card.description}</CardDescription>
                             </CardContent>
                              <CardContent>
                                  <Link href={card.link} passHref>
-                                    <Button size="lg" variant="secondary" className="w-full text-base group hover:bg-secondary/80">
+                                    <Button size="lg" variant="ghost" className="w-full text-base justify-between bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
                                         {card.cta} <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                                     </Button>
                                 </Link>
@@ -95,7 +95,7 @@ export default function Home() {
             <div className="container mx-auto space-y-20">
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {methodImage && (
-                        <div className={`relative w-full h-96 rounded-lg overflow-hidden shadow-2xl`}>
+                        <div className={`relative w-full h-96 overflow-hidden shadow-2xl`}>
                             <Image
                                 src={methodImage.imageUrl}
                                 alt={methodImage.description}
@@ -106,15 +106,15 @@ export default function Home() {
                         </div>
                     )}
                     <div className={`text-left`}>
-                        <Card className="bg-card border-none shadow-none">
+                        <Card className="bg-transparent border-none shadow-none">
                             <CardHeader>
                                 <Target className="h-10 w-10 text-primary mb-4" />
                                 <CardTitle className="font-headline text-3xl font-bold text-foreground">The EXAMULATOR Method</CardTitle>
                             </CardHeader>
-                            <CardContent>
+                            <CardContent className="p-0">
                                 <CardDescription className="text-lg text-muted-foreground mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
                                  <Link href="/methodology" passHref>
-                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-secondary/80">
+                                    <Button size="lg" variant="secondary" className="text-base group">
                                         Discover the Four Pillars <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                                     </Button>
                                 </Link>
@@ -124,7 +124,7 @@ export default function Home() {
                 </div>
 
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                     <div className={`relative w-full h-96 rounded-lg overflow-hidden shadow-2xl md:order-last`}>
+                     <div className={`relative w-full h-96 overflow-hidden shadow-2xl md:order-last`}>
                         {aiImage && (
                             <Image
                                 src={aiImage.imageUrl}
@@ -136,15 +136,15 @@ export default function Home() {
                         )}
                     </div>
                     <div className={`text-left md:order-first`}>
-                        <Card className="bg-card border-none shadow-none">
+                        <Card className="bg-transparent border-none shadow-none">
                             <CardHeader>
                                 <Zap className="h-10 w-10 text-primary mb-4" />
                                 <CardTitle className="font-headline text-3xl font-bold text-foreground">What The AI Can Do</CardTitle>
                             </CardHeader>
-                            <CardContent>
+                            <CardContent className="p-0">
                                 <CardDescription className="text-lg text-muted-foreground mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</CardDescription>
                                  <Link href="/custom-exam" passHref>
-                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-secondary/80">
+                                    <Button size="lg" variant="secondary" className="text-base group">
                                         Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                                     </Button>
                                 </Link>
