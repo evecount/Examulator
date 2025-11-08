@@ -86,10 +86,8 @@ export default function Home() {
                             <p className="text-gray-300">
                                 This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
                             </p>
-                             <Link href="/cfmas-hub" passHref>
-                                <Button variant="secondary" className="mt-4 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
-                                    Take the 27-Day Challenge <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                                </Button>
+                            <Link href="/cfmas-hub" className="mt-4 inline-block text-accent font-semibold group">
+                                Take the 27-Day Challenge <ArrowRight className="inline-block ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </Link>
                         </CardContent>
                     </Card>
