@@ -8,7 +8,7 @@ import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type EmblaCarouselType } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 
 
@@ -101,7 +101,7 @@ export default function Home() {
             )}
             <div className="absolute inset-0 bg-black/60 z-10" />
 
-            <div className="relative z-20 container mx-auto px-4 min-h-[50vh] flex items-center justify-center">
+            <div className="relative z-20 container mx-auto px-4 min-h-[60vh] md:min-h-[50vh] flex items-center justify-center">
                  <Carousel 
                     plugins={[heroPlugin.current]}
                     className="w-full max-w-4xl h-full"
@@ -110,10 +110,10 @@ export default function Home() {
                 >
                     <CarouselContent className="h-full">
                         {heroSlides.map((slide, index) => (
-                            <CarouselItem key={index} className="flex items-center justify-center">
+                            <CarouselItem key={index} className="h-full flex items-center justify-center">
                                 <div className="text-center p-4">
-                                     <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight leading-tight max-w-3xl mx-auto">{slide.title}</h1>
-                                     <p className="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">{slide.description}</p>
+                                     <h1 className="font-headline text-3xl md:text-5xl font-bold tracking-tight leading-tight max-w-3xl mx-auto">{slide.title}</h1>
+                                     <p className="mt-4 text-base md:text-lg text-gray-300 max-w-2xl mx-auto">{slide.description}</p>
                                      {slide.cta && slide.href && (
                                         <Link href={slide.href} className="mt-6 inline-block text-accent font-semibold group text-lg">
                                             {slide.cta} <ArrowRight className="inline-block ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -130,9 +130,9 @@ export default function Home() {
         </section>
 
         {/* Rotating Benefits Section */}
-         <section className="bg-primary text-primary-foreground py-6">
+         <section className="bg-primary text-primary-foreground py-4">
             <div className="container mx-auto text-center h-8 flex items-center justify-center">
-                 <div className="relative h-full w-full max-w-4xl flex items-center justify-center">
+                 <div className="relative h-full w-full max-w-4xl flex items-center justify-center overflow-hidden">
                      {rotatingBenefits.map((benefit, index) => (
                         <div
                             key={index}
@@ -179,65 +179,63 @@ export default function Home() {
         </section>
 
         {/* Alternating Content Section */}
-        <section className="py-16 space-y-16">
-            <div className="container mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    {methodImage && (
-                        <div className={`relative w-full h-80 overflow-hidden shadow-2xl`}>
-                            <Image
-                                src={methodImage.imageUrl}
-                                alt={methodImage.description}
-                                fill
-                                style={{objectFit: 'cover'}}
-                                data-ai-hint={methodImage.imageHint}
-                            />
-                        </div>
-                    )}
-                    <div className={`text-left`}>
-                        <Card className="bg-transparent border-none shadow-none p-0">
-                            <CardHeader className="p-0">
-                                <BrainCircuit className="h-10 w-10 text-primary mb-4" />
-                                <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">The EXAMULATOR Method</CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0">
-                                <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
-                                 <Link href="/methodology" passHref>
-                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-accent hover:text-accent-foreground">
-                                        Discover the Four Pillars <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                                    </Button>
-                                </Link>
-                            </CardContent>
-                        </Card>
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 items-center w-full max-w-full">
+            <div className="container mx-auto py-16">
+                <div className="max-w-md">
+                    <Card className="bg-transparent border-none shadow-none p-0">
+                        <CardHeader className="p-0">
+                            <BrainCircuit className="h-10 w-10 text-primary mb-4" />
+                            <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">The EXAMULATOR Method</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                            <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
+                             <Link href="/methodology" passHref>
+                                <Button size="lg" variant="secondary" className="text-base group hover:bg-accent hover:text-accent-foreground">
+                                    Discover the Four Pillars <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                                </Button>
+                            </Link>
+                        </CardContent>
+                    </Card>
                 </div>
             </div>
+            {methodImage && (
+                <div className={`relative w-full h-80 md:h-full min-h-[400px]`}>
+                    <Image
+                        src={methodImage.imageUrl}
+                        alt={methodImage.description}
+                        fill
+                        style={{objectFit: 'cover'}}
+                        data-ai-hint={methodImage.imageHint}
+                    />
+                </div>
+            )}
+        </div>
 
-             <div className="grid grid-cols-1 md:grid-cols-2 items-center w-full max-w-full">
-                <div className="bg-primary text-primary-foreground p-8 md:p-16 flex flex-col justify-center h-full order-last md:order-first">
-                    <div className="max-w-md mx-auto">
-                         <Zap className="h-10 w-10 text-accent mb-4" />
-                        <h2 className="font-headline text-3xl font-bold tracking-tight">What The AI Can Do</h2>
-                        <p className="text-lg text-primary-foreground/80 mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</p>
-                         <Link href="/custom-exam" passHref>
-                            <Button size="lg" variant="outline" className="text-base group bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent">
-                                Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                            </Button>
-                        </Link>
-                    </div>
-                </div>
-                <div className={`relative w-full h-80 md:h-full min-h-[400px] order-first md:order-last`}>
-                    {aiImage && (
-                        <Image
-                            src={aiImage.imageUrl}
-                            alt={aiImage.description}
-                            fill
-                            style={{objectFit: 'cover'}}
-                            data-ai-hint={aiImage.imageHint}
-                        />
-                    )}
+         <div className="grid grid-cols-1 md:grid-cols-2 items-center w-full max-w-full">
+            <div className="bg-primary text-primary-foreground flex flex-col justify-center h-full order-last md:order-first">
+                <div className="max-w-md mx-auto p-8 md:p-16">
+                     <Zap className="h-10 w-10 text-accent mb-4" />
+                    <h2 className="font-headline text-3xl font-bold tracking-tight">What The AI Can Do</h2>
+                    <p className="text-lg text-primary-foreground/80 mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</p>
+                     <Link href="/custom-exam" passHref>
+                        <Button size="lg" variant="outline" className="text-base group bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent">
+                            Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                        </Button>
+                    </Link>
                 </div>
             </div>
-        </section>
+            <div className={`relative w-full h-80 md:h-full min-h-[400px] order-first md:order-last`}>
+                {aiImage && (
+                    <Image
+                        src={aiImage.imageUrl}
+                        alt={aiImage.description}
+                        fill
+                        style={{objectFit: 'cover'}}
+                        data-ai-hint={aiImage.imageHint}
+                    />
+                )}
+            </div>
+        </div>
       
        <div className="py-16 border-t border-border text-center text-muted-foreground">
           <div className="container mx-auto">
