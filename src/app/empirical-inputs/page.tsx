@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck, Share2, User, CheckSquare, Server } from 'lucide-react';
+import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck, Share2, User, CheckSquare, Server, MessageSquareQuote } from 'lucide-react';
 import Link from 'next/link';
 
 
@@ -42,7 +42,8 @@ const pcmMetrics = [
     { name: 'Intent Specificity', measurement: 'Count of explicit references (file paths, component names, function signatures) vs. abstract requests.', metric: 'Assertion Score', teacherObservation: 'Is the user being specific and clear in their requests?' },
     { name: 'Confidence Score (Human-Provided)', measurement: 'A user-provided float (0.0 to 1.0) indicating how exploratory vs. deterministic a request is.', metric: 'Assurance Score', teacherObservation: 'Is the user sure about what they want, or just exploring ideas?' },
     { name: 'Correction Frequency', measurement: 'Rate of prompts requiring correction or regeneration (e.g., "No, that\'s not right...").', metric: 'Inverse of Coherence Latency', teacherObservation: 'How often does the AI misunderstand the user\'s intent?' },
-    { name: 'Example Provision Rate', measurement: 'Frequency of concrete examples (code snippets, data schemas) provided in prompts.', metric: 'Assurance Score', teacherObservation: 'Does the user provide examples to help the AI understand?' }
+    { name: 'Example Provision Rate', measurement: 'Frequency of concrete examples (code snippets, data schemas) provided in prompts.', metric: 'Assurance Score', teacherObservation: 'Does the user provide examples to help the AI understand?' },
+    { name: 'Self-Model Assertion Rate', measurement: 'Frequency of user providing explicit feedback about their own learning preferences or mental model.', metric: 'Assurance Score / Trust', teacherObservation: 'Is the user trying to "teach" the AI how they learn?' }
 ];
 
 
@@ -218,7 +219,10 @@ export default function EmpiricalInputsPage() {
                             <TableBody>
                                 {pcmMetrics.map((item) => (
                                     <TableRow key={item.name}>
-                                        <TableCell className="font-bold font-mono text-orange-700">{item.name}</TableCell>
+                                        <TableCell className="font-bold font-mono text-orange-700 flex items-center gap-2">
+                                            {item.name === 'Self-Model Assertion Rate' && <MessageSquareQuote className="inline-block" />}
+                                            {item.name}
+                                        </TableCell>
                                         <TableCell className="text-sm">{item.measurement}</TableCell>
                                         <TableCell className="text-sm font-semibold text-muted-foreground">{item.metric}</TableCell>
                                         <TableCell className="text-sm italic text-orange-800">{item.teacherObservation}</TableCell>
@@ -240,5 +244,7 @@ export default function EmpiricalInputsPage() {
 
 
 
+
+    
 
     
