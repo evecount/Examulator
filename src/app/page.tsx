@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -112,7 +113,7 @@ export default function Home() {
                             </CardContent>
                              <CardContent>
                                 <Link href={card.link} passHref>
-                                    <Button size="lg" variant="ghost" className="w-full text-base justify-start bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
+                                    <Button size="lg" variant="ghost" className="w-full text-base justify-start items-center bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
                                         <span className="flex-1 text-left truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
@@ -196,12 +197,11 @@ export default function Home() {
             <p className="mt-2 max-w-2xl mx-auto text-sm">
                 This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
             </p>
-            <p className="mt-4">
-                <Link href="/methodology" className="text-primary hover:underline font-semibold flex items-center justify-center gap-2 text-sm">
-                    <BrainCircuit className="w-4 h-4" />
-                    Discover Our Methodology →
-                </Link>
-            </p>
+             <Link href="/methodology" passHref>
+                <Button variant="secondary" className="mt-4 hover:bg-accent hover:text-accent-foreground font-semibold group">
+                    Discover Our Methodology <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Button>
+            </Link>
           </div>
       </div>
     </main>
