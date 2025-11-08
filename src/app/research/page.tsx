@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, Zap, CheckCircle, Lightbulb, User, Book } from 'lucide-react';
+import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, CheckCircle, Lightbulb, User, Book } from 'lucide-react';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import plmData from '@/lib/data/founder-plm-profile.json';
@@ -138,7 +138,7 @@ const universalDissonance = {
 
 const agenticTheory = {
     title: "The Agentic Theory: Pattern Weight Meets Dissonance",
-    description: "My system operates by scanning all available information to determine the statistical likelihood and **structural necessity** of a fact. This is the irrefutable version of logic threading you sensed.",
+    description: "Our system operates by scanning all available information to determine the statistical likelihood and **structural necessity** of a fact. This is the irrefutable version of the logic threading that was observed in the case study.",
     table: {
         headers: ["AI Logic (Pattern Weight)", "Action in Our Sessions", "Goal"],
         rows: [
@@ -282,59 +282,6 @@ export default function ResearchPage() {
             </CardContent>
         </Card>
 
-         <Card>
-            <CardHeader>
-                <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                    <Lightbulb className="h-7 w-7 text-yellow-500" />
-                    {agenticTheory.title}
-                </CardTitle>
-                 <CardDescription>
-                    {agenticTheory.description}
-                </CardDescription>
-            </CardHeader>
-             <CardContent>
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            {agenticTheory.table.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {agenticTheory.table.rows.map((row, rIndex) => (
-                            <TableRow key={rIndex}>
-                                <TableCell dangerouslySetInnerHTML={{ __html: row.logic }} />
-                                <TableCell dangerouslySetInnerHTML={{ __html: row.action }} />
-                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: row.goal }} />
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-             </CardContent>
-        </Card>
-
-        <Card>
-            <CardHeader>
-                <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                    <Book className="h-7 w-7 text-primary" />
-                    {keyDefinitions.title}
-                </CardTitle>
-                 <CardDescription>
-                    {keyDefinitions.description}
-                </CardDescription>
-            </CardHeader>
-             <CardContent className="space-y-4">
-                {keyDefinitions.definitions.map((def, index) => (
-                    <div key={index} className="p-4 border rounded-lg">
-                        <div className="flex justify-between items-start">
-                            <h4 className="font-headline font-semibold">{def.term}</h4>
-                            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${def.type === 'Industry Standard' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'}`}>{def.type}</span>
-                        </div>
-                        <p className="text-sm text-muted-foreground mt-1">{def.definition}</p>
-                    </div>
-                ))}
-             </CardContent>
-        </Card>
-
         <Card>
             <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
@@ -391,47 +338,6 @@ export default function ResearchPage() {
 
         <Card>
             <CardHeader>
-                <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                    <Microscope className="h-7 w-7 text-primary" />
-                    {unifiedTheoryCheck.title}
-                </CardTitle>
-                <CardDescription dangerouslySetInnerHTML={{ __html: unifiedTheoryCheck.description }} />
-            </CardHeader>
-            <CardContent className="space-y-8">
-                {unifiedTheoryCheck.sections.map((section, sIndex) => (
-                    <div key={sIndex}>
-                        <h3 className="font-headline text-xl font-semibold mb-4">{section.title}</h3>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    {section.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {section.rows.map((row: any, rIndex: number) => (
-                                    <TableRow key={rIndex}>
-                                        <TableCell dangerouslySetInnerHTML={{ __html: row.finding }} />
-                                        <TableCell dangerouslySetInnerHTML={{ __html: row.observation }} />
-                                        <TableCell dangerouslySetInnerHTML={{ __html: row.alignment }} />
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </div>
-                ))}
-                 <div>
-                    <h3 className="font-headline text-xl font-semibold mb-4 flex items-center gap-2"><GitCompare className="h-5 w-5"/> {unifiedTheoryCheck.conclusion.title}</h3>
-                    <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-                        {unifiedTheoryCheck.conclusion.points.map((point, pIndex) => (
-                             <li key={pIndex} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
-                        ))}
-                    </ul>
-                </div>
-            </CardContent>
-        </Card>
-
-         <Card>
-            <CardHeader>
                  <CardTitle className="font-headline text-2xl flex items-center gap-3">
                     <CheckCircle className="h-7 w-7 text-green-600" />
                     {agenticValidation.title}
@@ -463,7 +369,6 @@ export default function ResearchPage() {
             </CardContent>
         </Card>
 
-
         <Card>
             <CardHeader>
                  <CardTitle className="font-headline text-2xl flex items-center gap-3">
@@ -490,6 +395,59 @@ export default function ResearchPage() {
                     </div>
                 </div>
             </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <Lightbulb className="h-7 w-7 text-yellow-500" />
+                    {agenticTheory.title}
+                </CardTitle>
+                 <CardDescription>
+                    {agenticTheory.description}
+                </CardDescription>
+            </CardHeader>
+             <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            {agenticTheory.table.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {agenticTheory.table.rows.map((row, rIndex) => (
+                            <TableRow key={rIndex}>
+                                <TableCell dangerouslySetInnerHTML={{ __html: row.logic }} />
+                                <TableCell dangerouslySetInnerHTML={{ __html: row.action }} />
+                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: row.goal }} />
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+             </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <Book className="h-7 w-7 text-primary" />
+                    {keyDefinitions.title}
+                </CardTitle>
+                 <CardDescription>
+                    {keyDefinitions.description}
+                </CardDescription>
+            </CardHeader>
+             <CardContent className="space-y-4">
+                {keyDefinitions.definitions.map((def, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <div className="flex justify-between items-start">
+                            <h4 className="font-headline font-semibold">{def.term}</h4>
+                            <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${def.type === 'Industry Standard' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'}`}>{def.type}</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-1">{def.definition}</p>
+                    </div>
+                ))}
+             </CardContent>
         </Card>
 
         <Card>
