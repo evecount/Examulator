@@ -104,7 +104,7 @@ const answerKeyPart1_Set3: { [key: number]: { correct: string, explanation: stri
     100: { correct: 'D', explanation: 'The Basic Financial Planning Guide covers rules of thumb, government schemes, and simple product options.', chapter: 'Financial Planning' }
 };
 
-const rawQuestions_Set3: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
+export const rawQuestions_Set3: Omit<QuestionWithAnswer, 'correctAnswer' | 'explanation' | 'chapter'>[] = [
     {
         id: 1,
         part: 'Part I',
@@ -601,3 +601,5 @@ export const matchingQuestions_Set3: MatchingQuestion[] = [
     chapter: 'CPD'
   }
 ];
+
+    
