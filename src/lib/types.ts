@@ -1,7 +1,7 @@
 
 
 export type QuestionWithAnswer = {
-    id: string; // Changed from number to string for more flexible IDs (e.g., UUIDs)
+    id: string; 
     questionText: string;
     options: string[];
     correctAnswer: string;
@@ -26,22 +26,39 @@ export type MatchingQuestion = {
     chapter: string;
 };
 
+export type ConflictQuizContent = {
+    ctid_primary: string;
+    ctid_conflicting: string;
+    primary_concept_summary: string;
+    conflicting_concept_summary: string;
+    comparison_explanation: string;
+    linking_question: string; // A question that forces the user to apply both concepts
+};
+
+
 // --------------- ML Pipeline Data Structures ---------------
 
 /**
- * Placeholder for the raw behavioral data payload from the frontend (M1 Input).
- * This will include raw user interaction metrics like TTA, ACF, etc.
+ * The M1 Raw Input Contract (FB -> INT).
+ * Defines the raw behavioral data payload from the frontend.
  */
 export interface M1RawInput {
-    userId: string;
-    sessionId: string;
-    eventTimestamp: string;
-    eventType: 'answer_submitted' | 'question_skipped' | 'session_end';
-    questionId: string;
-    timeToAnswer_ms: number;
-    answerChangeFrequency: number;
-    // ... other raw metrics
+    user_id_raw: string;
+    session_id: string;
+    concept_tag_id: string; // CTID
+    time_stamp: number;
+    tta_seconds: number;
+    num_attempts: number;
+    answer_change_frequency: number;
+    session_interruption_rate: number;
+    is_correct: boolean;
 }
+
+/**
+ * Status from the M8 Diagnostic Filter, part of the StateVector context.
+ * Replaces "Fail" with "Outlier_Flagged" to reflect diagnostic nature.
+ */
+export type M8DiagnosticStatus = "Pass" | "Outlier_Flagged" | "N_A";
 
 
 /**
@@ -49,14 +66,13 @@ export interface M1RawInput {
  * This represents the learner's complete cognitive state at a specific event.
  */
 export interface StateVector {
-  learner_token: string; // From M8 Pseudonymization Service
-  event_id: string; // e.g., "LOG_170322"
-  timestamp_utc: string; // ISO 8601 format
+  learner_token: string;
+  event_id: string;
+  timestamp_utc: string;
   context: {
-    question_id: string; // e.g., "Q_34_M5_C04"
-    CTID: string; // Concept Tag ID, e.g., "M5_C_04_Derivatives"
-    // Refined based on review: "Fail" is too ambiguous.
-    m8_diagnostic_filter_result: "Pass" | "Outlier-Flagged" | "N/A";
+    question_id: string;
+    CTID: string;
+    m8_diagnostic_filter_result: M8DiagnosticStatus;
   };
   state_vector_S: {
     current_friction_score_Fs: number;
@@ -66,7 +82,9 @@ export interface StateVector {
     knowledge_decay_rate_lambda_d: number;
     cognitive_warm_up_latency_delta_tw: number;
     explicit_confidence_vs_Fs_gap: number;
-    // This enum links to the "Error Correction Vector" metric from empirical-inputs.md
+    /**
+     * Links to the "Error Correction Vector" metric from empirical-inputs.md
+     */
     recent_error_correction_vector: "TryNewQuestion" | "ReadExplanation" | "QuitSession";
     attempts_since_last_intervention: number;
   };
@@ -74,20 +92,20 @@ export interface StateVector {
 
 // --- Action Vector and Payloads ---
 
-// Refined based on review: Define specific payload types for type safety.
+// Specific payload types for the ActionVector for type safety
 interface ConceptCardPayload {
-    ctid: string; // Concept Tag ID to display
+    ctid: string;
 }
 
 interface AIQuestionPayload {
     topic: string;
-    ctid: string; // Concept Tag ID to focus on
-    difficulty: number; // e.g., 0.1 to 1.0
+    ctid: string;
+    difficulty: number;
 }
 
 interface ConflictQuizPayload {
-    ctid_A: string; // First concept in conflict
-    ctid_B: string; // Second concept in conflict
+    ctid_A: string;
+    ctid_B: string;
 }
 
 interface BehavioralScaffoldingPayload {
@@ -100,6 +118,7 @@ interface RecommendBreakPayload {
     reason: 'fatigue_detected' | 'high_friction';
 }
 
+// A union of all possible action payloads
 type ActionPayload = 
     | ConceptCardPayload
     | AIQuestionPayload
@@ -119,11 +138,12 @@ export interface ActionVector {
       | 'INITIATE_CONFLICT_QUIZ'
       | 'TRIGGER_BEHAVIORAL_SCAFFOLDING'
       | 'RECOMMEND_BREAK';
-    // Added based on review: This is the primary key for M3 content lookup
+    /**
+     * CRITICAL ADDITION: Mandatory key for the M3 Content Database lookup.
+     */
     content_target_id: string;
-    // Refined based on review: Use a strongly-typed union instead of `any`.
     action_payload: ActionPayload;
-    confidence_score: number; // The RL Agent's confidence in this action
+    confidence_score: number;
 }
 
 
@@ -135,6 +155,8 @@ export interface PLMOutputProfile {
     profileId: string; // e.g., "v1_validated"
     learner_token: string;
     last_validated_utc: string;
+    final_q_matrix_summary_id: string;
+    validated_conceptual_distance_map: { [key: string]: number };
     validated_interventions: {
         concept_id: string;
         optimal_intervention: ActionVector['action_type'];
@@ -142,8 +164,8 @@ export interface PLMOutputProfile {
     }[];
     cognitive_biases: {
         bias_type: 'ADHD_Focus_Drop' | 'Confirmation_Bias' | 'Overconfidence';
-        intervention_strategy: string; // e.g., "behavioral_scaffolding_prompt_5min"
+        intervention_strategy: string;
     }[];
-    validated_acceleration_rate: number; // e.g., 3.1 (for 3.1x faster)
+    validated_acceleration_rate: number;
     recommended_study_cadence_hours: number;
 }
