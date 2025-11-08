@@ -90,6 +90,22 @@
       ]
     },
     {
+      "type": "data_moat",
+      "title": "The Data Moat: 16^4 vs. Binary",
+      "subtitle": "Our competitive advantage is the dimensionality of our data. We operate in an irrefutably larger state space.",
+      "iconPath": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
+      "points": [
+        {
+          "title": "Traditional EdTech",
+          "description": "Operates on a binary. **Correct/Incorrect.** A single bit of information per question. Limited, low-fidelity, and incapable of understanding *why* a student fails."
+        },
+        {
+          "title": "Our Empirical Pipeline",
+          "description": "Operates on a 16-dimensional vector per interaction, capturing **65,536 (16^4)** potential states of cognitive effort, dissonance, and resilience. **This is our irrefutable data moat.**"
+        }
+      ]
+    },
+    {
       "type": "milestones",
       "title": "The Milestones: Our 18-Month Path to Building the Pipeline",
       "iconPath": "M22 11.08V12a10 10 0 1 1-5.93-9.14",
@@ -168,15 +184,15 @@
       "description": "We are seeking pre-seed funding. More than just capital, we are looking for strategic partners with the vision and contacts to help us build this category-defining company. We have the founder, the proven methodology, and a capital-efficient GTM plan. Let's build the empirical future of learning."
     },
     {
-        "type": "vision",
-        "title": "The Vision: A System for Indexing Complexity",
-        "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
-        "description": "What we are building is a system for indexing and resolving complexity.",
-        "points": [
-          "**For the student**, it resolves the complexity of a difficult curriculum.",
-          "**For the AI researcher**, it provides a new way to index the complexity of computational problems.",
-          "**For the cognitive scientist**, it offers an empirical model of human learning and self-awareness."
-        ]
+      "type": "vision",
+      "title": "The Vision: A System for Indexing Complexity",
+      "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
+      "description": "What we are building is not just another EdTech app. It is a system for indexing and resolving complexity across multiple domains.",
+      "points": [
+        "**For the student**, it resolves the complexity of a difficult curriculum.",
+        "**For the AI researcher**, it provides a new way to index the complexity of computational problems.",
+        "**For the cognitive scientist**, it offers an empirical model of human learning and self-awareness."
+      ]
     }
   ]
 }
