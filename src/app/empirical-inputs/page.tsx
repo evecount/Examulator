@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck, Share2, User, CheckSquare, Server, MessageSquareQuote } from 'lucide-react';
+import { Home, Eye, BrainCircuit, Activity, SlidersHorizontal, Anchor, Binary, ShieldCheck, Share2, User, CheckSquare, Server, MessageSquareQuote, Zap, Repeat } from 'lucide-react';
 import Link from 'next/link';
 
 
@@ -28,6 +28,13 @@ const implicitBehavioralData = [
     { name: 'Distractor Fixation Score', dataPoint: 'Time spent hovering over a specific incorrect answer option.', purpose: 'Identifies "plausible distractors" and helps the AI understand *why* a concept is confusing.', teacherObservation: 'Which specific wrong answer was most tempting to them?' },
     { name: 'Session Interruption Rate', dataPoint: 'Frequency of browser window focus/blur events during a session.', purpose: 'Measures system engagement and fatigue. A high rate suggests the content is too hard or not engaging.', teacherObservation: 'Is the student getting distracted or losing focus?' },
     { name: 'Error Correction Vector', dataPoint: 'User\'s immediate action after getting an answer wrong (e.g., read explanation, try new question).', purpose: 'Reveals the user\'s preferred method for resolving cognitive dissonance.', teacherObservation: 'What do they do right after they get a question wrong?' }
+];
+
+const advancedBehavioralMetrics = [
+    { name: 'Resilience Signal ("Second-Chance")', measurement: 'Time latency between viewing a failing mock exam score and initiating a targeted AI "Knowledge Gap" quiz.', purpose: 'Directly measures resilience. A short latency indicates a proactive desire to fix weaknesses, not just abandon the task.', teacherObservation: 'Did the student give up after failing, or did they immediately try to fix their mistakes?' },
+    { name: 'Effort to Understand ("Explanation Dwell Time")', measurement: 'Time spent reading the detailed explanations for incorrect answers before moving to the next question.', purpose: 'Distinguishes between students who are just clicking through and those who are making a genuine effort to learn from their errors.', teacherObservation: 'Does the student care *why* their answer was wrong?' },
+    { name: 'Deliberate Practice Rate', measurement: 'Frequency of a user, after failing a question on a specific topic, actively choosing to generate another AI question on that same topic.', purpose: 'Identifies highly effective learners who are not just passively reviewing but actively re-testing their corrected understanding.', teacherObservation: 'Is the student just reviewing, or are they actively testing themselves to confirm they learned the concept?' },
+    { name: 'Confidence Vector', measurement: 'A plot of Answer Change Frequency (ACF) vs. Accuracy for a given concept over time.', purpose: 'Measures the journey from "low-confidence guessing" to "high-confidence mastery." True learning is when accuracy stays high while ACF drops to zero.', teacherObservation: 'Is the student getting it right by luck, or do they truly know the answer with confidence?' }
 ];
 
 
@@ -153,6 +160,35 @@ export default function EmpiricalInputsPage() {
                         </Table>
                     </CardContent>
                 </Card>
+                
+                <Card className="border-red-200 border-2 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Repeat className="text-red-600"/>Advanced Behavioral Metrics: Measuring Effort & Resilience</CardTitle>
+                        <CardDescription>Metrics derived from patterns over time, designed to quantify student grit, persistence, and the genuine effort to understand—not just to complete a task.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                             <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[20%]">Metric Name</TableHead>
+                                    <TableHead className="w-[30%]">Measurement Requirement</TableHead>
+                                    <TableHead className="w-[25%]">Purpose in the ML Pipeline</TableHead>
+                                    <TableHead className="w-[25%]">Teacher's Observation</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {advancedBehavioralMetrics.map((item) => (
+                                    <TableRow key={item.name}>
+                                        <TableCell className="font-bold font-mono text-red-700">{item.name}</TableCell>
+                                        <TableCell className="text-sm">{item.measurement}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground">{item.purpose}</TableCell>
+                                        <TableCell className="text-sm italic text-red-800">{item.teacherObservation}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
 
                  <Card className="border-amber-200 border-2 shadow-lg">
                     <CardHeader>
@@ -244,6 +280,8 @@ export default function EmpiricalInputsPage() {
 
 
 
+
+    
 
     
 
