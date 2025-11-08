@@ -41,7 +41,7 @@ export default function Home() {
   return (
     <main className="bg-background">
         {/* Hero Section */}
-        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-white text-center py-20">
+        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-white text-center">
             <div className="absolute inset-0 bg-black/60 z-10" />
             {heroImage && (
                  <Image
@@ -71,9 +71,10 @@ export default function Home() {
                             <p className="text-gray-300">
                                 This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
                             </p>
-                            <Link href="/cfmas-hub" className="text-accent hover:underline font-semibold flex items-center gap-2 mt-4 text-sm">
-                                <Zap className="w-4 h-4" />
-                                Take the 27-Day Challenge →
+                             <Link href="/cfmas-hub" passHref>
+                                <Button variant="secondary" className="mt-4 bg-secondary/80 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
+                                    Take the 27-Day Challenge <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                </Button>
                             </Link>
                         </CardContent>
                     </Card>
@@ -85,9 +86,10 @@ export default function Home() {
                             <p className="text-gray-300">
                                 Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
                             </p>
-                            <Link href="/methodology" className="text-accent hover:underline font-semibold flex items-center gap-2 mt-4 text-sm">
-                                <BrainCircuit className="w-4 h-4" />
-                                Discover Our Methodology →
+                            <Link href="/methodology" passHref>
+                                <Button variant="secondary" className="mt-4 bg-secondary/80 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
+                                    Discover Our Methodology <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                </Button>
                             </Link>
                         </CardContent>
                     </Card>
@@ -139,7 +141,7 @@ export default function Home() {
                         </div>
                     )}
                     <div className={`text-left`}>
-                        <Card className="bg-transparent border-none shadow-none">
+                        <Card className="bg-transparent border-none shadow-none p-0">
                             <CardHeader className="p-0">
                                 <BrainCircuit className="h-10 w-10 text-primary mb-4" />
                                 <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">The EXAMULATOR Method</CardTitle>
@@ -169,7 +171,7 @@ export default function Home() {
                         )}
                     </div>
                     <div className={`text-left md:order-first`}>
-                        <Card className="bg-transparent border-none shadow-none">
+                        <Card className="bg-transparent border-none shadow-none p-0">
                             <CardHeader className="p-0">
                                 <Zap className="h-10 w-10 text-primary mb-4" />
                                 <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">What The AI Can Do</CardTitle>
@@ -206,3 +208,4 @@ export default function Home() {
     </main>
   );
 }
+
