@@ -14,7 +14,7 @@ const footerLinks = {
         { href: '/partner', text: 'For Institutions' },
         { href: '/research', text: 'Our Research' },
         { href: '/whitepaper', text: 'Manifesto' },
-        { href: '/docs/empirical-inputs.md', text: 'Empirical Inputs' },
+        { href: '/empirical-inputs', text: 'Empirical Inputs' },
     ],
     "Free Resources": [
         { href: '/diagnostic/assessment', text: 'AI Diagnostic' },
