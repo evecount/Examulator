@@ -32,7 +32,7 @@ const footerLinks = {
 
 export default function Footer() {
     return (
-        <footer className="bg-gray-900 text-gray-300">
+        <footer className="bg-primary text-primary-foreground">
             <div className="container mx-auto px-4 py-12">
                 <div className="border-b border-gray-700 pb-8 mb-8">
                     <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
