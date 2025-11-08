@@ -41,7 +41,7 @@ export default function Home() {
   return (
     <main className="bg-background">
         {/* Hero Section */}
-        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-white text-center">
+        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-center">
             <div className="absolute inset-0 bg-black/60 z-10" />
             {heroImage && (
                  <Image
@@ -54,7 +54,7 @@ export default function Home() {
                 />
             )}
             <div className="relative z-20 container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                 <div className="text-left">
+                 <div className="text-left text-white">
                     <h1 className="font-headline text-4xl md:text-6xl font-extrabold tracking-tight leading-tight shadow-lg">
                         An Education System That Learns While You Learn.
                     </h1>
@@ -72,7 +72,7 @@ export default function Home() {
                                 This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
                             </p>
                              <Link href="/cfmas-hub" passHref>
-                                <Button variant="secondary" className="mt-4 bg-secondary/80 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
+                                <Button variant="secondary" className="mt-4 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
                                     Take the 27-Day Challenge <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                                 </Button>
                             </Link>
@@ -86,10 +86,8 @@ export default function Home() {
                             <p className="text-gray-300">
                                 Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
                             </p>
-                            <Link href="/methodology" passHref>
-                                <Button variant="secondary" className="mt-4 bg-secondary/80 text-secondary-foreground hover:bg-accent hover:text-accent-foreground font-semibold group">
-                                    Discover Our Methodology <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                                </Button>
+                            <Link href="/methodology" className="mt-4 inline-block text-accent font-semibold group">
+                                Discover Our Methodology <ArrowRight className="inline-block ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </Link>
                         </CardContent>
                     </Card>
@@ -207,3 +205,5 @@ export default function Home() {
     </main>
   );
 }
+
+    
