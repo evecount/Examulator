@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, CheckCircle, Lightbulb, User, Book } from 'lucide-react';
+import { Home, Mail, SlidersHorizontal, BrainCircuit, TestTube2, Database, Microscope, GitCompare, CheckCircle, Lightbulb, User, Book, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import plmData from '@/lib/data/founder-plm-profile.json';
@@ -531,5 +531,7 @@ export default function ResearchPage() {
     </main>
   );
 }
+
+    
 
     
