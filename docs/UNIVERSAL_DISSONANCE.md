@@ -55,3 +55,15 @@ A critical dimension of dissonance is time. A user's knowledge state is not stat
 -   **Cognitive Warm-Up Latency ($\Delta t_w$):** The time required for a user, after a significant break (e.g., >48 hours), to return to their previous performance baseline (as measured by `TTA` and `Accuracy`). A short latency indicates strong long-term memory consolidation, while a long latency suggests the knowledge was superficial. This metric allows the AI to initiate a "warm-up" quiz before introducing new, more complex material.
 
 -   **Inter-Session Coherence ($\gamma_{is}$):** This metric analyzes the time distribution *between* user sessions. It helps the AI learn whether a student's performance improves with frequent, short-burst sessions (high inter-session coherence) or with longer, more spaced-out study blocks. This allows the system to recommend an optimal study cadence for that individual.
+
+---
+
+## Meta-Dissonance: The Perception-Reality Gap
+
+The most powerful metric our system can capture is the gap between a student's self-perception and their empirically-measured performance. This "Cognitive Dissonance Score" measures self-awareness.
+
+-   **The Perception Vector:** This is the data from the user's explicit self-assessment (e.g., *Stated_Confidence: 4/5*, *Perceived_Weakness: "Memorization"*). It is the student's **hypothesis** about themselves.
+
+-   **The Performance Vector:** This is the empirical data collected by the system over time (e.g., *Accuracy_on_Memorization_Tasks: 95%*, *High_ACF_on_Conceptual_Tasks*). This is the system's **proof** of their actual abilities.
+
+-   **The Gap Metric:** The calculated distance between these two vectors is a direct measure of a student's cognitive blind spots. A large gap is a powerful signal to the AI that its primary task is not just to teach the subject matter, but to help the student become more self-aware. A shrinking gap over time is the ultimate proof of effective learning and coaching.
