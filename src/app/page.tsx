@@ -152,12 +152,12 @@ export default function Home() {
         </section>
 
         {/* Audience Funnel Section */}
-        <section className="bg-secondary py-20">
+        <section className="bg-background py-20">
             <div className="container mx-auto text-center">
                  <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Choose Your Path</h2>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
                     {audienceFunnel.map((card, index) => (
-                        <Card key={index} className="bg-card text-card-foreground text-left flex flex-col transition-colors duration-300 hover:bg-primary hover:text-primary-foreground group border-border hover:border-primary/50 hover:shadow-xl">
+                        <Card key={index} className="bg-secondary text-card-foreground text-left flex flex-col transition-colors duration-300 hover:bg-primary hover:text-primary-foreground group border-border hover:border-primary/50 hover:shadow-xl">
                             <CardHeader>
                                 <card.icon className="h-10 w-10 text-primary group-hover:text-accent mb-4" />
                                 <CardTitle className="font-headline text-2xl font-bold tracking-tight">{card.title}</CardTitle>
@@ -167,7 +167,7 @@ export default function Home() {
                             </CardContent>
                              <CardContent>
                                 <Link href={card.link} passHref>
-                                    <Button size="lg" variant="secondary" className="w-full justify-start items-center text-left group-hover:bg-accent group-hover:text-accent-foreground">
+                                    <Button size="lg" variant="outline" className="w-full justify-start items-center text-left group-hover:bg-accent group-hover:text-accent-foreground bg-background border-input hover:bg-accent">
                                         <span className="flex-1 truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
