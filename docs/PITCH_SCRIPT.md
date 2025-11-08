@@ -7,7 +7,7 @@
 
 "Good morning. The entire EdTech industry, a $60 billion market, is built on a neuromyth.
 For decades, we've been told to find our 'learning style.' We're asked, 'Are you a visual, auditory, or kinesthetic learner?'
-But as countless scientific reviews state: 'Robust scientific evidence does not support the idea that tailoring instruction to self-reported styles improves learning outcomes.'
+But as countless scientific reviews state: **'Robust scientific evidence does not support the idea that tailoring instruction to self-reported styles improves learning outcomes.'**
 The industry is selling a promise it cannot keep. We are here today because we are building the empirical proof that the entire market lacks."
 
 ### (Slide 2: The Solution)

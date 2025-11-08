@@ -20,13 +20,13 @@
   "slides": [
     {
       "type": "intro",
-      "title": "The Empirical Learning Pipeline",
-      "subtitle": "Building the 'Google' for Human Cognition.",
+      "title": "The \"Learning Styles\" Myth Is a Failed $60B Market",
+      "subtitle": "The EdTech market is built on a neuromyth. We are building the empirical proof that the market lacks.",
       "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
       "points": [
-        "The $60B EdTech market is built on a scientific 'neuromyth': self-reported surveys like Myers-Briggs or 'learning styles.'",
-        "This industry fails to improve outcomes and, in high-stakes markets, creates catastrophic risk.",
-        "Why? Because no one has built the empirical pipeline to understand how humans actually learn. That's the company we are building."
+        "For decades, we've been told to find our 'learning style.' But as countless scientific reviews state: **'Robust scientific evidence does not support the idea that tailoring instruction to self-reported styles improves learning outcomes.'**",
+        "The industry is selling a promise it cannot keep.",
+        "We are here today because we are building the empirical, bias-free learning engine that the entire market lacks."
       ]
     },
     {
@@ -57,17 +57,17 @@
     },
     {
       "type": "data_moat",
-      "title": "The Data Moat: Compressing Variance from 2^4 vs. 2^1 Dimensions",
-      "subtitle": "Our competitive advantage is not just collecting more data, but extracting higher-quality signals from it.",
+      "title": "The Data Moat: Dimensionality by Compression of Variance",
+      "subtitle": "Our advantage isn't just more data; it's our proprietary method for compressing high-dimensional behavioral data into low-dimensional, high-fidelity signals.",
       "iconPath": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
       "points": [
         {
-          "title": "Traditional EdTech (Low-Dimensional Data)",
-          "description": "Operates on a binary state space of **2^1**: **Correct/Incorrect**. This is a single, low-fidelity bit of information that cannot explain *why* a student fails."
+          "title": "Traditional EdTech (2^1 State Space)",
+          "description": "Operates on a binary state: **Correct/Incorrect**. This single bit of information fails to explain *why* a student fails."
         },
         {
-          "title": "Our Empirical Pipeline (High-Fidelity Signals)",
-          "description": "We capture a multi-dimensional vector per interaction (TTA, ACF, etc.), a state space of at least **2^4**. Our models then **compress the variance** in this data to create a single, powerful signal: **Cognitive Dissonance**. This is our irrefutable data moat."
+          "title": "Our Pipeline (2^4+ State Space & Compression)",
+          "description": "We capture a multi-dimensional vector per interaction (TTA, ACF, etc.). Our models then **compress the variance** in this data to extract one powerful, proprietary signal: **Cognitive Dissonance**. This is our data moat."
         }
       ]
     },
