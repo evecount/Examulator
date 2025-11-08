@@ -8,6 +8,8 @@ import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import Autoplay from "embla-carousel-autoplay";
 
 const audienceFunnel = [
     {
@@ -33,17 +35,41 @@ const audienceFunnel = [
     }
 ];
 
+const heroSlides = [
+    {
+        title: "An Education System That Learns While You Learn.",
+        description: "This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.",
+        cta: null,
+        href: null,
+    },
+    {
+        title: "Inspired by Nobel-Winning Science",
+        description: "Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.",
+        cta: "Discover Our Methodology",
+        href: "/methodology",
+    },
+    {
+        title: "An Empirical Learning Engine",
+        description: "This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.",
+        cta: "Take the 27-Day Challenge",
+        href: "/cfmas-hub",
+    }
+]
+
 export default function Home() {
     const heroImage = PlaceHolderImages.find(img => img.id === 'homepage-hero');
     const methodImage = PlaceHolderImages.find(img => img.id === 'method-image');
     const aiImage = PlaceHolderImages.find(img => img.id === 'ai-image');
 
+    const plugin = React.useRef(
+        Autoplay({ delay: 5000, stopOnInteraction: true })
+    )
+
   return (
     <main className="bg-background">
         {/* Hero Section */}
-        <section className="relative min-h-[70vh] w-full flex items-center justify-center text-center py-16 md:py-24">
-            <div className="absolute inset-0 bg-black/60 z-10" />
-            {heroImage && (
+        <section className="relative w-full text-white">
+             {heroImage && (
                  <Image
                     src={heroImage.imageUrl}
                     alt={heroImage.description}
@@ -51,47 +77,36 @@ export default function Home() {
                     style={{ objectFit: 'cover' }}
                     priority
                     data-ai-hint={heroImage.imageHint}
+                    className="z-0"
                 />
             )}
-            <div className="relative z-20 container mx-auto px-4">
-                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
-                        <CardHeader>
-                            <CardTitle className="font-headline text-3xl tracking-tight leading-tight">An Education System That Learns While You Learn.</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-gray-300">
-                                This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject.
-                            </p>
-                        </CardContent>
-                    </Card>
-                     <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
-                        <CardHeader>
-                            <CardTitle className="font-headline text-lg tracking-tight">Inspired by Nobel-Winning Science</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-gray-300">
-                                Our methodology is inspired by the work of Nobel laureate Daniel Kahneman on cognitive biases. We built a system that moves beyond guesswork, using AI to create a truly empirical path to learning.
-                            </p>
-                            <Link href="/methodology" className="mt-4 inline-block text-accent font-semibold group">
-                                Discover Our Methodology <ArrowRight className="inline-block ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                            </Link>
-                        </CardContent>
-                    </Card>
-                    <Card className="bg-black/20 backdrop-blur-sm border-white/20 text-white text-left">
-                        <CardHeader>
-                            <CardTitle className="font-headline text-lg tracking-tight">An Empirical Learning Engine</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-gray-300">
-                                This is not another test bank. This is a system that learns how you learn. We passed 4 financial exams in 27 days using this exact method.
-                            </p>
-                            <Link href="/cfmas-hub" className="mt-4 inline-block text-accent font-semibold group">
-                                Take the 27-Day Challenge <ArrowRight className="inline-block ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                            </Link>
-                        </CardContent>
-                    </Card>
-                </div>
+            <div className="absolute inset-0 bg-black/60 z-10" />
+
+            <div className="relative z-20 container mx-auto px-4 min-h-[60vh] flex items-center justify-center">
+                 <Carousel 
+                    plugins={[plugin.current]}
+                    className="w-full max-w-4xl"
+                    onMouseEnter={plugin.current.stop}
+                    onMouseLeave={plugin.current.reset}
+                >
+                    <CarouselContent>
+                        {heroSlides.map((slide, index) => (
+                            <CarouselItem key={index}>
+                                <div className="text-center p-4">
+                                     <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight leading-tight max-w-3xl mx-auto">{slide.title}</h1>
+                                     <p className="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">{slide.description}</p>
+                                     {slide.cta && slide.href && (
+                                        <Link href={slide.href} className="mt-6 inline-block text-accent font-semibold group text-lg">
+                                            {slide.cta} <ArrowRight className="inline-block ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                                        </Link>
+                                     )}
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex bg-white/20 text-white border-white/30 hover:bg-white/30" />
+                    <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex bg-white/20 text-white border-white/30 hover:bg-white/30"/>
+                </Carousel>
             </div>
         </section>
 
@@ -111,8 +126,8 @@ export default function Home() {
                             </CardContent>
                              <CardContent>
                                 <Link href={card.link} passHref>
-                                    <Button size="lg" variant="ghost" className="w-full justify-between items-center bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground">
-                                        <span className="flex-1 text-left truncate">{card.cta}</span>
+                                    <Button size="lg" variant="ghost" className="w-full justify-start items-center bg-black/10 group-hover:bg-accent group-hover:text-accent-foreground text-left">
+                                        <span className="flex-1 truncate">{card.cta}</span>
                                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
                                     </Button>
                                 </Link>
@@ -124,8 +139,8 @@ export default function Home() {
         </section>
 
         {/* Alternating Content Section */}
-        <section className="py-20">
-            <div className="container mx-auto">
+        <section className="py-16">
+            <div className="container mx-auto space-y-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {methodImage && (
                         <div className={`relative w-full h-96 overflow-hidden shadow-2xl`}>
@@ -147,7 +162,7 @@ export default function Home() {
                             <CardContent className="p-0">
                                 <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
                                  <Link href="/methodology" passHref>
-                                    <Button size="lg" variant="secondary" className="text-base group">
+                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-accent hover:text-accent-foreground">
                                         Discover the Four Pillars <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                                     </Button>
                                 </Link>
@@ -156,7 +171,7 @@ export default function Home() {
                     </div>
                 </div>
 
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mt-20">
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                      <div className={`relative w-full h-96 overflow-hidden shadow-2xl md:order-last`}>
                         {aiImage && (
                             <Image
@@ -177,7 +192,7 @@ export default function Home() {
                             <CardContent className="p-0">
                                 <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</CardDescription>
                                  <Link href="/custom-exam" passHref>
-                                    <Button size="lg" variant="secondary" className="text-base group">
+                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-accent hover:text-accent-foreground">
                                         Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                                     </Button>
                                 </Link>
@@ -185,7 +200,6 @@ export default function Home() {
                         </Card>
                     </div>
                 </div>
-
             </div>
         </section>
       
