@@ -118,14 +118,14 @@ export default function CfmasHubPage() {
                 <CardHeader className="p-2 flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                     <Star className="h-12 w-12 text-amber-500 flex-shrink-0"/>
                     <div>
-                        <CardTitle className="text-xl font-headline">The First Step: The Bias-Free AI Diagnostic</CardTitle>
-                        <CardDescription className="text-amber-800 mt-1">This isn't a mock exam. This is a 10-minute assessment to uncover your hidden cognitive biases and build your unique Personalized Learning Profile (PLP).</CardDescription>
+                        <CardTitle className="text-xl font-headline">The CMFAS General Mock Exam</CardTitle>
+                        <CardDescription className="text-amber-800 mt-1">This 60-minute mock exam distills the hardest concepts from all 4 exams (RES5, M9, M9A, HI) into a single, high-impact assessment. Questions have an equal 25% distribution and provide instant rationale to explain why wrong answers are wrong.</CardDescription>
                     </div>
                 </CardHeader>
                 <CardContent className="p-2 text-center">
                     <Link href="/diagnostic/assessment" passHref>
                         <Button size="lg" className="text-base bg-amber-600 hover:bg-amber-700 text-white">
-                            Start My Free Diagnostic <ArrowRight className="ml-2 h-5 w-5"/>
+                            Start the Free Mock Exam <ArrowRight className="ml-2 h-5 w-5"/>
                         </Button>
                     </Link>
                 </CardContent>
@@ -232,5 +232,3 @@ export default function CfmasHubPage() {
     </main>
   );
 }
-
-    
