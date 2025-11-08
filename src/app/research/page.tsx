@@ -183,7 +183,7 @@ const keyDefinitions = {
     ]
 };
 
-const plmSchema = `
+const plpSchema = `
 export interface PLPOutputProfile {
     profileId: string;
     learner_token: string;
@@ -543,7 +543,7 @@ export default function ResearchPage() {
             <CardContent className="space-y-6">
                 <div>
                     <h3 className="font-headline text-lg font-semibold mb-2">PLP Output Profile</h3>
-                    <pre className="bg-gray-900 text-white p-4 rounded-md text-xs overflow-x-auto"><code>{plmSchema}</code></pre>
+                    <pre className="bg-gray-900 text-white p-4 rounded-md text-xs overflow-x-auto"><code>{plpSchema}</code></pre>
                 </div>
                  <div>
                     <h3 className="font-headline text-lg font-semibold mb-2">Action Vector</h3>
