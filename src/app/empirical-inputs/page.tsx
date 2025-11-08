@@ -41,7 +41,7 @@ const advancedBehavioralMetrics = [
 const bridgeMetrics = [
     { input: 'TTA & ACF', metric: 'Friction Score (Fs)', purpose: 'High fixation means high cognitive friction. It identifies why the struggle occurred, allowing the Agentic M3 to generate highly targeted ambiguity-based new questions.', teacherObservation: 'Measures how much the student struggled with a question.' },
     { input: 'Error Correction Vector', metric: 'Coherence Latency (CL)', purpose: 'Determines the most efficient Recovery Path. If you ask for a new, related question, the AI knows to test for synthesis, not just specific error explanation.', teacherObservation: 'Finds the fastest way to help the student "get it" after a mistake.' },
-    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies Need for Comparison. A short latency suggests the concepts are weak nodes if studied alone, requiring a Conflict Quiz intervention.', teacherObservation: 'Measures how related two concepts are in the student\'s mind.' },
+    { input: 'Mapping Latency', metric: 'Conceptual Distance Score (CDS)', purpose: 'Quantifies the "gradient" of the user\'s knowledge map. A high CDS means the path between two concepts is inefficient, requiring a specific AI intervention (like a "Conflict Quiz") to create a more efficient mental link.', teacherObservation: 'Measures how related two concepts are in the student\'s mind.' },
     { input: 'Session Interruption Rate', metric: 'Session Coherence (γ)', purpose: 'Measures Need for Synthesis. A high rate rewards the RL Agent for offering structured data (tables, formulas) preemptively to maintain high engagement (γ).', teacherObservation: 'Shows if the student is engaged or getting bored.' },
 ];
 
@@ -286,3 +286,4 @@ export default function EmpiricalInputsPage() {
     
 
     
+
