@@ -9,10 +9,10 @@ import Link from 'next/link';
 
 
 const explicitUserData = [
-    { name: 'Self-Reported Confidence', dataPoint: 'User\'s 1-5 rating on exam confidence.', purpose: 'Establishes a baseline for the user\'s initial psychological state.', teacherObservation: 'Is the student confident or anxious at the start?' },
-    { name: 'Perceived Weakness', dataPoint: 'User selects their biggest weakness (e.g., memorization, complex concepts).', purpose: 'Provides the initial seed for the AI to prioritize certain question types.', teacherObservation: 'What does the student *think* they are bad at?' },
-    { name: 'Stated Study Method', dataPoint: 'User\'s primary study method so far (e.g., reading, mock exams).', purpose: 'Helps the system understand the user\'s current (and likely flawed) learning strategy.', teacherObservation: 'How has the student been studying until now?' },
-    { name: 'Goal Motivation (Cost/Time)', dataPoint: 'User\'s response to the financial and career cost of failing.', purpose: 'Gauges the extrinsic motivation level of the user.', teacherObservation: 'What is at stake for the student if they fail?' }
+    { name: 'Self-Reported Confidence', dataPoint: 'User\'s 1-5 rating on exam confidence.', purpose: 'Establishes a baseline for the user\'s initial psychological state. This is a **hypothesis**, not a fact.', teacherObservation: 'Is the student confident or anxious at the start?' },
+    { name: 'Perceived Weakness', dataPoint: 'User selects their biggest weakness (e.g., memorization, complex concepts).', purpose: 'Provides the initial seed for the AI to prioritize certain question types. The system\'s goal is to **validate or invalidate** this perception.', teacherObservation: 'What does the student *think* they are bad at?' },
+    { name: 'Stated Study Method', dataPoint: 'User\'s primary study method so far (e.g., reading, mock exams).', purpose: 'Helps the system understand the user\'s current (and likely flawed) learning strategy to suggest better ones.', teacherObservation: 'How has the student been studying until now?' },
+    { name: 'Goal Motivation (Cost/Time)', dataPoint: 'User\'s response to the financial and career cost of failing.', purpose: 'Gauges the extrinsic motivation level of the user, which can correlate with resilience.', teacherObservation: 'What is at stake for the student if they fail?' }
 ];
 
 const performanceResultsData = [
@@ -76,8 +76,8 @@ export default function EmpiricalInputsPage() {
                 
                 <Card className="border-blue-200 border-2 shadow-lg">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><User className="text-blue-600"/>Explicit User Data (Basic Info)</CardTitle>
-                        <CardDescription>Direct inputs from the user, primarily from the diagnostic assessment. This is what the user *tells* us.</CardDescription>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><User className="text-blue-600"/>Explicit User Data (The Hypothesis)</CardTitle>
+                        <CardDescription>Direct inputs from the user, primarily from the diagnostic assessment. This data is treated as an initial **hypothesis**, which the system's implicit behavioral analysis then seeks to validate or invalidate. This is how we remain bias-free.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Table>
@@ -105,7 +105,7 @@ export default function EmpiricalInputsPage() {
 
                 <Card className="border-green-200 border-2 shadow-lg">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><CheckSquare className="text-green-600"/>User Performance Data (Results)</CardTitle>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><CheckSquare className="text-green-600"/>User Performance Data (The Results)</CardTitle>
                         <CardDescription>Summative metrics that measure the outcome of the user's learning activities. This is what the user *achieves*.</CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -134,8 +134,8 @@ export default function EmpiricalInputsPage() {
 
                 <Card className="border-purple-200 border-2 shadow-lg">
                     <CardHeader>
-                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Server className="text-purple-600"/>Implicit Behavioral Data (System Logs)</CardTitle>
-                        <CardDescription>High-resolution data captured from user interactions, measuring the cognitive process. This is *how* the user learns.</CardDescription>
+                        <CardTitle className="font-headline text-2xl flex items-center gap-3"><Server className="text-purple-600"/>Implicit Behavioral Data (The Empirical Truth)</CardTitle>
+                        <CardDescription>High-resolution data captured from user interactions, measuring the cognitive process. This is the objective data used to validate or invalidate the user's explicit statements. This is *how* the user learns.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Table>
