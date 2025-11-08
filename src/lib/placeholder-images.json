@@ -5,6 +5,18 @@
       "description": "Abstract background image representing data and learning networks.",
       "imageUrl": "https://images.unsplash.com/photo-1738082956233-b8f1803411d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuZXR3b3JrJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzYyNTM3NDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "network abstract"
+    },
+    {
+      "id": "method-image",
+      "description": "A person sketching out a plan or methodology on a whiteboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1590402494811-8ffd29f17543?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwbGFubmluZyUyMHdoaXRlYm9hcmR8ZW58MHx8fHwxNzYyNTc3ODM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "planning whiteboard"
+    },
+    {
+      "id": "ai-image",
+      "description": "An abstract visualization of an AI neural network or brain.",
+      "imageUrl": "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxBSSUyMGJyYWlufGVufDB8fHx8MTc2MjU0Njg5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI brain"
     }
   ]
 }

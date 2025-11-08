@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Briefcase, Users, BrainCircuit } from 'lucide-react';
+import { ArrowRight, GraduationCap, Briefcase, Users, BrainCircuit, Zap, Target } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
@@ -16,8 +16,6 @@ const audienceFunnel = [
         description: "Our '27-Day Challenge' proves our ML engine works. We offer a 3X accelerated, guaranteed pass for the high-stakes CFMAS exams.",
         link: "/cfmas-hub",
         cta: "Start the 27-Day Challenge",
-        imageUrl: "https://picsum.photos/seed/101/800/600",
-        imageHint: "student studying",
     },
     {
         icon: Users,
@@ -25,8 +23,6 @@ const audienceFunnel = [
         description: "Move beyond the 'learning styles' myth. We provide a Bias-Free AI Study Fellow that builds an empirical, custom learning engine for your child.",
         link: "/for-parents",
         cta: "Explore the Pilot Program",
-        imageUrl: "https://picsum.photos/seed/102/800/600",
-        imageHint: "parent child homework",
     },
      {
         icon: Briefcase,
@@ -34,13 +30,13 @@ const audienceFunnel = [
         description: "We're an ML architecture firm. We solve your 80% talent churn and S$150k claim risk by building an auditable, empirical pipeline for human learning.",
         link: "/partner",
         cta: "Discuss a Pilot Program",
-        imageUrl: "https://picsum.photos/seed/103/800/600",
-        imageHint: "business meeting",
     }
 ];
 
 export default function Home() {
     const heroImage = PlaceHolderImages.find(img => img.id === 'homepage-hero');
+    const methodImage = PlaceHolderImages.find(img => img.id === 'method-image');
+    const aiImage = PlaceHolderImages.find(img => img.id === 'ai-image');
 
   return (
     <main className="bg-background">
@@ -68,44 +64,95 @@ export default function Home() {
         </section>
 
         {/* Grey Band Section */}
-        <section className="bg-card py-16 text-center px-4">
+        <section className="bg-card text-foreground py-16 text-center">
             <div className="container mx-auto">
-                 <h2 className="font-headline text-3xl font-bold text-foreground">Choose Your Path:</h2>
+                 <h2 className="font-headline text-3xl font-bold">Choose Your Path:</h2>
+                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-7xl mx-auto">
+                    {audienceFunnel.map((card, index) => (
+                        <Card key={index} className="bg-background text-foreground text-left flex flex-col">
+                            <CardHeader>
+                                <card.icon className="h-10 w-10 text-primary mb-4" />
+                                <CardTitle className="font-headline text-2xl font-bold">{card.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="flex-grow">
+                                <CardDescription className="text-base text-muted-foreground">{card.description}</CardDescription>
+                            </CardContent>
+                             <CardContent>
+                                 <Link href={card.link} passHref>
+                                    <Button size="lg" variant="secondary" className="w-full text-base group hover:bg-secondary/80">
+                                        {card.cta} <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                                    </Button>
+                                </Link>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
             </div>
         </section>
 
         {/* Alternating Content Section */}
-        <section className="py-20 px-4">
+        <section className="py-20">
             <div className="container mx-auto space-y-20">
-                {audienceFunnel.map((card, index) => (
-                    <div key={index} className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                        <div className={`relative w-full h-80 rounded-lg overflow-hidden shadow-2xl ${index % 2 !== 0 ? 'md:order-last' : ''}`}>
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    {methodImage && (
+                        <div className={`relative w-full h-96 rounded-lg overflow-hidden shadow-2xl`}>
                             <Image
-                                src={card.imageUrl}
-                                alt={card.title}
+                                src={methodImage.imageUrl}
+                                alt={methodImage.description}
                                 fill
                                 style={{objectFit: 'cover'}}
-                                data-ai-hint={card.imageHint}
+                                data-ai-hint={methodImage.imageHint}
                             />
                         </div>
-                        <div className={`text-left ${index % 2 !== 0 ? 'md:order-first' : ''}`}>
-                            <Card className="bg-card border-none shadow-none">
-                                <CardHeader>
-                                    <card.icon className="h-10 w-10 text-primary mb-4" />
-                                    <CardTitle className="font-headline text-3xl font-bold text-foreground">{card.title}</CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <CardDescription className="text-lg text-muted-foreground mb-6">{card.description}</CardDescription>
-                                     <Link href={card.link} passHref>
-                                        <Button size="lg" variant="secondary" className="text-base group hover:bg-secondary/80">
-                                            {card.cta} <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                                        </Button>
-                                    </Link>
-                                </CardContent>
-                            </Card>
-                        </div>
+                    )}
+                    <div className={`text-left`}>
+                        <Card className="bg-card border-none shadow-none">
+                            <CardHeader>
+                                <Target className="h-10 w-10 text-primary mb-4" />
+                                <CardTitle className="font-headline text-3xl font-bold text-foreground">The EXAMULATOR Method</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <CardDescription className="text-lg text-muted-foreground mb-6">Our system is built on a simple premise: true learning comes from actively testing your knowledge, not passively memorizing it. We create a dynamic feedback loop where learning, application, and assessment are a single, unified process.</CardDescription>
+                                 <Link href="/methodology" passHref>
+                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-secondary/80">
+                                        Discover the Four Pillars <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                                    </Button>
+                                </Link>
+                            </CardContent>
+                        </Card>
                     </div>
-                ))}
+                </div>
+
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                     <div className={`relative w-full h-96 rounded-lg overflow-hidden shadow-2xl md:order-last`}>
+                        {aiImage && (
+                            <Image
+                                src={aiImage.imageUrl}
+                                alt={aiImage.description}
+                                fill
+                                style={{objectFit: 'cover'}}
+                                data-ai-hint={aiImage.imageHint}
+                            />
+                        )}
+                    </div>
+                    <div className={`text-left md:order-first`}>
+                        <Card className="bg-card border-none shadow-none">
+                            <CardHeader>
+                                <Zap className="h-10 w-10 text-primary mb-4" />
+                                <CardTitle className="font-headline text-3xl font-bold text-foreground">What The AI Can Do</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <CardDescription className="text-lg text-muted-foreground mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</CardDescription>
+                                 <Link href="/custom-exam" passHref>
+                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-secondary/80">
+                                        Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                                    </Button>
+                                </Link>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
+
             </div>
         </section>
       
