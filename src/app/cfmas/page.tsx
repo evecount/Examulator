@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay, UploadCloud, CheckCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, FileText, Percent, User, Download, ShieldCheck, Zap, MonitorPlay, UploadCloud, CheckCircle, Star } from 'lucide-react';
 import Link from 'next/link';
 
 const pillars = [
@@ -84,6 +84,25 @@ export default function CfmasHubPage() {
              <p>You know the industry secret: the CMFAS failure rate is over 80%. You've seen the forums. You've heard the horror stories of candidates taking the M9 exam 7 times.</p>
              <p>You're spending months studying "dry," 800-page textbooks and buying outdated, error-filled "mock papers" from Carousell that are nowhere close to the real exam.</p>
              <p className="text-foreground font-semibold">This isn't a you problem. It's a <span className="text-primary">methodology problem.</span></p>
+        </section>
+
+        <section className="mb-16">
+            <Card className="max-w-4xl mx-auto bg-amber-50 border-amber-200 text-amber-900 p-6 shadow-lg">
+                <CardHeader className="p-2 flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <Star className="h-12 w-12 text-amber-500 flex-shrink-0"/>
+                    <div>
+                        <CardTitle className="text-xl font-headline">Prove It to Yourself: Take the Free Trial Exam</CardTitle>
+                        <CardDescription className="text-amber-800 mt-1">This is the first step to building your Personalized Learning Profile (PLP). Experience the difference in our method with a 5-question mock exam.</CardDescription>
+                    </div>
+                </CardHeader>
+                <CardContent className="p-2 text-center">
+                    <Link href="/exam/res5?trial=true" passHref>
+                        <Button size="lg" className="text-base bg-amber-600 hover:bg-amber-700 text-white">
+                            Start Free RES5 Trial Exam <ArrowRight className="ml-2 h-5 w-5"/>
+                        </Button>
+                    </Link>
+                </CardContent>
+            </Card>
         </section>
 
          <section className="max-w-4xl mx-auto bg-primary/5 p-8 rounded-lg mb-16 border border-primary/20">

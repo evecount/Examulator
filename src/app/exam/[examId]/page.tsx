@@ -2,7 +2,7 @@
 
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, Suspense } from 'react';
 import ExamView from '@/components/exam-view';
 import MatchingGame from '@/components/matching-game';
 import type { QuestionWithAnswer, MatchingQuestion, AIGeneratedQuestion } from '@/lib/types';
@@ -12,7 +12,7 @@ import AIQuizView from '@/components/ai-quiz-view';
 import { getExamData } from '@/lib/exams';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
@@ -1329,211 +1329,249 @@ storCkaCarConcept,
   ]
 };
 
-export const allQuestions_Set3: QuestionWithAnswer[] = rawQuestions_Set3.map(q => {
-    let correctAnswerLetter: string;
-    let explanation: string;
+const PageContent = ({ examId }: { examId: string }) => {
+    const { user, loading } = useUser();
+    const [currentExamState, setCurrentExamState] = useState<ExamState | null>(null);
 
-    // Use a placeholder logic if answerKey isn't fully defined yet
-    correctAnswerLetter = answerKeyPart1_Set3[q.id as keyof typeof answerKeyPart1_Set3] || 'A';
-    explanation = `This is a placeholder for question ${q.id}.`;
+    const { examName, questionSets, matchingQuestionSets, textbookContent } = useMemo(() => getExamData(examId), [examId]);
+    
+    const { isFreeTrial } = useMemo(() => {
+        // In a real app, you'd check user's subscription status.
+        // For now, we simulate this based on a URL param or some other logic.
+        // Let's use anonymous status for a simple trial logic
+        return user ? user.isAnonymous : true;
+    }, [user]);
 
-    const correctOption = q.options.find(opt => opt.startsWith(correctAnswerLetter + '.'));
+    const handleStartExam = (part: 'Part I' | 'Part II' | 'M9A Exam Mastery', questionSet: string) => {
+        const set = questionSets[questionSet];
+        if (!set) return;
 
-    return {
-        ...q,
-        correctAnswer: correctOption || q.options[0],
-        explanation: explanation,
-        chapter: 'TBD' // Add chapter later if needed
+        // Handle RES5 Part II which might be a matching game
+        if (examId === 'res5' && part === 'Part II' && matchingQuestionSets?.[questionSet]) {
+             setCurrentExamState({
+                type: 'matching',
+                part: 'Part II',
+                questionSet: questionSet,
+                questions: shuffleArray(matchingQuestionSets[questionSet]),
+            });
+            return;
+        }
+
+        const questionsForPart = set.filter(q => q.part === part);
+        const shuffledQuestions = shuffleArray(questionsForPart);
+
+        // Determine duration
+        let duration = 75; // Default
+        if (examId === 'res5') {
+            duration = part === 'Part I' ? 75 : 45;
+        } else if (examId === 'm9a') {
+            duration = 50;
+        }
+
+
+        setCurrentExamState({
+            type: 'quiz',
+            part,
+            questionSet,
+            questions: shuffledQuestions,
+            duration
+        });
     };
-});
+    
+     const handleStartAiQuiz = () => {
+        setCurrentExamState({
+            type: 'ai-quiz',
+            part: 'AI Speed Quiz',
+            questionSet: 'Randomized AI',
+        });
+    };
 
-export const matchingQuestions_Set3: MatchingQuestion[] = [
-  {
-    id: 'FAA-N03',
-    notice: 'FAA-N03',
-    content: 'Disclosure | Requires disclosure documents to be kept up-to-date and reviewed **at least annually** (Chapter 3).',
-    chapter: 'Disclosure'
-  },
-  {
-    id: 'FAA-N05',
-    notice: 'FAA-N05',
-    content: 'Switching | Mandatory disclosure and supervisor review required for **Replacement of Life Policies** (Chapter 9).',
-    chapter: 'Switching'
-  },
-  {
-    id: 'FAA-N06',
-    notice: 'FAA-N06',
-    content: 'Financial Integrity | **AML/CFT** rules. Requires CDD and transaction records to be retained for **5 years** following termination/completion (Chapter 5).',
-    chapter: 'Financial Integrity'
-  },
-  {
-    id: 'FAA-N10',
-    notice: 'FAA-N10',
-    content: 'Exempt Persons | Prohibits exempt persons (e.g., advising ≤ **30** AIs) from representing themselves as licensed (Chapter 7).',
-    chapter: 'Exempt Persons'
-  },
-  {
-    id: 'FAA-N11',
-    notice: 'FAA-N11',
-    content: 'High-Risk Products | Rules prohibiting the use of the term "**deposit**" for **Dual Currency Investments (DCI)** (Chapter 9).',
-    chapter: 'High-Risk Products'
-  },
-  {
-    id: 'FAA-N12',
-    notice: 'FAA-N12',
-    content: 'Provisional Reps | Sets the temporary period for a provisional representative appointment (**up to 3 months**) (Chapter 7).',
-    chapter: 'Provisional Reps'
-  },
-  {
-    id: 'FAA-N13',
-    notice: 'FAA-N13',
-    content: "Fit & Proper / Competency | Sets the minimum academic standard (**3 'O' Levels**) and the criteria for honesty, integrity, and financial soundness (Chapter 3).",
-    chapter: 'Fit & Proper / Competency'
-  },
-  {
-    id: 'FAA-N14',
-    notice: 'FAA-N14',
-    content: 'Misconduct | Sets the deadline for reporting misconduct to MAS (**14 days**) and requires submitting a copy of the **Police Report** for fraud (Chapter 4).',
-    chapter: 'Misconduct'
-  },
-  {
-    id: 'FAA-N16',
-    notice: 'FAA-N16',
-    content: 'Suitability | The **CKA/CAR** rule. Sets the transaction threshold (at least **6 times in 3 years**) and work experience rules for complex products (Chapter 3).',
-    chapter: 'Suitability'
-  },
-  {
-    id: 'FAA-N20',
-    notice: 'FAA-N20',
-    content: 'Remuneration | The **Balanced Scorecard (BSC)** rule. Links **60% (or 100%)** of variable income to non-sales KPIs. Sets the recovery period (**2 calendar quarters**) (Chapter 4).',
-    chapter: 'Remuneration'
-  },
-  {
-    id: 'FAA-N26',
-    notice: 'FAA-N26',
-    content: 'CPD | Sets the annual training requirement (**6 hours Core CPD** + Supplementary hours) and the exam validity period (**3 years**) (Chapter 4).',
-    chapter: 'CPD'
-  }
-];
+    const handleGoBack = () => {
+        setCurrentExamState(null);
+    };
 
-```
-- src/lib/types.ts:
-```ts
-
-export type QuestionWithAnswer = {
-    id: number;
-    questionText: string;
-    options: string[];
-    correctAnswer: string;
-    explanation: string;
-    part: 'Part I' | 'Part II' | 'M9A Exam Mastery';
-    chapter?: string;
-};
-
-export type AIGeneratedQuestion = {
-    questionText: string;
-    options: {
-        text: string;
-        isCorrect: boolean;
-        explanation: string;
-    }[];
-}
-
-export type MatchingQuestion = {
-    id: string;
-    notice: string;
-    content: string;
-    chapter: string;
-};
-
-```
-- src/components/chapter-selection.tsx:
-```tsx
-
-'use client';
-
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { ArrowLeft, Brain, Sparkles } from 'lucide-react';
-import { ScrollArea } from './ui/scroll-area';
-
-interface ChapterSelectionProps {
-  availableChapters: string[];
-  selectedChapters: string[];
-  onSelectionChange: (chapters: string[]) => void;
-  onStartQuiz: () => void;
-  onGoBack: () => void;
-}
-
-export default function ChapterSelection({
-  availableChapters,
-  selectedChapters,
-  onSelectionChange,
-  onStartQuiz,
-  onGoBack,
-}: ChapterSelectionProps) {
-  const handleChapterToggle = (chapter: string) => {
-    const newSelection = selectedChapters.includes(chapter)
-      ? selectedChapters.filter((c) => c !== chapter)
-      : [...selectedChapters, chapter];
-    onSelectionChange(newSelection);
-  };
-
-  const handleSelectAll = () => {
-    if (selectedChapters.length === availableChapters.length) {
-      onSelectionChange([]);
-    } else {
-      onSelectionChange(availableChapters);
+    if (loading) {
+        return <div className="flex justify-center items-center h-64"><Loader2 className="h-8 w-8 animate-spin" /></div>;
     }
-  };
 
-  return (
-    <Card className="w-full max-w-2xl mx-auto shadow-xl border-primary/20">
-      <CardHeader className="text-center">
-        <Brain className="mx-auto h-12 w-12 text-primary" />
-        <CardTitle className="font-headline text-2xl mt-4">AI Speed Quiz Setup</CardTitle>
-        <CardDescription className="text-muted-foreground pt-2">
-          Focus the AI on your weak spots. Select the chapters you struggled with, or leave blank to get questions from all topics.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <div className="flex justify-end">
-            <Button variant="link" onClick={handleSelectAll}>
-                {selectedChapters.length === availableChapters.length ? 'Deselect All' : 'Select All'}
-            </Button>
-        </div>
-        <ScrollArea className="h-72 w-full rounded-md border p-4">
-            <div className="space-y-4">
-            {availableChapters.map((chapter) => (
-                <div key={chapter} className="flex items-center space-x-3">
-                <Checkbox
-                    id={`chapter-${chapter}`}
-                    checked={selectedChapters.includes(chapter)}
-                    onCheckedChange={() => handleChapterToggle(chapter)}
-                />
-                <Label
-                    htmlFor={`chapter-${chapter}`}
-                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex-1 cursor-pointer"
-                >
-                    {chapter}
-                </Label>
-                </div>
-            ))}
+    if (currentExamState) {
+        if (currentExamState.type === 'quiz') {
+            return <ExamView 
+                partName={`${examName} - ${currentExamState.part}`} 
+                questions={currentExamState.questions} 
+                duration={currentExamState.duration}
+                onGoBack={handleGoBack}
+                textbookContent={textbookContent}
+                examId={examId}
+                isFreeTrial={isFreeTrial}
+            />;
+        }
+        if (currentExamState.type === 'matching' && currentExamState.questions) {
+            return <MatchingGame 
+                partName={`${examName} - ${currentExamState.part}`} 
+                items={currentExamState.questions}
+                onGoBack={handleGoBack}
+            />
+        }
+        if (currentExamState.type === 'ai-quiz') {
+            const allQuestions = Object.values(questionSets).flat();
+            return <AIQuizView 
+                partName={`${examName} - ${currentExamState.part}`} 
+                onGoBack={handleGoBack}
+                textbookContent={textbookContent}
+                examId={examId}
+                allQuestions={allQuestions}
+            />
+        }
+    }
+    
+    // @ts-ignore
+    const cards = studyCards[examId] || [];
+
+    return (
+        <div>
+            <header className="text-center my-8 md:my-12">
+                <Link href="/" passHref className="absolute top-4 left-4">
+                     <Button variant="outline"><Home className="mr-2 h-4 w-4" /> Hub</Button>
+                </Link>
+                <h1 className="font-headline text-3xl md:text-5xl font-extrabold">{examName} Exam Hub</h1>
+                <p className="text-muted-foreground mt-2 text-lg">Select an exam mode or review study cards.</p>
+            </header>
+            
+            <div className="mb-12">
+              <ExamSelection 
+                onStartExam={handleStartExam} 
+                examId={examId}
+                questionSets={questionSets}
+                matchingQuestionSets={matchingQuestionSets}
+                onStartAiQuiz={handleStartAiQuiz}
+                hasAiQuiz={!isFreeTrial}
+               />
             </div>
-        </ScrollArea>
-      </CardContent>
-      <CardFooter className="flex flex-col sm:flex-row gap-4">
-        <Button onClick={onGoBack} variant="outline" className="w-full sm:w-auto">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Selection
-        </Button>
-        <Button onClick={onStartQuiz} className="w-full sm:w-auto flex-grow bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
-          <Sparkles className="mr-2 h-4 w-4" />
-          Start Focused AI Quiz
-        </Button>
-      </CardFooter>
-    </Card>
-  );
+            
+            {isFreeTrial && (
+                <div className="my-12 max-w-4xl mx-auto">
+                    <Card className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg border-0">
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-3"><Star className="h-6 w-6"/> You're on the Free Plan!</CardTitle>
+                             <CardDescription className="text-blue-100">
+                                This is a limited preview. Unlock all questions, unlimited AI quizzes, and all study materials by joining.
+                            </CardDescription>
+                        </CardHeader>
+                         <CardContent>
+                             <Link href="/join" passHref>
+                                <Button variant="secondary" size="lg" className="w-full text-base bg-white text-blue-700 hover:bg-gray-100 font-bold shadow-md">
+                                    Unlock Full Access Now
+                                    <ArrowRight className="ml-2 h-5 w-5"/>
+                                </Button>
+                            </Link>
+                         </CardContent>
+                    </Card>
+                </div>
+            )}
+
+            <div className="space-y-8">
+                 <h2 className="font-headline text-center text-3xl font-bold mt-16">Study Cards</h2>
+                {cards.map((card: any, index: number) => (
+                     <Card key={index} className="shadow-lg border-border/50">
+                        <CardHeader>
+                             <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                                {card.icon && <card.icon className="h-7 w-7 text-primary"/>}
+                                {card.title}
+                            </CardTitle>
+                           {card.description && <CardDescription className="pt-2">{card.description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</CardDescription>}
+                        </CardHeader>
+                        <CardContent>
+                            {card.rows && (
+                                <Table>
+                                    {card.headers && <TableHeader>
+                                        <TableRow>
+                                            {card.headers.map((header: string, hIndex: number) => <TableHead key={hIndex}>{header}</TableHead>)}
+                                        </TableRow>
+                                    </TableHeader>}
+                                    <TableBody>
+                                        {card.rows.map((row: any, rIndex: number) => {
+                                            if (row.type === 'heading') {
+                                                return (
+                                                    <TableRow key={rIndex} className="bg-muted/50">
+                                                        <TableCell colSpan={card.headers.length} className="font-bold text-foreground">{row.title}</TableCell>
+                                                    </TableRow>
+                                                )
+                                            }
+                                            return (
+                                                 <TableRow key={rIndex}>
+                                                    {Object.values(row).map((cell: any, cIndex: number) => <TableCell key={cIndex} dangerouslySetInnerHTML={{ __html: String(cell).replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>') }} />)}
+                                                </TableRow>
+                                            )
+                                        })}
+                                    </TableBody>
+                                </Table>
+                            )}
+                            {card.sections && card.sections.map((section: any, sIndex: number) => (
+                                <div key={sIndex} className="mb-6">
+                                    <h3 className="font-headline text-xl font-semibold mb-2">{section.title}</h3>
+                                     {section.content && <p className="text-muted-foreground mb-3 text-sm">{section.content}</p>}
+                                    {section.table && <Table>
+                                        <TableBody>
+                                        {section.table.map((row: any, rIndex: number) => (
+                                            <TableRow key={rIndex}>
+                                                {Object.values(row).map((cell: any, cIndex: number) => <TableCell key={cIndex} className={cIndex === 0 ? 'font-bold w-1/4' : ''} dangerouslySetInnerHTML={{ __html: String(cell).replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>') }} />)}
+                                            </TableRow>
+                                        ))}
+                                        </TableBody>
+                                    </Table>}
+                                    {section.items && (
+                                        <div className="space-y-3">
+                                            {section.items.map((item: any, iIndex: number) => (
+                                                <div key={iIndex}><strong className="text-primary">{item.acronym}: {item.name}</strong> - <span className="text-muted-foreground">{item.purpose}</span></div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                            {card.timeline && (
+                                <div className="space-y-2">
+                                    {card.timeline.map((item: any, tIndex: number) => (
+                                        <p key={tIndex}><strong className="text-primary">{item.time}:</strong> {item.action}</p>
+                                    ))}
+                                </div>
+                            )}
+                             {card.links && (
+                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {card.links.map((link: any, lIndex: number) => (
+                                        <a key={lIndex} href={link.url} target="_blank" rel="noopener noreferrer" className="block p-3 bg-muted/50 rounded-md hover:bg-accent hover:text-accent-foreground transition-colors">
+                                            <p className="font-semibold">{link.name}</p>
+                                            <p className="text-xs text-muted-foreground">{link.category}</p>
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+
+export default function ExamPage() {
+    const params = useParams();
+    const examId = Array.isArray(params.examId) ? params.examId[0] : params.examId;
+
+    if (!examId) {
+        return (
+            <main className="container mx-auto px-4 py-6">
+                <p>Loading exam...</p>
+            </main>
+        );
+    }
+    
+    return (
+      <main className="container mx-auto px-4 py-6">
+        <Suspense fallback={<div>Loading...</div>}>
+            <PageContent examId={examId} />
+        </Suspense>
+      </main>
+    )
 }

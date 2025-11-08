@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Clock, ShieldCheck, ArrowLeft, ChevronsRight, ChevronsLeft, Timer } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 import ConversionBanner from './conversion-banner';
+import { useSearchParams } from 'next/navigation';
 
 interface ExamViewProps {
   partName: string;
@@ -18,12 +19,14 @@ interface ExamViewProps {
   onGoBack: () => void;
   textbookContent: string;
   examId: string;
-  isFreeTrial?: boolean;
 }
 
-export default function ExamView({ partName, questions, duration, onGoBack, textbookContent, examId, isFreeTrial = false }: ExamViewProps) {
-  const totalQuestions = isFreeTrial ? Math.min(questions.length, 5) : questions.length;
-  const examQuestions = isFreeTrial ? questions.slice(0, 5) : questions;
+export default function ExamView({ partName, questions, duration, onGoBack, textbookContent, examId }: ExamViewProps) {
+  const searchParams = useSearchParams();
+  const isTrial = searchParams.get('trial') === 'true';
+
+  const totalQuestions = isTrial ? Math.min(questions.length, 5) : questions.length;
+  const examQuestions = isTrial ? questions.slice(0, 5) : questions;
   
   const [timeLeft, setTimeLeft] = useState(duration * 60);
   const [score, setScore] = useState(0);
@@ -147,7 +150,7 @@ export default function ExamView({ partName, questions, duration, onGoBack, text
 
   return (
     <div className="space-y-6">
-      {isFreeTrial && <ConversionBanner />}
+      {isTrial && <ConversionBanner />}
       <Card className="sticky top-4 z-10 shadow-md backdrop-blur-sm bg-card/90">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium font-headline">
