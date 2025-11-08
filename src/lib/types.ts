@@ -43,7 +43,7 @@ export type ConflictQuizContent = {
  * Defines the raw behavioral data payload from the frontend.
  */
 export interface M1RawInput {
-    user_id_raw: string; // Raw PII for M8 pseudonymization
+    user_id_raw: string;
     session_id: string;
     concept_tag_id: string; // CTID
     time_stamp: number;
@@ -52,6 +52,11 @@ export interface M1RawInput {
     answer_change_frequency: number;
     session_interruption_rate: number;
     is_correct: boolean;
+    // New fields for Case Study context
+    scenario_id?: string;
+    decision_point_tag?: string; // DPT
+    opposing_dpt_id?: string;
+    is_application_question?: boolean;
 }
 
 /**
@@ -71,17 +76,17 @@ export interface StateVector {
   timestamp_utc: string;
   context: {
     question_id: string;
-    CTID: string;
+    CTID: string; 
     m8_diagnostic_filter_result: M8DiagnosticStatus;
   };
   state_vector_S: {
-    current_friction_score_Fs: number;
-    coherence_latency_CL: number;
+    current_friction_score_Fs: number; 
+    coherence_latency_CL: number; 
     conceptual_distance_score_CDS: number;
-    session_coherence_gamma: number;
+    session_coherence_gamma: number; 
     knowledge_decay_rate_lambda_d: number;
-    cognitive_warm_up_latency_delta_tw: number;
-    explicit_confidence_vs_Fs_gap: number;
+    cognitive_warm_up_latency_delta_tw: number; 
+    explicit_confidence_vs_Fs_gap: number; 
     /**
      * Links to the "Error Correction Vector" metric from empirical-inputs.md
      */
@@ -126,22 +131,23 @@ export type ActionPayload =
     | BehavioralScaffoldingPayload
     | RecommendBreakPayload;
 
+export type ActionType = 
+    | 'SHOW_CONCEPT_CARD'
+    | 'GENERATE_AI_QUESTION'
+    | 'INITIATE_CONFLICT_QUIZ'
+    | 'TRIGGER_BEHAVIORAL_SCAFFOLDING'
+    | 'RECOMMEND_BREAK'
+    | 'INITIATE_SCENARIO_DISTINCTION_DRILL'
+    | 'INITIATE_DECISION_TREE_REPLAY';
+
 /**
  * The Action (A) command returned by the RL Agent in the ML Core.
  * This is the optimal corrective action for the Integrator (INT) to take.
  */
 export interface ActionVector {
     event_id: string; // Correlates to the StateVector request
-    /**
-     * CRITICAL ADDITION: Mandatory key for the M3 Content Database lookup.
-     */
-    content_target_id: string;
-    action_type:
-      | 'SHOW_CONCEPT_CARD'
-      | 'GENERATE_AI_QUESTION'
-      | 'INITIATE_CONFLICT_QUIZ'
-      | 'TRIGGER_BEHAVIORAL_SCAFFOLDING'
-      | 'RECOMMEND_BREAK';
+    content_target_id: string; // CRITICAL ADDITION: Mandatory key for the M3 Content Database lookup.
+    action_type: ActionType;
     action_payload: ActionPayload;
     confidence_score: number;
 }
