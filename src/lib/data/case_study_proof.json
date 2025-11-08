@@ -168,10 +168,15 @@
       "description": "We are seeking pre-seed funding. More than just capital, we are looking for strategic partners with the vision and contacts to help us build this category-defining company. We have the founder, the proven methodology, and a capital-efficient GTM plan. Let's build the empirical future of learning."
     },
     {
-      "type": "vision",
-      "title": "The Vision: An Empirical Learning Engine",
-      "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
-      "description": "This is not EdTech. This is a system designed to model and optimize your unique path to mastery—for any subject. It learns how you learn by observing your actions, and it learns how to be a better partner by studying its own documentation and our collaborative feedback."
+        "type": "vision",
+        "title": "The Vision: A System for Indexing Complexity",
+        "iconPath": "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
+        "description": "What we are building is a system for indexing and resolving complexity.",
+        "points": [
+          "**For the student**, it resolves the complexity of a difficult curriculum.",
+          "**For the AI researcher**, it provides a new way to index the complexity of computational problems.",
+          "**For the cognitive scientist**, it offers an empirical model of human learning and self-awareness."
+        ]
     }
   ]
 }
