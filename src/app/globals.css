@@ -4,26 +4,34 @@
 
 @layer base {
   :root {
-    --background: 220 13% 97%; /* Lighter grey for main background */
+    --background: 0 0% 100%; /* Pure White */
     --foreground: 224 71% 4%; /* Dark blue/black for text */
-    --card: 220 13% 91%; /* Light grey for cards */
-    --card-foreground: 224 71% 4%;
+    
+    --card: 220 9% 23%; /* Dark Grey for Nav/Cards */
+    --card-foreground: 210 40% 98%; /* White for text on dark elements */
+    
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 214 80% 50%;
+    
+    --primary: 220 9% 23%; /* Dark Grey for primary elements */
     --primary-foreground: 210 40% 98%;
-    --secondary: 220 14% 85%; /* Darker grey for accents/hovers */
-    --secondary-foreground: 224 71% 4%;
+    
+    --secondary: 220 9% 43%; /* Lighter Grey for hover/inactive */
+    --secondary-foreground: 210 40% 98%;
+    
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
+    
     --accent: 45 93% 47%; /* Yellow accent */
-    --accent-foreground: 45 93% 47%;
+    --accent-foreground: 210 40% 98%;
+    
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
+    
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 214 80% 50%;
-    --radius: 0.5rem;
+    --radius: 0rem; /* Sharp, squared edges */
   }
  
   .dark {
@@ -46,6 +54,7 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 214 80% 50%;
+    --radius: 0rem;
   }
 }
  
