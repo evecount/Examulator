@@ -67,7 +67,7 @@
     {
       "type": "pipeline_solution",
       "title": "The Empirical Pipeline: The App Automates the PLM",
-      "iconPath": "M17 11h2a2 2_0_0_1_2_2v6a2 2_0_0_1-2_2H5a2 2_0_0_1-2-2v-6a2 2_0_0_1_2-2h2",
+      "iconPath": "M17 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2",
       "points": [
         "This app is my 27-day method, codified. It automates the manual process I used to build my own PLM.",
         "Track A (The App): The CFMAS app is our capital-efficient proof-of-concept, making data acquisition (PLM creation) profitable from day one.",
@@ -91,17 +91,17 @@
     },
     {
       "type": "data_moat",
-      "title": "The Data Moat: 2^4 vs. 2^1",
-      "subtitle": "Our competitive advantage is the dimensionality of our data. We operate in an irrefutably larger state space.",
+      "title": "The Data Moat: Compressing Variance from High-Dimensional Data",
+      "subtitle": "Our competitive advantage is not just collecting more data, but extracting higher-quality signals from it.",
       "iconPath": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
       "points": [
         {
-          "title": "Traditional EdTech (2^1 = 2 States)",
-          "description": "Operates on a binary: **Correct/Incorrect.** A single bit of information per question. This is low-fidelity data, incapable of understanding *why* a student fails."
+          "title": "Traditional EdTech (Low-Dimensional Data)",
+          "description": "Operates on a binary: **Correct/Incorrect**. This is a state space of **2^1**. It's a single, low-fidelity bit of information that cannot explain *why* a student fails."
         },
         {
-          "title": "Our Empirical Pipeline (2^4 = 16+ States)",
-          "description": "Operates on a multi-dimensional vector per interaction, capturing **cognitive effort, dissonance, and resilience.** This is our irrefutable data moat."
+          "title": "Our Empirical Pipeline (High-Fidelity Signals)",
+          "description": "We capture a high-dimensional vector per interaction (TTA, ACF, Accuracy) — a state space of at least **2^4**. Our ML models then **compress the variance** in this data to create a single, powerful signal: **Cognitive Dissonance**. This is our irrefutable data moat."
         }
       ]
     },
