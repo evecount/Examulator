@@ -43,7 +43,7 @@ export type ConflictQuizContent = {
  * Defines the raw behavioral data payload from the frontend.
  */
 export interface M1RawInput {
-    user_id_raw: string;
+    user_id_raw: string; // Raw PII for M8 pseudonymization
     session_id: string;
     concept_tag_id: string; // CTID
     time_stamp: number;
@@ -119,7 +119,7 @@ interface RecommendBreakPayload {
 }
 
 // A union of all possible action payloads
-type ActionPayload = 
+export type ActionPayload = 
     | ConceptCardPayload
     | AIQuestionPayload
     | ConflictQuizPayload
@@ -132,16 +132,16 @@ type ActionPayload =
  */
 export interface ActionVector {
     event_id: string; // Correlates to the StateVector request
+    /**
+     * CRITICAL ADDITION: Mandatory key for the M3 Content Database lookup.
+     */
+    content_target_id: string;
     action_type:
       | 'SHOW_CONCEPT_CARD'
       | 'GENERATE_AI_QUESTION'
       | 'INITIATE_CONFLICT_QUIZ'
       | 'TRIGGER_BEHAVIORAL_SCAFFOLDING'
       | 'RECOMMEND_BREAK';
-    /**
-     * CRITICAL ADDITION: Mandatory key for the M3 Content Database lookup.
-     */
-    content_target_id: string;
     action_payload: ActionPayload;
     confidence_score: number;
 }
