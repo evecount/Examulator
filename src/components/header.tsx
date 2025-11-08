@@ -68,8 +68,6 @@ export default function Header() {
              </Button>
         </div>
 
-        <Separator />
-
         {/* Bottom Main Nav */}
         <div className="flex justify-between items-center py-2">
           <Link href="/" className="flex items-center gap-2 text-foreground">
