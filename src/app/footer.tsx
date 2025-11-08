@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 
 const footerLinks = {
     "Exams & Learning": [
-        { href: '/cfmas-hub', text: 'CFMAS Exam Hub' },
+        { href: '/cfmas', text: 'CFMAS Exam Hub' },
         { href: '/learn', text: 'Why Learning is Hard' },
         { href: '/methodology', text: 'Our Method' },
     ],
