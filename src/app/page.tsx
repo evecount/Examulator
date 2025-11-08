@@ -133,7 +133,7 @@ export default function Home() {
         {/* Rotating Benefits Section */}
          <section className="bg-primary text-primary-foreground py-6">
             <div className="container mx-auto text-center h-8 flex items-center justify-center">
-                 <div className="relative h-full w-full max-w-4xl">
+                 <div className="relative h-full w-full max-w-4xl flex items-center justify-center">
                      {rotatingBenefits.map((benefit, index) => (
                         <div
                             key={index}
@@ -180,8 +180,8 @@ export default function Home() {
         </section>
 
         {/* Alternating Content Section */}
-        <section className="py-16">
-            <div className="container mx-auto space-y-16">
+        <section className="py-16 space-y-16">
+            <div className="container mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {methodImage && (
                         <div className={`relative w-full h-80 overflow-hidden shadow-2xl`}>
@@ -211,35 +211,31 @@ export default function Home() {
                         </Card>
                     </div>
                 </div>
+            </div>
 
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                     <div className={`relative w-full h-80 overflow-hidden shadow-2xl md:order-last`}>
-                        {aiImage && (
-                            <Image
-                                src={aiImage.imageUrl}
-                                alt={aiImage.description}
-                                fill
-                                style={{objectFit: 'cover'}}
-                                data-ai-hint={aiImage.imageHint}
-                            />
-                        )}
+             <div className="grid grid-cols-1 md:grid-cols-2 items-center w-full max-w-full">
+                <div className="bg-primary text-primary-foreground p-8 md:p-16 flex flex-col justify-center h-full order-last md:order-first">
+                    <div className="max-w-md mx-auto">
+                         <Zap className="h-10 w-10 text-accent mb-4" />
+                        <h2 className="font-headline text-3xl font-bold tracking-tight">What The AI Can Do</h2>
+                        <p className="text-lg text-primary-foreground/80 mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</p>
+                         <Link href="/custom-exam" passHref>
+                            <Button size="lg" variant="outline" className="text-base group bg-transparent border-primary-foreground/50 hover:bg-accent hover:text-accent-foreground hover:border-accent">
+                                Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                            </Button>
+                        </Link>
                     </div>
-                    <div className={`text-left md:order-first`}>
-                        <Card className="bg-transparent border-none shadow-none p-0">
-                            <CardHeader className="p-0">
-                                <Zap className="h-10 w-10 text-primary mb-4" />
-                                <CardTitle className="font-headline text-3xl font-bold tracking-tight text-foreground">What The AI Can Do</CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0">
-                                <CardDescription className="text-lg text-muted-foreground mt-4 mb-6">Our generative AI is more than a question bank. It's a personalized tutor that understands why you get things wrong and creates new, unique questions on the fly to target your specific knowledge gaps. It's adaptive learning, supercharged.</CardDescription>
-                                 <Link href="/custom-exam" passHref>
-                                    <Button size="lg" variant="secondary" className="text-base group hover:bg-accent hover:text-accent-foreground">
-                                        Build a Custom Exam <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                                    </Button>
-                                </Link>
-                            </CardContent>
-                        </Card>
-                    </div>
+                </div>
+                <div className={`relative w-full h-80 md:h-full min-h-[400px] order-first md:order-last`}>
+                    {aiImage && (
+                        <Image
+                            src={aiImage.imageUrl}
+                            alt={aiImage.description}
+                            fill
+                            style={{objectFit: 'cover'}}
+                            data-ai-hint={aiImage.imageHint}
+                        />
+                    )}
                 </div>
             </div>
         </section>
