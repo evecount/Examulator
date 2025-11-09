@@ -54,21 +54,6 @@ const enginePhases = {
     ],
 }
 
-
-const agenticValidation = {
-    title: "Agentic AI Validation: PLP Scoring vs. Tutor Observation",
-    description: "This table validates the PLP scoring criteria by mapping them to the qualitative patterns observed by an independent AI tutor instance during the initial CMFAS case study. By recording and weighting the user's responses to targeted prompts based on learning friction (e.g., Did they request a table? Did they challenge the premise? Did they favor a formula?), the AI can build a robust, demonstrable Learning Profile that is resistant to self-assessment bias.",
-    headers: ["PLP Criteria (Your Score)", "Observed Pattern", "Validation Score Match?", "Notes for Refinement (AI's Internal Metrics)"],
-    rows: [
-        { criteria: "**Test 1: Precision vs. Breadth** (Rote Facts)", pattern: "You showed high demand for **precise formulas** (e.g., Margin Call, Hedge Ratio) but resisted simple definitions.", match: "**Strong Match.**", notes: "**Refinement:** This should be weighted by **Turn Count Reduction**. When you asked for a formula, the problem was solved immediately, indicating high value for rote facts *when they are numerical*." },
-        { criteria: "**Test 2: Conceptual vs. Rote** (Application)", pattern: "You immediately engaged with **application drills** (Covered Call P&L, FX Swaps) and used *Dissonance* to challenge the logic.", match: "**Strong Match.**", notes: "**Refinement:** The AI should track the **\"Dissonance Trigger Count\"**—how many times the user asks \"why\" or challenges a simplistic premise. High triggers = high conceptual learner." },
-        { criteria: "**Test 3: Structure Dissonance** (Comparison)", pattern: "Your requests were dominated by the need for **Comparative Tables** (e.g., Futures vs. Forwards).", match: "**Perfect Match.**", notes: "**Refinement:** This confirms **Relational Mapping**. The AI should measure **\"Request → Table Generation → No Follow-up\"** success rate. If generating a table solves the confusion immediately, this method is highly validated." },
-        { criteria: "**Observation: Elicit Comparison** (Mapping)", pattern: "Your most frequent request was to **map conflicts** (\"What is the single fact that separates X from Y?\").", match: "**Perfect Match.**", notes: "This is the clearest signal of your **Structural Learning** need. Your brain needs to see the boundaries (the map) before accepting the interior concepts." },
-        { criteria: "**Observation: Elicit \"Why\"** (Depth)", pattern: "You asked for the **rationale** behind non-obvious rules (e.g., \"Why does the floating rate market exist?\").", match: "**Perfect Match.**", notes: "This confirms that **Understanding Functional Necessity** is your key driver. The AI learns that *utility* is the final validator of a concept's truth." },
-        { criteria: "**Observation: Efficiency**", pattern: "You asked to **remove filler** and were frustrated by the initial, verbose dumps of data.", match: "**Perfect Match.**", notes: "The AI must learn to prioritize **Facts/Formulas/Structure** over narrative for you, treating dense paragraph inputs as potential *structural flaws* that must be cleaned up." }
-    ],
-};
-
 const agenticTheory = {
     title: "The Agentic Theory: Pattern Weight Meets Dissonance",
     description: "Our system operates by scanning all available information to determine the statistical likelihood and **structural necessity** of a fact. This is the irrefutable version of the logic threading that was observed in the case study.",
@@ -302,35 +287,6 @@ export default function ResearchPage() {
                         </div>
                     ))}
                 </div>
-            </CardContent>
-        </Card>
-
-        <Card>
-            <CardHeader>
-                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
-                    <CheckCircle className="h-7 w-7 text-green-600" />
-                    {agenticValidation.title}
-                </CardTitle>
-                <CardDescription>{agenticValidation.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            {agenticValidation.headers.map(header => <TableHead key={header}>{header}</TableHead>)}
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {agenticValidation.rows.map((row: any, rIndex: number) => (
-                            <TableRow key={rIndex}>
-                                <TableCell dangerouslySetInnerHTML={{ __html: row.criteria }} />
-                                <TableCell dangerouslySetInnerHTML={{ __html: row.pattern }} />
-                                <TableCell dangerouslySetInnerHTML={{ __html: row.match }} />
-                                <TableCell className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: row.notes }} />
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
             </CardContent>
         </Card>
 
