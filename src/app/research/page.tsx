@@ -217,6 +217,30 @@ export default function ResearchPage() {
 
         <Card>
             <CardHeader>
+                <CardTitle>{dissonanceAlgorithm.title}</CardTitle>
+                <CardDescription>
+                    {dissonanceAlgorithm.description}
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {dissonanceAlgorithm.steps.map((step, index) => (
+                    <div key={index} className="p-4 border rounded-lg">
+                        <h4 className="font-headline font-semibold" dangerouslySetInnerHTML={{ __html: step.title.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                        <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: step.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
+                        {step.subPoints && (
+                             <ul className="list-disc pl-5 mt-2 space-y-2">
+                                {step.subPoints.map((sub, sIndex) => (
+                                    <li key={sIndex} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: sub.replace(/`([^`]+)`/g, '<code class="bg-muted text-foreground font-mono p-1 rounded-sm text-xs">$1</code>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                ))}
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center gap-3">
                     <User className="h-7 w-7 text-primary" />
                     Case Study Proof: The Founder's PLP
@@ -355,30 +379,6 @@ export default function ResearchPage() {
                         <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Source:</strong> {system.source}</p>
                         <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Metric:</strong> <span dangerouslySetInnerHTML={{ __html: system.metric }} /></p>
                         <p className="text-sm text-muted-foreground mt-1"><strong className="text-foreground">Goal:</strong> <span dangerouslySetInnerHTML={{ __html: system.goal }} /></p>
-                    </div>
-                ))}
-            </CardContent>
-        </Card>
-
-        <Card>
-            <CardHeader>
-                <CardTitle>{dissonanceAlgorithm.title}</CardTitle>
-                <CardDescription>
-                    {dissonanceAlgorithm.description}
-                </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                {dissonanceAlgorithm.steps.map((step, index) => (
-                    <div key={index} className="p-4 border rounded-lg">
-                        <h4 className="font-headline font-semibold" dangerouslySetInnerHTML={{ __html: step.title.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                        <p className="text-sm text-muted-foreground mt-1" dangerouslySetInnerHTML={{ __html: step.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}/>
-                        {step.subPoints && (
-                             <ul className="list-disc pl-5 mt-2 space-y-2">
-                                {step.subPoints.map((sub, sIndex) => (
-                                    <li key={sIndex} className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: sub.replace(/`([^`]+)`/g, '<code class="bg-muted text-foreground font-mono p-1 rounded-sm text-xs">$1</code>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                ))}
-                            </ul>
-                        )}
                     </div>
                 ))}
             </CardContent>
