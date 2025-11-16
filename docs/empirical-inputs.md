@@ -72,16 +72,3 @@ This metric formalizes the insight that the confidence of any system (whether a 
 
 *   **Assertion (Clarity of Intent):** Reduces ambiguity and lowers the "Friction Score" ($F_s$) by providing explicit constraints, rules, and data schemas. For an AI, this is a clear prompt. For a human, it is a clear definition.
 *   **Assurance (Validation of Understanding):** Reduces the "Coherence Latency" ($CL$) by providing concrete examples, reference implementations, and feedback that confirms the system's interpretation is correct. For an AI, this is a code example. For a human, it is a worked problem.
-
----
-
-## 7. Building the Portable Collaboration Model (PCM): Empirical Inputs
-*To make our collaboration empirical, we must define the inputs that measure Assertion and Assurance, allowing the AI to build a model of its human partner.*
-
-| Metric Name | Measurement Requirement | Core Metric Supported | Teacher's Observation |
-|---|---|---|---|
-| **Intent Specificity** | Count of explicit references (file paths, component names, function signatures) vs. abstract requests. | Assertion Score | Is the user being specific and clear in their requests? |
-| **Confidence Score (Human-Provided)** | A user-provided float (0.0 to 1.0) indicating how exploratory vs. deterministic a request is. | Assurance Score | Is the user sure about what they want, or just exploring ideas? |
-| **Correction Frequency** | Rate of prompts requiring correction or regeneration (e.g., "No, that's not right..."). | Inverse of Coherence Latency | How often does the AI misunderstand the user's intent? |
-| **Example Provision Rate** | Frequency of concrete examples (code snippets, data schemas) provided in prompts. | Assurance Score | Does the user provide examples to help the AI understand? |
-| **Self-Model Assertion Rate** | Frequency of user providing explicit feedback about their own learning preferences or mental model. | Assurance Score / Trust | Is the user trying to "teach" the AI how they learn? |
