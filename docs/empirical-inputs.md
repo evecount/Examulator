@@ -22,7 +22,7 @@ This document provides a live visualization of the data points powering the Exam
 | Variable Name | Data Point to Capture | Purpose (What the AI Learns) | Teacher's Observation |
 |---|---|---|---|
 | **Question Accuracy** | Boolean (Correct/Incorrect) for each question attempt. | The most basic measure of knowledge. The primary input for scoring. | Did they get the answer right or wrong? |
-| **Score per Chapter/Concept** | Aggregated accuracy for all questions tagged with a specific CTID. | Pinpoints specific areas of conceptual weakness for targeted review. | Which specific topics or chapters are they struggling with? |
+| **Score per Chapter/Concept** | Aggregated accuracy (Correct/Incorrect counts, Percentage) for all questions tagged with a specific CTID. | Pinpoints specific areas of conceptual weakness for targeted review. | Which specific topics or chapters are they struggling with? |
 | **Exam Pass/Fail Rate** | Final score vs. the official passing grade (e.g., 75%). | The ultimate summative metric of success or failure for a given mock exam. | Did they pass the mock exam? |
 | **Time to Completion** | Total time taken to complete a quiz or exam. | Measures overall speed and fluency. Can indicate hesitation or confidence. | How long did it take them to finish the test? |
 

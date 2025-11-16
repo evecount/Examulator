@@ -22,7 +22,7 @@ This document provides a consolidated specification of all empirical data points
 | Field Name | Data Type | Purpose |
 |---|---|---|
 | **Question Accuracy** | Boolean | The most basic measure of knowledge. |
-| **Score per Chapter/Concept (CTID)** | Float | Pinpoints specific areas of conceptual weakness. |
+| **Score per Chapter/Concept (CTID)** | Float / Record | Aggregated accuracy (e.g., 75% or {correct: 8, incorrect: 2}) for all questions tagged with a specific CTID. Pinpoints areas of conceptual weakness. |
 | **Exam Pass/Fail Rate** | Boolean | The ultimate summative metric of success or failure for a mock exam. |
 | **Time to Completion** | Integer (seconds) | Measures overall speed and fluency. |
 
