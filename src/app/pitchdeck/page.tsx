@@ -4,9 +4,9 @@
 import * as React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Home, Zap, Shield, BrainCircuit } from 'lucide-react';
+import { Home, Zap, Shield, BrainCircuit, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import { slides } from '@/lib/data/case_study_proof.json';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -94,13 +94,16 @@ const renderPlmCard = (plmData: any) => (
 export default function PitchDeckPage() {
     const plugin = React.useRef(
         Autoplay({ delay: 12000, stopOnInteraction: true })
-    )
+    );
+
+    const [carouselApi, setCarouselApi] = React.useState<any>(null);
 
   return (
     <main className="container mx-auto px-4 py-8 md:py-12 bg-slate-50 flex flex-col items-center justify-center min-h-screen">
        <Carousel
+        setApi={setCarouselApi}
         plugins={[plugin.current]}
-        className="w-full max-w-5xl"
+        className="w-full max-w-5xl relative"
         onMouseEnter={plugin.current.stop}
         onMouseLeave={plugin.current.reset}
        >
@@ -176,8 +179,22 @@ export default function PitchDeckPage() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        <Button 
+            variant="outline"
+            size="icon"
+            className="absolute -left-12 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full"
+            onClick={() => carouselApi?.scrollPrev()}
+        >
+            <ChevronLeft className="h-6 w-6" />
+        </Button>
+        <Button
+            variant="outline"
+            size="icon"
+            className="absolute -right-12 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full"
+            onClick={() => carouselApi?.scrollNext()}
+        >
+            <ChevronRight className="h-6 w-6" />
+        </Button>
       </Carousel>
        <div className="mt-8">
             <Link href="/" passHref>
