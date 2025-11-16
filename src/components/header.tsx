@@ -43,7 +43,7 @@ export default function Header() {
 
              {loading ? (
                 <div className="h-6 w-16 bg-muted rounded-md animate-pulse" />
-            ) : user && !user.isAnonymous ? (
+            ) : user ? (
               <Link href="/profile" passHref>
                 <Button variant="ghost" size="sm" className="text-xs h-7">
                   <User className="mr-1.5 h-4 w-4" />
@@ -56,7 +56,7 @@ export default function Header() {
                   <Button variant="ghost" size="sm" className="text-xs h-7">Login</Button>
                 </Link>
                  <Separator orientation="vertical" className="h-4" />
-                <Link href="/join" passHref>
+                <Link href="/signup" passHref>
                   <Button variant="ghost" size="sm" className="text-xs h-7">Sign Up</Button>
                 </Link>
               </div>

@@ -15,8 +15,8 @@ import QuestionCard from '@/components/question-card';
 import type { QuestionWithAnswer } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { useUser, useFirestore } from '@/firebase';
-import { collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { useUser, useFirestore, setDocumentNonBlocking } from '@/firebase';
+import { collection, doc, serverTimestamp } from 'firebase/firestore';
 
 const hardQuestions: QuestionWithAnswer[] = [
     // RES5 Hard Question (Churning/Switching)
@@ -97,21 +97,19 @@ export default function DiagnosticAssessmentPage() {
         setAnswers(newAnswers);
 
         if (user && firestore) {
-            try {
-                // Use a consistent document ID, like the user's UID, to update their responses
-                const responseRef = doc(collection(firestore, 'survey_responses'), user.uid);
-                await setDoc(responseRef, {
-                    uid: user.uid,
-                    isAnonymous: user.isAnonymous,
-                    responses: {
-                        ...answers, // pass the previous state of answers
-                        [id]: { value, isCorrect, timestamp: serverTimestamp() } // add the new answer
-                    },
-                    lastUpdated: serverTimestamp()
-                }, { merge: true });
-            } catch (error) {
-                console.error("Error saving survey response:", error);
-            }
+            const responseRef = doc(firestore, 'users', user.uid, 'plp_inputs', 'diagnostic_assessment');
+            
+            const dataToSet = {
+                uid: user.uid,
+                isAnonymous: user.isAnonymous,
+                responses: {
+                    ...answers, // pass the previous state of answers
+                    [id]: { value, isCorrect, timestamp: serverTimestamp() } // add the new answer
+                },
+                lastUpdated: serverTimestamp()
+            };
+
+            setDocumentNonBlocking(responseRef, dataToSet, { merge: true });
         }
 
         // Auto-advance after a short delay
@@ -124,7 +122,6 @@ export default function DiagnosticAssessmentPage() {
         if (step < totalSteps - 1) {
             setStep(s => s + 1);
         } else {
-            // Finished the diagnostic, navigate to the next logical page
             router.push('/join');
         }
     };
@@ -137,7 +134,6 @@ export default function DiagnosticAssessmentPage() {
         )
     }
 
-    // This handles cases where a hard question might be missing from the data
     if (!currentItem?.content) {
         if (step < totalSteps -1) {
             setStep(s => s + 1);

@@ -49,7 +49,7 @@ export default function ProfilePage() {
         <CardContent className="space-y-4">
           <div>
             <h3 className="font-semibold">Email</h3>
-            <p className="text-muted-foreground">{user.email}</p>
+            <p className="text-muted-foreground">{user.email || 'Not provided'}</p>
           </div>
            <div>
             <h3 className="font-semibold">Phone Number</h3>
@@ -57,7 +57,7 @@ export default function ProfilePage() {
           </div>
           <div>
             <h3 className="font-semibold">User ID</h3>
-            <p className="text-muted-foreground text-sm">{user.uid}</p>
+            <p className="text-muted-foreground text-sm break-all">{user.uid}</p>
           </div>
           <Button variant="destructive" onClick={handleLogout} className="w-full">
             Log Out
