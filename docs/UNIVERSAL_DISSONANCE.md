@@ -18,7 +18,7 @@ Dissonance is the state where a system (human, algorithm, or circuit) cannot eff
 
 -   **Source of Dissonance:** Internal conceptual conflict (e.g., two similar rules, CSHL vs. ElderShield).
 -   **Metric:** **Friction Score ($\boldsymbol{F_s}$)** is high due to **Answer Change Frequency ($\boldsymbol{ACF}$)**.
--   **Resulting $\boldsymbol{CDS}$:** High Conceptual Distance Score ($\boldsymbol{CDS}$) means the **cognitive distinction** is difficult to establish, signaling a **weak node link**.
+-   **Resulting $\boldsymbol CDS$:** High Conceptual Distance Score ($\boldsymbol CDS$) means the **cognitive distinction** is difficult to establish, signaling a **weak node link**.
 -   **System Goal:** The RL Agent's action must resolve the *conceptual* ambiguity.
 
 ### 2. The Computational System (NP-Hard Engine)
