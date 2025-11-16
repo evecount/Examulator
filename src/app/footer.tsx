@@ -74,8 +74,12 @@ export default function Footer() {
                 </div>
 
                 <div className="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
-                    <p>&copy; {new Date().getFullYear()} The EXAMULATOR. All rights reserved.</p>
-                    <p className="mt-2">An AI Architecture Project.</p>
+                    <p>&copy; {new Date().getFullYear()} A property of Eve Count Pte Ltd. All rights reserved.</p>
+                     <p className="mt-2">
+                        <Link href="https://www.evecount.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                            www.evecount.com
+                        </Link>
+                    </p>
                 </div>
             </div>
         </footer>
