@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Examplify application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "createdAt"
+      ]
+    },
+    "Exam": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Exam",
+      "type": "object",
+      "description": "Represents an exam uploaded by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the exam entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Exam)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the exam."
+        },
+        "pdfUrl": {
+          "type": "string",
+          "description": "URL to the uploaded exam PDF.",
+          "format": "uri"
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Timestamp indicating when the exam was uploaded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "pdfUrl",
+        "uploadDate"
+      ]
+    },
+    "Question": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Question",
+      "type": "object",
+      "description": "Represents a question extracted from an exam.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the question entity."
+        },
+        "examId": {
+          "type": "string",
+          "description": "Reference to Exam. (Relationship: Exam 1:N Question)"
+        },
+        "questionText": {
+          "type": "string",
+          "description": "The text of the question."
+        },
+        "correctAnswerIndex": {
+          "type": "number",
+          "description": "Index of the correct answer option (0-based)."
+        }
+      },
+      "required": [
+        "id",
+        "examId",
+        "questionText",
+        "correctAnswerIndex"
+      ]
+    },
+    "AnswerOption": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AnswerOption",
+      "type": "object",
+      "description": "Represents an answer option for a question.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the answer option entity."
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Reference to Question. (Relationship: Question 1:N AnswerOption)"
+        },
+        "optionText": {
+          "type": "string",
+          "description": "The text of the answer option."
+        }
+      },
+      "required": [
+        "id",
+        "questionId",
+        "optionText"
+      ]
+    },
+    "UserAnswer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserAnswer",
+      "type": "object",
+      "description": "Represents a user's answer to a specific question in an exam.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user answer entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserAnswer)"
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Reference to Question. (Relationship: Question 1:N UserAnswer)"
+        },
+        "answerOptionId": {
+          "type": "string",
+          "description": "Reference to AnswerOption. (Relationship: AnswerOption 1:N UserAnswer)"
+        },
+        "isCorrect": {
+          "type": "boolean",
+          "description": "Indicates whether the user's answer was correct."
+        },
+        "responseTime": {
+          "type": "number",
+          "description": "The amount of time it took the user to answer the question, in seconds."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "questionId",
+        "answerOptionId",
+        "isCorrect",
+        "responseTime"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Only the authenticated user can access their own profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/exams/{examId}",
+        "definition": {
+          "entityName": "Exam",
+          "schema": {
+            "$ref": "#/backend/entities/Exam"
+          },
+          "description": "Stores exams uploaded by a specific user. Establishes a 1:N relationship between users and exams.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "examId",
+              "description": "The unique identifier of the exam."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/exams/{examId}/questions/{questionId}",
+        "definition": {
+          "entityName": "Question",
+          "schema": {
+            "$ref": "#/backend/entities/Question"
+          },
+          "description": "Stores questions associated with a specific exam. Maintains the 1:N relationship between exams and questions.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "examId",
+              "description": "The unique identifier of the exam."
+            },
+            {
+              "name": "questionId",
+              "description": "The unique identifier of the question."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/exams/{examId}/questions/{questionId}/answerOptions/{answerOptionId}",
+        "definition": {
+          "entityName": "AnswerOption",
+          "schema": {
+            "$ref": "#/backend/entities/AnswerOption"
+          },
+          "description": "Stores answer options for a specific question. Continues the hierarchical structure to enforce ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "examId",
+              "description": "The unique identifier of the exam."
+            },
+            {
+              "name": "questionId",
+              "description": "The unique identifier of the question."
+            },
+            {
+              "name": "answerOptionId",
+              "description": "The unique identifier of the answer option."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userAnswers/{userAnswerId}",
+        "definition": {
+          "entityName": "UserAnswer",
+          "schema": {
+            "$ref": "#/backend/entities/UserAnswer"
+          },
+          "description": "Stores user answers associated with the logged in user. Includes questionId and answerOptionId to allow querying and analysis of user performance.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "userAnswerId",
+              "description": "The unique identifier of the user answer."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to organize users, exams, questions, answer options, and user answers in a way that prioritizes security, scalability, and maintainability, especially concerning authorization. It adheres to the principles of Authorization Independence, Clarity of Intent, DBAC, and QAPs. Path-based ownership `/users/{userId}` is used for all private user data.\n\n1.  **Users:** The `/users/{userId}` collection stores user profiles. This path enforces that only the authenticated user can access their own profile.\n\n2.  **Exams:** Exams are stored in a subcollection `/users/{userId}/exams/{examId}`. This establishes a 1:N relationship between users and exams. This approach simplifies security rules because access to exams is inherently tied to the user who owns them.\n\n3.  **Questions:** Questions are stored within a subcollection of exams: `/users/{userId}/exams/{examId}/questions/{questionId}`. This maintains the 1:N relationship between exams and questions, mirroring the structure of the data and simplifying ownership and access control. This structure ensures that questions are always associated with a specific exam owned by a specific user.\n\n4.  **Answer Options:** Answer options are stored within a subcollection of questions: `/users/{userId}/exams/{examId}/questions/{questionId}/answerOptions/{answerOptionId}`. This continues the hierarchical structure, clearly defining the relationships between entities and enforcing ownership. Security rules can easily enforce that only the owner of the exam can access or modify the answer options.\n\n5.  **User Answers:** User answers are stored in a subcollection under users `/users/{userId}/userAnswers/{userAnswerId}`. User answers store isCorrect so the user gets immediate feedback. The questionId and answerOptionId fields are retained in the UserAnswer document to allow for easy querying and analysis of user performance on specific questions.  Storing user answers in this manner allows for direct and efficient retrieval of a user's answers without needing to traverse other collections or documents. Because only the authenticated user can access their own `/users/{userId}` path, this pattern ensures data privacy.\n\n**Authorization Independence:** This design achieves authorization independence by avoiding `get()` calls in security rules. Each subcollection's access is implicitly tied to the user ID in the path. For example, access to `/users/{userId}/exams/{examId}` is controlled by verifying that `request.auth.uid == userId`. There is no need to fetch parent documents to determine access rights. This supports atomic operations and makes security rules easier to debug.\n\n**QAPs (Rules Are Not Filters):**\n*   The nested structure allows secure `list` operations. For example, you can list all exams for a specific user (`/users/{userId}/exams`) without exposing exams from other users.\n*   The segregation of data into user-owned subcollections inherently supports secure querying and listing of resources. Security rules can easily enforce that only the authenticated user can access their data, preventing unauthorized access or filtering.\n\n**Global Roles (DBAC):** There are no global roles explicitly used in this structure."
+  }
+}

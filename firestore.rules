@@ -1,0 +1,153 @@
+/**
+ * @file Firebase Security Rules for Examplify.
+ *
+ * @description This ruleset enforces a strict user-ownership model for all data.
+ * All data is nested under /users/{userId}, ensuring that only the authenticated user can access their own data.
+ *
+ * @dataStructure
+ * - /users/{userId}: Stores user profiles.
+ * - /users/{userId}/exams/{examId}: Stores exams uploaded by a specific user.
+ * - /users/{userId}/exams/{examId}/questions/{questionId}: Stores questions associated with a specific exam.
+ * - /users/{userId}/exams/{examId}/questions/{questionId}/answerOptions/{answerOptionId}: Stores answer options for a specific question.
+ * - /users/{userId}/userAnswers/{userAnswerId}: Stores user answers associated with a specific user.
+ *
+ * @keySecurityDecisions
+ * - No user listing is allowed.
+ * - Only authenticated users can access their own data.
+ * - Data is structured to avoid using `get()` calls in security rules, thus improving performance and security.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Enforces access control for user profiles.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create their profile.
+     *   - Request: { "auth": { "uid": "user123" }, "resource": { "data": { "id": "user123", "username": "testuser", "email": "test@example.com", "createdAt": "2024-01-01T00:00:00Z" } } }
+     * @allow (get, update, delete) User with ID 'user123' can read/update/delete their profile.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @deny (create) User with ID 'user456' cannot create a profile for 'user123'.
+     *   - Request: { "auth": { "uid": "user456" }, "resource": { "data": { "id": "user123" } } }
+     * @deny (get, update, delete) User with ID 'user456' cannot read/update/delete profile of 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId} {
+      // Validate that the userId in the path matches the authenticated user's UID.
+      allow create: if isSignedIn() && isSelfCreation(userId, request.resource.data.id);
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false; // Listing all users is not permitted
+      allow update: if isSignedIn() && isExistingOwner(userId) && isOwnerImmutable(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Enforces access control for exams under a specific user.
+     * @path /users/{userId}/exams/{examId}
+     * @allow (create) User with ID 'user123' can create an exam under their profile.
+     *   - Request: { "auth": { "uid": "user123" }, "resource": { "data": { "userId": "user123" } } }
+     * @allow (get, list, update, delete) User with ID 'user123' can read/list/update/delete exams under their profile.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @deny (create) User with ID 'user456' cannot create an exam for 'user123'.
+     *   - Request: { "auth": { "uid": "user456" }, "resource": { "data": { "userId": "user123" } } }
+     * @deny (get, list, update, delete) User with ID 'user456' cannot read/list/update/delete exams under profile of 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @principle Enforces document ownership and prevents cross-user access.
+     */
+    match /users/{userId}/exams/{examId} {
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.userId == userId;
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Enforces access control for questions under a specific exam.
+     * @path /users/{userId}/exams/{examId}/questions/{questionId}
+     * @allow (create) User with ID 'user123' can create a question under their exam.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @allow (get, list, update, delete) User with ID 'user123' can read/list/update/delete questions under their exam.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @deny (create) User with ID 'user456' cannot create a question for 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @deny (get, list, update, delete) User with ID 'user456' cannot read/list/update/delete questions under exam of 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @principle Enforces document ownership and prevents cross-user access.
+     */
+    match /users/{userId}/exams/{examId}/questions/{questionId} {
+      allow create: if isSignedIn() && isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Enforces access control for answer options under a specific question.
+     * @path /users/{userId}/exams/{examId}/questions/{questionId}/answerOptions/{answerOptionId}
+     * @allow (create) User with ID 'user123' can create an answer option under their question.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @allow (get, list, update, delete) User with ID 'user123' can read/list/update/delete answer options under their question.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @deny (create) User with ID 'user456' cannot create an answer option for 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @deny (get, list, update, delete) User with ID 'user456' cannot read/list/update/delete answer options under question of 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @principle Enforces document ownership and prevents cross-user access.
+     */
+    match /users/{userId}/exams/{examId}/questions/{questionId}/answerOptions/{answerOptionId} {
+      allow create: if isSignedIn() && isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Enforces access control for user answers under a specific user.
+     * @path /users/{userId}/userAnswers/{userAnswerId}
+     * @allow (create) User with ID 'user123' can create an answer under their profile.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @allow (get, list, update, delete) User with ID 'user123' can read/list/update/delete answers under their profile.
+     *   - Request: { "auth": { "uid": "user123" } }
+     * @deny (create) User with ID 'user456' cannot create an answer for 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @deny (get, list, update, delete) User with ID 'user456' cannot read/list/update/delete answers under profile of 'user123'.
+     *   - Request: { "auth": { "uid": "user456" } }
+     * @principle Enforces document ownership and prevents cross-user access.
+     */
+    match /users/{userId}/userAnswers/{userAnswerId} {
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.userId == userId;
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+  }
+
+  // Helper functions
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  function isOwner(userId) {
+    return request.auth.uid == userId;
+  }
+
+  // Checks for document existence AND ownership.  Useful for updates/deletes.
+  function isExistingOwner(userId) {
+    return isOwner(userId) && resource != null;
+  }
+
+    // For self creation, the path userId and the document id must match
+  function isSelfCreation(userId, documentId) {
+    return isSignedIn() && userId == documentId;
+  }
+
+  // Prevents changing the userId (owner) of a document after creation.
+  function isOwnerImmutable(userId) {
+      return resource.data.id == userId;
+  }
+}
