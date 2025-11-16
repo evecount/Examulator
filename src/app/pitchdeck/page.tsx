@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Home, Zap, Shield, BrainCircuit, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Carousel, CarouselContent, CarouselItem, useCarousel } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay";
 import { slides } from '@/lib/data/case_study_proof.json';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -96,6 +96,30 @@ export default function PitchDeckPage() {
         Autoplay({ delay: 12000, stopOnInteraction: true })
     );
 
+    function CarouselControls() {
+        const { scrollPrev, scrollNext } = useCarousel()
+        return (
+            <>
+                <Button
+                    variant="outline"
+                    size="icon"
+                    className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex bg-background/50 text-foreground border-foreground/30 hover:bg-background/70 h-12 w-12"
+                    onClick={() => scrollPrev()}
+                >
+                    <ChevronLeft className="h-8 w-8" />
+                </Button>
+                <Button
+                     variant="outline"
+                     size="icon"
+                    className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex bg-background/50 text-foreground border-foreground/30 hover:bg-background/70 h-12 w-12"
+                    onClick={() => scrollNext()}
+                >
+                    <ChevronRight className="h-8 w-8" />
+                </Button>
+            </>
+        )
+    }
+
   return (
     <main className="container mx-auto px-4 py-8 md:py-12 bg-slate-50 flex flex-col items-center justify-center min-h-screen">
        <Carousel
@@ -176,8 +200,7 @@ export default function PitchDeckPage() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        <CarouselControls />
       </Carousel>
        <div className="mt-8">
             <Link href="/" passHref>
